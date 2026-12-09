@@ -178,8 +178,8 @@ function verdict(r){
   const crit=[
     {n:'\u2265 3 fontes v\u00e1lidas (aceitas na sondagem e com \u2265 1 vaga coletada)',v:f.aceitos_com_vagas,ok:f.aceitos_com_vagas>=3,
      d:`${f.aceitos} aceitas na sondagem; ${f.aceitos-f.aceitos_com_vagas} sem vagas coletadas (limita\u00e7\u00e3o do coletor, vazio ou falha) n\u00e3o contam`},
-    {n:'\u2265 10 vagas relevantes (fit \u2265 0,7)',v:f.relevantes,ok:f.relevantes>=10,
-     d:`${f.relevantes_fonte_nova} de fontes novas, ${f.relevantes-f.relevantes_fonte_nova} do Gupy portal (j\u00e1 conectado); ${f.relevantes_local_ok} com local ok`},
+    {n:'\u2265 10 vagas relevantes (fit \u2265 0,7) com local/modo compat\u00edvel',v:f.relevantes_local_ok,ok:f.relevantes_local_ok>=10,
+     d:`${f.relevantes} relevantes no conte\u00fado: ${f.relevantes_local_ok} compat\u00edveis, ${f.relevantes-f.relevantes_local_ok-f.relevantes_local_desconhecido} incompat\u00edveis (n\u00e3o contam), ${f.relevantes_local_desconhecido} com local/modo n\u00e3o informado (n\u00e3o contam; ${f.relevantes_local_ok+f.relevantes_local_desconhecido} se contarem); ${f.relevantes_fonte_nova} de fontes novas`},
     {n:med?'\u2264 40 s (tempo medido, inclui E2)':'\u2264 40 s (sem E2, tempo medido)',v:m.fim_s,ok:m.fim_s<=40,d:med?`E2 medido (${r.planner.modelo})`:`E2 n\u00e3o medido; cen\u00e1rio abaixo`,t:1},
     {n:med?'custo < US$ 0,02 (medido: Jev em E7 + planejador E2)':'custo < US$ 0,02 (medido: Jev em E7)',v:cust,ok:cust<0.02,d:med?`Jev ${usd(c.usd)} + E2 ${usd(c.e2_usd||0)}; n\u00e3o inclui a API de busca paga`:`n\u00e3o inclui E2 nem a API de busca paga (n\u00e3o medidos)`,c:1}
   ];
@@ -217,7 +217,7 @@ function renderCards(){
         <div>at\u00e9 a 1\u00aa vaga relevante</div><div>${fs(m.primeira_vaga_relevante_s)}</div>
         <div>fontes v\u00e1lidas (com vagas) / aceitas / sondadas</div><div>${f.aceitos_com_vagas} / ${f.aceitos} / ${f.sondados}</div>
         <div>vagas coletadas</div><div>${f.vagas_coletadas}</div>
-        <div>relevantes (com local ok)</div><div>${f.relevantes} (${f.relevantes_local_ok})</div>
+        <div>relevantes (compat\u00edveis / n\u00e3o informado)</div><div>${f.relevantes} (${f.relevantes_local_ok} / ${f.relevantes_local_desconhecido})</div>
         <div>custo medido (Jev${e2m(r)?' + E2':''})</div><div>${usd(r.custo.usd+(e2m(r)?(r.custo.e2_usd||0):0))}</div>
       </div></div>`;}).join('');
   document.querySelectorAll('.rc').forEach(e=>e.onclick=()=>{S.run=+e.dataset.i;S.cf=S.ct=S.jc=S.jt=S.js='';renderAll();window.scrollTo({top:$('#tabs').offsetTop-10,behavior:'smooth'})});

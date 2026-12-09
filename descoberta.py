@@ -29,6 +29,7 @@ BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x86_64) AppleWebKit/537.36 (
 now = time.perf_counter
 
 MAX_CANDIDATES = 20
+EARLY_CANDS = 6  # candidatos da busca web basica sondados antes de o E2 terminar (o resto espera o plano para disputar as vagas com os empregadores)
 PROBE_PAR, PROBE_DEADLINE, PROBE_PAGE_BUDGET, PROBE_MAX_PAGES = 8, 10.0, 8, 5
 EARLY_SITEMAP_WAIT = 3.0  # com desistencia antecipada, espera no maximo isto pelo sitemap antes de rejeitar
 PROBE_HOST_GAP, PROBE_BATCH = 0.4, 3   # sondagem: ate 2,5 req/s por host (so E5; coleta de API continua em 1 req/s) e 3 paginas em paralelo
@@ -60,6 +61,18 @@ LEVEL_WORDS = {"estagio", "trainee"}
 SLUG_NAME_STOP = {"grupo", "hospital", "banco", "instituto", "universidade", "empresa", "companhia", "cia", "centro", "clinica",
                   "laboratorio", "sistema", "servicos", "industria", "comercio", "associacao", "fundacao", "cooperativa", "santa", "sao"}
 NIVEL_PT = {"ESTAGIO": "estágio", "JUNIOR": "júnior", "SENIOR": "sênior", "TRAINEE": "trainee"}
+# vagas sem pais conhecido (Workday sem faceta de pais): so passam para o Jev com algum sinal de Brasil na localidade (nome do pais,
+# estado, ou cidade grande/polo); lista curta por desenho, nao e um gazetteer completo
+BR_CIDADES = {"sao paulo", "rio de janeiro", "belo horizonte", "brasilia", "curitiba", "porto alegre", "salvador", "fortaleza", "recife",
+              "goiania", "manaus", "belem", "florianopolis", "vitoria", "natal", "joao pessoa", "maceio", "aracaju", "teresina", "sao luis",
+              "campo grande", "cuiaba", "palmas", "porto velho", "rio branco", "macapa", "boa vista", "campinas", "santos", "sorocaba",
+              "ribeirao preto", "sao jose dos campos", "sao jose do rio preto", "jundiai", "itajuba", "petropolis", "guarulhos", "osasco",
+              "barueri", "joinville", "blumenau", "uberlandia", "londrina", "maringa", "niteroi", "betim", "contagem", "anapolis", "macae",
+              "gravatai", "caxias do sul", "taubate", "resende", "volta redonda", "mogi das cruzes", "santo andre", "sao bernardo do campo",
+              "sao caetano do sul", "diadema", "cajamar", "hortolandia", "paulinia", "indaiatuba", "americana", "piracicaba", "bauru"}
+# titulos de formacao/cargo de OUTRO patamar (tecnico, auxiliar) nao servem a um perfil de nivel superior: o fit e limitado a borderline
+TIER_LOW = {"tecnico", "tecnica", "auxiliar"}
+TIER_CAP = 0.69
 # E2: termos de busca do plano (validados em codigo) e pais do perfil
 MAX_TERMS, PRIORITY_TERMS, TERM_MAX_WORDS, E3A_MAX_RESERVE = 10, 4, 3, 4
 DEFAULT_COUNTRY = ("Brasil", "BR")
@@ -398,6 +411,31 @@ def local_check(profile, job):
     return bool(hit), city_match
 
 # ---------------------------------------------------------------- plano: termos, pais, cache, banco de talentos
+def tem_sinal_br(loc):
+    """A localidade traz algum sinal de Brasil: nome do pais, estado (nome ou sigla no fim) ou cidade grande/polo."""
+    n = norm(loc)
+    if not n: return False
+    if re.search(r"brasil|brazil", n): return True
+    if any(re.search(rf"(?<![a-z]){re.escape(norm(v))}(?![a-z])", n) for v in UF_STATE.values()): return True
+    if re.search(r"[-,/]\s*(" + "|".join(k.lower() for k in UF_STATE) + r")\s*$", n): return True
+    return any(re.search(rf"(?<![a-z]){c}(?![a-z])", n) for c in BR_CIDADES)
+
+def pre_filtro(prof, j):
+    """Motivo para NAO gastar o Jev com a vaga (ou None). So descarta o que certamente nao serve: fonte sem faceta de pais
+    (Workday global) cuja localidade nao tem nenhum sinal de Brasil, para perfil brasileiro."""
+    if is_br(prof) and j.get("pais_incerto") and not tem_sinal_br(j.get("location") or ""):
+        return "fora do Brasil (fonte global sem faceta de pais e localidade sem sinal de Brasil)"
+    return None
+
+def abaixo_do_patamar(prof, j):
+    """Titulo de patamar tecnico/auxiliar para um perfil que nao e tecnico (ex.: 'Tecnico de Enfermagem' para enfermeiro)."""
+    words = lambda s: set(re.findall(r"[a-z0-9]+", norm(s)))
+    return bool(words(j["title"]) & TIER_LOW) and not (words(prof["area"]) & TIER_LOW)
+
+def company_key(c):
+    return {w for w in re.findall(r"[a-z0-9]+", norm(c)) if len(w) >= 4 and w not in SLUG_NAME_STOP}
+
+# ---------------------------------------------------------------- plano: termos, pais, cache, banco de talentos
 def profile_country(prof):
     """(nome, codigo) do pais do perfil; sem o campo, Brasil/BR."""
     name = clean(str(prof.get("pais") or prof.get("country") or "")) or DEFAULT_COUNTRY[0]
@@ -544,14 +582,16 @@ def gupy_terms(prof, terms):
         if ws and " ".join(ws) not in out: out.append(" ".join(ws))
     return out
 
-def gupy_search(ctx, prof, term, remote, seen, jobs, national=False):
-    """Consulta o portal da Gupy (ate 2 paginas). Devolve o total da API, ou -1 em erro."""
+def gupy_search(ctx, prof, term, remote, seen, jobs, national=False, internship=False):
+    """Consulta o portal da Gupy (ate 2 paginas). Devolve o total da API, ou -1 em erro.
+    internship=True filtra pelo tipo de vaga 'estagio' da propria Gupy (o termo, sem a palavra do nivel, cai de ~600 para ~200 vagas na busca 'engenharia')."""
     total = 0
     for page in range(2):
         params = {"jobName": term, "limit": 12, "offset": page * 12}
+        if internship: params["type"] = "vacancy_type_internship"
         if UF_STATE.get(prof.get("uf")) and not national: params["state"] = UF_STATE[prof["uf"]]
         if remote: params["workplaceType"] = "remote"
-        label = f"{term}{' [remoto]' if remote else ''}{' [BR]' if national else ''} p{page + 1}"
+        label = f"{term}{' [estagio]' if internship else ''}{' [remoto]' if remote else ''}{' [BR]' if national else ''} p{page + 1}"
         s = now()
         try:
             r = http(ctx, "https://portal.gupy.io/api/job-search/jobs?" + urlencode(params), stage="E3a", robots=False, timeout=20)
@@ -598,13 +638,13 @@ def e3a(ctx, prof, terms, seen, tried, reserve=(), info=None, on_jobs=None, budg
         if ctx.rel() >= E3A_WALL_S: info["teto"] = "tempo"
         elif budget["calls"] >= E3A_MAX_REQ: info["teto"] = "requisicoes"
         return bool(info.get("teto"))
-    def search(cur, national):
+    def search(cur, national, intern=False):
         if over(): return None
         budget["calls"] += 1
-        total = gupy_search(ctx, prof, cur, remote, seen, jobs, national)
+        total = gupy_search(ctx, prof, cur, remote, seen, jobs, national, intern)
         if remote and total == 0 and not over():
             budget["calls"] += 1
-            total = gupy_search(ctx, prof, cur, False, seen, jobs, national)
+            total = gupy_search(ctx, prof, cur, False, seen, jobs, national, intern)
         flush()
         return total
     def ladder(national, tlist, limit):
@@ -620,14 +660,17 @@ def e3a(ctx, prof, terms, seen, tried, reserve=(), info=None, on_jobs=None, budg
             for i, ws in enumerate(cands):
                 cur = " ".join(ws)
                 if i > 0 and all(w in SHORTEN_STOP for w in ws): continue
-                if pre + cur in tried:
-                    if tried[pre + cur] > 0: break
+                # perfil de estagio: o termo sem a palavra do nivel usa o filtro de tipo da Gupy (so estagios), em vez de trazer vagas de qualquer nivel
+                intern = prof.get("nivel") == "ESTAGIO" and not any(w in LEVEL_WORDS for w in ws)
+                key = pre + cur + ("|estagio" if intern else "")
+                if key in tried:
+                    if tried[key] > 0: break
                     continue
                 if n >= limit: return
-                total = search(cur, national)
+                total = search(cur, national, intern)
                 if total is None: return
                 n += 1
-                tried[pre + cur] = total
+                tried[key] = total
                 if total < 0: return
                 if total > 0: break
     main_t, res_t = gupy_terms(prof, terms), [t for t in gupy_terms(prof, reserve) if t not in gupy_terms(prof, terms)]
@@ -744,11 +787,16 @@ def search_score(c):
     if LOW_VALUE.search(h): sc -= 4
     return sc
 
-def e4(ctx, niche, searches, cands=None, taken=0):
-    """1a chamada (cands=None): candidatos do plano (dominio + palpites de slug Gupy). Chamadas seguintes: resultados da busca web."""
+def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None):
+    """1a chamada (cands=None): candidatos do plano (dominio + palpites de slug Gupy). Chamadas seguintes: resultados da busca web.
+    with_plan=True/False forca (ou impede) a inclusao dos empregadores do plano; padrao: so na 1a chamada.
+    limit (chamada antecipada, antes de o E2 terminar): sonda so os `limit` melhores candidatos e devolve o resto ao pool (nao os marca
+    ADIADO), para que a chamada seguinte os considere junto com o plano."""
     s = now()
     first = cands is None
     cands = {} if first else cands
+    use_plan = first if with_plan is None else with_plan
+    cap = MAX_CANDIDATES if limit is None else min(MAX_CANDIDATES, taken + limit)
     order_plan, order_search, order_slug = [], [], []
     ignored, dups = 0, 0
     def add(url, origem, nome=None, search_url=None, query=None, guess=False):
@@ -770,7 +818,7 @@ def e4(ctx, niche, searches, cands=None, taken=0):
         if reason: ignored += 1
         else: (order_slug if origem == "slug Gupy" else order_plan if origem == "plano IA" else order_search).append(key)
     raw_domains = set()
-    if first:
+    if use_plan:
         for e in niche["plan"]["employers"]:
             for slug in gupy_slugs(e["name"]):
                 add(f"{slug}.gupy.io", "slug Gupy", nome=e["name"], guess=True)
@@ -784,14 +832,18 @@ def e4(ctx, niche, searches, cands=None, taken=0):
     keep = list(order_slug)
     pl, se = list(order_plan), sorted(order_search, key=lambda k: -search_score(cands[k]))
     n = 0
-    while taken + n < MAX_CANDIDATES and (pl or se):
+    while taken + n < cap and (pl or se):
         for lst in (pl, se):
-            if lst and taken + n < MAX_CANDIDATES:
+            if lst and taken + n < cap:
                 keep.append(lst.pop(0)); n += 1
     for k in pl + se:
-        cands[k]["status"], cands[k]["motivo"] = "ADIADO", f"limite de {MAX_CANDIDATES} candidatos sondados por nicho"
+        if limit is None:
+            cands[k]["status"], cands[k]["motivo"] = "ADIADO", f"limite de {MAX_CANDIDATES} candidatos sondados por nicho"
+        else:
+            del cands[k]
     for pos, k in enumerate(keep): cands[k]["posicao"] = len([x for x in cands.values() if x.get("posicao")]) + 1
-    ctx.ev("E4", "filtro e dedup (plano)" if first else "filtro e dedup (busca web)", s, now(), True,
+    ctx.ev("E4", ("filtro e dedup (busca web basica, antes do plano)" if limit is not None else "filtro e dedup (plano)") if first
+           else "filtro e dedup (plano + busca basica)" if use_plan else "filtro e dedup (busca web)", s, now(), True,
            f"{len(raw_domains)} dominios brutos, {len(order_plan) + len(order_search) + len(order_slug)} apos politica, {len(keep)} a sondar, {dups} duplicados")
     return cands, keep, {"dominios_brutos": len(raw_domains), "pos_filtro": len(order_plan) + len(order_search) + len(order_slug),
                          "duplicados": dups, "ignorados_politica": ignored}
@@ -1162,6 +1214,7 @@ def workday_collect(ctx, slug, src, dl, terms, term_tokens):
             j = mkjob(d["title"], tenant, loc, f"{base}/{site}{path}", src,
                       " ".join(x for x in (d.get("timeType"), d.get("postedOn")) if x), remote_from_text(loc), new=True)
             if br or i == 0: j["br"] = True
+            else: j["pais_incerto"] = True
             jobs.append(j)
     if not jobs and excs: raise excs[0]
     note = ("filtro Brasil por faceta" if br else "sem faceta de pais: vagas da busca 'brazil' priorizadas")
@@ -1355,6 +1408,8 @@ PLAN_SYSTEM_PT = (
     "comeca com 'estagio'; se for TRAINEE, com 'trainee'; para os demais niveis NAO escreva o nivel (junior, pleno, senior). NUNCA "
     "use as palavras vagas, emprego, carreira, oportunidade, nem cidade ou modalidade (remoto, presencial), nem termo so com o nivel "
     "e uma palavra generica como 'engenharia' ou 'analista'. "
+    "Pelo menos 2 dos termos devem ser so o nivel (se houver) mais UMA unica palavra de especialidade, a raiz mais curta e comum nos "
+    "titulos reais (singular, sem composicao), pois o buscador exige todas as palavras e raizes curtas encontram mais vagas. "
     "Exemplo (abreviado, so 2 termos; area Tecnologia da Informacao, desenvolvimento de software; nivel ESTAGIO): terms_pt = ['estagio desenvolvedor', "
     "'estagio backend']. Exemplo (area Direito; nivel PLENO): terms_pt = ['advogado trabalhista', 'advogado tributario']. "
     "(2) terms_en: 2 termos em ingles. (3) web_queries: 3 consultas de busca na web para achar portais de vagas e paginas de carreira "
@@ -1378,6 +1433,8 @@ PLAN_SYSTEM_EN = (
     "TRAINEE, 'trainee' or 'graduate'; for other levels do NOT write the level (junior, mid, senior). NEVER use the words jobs, "
     "vacancies, careers, openings, nor city or work-mode words (remote, onsite), nor a term made only of the level and a generic word "
     "such as 'engineering' or 'analyst'. "
+    "At least 2 of the terms must be only the level word (if any) plus ONE single specialty word, the shortest and most common root in real "
+    "job titles (singular, not compound), because the search engine requires all words and short roots find more jobs. "
     "Example (shortened, only 2 terms; area Information Technology, software development; level ESTAGIO): terms_pt = ['software developer intern', "
     "'backend intern']. Example (area Law; level PLENO): terms_pt = ['litigation attorney', 'tax lawyer']. "
     "(2) terms_en: 2 English terms. (3) web_queries: 3 web search queries (in the local language) to find job boards and career pages "
@@ -1467,7 +1524,7 @@ class E7Stream:
     def __init__(self, ctx, prof, jev):
         self.ctx, self.prof, self.jev = ctx, prof, jev
         self.syn, self.syn_ready = [], threading.Event()
-        self.seen, self.seen2, self.uniq, self.futs, self.sel = set(), set(), [], [], 0
+        self.seen, self.seen2, self.seen3, self.uniq, self.futs, self.sel = set(), set(), {}, [], [], 0
         self.lock, self.pool = threading.Lock(), ThreadPoolExecutor(JEV_PAR)
 
     def set_synonyms(self, terms):
@@ -1498,11 +1555,21 @@ class E7Stream:
                 k = (j["url"] or "").split("?")[0] or (norm(j["title"]) + "|" + norm(j["company"]))
                 k2 = norm(j["title"]) + "|" + norm(j["company"]) + "|" + norm(j["location"])
                 if k in self.seen or k2 in self.seen2: continue
-                self.seen.add(k); self.seen2.add(k2); fresh.append(j)
+                # mesma vaga publicada em duas fontes (portal e pagina da empresa): mesmo titulo, mesma cidade e empresa com palavra em comum
+                city = norm(j.get("city") or (j["location"] or "").split(",")[0].split(" - ")[0])
+                k3, ck = norm(j["title"]) + "|" + city, company_key(j["company"])
+                if city and ck and any(ck & o for o in self.seen3.get(k3, [])):
+                    j["duplicada_de"] = k3; continue
+                self.seen.add(k); self.seen2.add(k2)
+                if city and ck: self.seen3.setdefault(k3, []).append(ck)
+                fresh.append(j)
             self.uniq += fresh
             fresh.sort(key=lambda j: (j.get("tipo") == "banco_de_talentos", not j["new_source"], j.get("local_ok") is False, j.get("rank", 0)))
             for j in fresh:
                 if self.sel >= MAX_JOBS_E7: break
+                why = pre_filtro(self.prof, j)
+                if why:
+                    j["pre_filtrada"] = why; continue
                 self.sel += 1
                 self.futs.append(self.pool.submit(self._one, j))
 
@@ -1526,7 +1593,10 @@ class E7Stream:
                     if f2 > j["fit"]: j["fit"], j["via_sinonimo"] = f2, True
                 except JevBudget as e: j["erro_2a"] = str(e)
                 except Exception: pass  # falha na 2a chamada mantem o fit do perfil original
-            ctx.ev("E7", short(j["title"], 50), s, now(), True, f"fit {j['fit']:.2f}" + (" (via sinonimos)" if j.get("via_sinonimo") else ""))
+            if j["fit"] > TIER_CAP and abaixo_do_patamar(self.prof, j):
+                j["fit_antes_patamar"], j["fit"] = j["fit"], TIER_CAP  # cargo tecnico/auxiliar para perfil de nivel superior: no maximo borderline
+            ctx.ev("E7", short(j["title"], 50), s, now(), True, f"fit {j['fit']:.2f}" + (" (via sinonimos)" if j.get("via_sinonimo") else "")
+                   + (f" (limitado: patamar tecnico, era {j['fit_antes_patamar']:.2f})" if "fit_antes_patamar" in j else ""))
         except JevBudget as e:
             j["fit"] = None; j["erro"] = str(e)
             ctx.ev("E7", short(j["title"], 50), s, now(), False, str(e))
@@ -1588,7 +1658,7 @@ def run_niche(niche, label, jev, planner=None):
     fa0 = top.submit(gupy_first) if planner else None
     fs0 = top.submit(run_searches, baseline_queries(prof)) if planner else None
     plan_syn = {"banco": 0, "gerou_termos": None, "novos": 0}
-    if planner:
+    def plan_step(niche):
         s = now()
         try:
             known = known_terms(prof) if USE_CACHE else []
@@ -1601,7 +1671,7 @@ def run_niche(niche, label, jev, planner=None):
                 novos = new_synonyms(plan, known) if USE_CACHE else validate_terms(plan.get("terms_pt"))[:SYN_ENOUGH]
                 if USE_CACHE and (novos or gerou or not cached_base(prof)): add_synonyms(prof, novos, base=plan)
             nplan, cached = merge_known(plan, known, novos)
-            plan_syn = {"banco": len(known), "gerou_termos": gerou, "novos": len(novos), "agente_chamado": not base}
+            plan_syn.update({"banco": len(known), "gerou_termos": gerou, "novos": len(novos), "agente_chamado": not base})
             niche = dict(niche, plan=normalize_plan(nplan, cached))
             pinfo.update({"modo": "banco_sinonimos" if base else "openai", "modelo": planner.model, "e2_medido": True, "usd": u["usd"]})
             ctx.ev("E2", f"planejador {planner.model}" if not base else "banco de sinonimos (agente nao chamado)", s, now(), True,
@@ -1615,31 +1685,17 @@ def run_niche(niche, label, jev, planner=None):
             pinfo.update({"modo": "openai_falhou", "modelo": planner.model, "erro": f"{type(e).__name__}: {str(e)[:150]}"})
             ctx.ev("E2", f"planejador {planner.model}", s, now(), False, f"falhou: {pinfo['erro']}; usando o plano de plans.json")
             print(f"   E2 falhou ({pinfo['erro']}); usando plans.json", flush=True)
-    pending = [("E1", "corpus atual + avisos: nao medido aqui")]
-    if "terms_cache" not in niche["plan"]: niche = dict(niche, plan=normalize_plan(niche["plan"]))  # plano de plans.json
-    stream.set_synonyms(niche["plan"]["terms_pt"])
-    if not pinfo["e2_medido"]:
-        pending.append(("E2", "planejador por IA: nao medido; plano escrito em plans.json"))
-    for st, txt in pending:
-        ctx.events.append({"stage": st, "item": txt, "lane": 0, "start_s": None, "end_s": None, "ok": None,
-                           "detail": f"nao medido, estimado {EST[st][0]}-{EST[st][2]} s", "medido": False, "est": EST[st]})
-    plan = niche["plan"]
-    term_tokens = tokens(" ".join(plan["terms_pt"] + plan["terms_en"] + [prof["area"]]))
-    pl_t, en_t = plan["terms_pt_prioritarios"], plan["terms_en"]
-    wd_terms = gupy_terms(prof, [t for pair in zip_longest(en_t, pl_t) for t in pair if t])
-    def gupy_all():
-        base = fa0.result() if fa0 else []
-        more = e3a(ctx, prof, plan["terms_pt_prioritarios"], seen, tried, plan["terms_pt_reserva"], plan_uso,
-                   on_jobs=stream.add, budget=gupy_budget)
-        return base + more
-    fa, fsearch = top.submit(gupy_all), top.submit(run_searches, niche["plan"]["web_queries"])
-    # o plano dispara a sondagem de imediato; os resultados das buscas web entram como candidatos extras quando chegam
-    cands, keep, f4 = e4(ctx, niche, [])
-    t_e4 = ctx.rel()
+        return niche
+    # o E2 roda em paralelo com a busca web basica: os candidatos dela sao sondados sem esperar o plano
+    fp = top.submit(plan_step, niche) if planner else None
+    plan_ready = threading.Event()
+    wait_pl = {"term_tokens": set(), "wd_terms": []}
+    cands = f4 = None
     e6_futs, e6_jobs = [], []
     e6_pool = ThreadPoolExecutor(5)
     def collect_stream(c):
-        jobs = collect(ctx, c, term_tokens, wd_terms)
+        plan_ready.wait()
+        jobs = collect(ctx, c, wait_pl["term_tokens"], wait_pl["wd_terms"])
         stream.add(jobs)
         return jobs
     def probe_then_collect(k):
@@ -1648,17 +1704,61 @@ def run_niche(niche, label, jev, planner=None):
             e6_futs.append(e6_pool.submit(collect_stream, c))
         return c
     pp = ThreadPoolExecutor(PROBE_PAR)
-    pfuts = [pp.submit(probe_then_collect, k) for k in keep]
-    all_keep, searches = list(keep), []
-    for fs in (fs0, fsearch):
-        if fs is None: continue
-        res = fs.result()
-        searches += res
+    pfuts, all_keep, searches = [], [], []
+    try:
+        if planner:
+            res0 = fs0.result()
+            searches += res0
+            cands, k0, f4 = e4(ctx, {"plan": {"employers": []}}, res0, limit=EARLY_CANDS)
+            pfuts += [pp.submit(probe_then_collect, k) for k in k0]
+            all_keep += k0
+            niche = fp.result()
+        pending = [("E1", "corpus atual + avisos: nao medido aqui")]
+        if "terms_cache" not in niche["plan"]: niche = dict(niche, plan=normalize_plan(niche["plan"]))  # plano de plans.json
+        stream.set_synonyms(niche["plan"]["terms_pt"])
+        if not pinfo["e2_medido"]:
+            pending.append(("E2", "planejador por IA: nao medido; plano escrito em plans.json"))
+        for st, txt in pending:
+            ctx.events.append({"stage": st, "item": txt, "lane": 0, "start_s": None, "end_s": None, "ok": None,
+                               "detail": f"nao medido, estimado {EST[st][0]}-{EST[st][2]} s", "medido": False, "est": EST[st]})
+        plan = niche["plan"]
+        term_tokens = tokens(" ".join(plan["terms_pt"] + plan["terms_en"] + [prof["area"]]))
+        pl_t, en_t = plan["terms_pt_prioritarios"], plan["terms_en"]
+        wd_terms = gupy_terms(prof, [t for pair in zip_longest(en_t, pl_t) for t in pair if t])
+        wait_pl.update(term_tokens=term_tokens, wd_terms=wd_terms)
+    finally:
+        plan_ready.set()
+    def gupy_all():
+        base = fa0.result() if fa0 else []
+        more = e3a(ctx, prof, plan["terms_pt_prioritarios"], seen, tried, plan["terms_pt_reserva"], plan_uso,
+                   on_jobs=stream.add, budget=gupy_budget)
+        return base + more
+    fa, fsearch = top.submit(gupy_all), top.submit(run_searches, niche["plan"]["web_queries"])
+    # o plano dispara a sondagem dos empregadores de imediato; os resultados das buscas web entram como candidatos extras quando chegam
+    if planner:
         taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"])
-        _, k2, f4b = e4(ctx, niche, res, cands, taken=taken)
-        pfuts += [pp.submit(probe_then_collect, k) for k in k2]
-        all_keep += k2
+        _, k1, f4b = e4(ctx, niche, res0, cands, taken=taken, with_plan=True)
+        pfuts += [pp.submit(probe_then_collect, k) for k in k1]
+        all_keep += k1
         f4 = {k: f4[k] + f4b[k] for k in f4}
+    else:
+        cands, keep, f4 = e4(ctx, niche, [])
+        pfuts += [pp.submit(probe_then_collect, k) for k in keep]
+        all_keep += keep
+    t_e4 = ctx.rel()
+    res = fsearch.result()
+    searches += res
+    taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"])
+    _, k2, f4b = e4(ctx, niche, res, cands, taken=taken)
+    pfuts += [pp.submit(probe_then_collect, k) for k in k2]
+    all_keep += k2
+    f4 = {k: f4[k] + f4b[k] for k in f4}
+    # a chamada antecipada do E4 e a seguinte veem parte dos mesmos resultados: recalcula os totais sem contar duas vezes
+    f4["dominios_brutos"] = len({canon(rr["url"])[0] for sr in searches for rr in sr["results"]}
+                                | {canon(e["domain_hint"])[0] for e in niche["plan"]["employers"]})
+    f4["pos_filtro"] = sum(1 for c in cands.values() if c["status"] != "IGNORADO")
+    f4["ignorados_politica"] = sum(1 for c in cands.values() if c["status"] == "IGNORADO")
+    if planner: f4["duplicados"] -= sum(1 for k in k0 if not cands[k]["guess_gupy"])
     wait(pfuts)
     for pf in pfuts: pf.result()
     wait(e6_futs)
@@ -1673,6 +1773,7 @@ def run_niche(niche, label, jev, planner=None):
     uniq, n_sel = stream.finish()
     for j in uniq:
         j["classificada"] = j.get("fit") is not None
+        j["modo_local"] = {True: "compativel", False: "incompativel"}.get(j.get("local_ok"), "desconhecido")
         j["fit_class"] = None if j.get("fit") is None else ("relevante" if j["fit"] >= 0.7 else ("borderline" if j["fit"] >= 0.5 else "descartada"))
         # banco de talentos nao e vaga aberta: fica separado (mantem o fit) e fora de relevantes/meta
         if j.get("tipo") == "banco_de_talentos" and j["fit_class"] is not None: j["fit_class"] = "banco_de_talentos"
@@ -1716,7 +1817,10 @@ def run_niche(niche, label, jev, planner=None):
                   "relevantes": len(rel), "borderline": sum(1 for j in uniq if j.get("fit_class") == "borderline"),
                   "banco_talentos": len(bt), "banco_talentos_relevantes": sum(1 for j in bt if (j.get("fit") or 0) >= 0.7),
                   "relevantes_local_ok": sum(1 for j in rel if j["local_ok"] is True),
+                  "relevantes_incompativeis": sum(1 for j in rel if j["local_ok"] is False),
                   "relevantes_local_desconhecido": sum(1 for j in rel if j["local_ok"] is None),
+                  "pre_filtradas": sum(1 for j in uniq if j.get("pre_filtrada")),
+                  "rebaixadas_patamar": sum(1 for j in uniq if "fit_antes_patamar" in j),
                   "relevantes_fonte_nova": sum(1 for j in rel if j["new_source"]),
                   "duplicados": f4["duplicados"], "ignorados_politica": f4["ignorados_politica"]},
         "custo": {"tokens_in": jev.tokens - tok0, "usd": round(cost, 6), "e2_estimado_usd": 0.0005, "e2_usd": pinfo["usd"]},
