@@ -71,5 +71,7 @@ registra o erro no relatório e segue.
 ## Mudanças da v2 (após a 1ª medição em outra máquina)
 
 - E3a (portal Gupy): a API exige TODAS as palavras do termo; agora os termos são curtos (sem "vagas"/"emprego", cidade e nível), com escada de relaxamento, filtro por UF e busca pela área já em paralelo ao E2.
-- E4/E5: o plano dispara a sondagem de imediato (8 em paralelo, até 20 candidatos); para cada empregador também se testa o slug `slug.gupy.io` (verificado por GET); resultados da busca web entram depois como candidatos extras.
+- E4/E5: o plano dispara a sondagem de imediato (8 em paralelo, prazo de 10 s, até 20 candidatos); resultados da busca web entram por prioridade (ATS e páginas de carreira antes de universidades/blogs); os palpites de slug `slug.gupy.io` (verificados por GET, sem palavras genéricas como "grupo") não contam no teto.
+- Busca web básica (a partir do perfil) e Gupy saem em t=0, junto com o E2; o E7 classifica as vagas de cada fonte assim que chegam (até 100 vagas, 8 em paralelo).
+- Gupy: se a busca no estado do perfil achar menos de 10 vagas, repete em todo o Brasil (vagas marcadas como fora do local).
 - Pulos por bloqueio não esperam mais 1 s; o E2 registra o tempo do servidor (`openai-processing-ms`) e as tentativas.
