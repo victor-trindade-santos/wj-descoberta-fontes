@@ -71,7 +71,8 @@ USE_CACHE = True  # banco de sinonimos/termos por (area, nivel, pais); so e lido
 CACHE_FILE = os.path.join(HERE, "cache_areas.json")
 # o banco de sinonimos de (area, nivel, pais) cresce a cada execucao (o E2 gera de SYN_MIN ate as vagas restantes) ate SYN_ENOUGH; completo, o E2 deixa de gerar termos
 SYN_ENOUGH, SYN_MIN = 10, 2   # teto do banco; minimo pedido ao E2 (o modelo pode gerar ate as vagas restantes do banco)
-SYN_WAIT_S = 10.0  # o Jev espera ate isto pelos sinonimos do plano antes de classificar a primeira vaga
+SYN_WAIT_S = 10.0  # a 2a classificacao do Jev (com sinonimos) espera ate isto pelos sinonimos do plano
+SYN_FIT_MIN = 0.2  # so vagas com fit original entre isto e 0,7 ganham a 2a classificacao com sinonimos (menos que isso e outra area)
 BASE_KEYS = ("terms_en", "web_queries", "employers", "familias_adjacentes", "source_types")
 # vaga que e cadastro de curriculo e nao oportunidade aberta (so o titulo conta; "Pagina de Carreiras" e nome de empresa no Gupy).
 # Titulo normalizado (sem acento/pontuacao): marca so se o titulo COMECA com o cadastro ("banco de talentos - X", "cadastro de curriculo");
@@ -408,14 +409,18 @@ def is_br(prof):
     name, code = profile_country(prof)
     return code == "BR" or norm(name) in ("brasil", "brazil")
 
+def tkey(t):
+    """Chave de comparacao de termo: sem caixa, acento, underscore ou pontuacao ('estagio dinâmica_voo' == 'estagio dinamica voo')."""
+    return " ".join(re.findall(r"[a-z0-9]+", norm(t)))
+
 def validate_terms(raw, limit=MAX_TERMS):
-    """Termos de busca validos: texto nao vazio, 1 a 3 palavras, sem duplicados (ignora caixa/acento), no maximo `limit`."""
+    """Termos de busca validos: texto nao vazio, 1 a 3 palavras, sem duplicados (ignora caixa/acento/underscore), no maximo `limit`."""
     out, seen = [], set()
     for t in raw or []:
         if not isinstance(t, str): continue
-        t = re.sub(r"\s+", " ", t).strip().strip(".,;:\"'")
-        if not t or len(t.split()) > TERM_MAX_WORDS or norm(t) in seen: continue
-        seen.add(norm(t)); out.append(t)
+        t = re.sub(r"\s+", " ", t.replace("_", " ")).strip().strip(".,;:\"'")
+        if not t or len(t.split()) > TERM_MAX_WORDS or tkey(t) in seen: continue
+        seen.add(tkey(t)); out.append(t)
         if len(out) >= limit: break
     return out
 
@@ -444,9 +449,14 @@ def cache_key(prof):
     name, code = profile_country(prof)
     return "|".join((norm(prof.get("area", "")), norm(prof.get("nivel", "")), code or norm(name)))
 
-def load_cache(path=None):
+def load_cache(path=None, strict=False):
+    """Banco em disco. Arquivo ausente ou corrompido = {}; outro erro (trava de OneDrive/antivirus): {} na leitura,
+    mas strict=True (quem vai regravar) propaga, para nao apagar o banco das outras areas."""
     try: return json.load(open(path or CACHE_FILE, encoding="utf-8"))
-    except Exception: return {}
+    except (FileNotFoundError, json.JSONDecodeError): return {}
+    except Exception:
+        if strict: raise
+        return {}
 
 def save_cache(cache, path=None):
     tmp = (path or CACHE_FILE) + ".tmp"
@@ -465,20 +475,22 @@ def known_terms(prof, path=None):
 def new_synonyms(plan, known):
     """Termos novos do E2: validos, ainda fora do banco, ate completar SYN_ENOUGH. Banco completo -> nenhum."""
     if len(known) >= SYN_ENOUGH: return []
-    have = {norm(t) for t, _ in known}
-    out = [t for t in validate_terms(plan.get("terms_pt")) if usable_term(t) and norm(t) not in have]
+    have = {tkey(t) for t, _ in known}
+    out = [t for t in validate_terms(plan.get("terms_pt")) if usable_term(t) and tkey(t) not in have]
     return out[:SYN_ENOUGH - len(known)]
 
 def add_synonyms(prof, terms, path=None, base=None):
     """Grava no banco os sinonimos novos (relevantes = 0); o banco nunca passa de SYN_ENOUGH. `base` = plano do E2 (empregadores,
     consultas, termos em ingles...), guardado para reaproveitar sem chamar o agente quando o banco completar. Devolve os gravados."""
-    cache = load_cache(path)
+    try: cache = load_cache(path, strict=True)
+    except Exception as e:
+        print(f"   aviso: banco de sinonimos nao gravado ({type(e).__name__})", flush=True); return []
     ent = cache.setdefault(cache_key(prof), {"area": prof.get("area"), "nivel": prof.get("nivel"), "pais": profile_country(prof)[0], "terms": {}})
-    have = {norm(t) for t in ent["terms"]}
+    have = {tkey(t) for t in ent["terms"]}
     new = []
     for t in validate_terms(terms):
-        if usable_term(t) and norm(t) not in have and len(ent["terms"]) < SYN_ENOUGH:
-            ent["terms"][t] = 0; have.add(norm(t)); new.append(t)
+        if usable_term(t) and tkey(t) not in have and len(ent["terms"]) < SYN_ENOUGH:
+            ent["terms"][t] = 0; have.add(tkey(t)); new.append(t)
     if base: ent["plano_base"] = {k: base[k] for k in BASE_KEYS if k in base}
     ent["geracoes"] = ent.get("geracoes", 0) + 1
     ent["atualizado"] = datetime.datetime.now().isoformat(timespec="seconds")
@@ -500,14 +512,23 @@ def merge_known(plan, known, new=()):
     return plan, prod[:2]
 
 def update_cache(prof, per_term, path=None):
-    """Grava os termos (da Gupy) que renderam >= 1 vaga relevante; guarda o maior numero visto por termo."""
+    """Grava o numero de vagas relevantes dos termos (forma da Gupy: sem acento/underscore/enchimento). Cada termo da Gupy e
+    casado com o termo do banco que gera a mesma consulta; guarda o maior numero visto. So cria termo novo se o banco ainda tem vaga."""
     good = {t: n for t, n in per_term.items() if n > 0 and usable_term(t)}
     if not good: return
-    cache = load_cache(path)
+    try: cache = load_cache(path, strict=True)
+    except Exception as e:
+        print(f"   aviso: banco de sinonimos nao atualizado ({type(e).__name__})", flush=True); return
     ent = cache.setdefault(cache_key(prof), {"area": prof.get("area"), "nivel": prof.get("nivel"), "pais": profile_country(prof)[0], "terms": {}})
-    keys = {norm(t): t for t in ent["terms"]}
+    def gkey(t):
+        g = gupy_terms(prof, [t])
+        return g[1] if len(g) > 1 else None
+    keys = {gkey(t): t for t in ent["terms"]}
     for t, n in good.items():
-        k = keys.setdefault(norm(t), t)
+        k = keys.get(" ".join(re.findall(r"[a-z0-9]+", norm(t))))
+        if k is None:
+            if len(ent["terms"]) >= SYN_ENOUGH: continue
+            k = keys[tkey(t)] = t
         ent["terms"][k] = max(n, ent["terms"].get(k, 0))
     ent["atualizado"] = datetime.datetime.now().isoformat(timespec="seconds")
     save_cache(cache, path)
@@ -1495,12 +1516,15 @@ class E7Stream:
         try:
             # o perfil original sempre classifica; os sinonimos so ACRESCENTAM: 2a chamada se nao deu relevante, fit final = maximo
             j["fit"] = self._fit(self.pdesc_for(()), j)
-            self.syn_ready.wait(SYN_WAIT_S)
-            if self.syn and j["fit"] < 0.7:
+            # a 2a chamada so vale para vagas que ficaram no meio (< 0,2 e claramente de outra area): evita dobrar as chamadas e o tempo
+            if SYN_FIT_MIN <= j["fit"] < 0.7:
+                self.syn_ready.wait(SYN_WAIT_S)
                 try:
+                    if not self.syn: raise LookupError
                     f2 = self._fit(self.pdesc_for(self.syn), j)
                     j["fit_sinonimo"] = f2
                     if f2 > j["fit"]: j["fit"], j["via_sinonimo"] = f2, True
+                except JevBudget as e: j["erro_2a"] = str(e)
                 except Exception: pass  # falha na 2a chamada mantem o fit do perfil original
             ctx.ev("E7", short(j["title"], 50), s, now(), True, f"fit {j['fit']:.2f}" + (" (via sinonimos)" if j.get("via_sinonimo") else ""))
         except JevBudget as e:
@@ -1575,7 +1599,7 @@ def run_niche(niche, label, jev, planner=None):
                 plan, u = planner.plan(prof, known)
                 gerou = len(known) < SYN_ENOUGH
                 novos = new_synonyms(plan, known) if USE_CACHE else validate_terms(plan.get("terms_pt"))[:SYN_ENOUGH]
-                if USE_CACHE and (novos or gerou): add_synonyms(prof, novos, base=plan)
+                if USE_CACHE and (novos or gerou or not cached_base(prof)): add_synonyms(prof, novos, base=plan)
             nplan, cached = merge_known(plan, known, novos)
             plan_syn = {"banco": len(known), "gerou_termos": gerou, "novos": len(novos), "agente_chamado": not base}
             niche = dict(niche, plan=normalize_plan(nplan, cached))
@@ -1664,7 +1688,7 @@ def run_niche(niche, label, jev, planner=None):
     total_s = ctx.rel()
     if planner and USE_CACHE:
         # so grava termos do proprio plano (a escada pode ter encurtado o termo para algo amplo demais, que nao deve virar prioridade)
-        orig = {norm(t) for t in gupy_terms(prof, plan["terms_pt"])} - {norm(prof["area"])}
+        orig = {norm(t) for t in gupy_terms(prof, niche["plan"]["terms_pt"])} - {norm(prof["area"])}
         update_cache(prof, {t: d["relevantes"] for t, d in por_termo.items() if norm(t) in orig})
     assign_lanes(ctx.events)
     rel = [j for j in uniq if j.get("fit_class") == "relevante"]
