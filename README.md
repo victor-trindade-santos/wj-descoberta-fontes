@@ -63,7 +63,7 @@ registra o erro no relatório e segue.
 - Sem chave de busca, o E3b usa o HTML do DuckDuckGo, que costuma devolver desafio anti-bot (o script não contorna e
   registra "BLOQUEADO"). Use `--search brave` ou `tavily`.
 - Rede corporativa pode bloquear OpenAI/APIs; o script usa `truststore` para aceitar o certificado do sistema.
-- Educado com os sites: User-Agent identificado, respeito ao robots.txt e no máximo 1 requisição por segundo por host.
+- Educado com os sites: User-Agent identificado, respeito ao robots.txt, 1 requisição por segundo por host na coleta e no máximo 2,5 por segundo na sondagem (E5).
 - Teto de gasto do Jev: US$ 0,05 por execução do script.
 - A pasta `exemplo/` traz o resultado e o relatório da medição anterior (E2 não medido, DuckDuckGo bloqueado).
   `results.json` e `relatorio-descoberta.html` gerados por você ficam fora do git (`.gitignore`).
@@ -75,3 +75,8 @@ registra o erro no relatório e segue.
 - Busca web básica (a partir do perfil) e Gupy saem em t=0, junto com o E2; o E7 classifica as vagas de cada fonte assim que chegam (até 100 vagas, 8 em paralelo).
 - Gupy: se a busca no estado do perfil achar menos de 10 vagas, repete em todo o Brasil (vagas marcadas como fora do local).
 - Pulos por bloqueio não esperam mais 1 s; o E2 registra o tempo do servidor (`openai-processing-ms`) e as tentativas.
+
+## Mudanças da v3 (após a 3ª medição)
+
+- Sondagem (E5) paralela por candidato: páginas (3 por vez), home e sitemap são lidos ao mesmo tempo, e a URL do resultado da busca vai direto quando já parece página de vagas. A cortesia por host na sondagem passou de 1 para 2,5 req/s (a coleta continua em 1 req/s).
+- Correção: o relatório mostrava 0 páginas lidas em quase todas as sondagens (contador não era preenchido).

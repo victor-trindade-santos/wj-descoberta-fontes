@@ -28,7 +28,8 @@ BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x86_64) AppleWebKit/537.36 (
 now = time.perf_counter
 
 MAX_CANDIDATES = 20
-PROBE_PAR, PROBE_DEADLINE, PROBE_PAGE_BUDGET = 8, 10.0, 8
+PROBE_PAR, PROBE_DEADLINE, PROBE_PAGE_BUDGET = 8, 10.0, 10
+PROBE_HOST_GAP, PROBE_BATCH = 0.4, 3   # sondagem: ate 2,5 req/s por host (so E5; coleta de API continua em 1 req/s) e 3 paginas em paralelo
 COLLECT_BUDGET, COLLECT_PAGES = 8.0, 8
 JEV_URL, JEV_MODEL, JEV_PRICE = "https://api.typesafe.ai/v1/systemone", "jev-1.14.0", 0.042
 JEV_BUDGET_USD = 0.05
@@ -127,14 +128,14 @@ def tokens(s):
 
 RL_LOCK, RL_NEXT = threading.Lock(), {}
 
-def rate_wait(host, deadline):
+def rate_wait(host, deadline, gap=1.0):
     if host.split(":")[0] in ("localhost", "127.0.0.1"): return  # servidor proprio (SearXNG), sem limite de cortesia
     with RL_LOCK:
         t = now()
         start = max(t, RL_NEXT.get(host, 0.0))
         if deadline is not None and start > deadline:
             raise DeadlineExceeded("espera de rate limit estourou o prazo")
-        RL_NEXT[host] = start + 1.0
+        RL_NEXT[host] = start + gap
     if start > t:
         time.sleep(start - t)
 
@@ -218,7 +219,7 @@ def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None
         if counter: counter.hit()
         if pre_send and not pre_send():
             raise Skipped()
-        rate_wait(host, deadline)
+        rate_wait(host, deadline, PROBE_HOST_GAP if stage == "E5" else 1.0)
         if pre_send and not pre_send():
             raise Skipped()
         rem = None if deadline is None else deadline - now()
@@ -674,6 +675,20 @@ def _probe(ctx, c, dl, cnt, x):
             if h == tried_hosts[-1]: raise
     seen, queue = set(), []
     base_home = f"{base}/"
+    ex = ThreadPoolExecutor(max_workers=PROBE_BATCH + 1)
+    def sitemap_task():
+        try:
+            info = ctx.robots_info(base, dl, "E5")
+            urls = sitemap_urls(ctx, base, dl, cnt, info)
+            if urls:
+                r = http(ctx, urls[0], stage="E5", deadline=dl, counter=cnt)
+                if r.status == 200:
+                    ld = jobpostings(BeautifulSoup(r.text, "lxml"))
+                    if ld: return urls, [ld_job(o, r.url, "", urlparse(r.url).netloc) for o in ld]
+        except Exception:
+            pass
+        return None
+    sm_fut = ex.submit(sitemap_task)
     def grab(u, first_page=False):
         try:
             return http(ctx, u, stage="E5", deadline=dl, counter=cnt)
@@ -692,6 +707,7 @@ def _probe(ctx, c, dl, cnt, x):
     def take(resp, u):
         a = analyze(resp.url, resp.text)
         st["pages"] += 1
+        x["pages"] = x.get("pages", 0) + 1
         st["ld"] += [ld_job(o, resp.url, "", urlparse(resp.url).netloc) for o in a["ld"]]
         if a["ld"]:
             x["listing_url"] = resp.url
@@ -700,10 +716,21 @@ def _probe(ctx, c, dl, cnt, x):
         st["ats"] += a["ats"]; st["feeds"] += a["feeds"]
         return a
     try:
-        if first:
-            queue += [first, base_home]
         pages_done = 0
-        if home is not None:
+        if first:
+            # URL do resultado ja parece pagina de vagas: vai direto nela; senao busca ela e a home em paralelo
+            urls0 = [first] if JOB_PATH.search(urlparse(first).path) else [first, base_home]
+            seen.update(urls0)
+            futs = [ex.submit(grab, u, u == first) for u in urls0]
+            for f in futs:
+                resp = f.result()
+                pages_done += 1
+                if resp is None or not (200 <= resp.status < 300): continue
+                a = take(resp, resp.url)
+                hosts.add(urlparse(resp.url).netloc.lower().removeprefix("www."))
+                if st["pages"] <= 2:
+                    queue += [l for l in rank_links(a["links"], hosts)[:3] if l not in seen]
+        elif home is not None:
             seen.add(base_home)
             if home.status in (404, 410):
                 raise Gone(f"http {home.status} na home")
@@ -713,42 +740,39 @@ def _probe(ctx, c, dl, cnt, x):
                 hosts.add(urlparse(home.url).netloc.lower().removeprefix("www."))
                 queue = rank_links(a["links"], hosts)[:3]
         guess_added = False
-        while pages_done < 5 and not hit():
+        while pages_done < 6 and not hit():
             if not queue:
                 if guess_added: break
                 queue += [base + g for g in GUESS_PATHS]; guess_added = True
-            u = queue.pop(0)
-            if u in seen: continue
-            seen.add(u)
-            resp = grab(u, first_page=(pages_done == 0))
-            pages_done += 1
-            if resp is None or not (200 <= resp.status < 300): continue
-            a = take(resp, u)
-            hosts.add(urlparse(resp.url).netloc.lower().removeprefix("www."))
-            if st["pages"] <= 2:
-                queue += [l for l in rank_links(a["links"], hosts)[:3] if l not in seen]
+            batch = []
+            while queue and len(batch) < PROBE_BATCH:
+                u = queue.pop(0)
+                if u not in seen:
+                    seen.add(u); batch.append(u)
+            if not batch: continue
+            for resp in [f.result() for f in [ex.submit(grab, u) for u in batch]]:
+                pages_done += 1
+                if resp is None or not (200 <= resp.status < 300): continue
+                a = take(resp, resp.url)
+                hosts.add(urlparse(resp.url).netloc.lower().removeprefix("www."))
+                if st["pages"] <= 2:
+                    queue += [l for l in rank_links(a["links"], hosts)[:3] if l not in seen]
         if st["ats"]:
             x["ats"] = st["ats"][0]
             return ("ACEITO", None, "ATS_API", f"ATS {st['ats'][0][0]} slug {st['ats'][0][1]}")
         if st["ld"]:
             x["ld_jobs"] = st["ld"]
             return ("ACEITO", None, "JSON_LD", f"{len(st['ld'])} JobPosting em {x.get('listing_url')}")
-        # sitemap
         if st["pages"]:
+            # o sitemap ja vem sendo lido em paralelo desde o inicio
             try:
-                info = ctx.robots_info(base, dl, "E5")
-                urls = sitemap_urls(ctx, base, dl, cnt, info)
-                tk = tokens(c.get("nome") or "")
-                if urls:
-                    r = grab(urls[0])
-                    if r and r.status == 200:
-                        ld = jobpostings(BeautifulSoup(r.text, "lxml"))
-                        if ld:
-                            x["sitemap_urls"] = urls
-                            x["ld_jobs"] = [ld_job(o, r.url, "", urlparse(r.url).netloc) for o in ld]
-                            return ("ACEITO", None, "SITEMAP_JSON_LD", f"{len(urls)} URLs de vaga no sitemap; JobPosting verificado")
-            except (BudgetExhausted, RobotsDisallow, Blocked):
-                pass
+                sm = sm_fut.result(timeout=max(0.1, dl - now()))
+            except Exception:
+                sm = None
+            if sm:
+                urls, ld_jobs = sm
+                x["sitemap_urls"], x["ld_jobs"] = urls, ld_jobs
+                return ("ACEITO", None, "SITEMAP_JSON_LD", f"{len(urls)} URLs de vaga no sitemap; JobPosting verificado")
             for fu in dict.fromkeys(st["feeds"]):
                 r = grab(fu)
                 if r and r.status == 200:
@@ -759,6 +783,8 @@ def _probe(ctx, c, dl, cnt, x):
                 break
     except DeadlineExceeded:
         st["timeout"] = True
+    finally:
+        ex.shutdown(wait=False)
     if st["blocked"] and not st["pages"]:
         return ("REJEITADO", "captcha/403", None, f"BLOQUEADO ({st['blocked']}); nao contornado")
     if st["robots"] and not st["pages"]:
