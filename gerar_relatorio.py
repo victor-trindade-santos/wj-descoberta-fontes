@@ -176,8 +176,8 @@ function verdict(r){
   const f=r.funil,m=r.marcos,c=r.custo, e2=EST.E2, e2c=r.custo.e2_estimado_usd, med=e2m(r);
   const cust=c.usd+(med?(c.e2_usd||0):0);
   const crit=[
-    {n:'\u2265 3 fontes v\u00e1lidas (ACEITO na sondagem)',v:f.aceitos,ok:f.aceitos>=3,
-     d:`${f.aceitos_com_vagas} delas renderam vagas; ${f.aceitos-f.aceitos_com_vagas} aceitas sem vagas coletadas (limita\u00e7\u00e3o do coletor/vazio)`},
+    {n:'\u2265 3 fontes v\u00e1lidas (aceitas na sondagem e com \u2265 1 vaga coletada)',v:f.aceitos_com_vagas,ok:f.aceitos_com_vagas>=3,
+     d:`${f.aceitos} aceitas na sondagem; ${f.aceitos-f.aceitos_com_vagas} sem vagas coletadas (limita\u00e7\u00e3o do coletor, vazio ou falha) n\u00e3o contam`},
     {n:'\u2265 10 vagas relevantes (fit \u2265 0,7)',v:f.relevantes,ok:f.relevantes>=10,
      d:`${f.relevantes_fonte_nova} de fontes novas, ${f.relevantes-f.relevantes_fonte_nova} do Gupy portal (j\u00e1 conectado); ${f.relevantes_local_ok} com local ok`},
     {n:med?'\u2264 40 s (tempo medido, inclui E2)':'\u2264 40 s (sem E2, tempo medido)',v:m.fim_s,ok:m.fim_s<=40,d:med?`E2 medido (${r.planner.modelo})`:`E2 n\u00e3o medido; cen\u00e1rio abaixo`,t:1},
@@ -215,7 +215,7 @@ function renderCards(){
         <div>at\u00e9 o 1\u00ba candidato</div><div>${fs(m.primeiro_candidato_s)}</div>
         <div>at\u00e9 a 1\u00aa fonte aceita</div><div>${fs(m.primeira_fonte_aceita_s)}</div>
         <div>at\u00e9 a 1\u00aa vaga relevante</div><div>${fs(m.primeira_vaga_relevante_s)}</div>
-        <div>fontes aceitas / sondadas</div><div>${f.aceitos} / ${f.sondados}</div>
+        <div>fontes v\u00e1lidas (com vagas) / aceitas / sondadas</div><div>${f.aceitos_com_vagas} / ${f.aceitos} / ${f.sondados}</div>
         <div>vagas coletadas</div><div>${f.vagas_coletadas}</div>
         <div>relevantes (com local ok)</div><div>${f.relevantes} (${f.relevantes_local_ok})</div>
         <div>custo medido (Jev${e2m(r)?' + E2':''})</div><div>${usd(r.custo.usd+(e2m(r)?(r.custo.e2_usd||0):0))}</div>
@@ -301,7 +301,7 @@ function fillCands(r,opts){
     const d=c.e5_start_s!=null?c.e5_end_s-c.e5_start_s:null, e6=c.e6;
     return `<tr><td>${c.posicao||''}</td><td><b>${esc(c.key)}</b>${c.nome?`<br><span class="mut">${esc(c.nome)}</span>`:''}</td>
       <td>${c.origem.map(o=>`<span class="tag ${(o==='plano IA'||o==='slug Gupy')?'t-pl':'t-mid'}">${esc(o)}</span>`).join(' ')}</td>
-      <td><span class="tag ${tagStatus(c.status)}">${esc(c.status)}</span></td><td>${esc(c.motivo||'')}</td><td>${esc(c.estrategia||'')}</td>
+      <td><span class="tag ${tagStatus(c.status)}">${esc(c.status)}</span>${c.status==='ACEITO'&&c.fonte_valida===false?' <span class="tag t-warn" title="aceita na sondagem, mas nenhuma vaga coletada: n\u00e3o conta como fonte v\u00e1lida">sem vagas</span>':''}${c.desistencia_antecipada?' <span class="tag t-es" title="p\u00e1gina de vagas est\u00e1tica sem lista: a sondagem desistiu antes de explorar mais">desist\u00eancia antecipada</span>':''}</td><td>${esc(c.motivo||'')}</td><td>${esc(c.estrategia||'')}</td>
       <td>${c.ats?esc(c.ats+' / '+c.slug):''}</td><td class="n">${d!=null?f1(d):''}</td>
       <td>${e6?`<span class="tag ${e6.status==='OK'?'t-ok':(e6.status==='VAZIO'?'t-warn':'t-bad')}" title="${esc(e6.detalhe)}">${esc(e6.status)}</span>`:''}</td>
       <td class="n">${e6?e6.vagas+(e6.total_na_fonte>e6.vagas?' / '+e6.total_na_fonte:''):''}</td><td class="mut">${esc(c.detalhe||'')}${e6&&e6.status!=='OK'?'<br>E6: '+esc(e6.detalhe):''}</td></tr>`}).join('')||'<tr><td colspan="11" class="mut">nenhum candidato</td></tr>';
@@ -339,8 +339,8 @@ function renderDetail(){
   else if(id==='E3b') h=head+`<p>Provedor: ${PROVN}${PROVD?' (HTML, s\u00f3 de prot\u00f3tipo; em produ\u00e7\u00e3o seria API paga)':' (API)'}. At\u00e9 3 em paralelo, em paralelo ao E2/E3a/E5.</p>`+evTable(r,'E3b')+
     `<div class="scroll" style="max-height:260px;margin-top:10px"><table><thead><tr><th>Consulta</th><th>Status</th><th class="n">Resultados</th><th>Dom\u00ednios</th></tr></thead><tbody>${r.consultas.map(q=>`<tr><td>${esc(q.query)}</td><td><span class="tag ${q.status==='OK'?'t-ok':(q.status==='BLOQUEADO'?'t-bad':'t-warn')}">${q.status}</span></td><td class="n">${q.n_resultados}</td><td>${[...new Set(q.resultados.map(x=>{try{return new URL(x.url).hostname}catch(e){return ''}}))].map(esc).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
   else if(id==='E4') h=head+`<p>${esc(evs(r,'E4')[0].detail)}. Ignorados por pol\u00edtica: <b>${f.ignorados_politica}</b>; duplicados mesclados: <b>${f.duplicados}</b>. Tabela completa (inclui ignorados e adiados):</p>`+candTable(r,{}),after=()=>fillCands(r,{});
-  else if(id==='E5') h=head+`<p>At\u00e9 8 candidatos em paralelo, prazo de 10 s cada, m\u00e1x. 20 por nicho (al\u00e9m dos palpites de slug Gupy, que custam 1 GET). Em cada candidato: p\u00e1ginas, home e sitemap s\u00e3o lidos em paralelo (at\u00e9 3 p\u00e1ginas por vez, 2,5 req/s por host) e a URL do resultado vai direto quando j\u00e1 parece p\u00e1gina de vagas. Aceitos: <b>${f.aceitos}</b> de ${f.sondados} sondados.</p>`+candTable(r,{fil:c=>c.status!=='IGNORADO'}),after=()=>fillCands(r,{fil:c=>c.status!=='IGNORADO'});
-  else if(id==='E6') h=head+`<p>Coleta das fontes ACEITAS, or\u00e7amento de 8 s por fonte. Fontes coletadas com vagas: <b>${f.aceitos_com_vagas}</b> de ${f.aceitos}. Vagas de fontes novas: <b>${f.vagas_e6}</b>.</p>`+candTable(r,{fil:c=>c.status==='ACEITO'})+`<h4 style="margin:14px 0 6px">Vagas das fontes novas</h4>`+jobsTable(r),after=()=>{fillCands(r,{fil:c=>c.status==='ACEITO'});};
+  else if(id==='E5') h=head+`<p>At\u00e9 8 candidatos em paralelo, prazo de 10 s cada, m\u00e1x. 20 por nicho (al\u00e9m dos palpites de slug Gupy, que custam 1 GET). Em cada candidato: p\u00e1ginas e home s\u00e3o lidas em paralelo (at\u00e9 3 por vez, 2,5 req/s por host; o sitemap s\u00f3 \u00e9 lido se a p\u00e1gina n\u00e3o decidir) e a URL do resultado vai direto quando j\u00e1 parece p\u00e1gina de vagas. Se essa p\u00e1gina \u00e9 est\u00e1tica e n\u00e3o tem ATS, JSON-LD, lista de vagas nem feed, a sondagem <b>desiste antes</b> (motivo <code>sem_vagas_legiveis_por_maquina</code>, \u201cdesist\u00eancia antecipada\u201d): ${r.candidatos.filter(c=>c.desistencia_antecipada).length} neste nicho. Aceitos: <b>${f.aceitos}</b> de ${f.sondados} sondados.</p>`+candTable(r,{fil:c=>c.status!=='IGNORADO'}),after=()=>fillCands(r,{fil:c=>c.status!=='IGNORADO'});
+  else if(id==='E6') h=head+`<p>Coleta das fontes ACEITAS, or\u00e7amento de 8 s por fonte. <b>Fontes v\u00e1lidas</b> (aceitas com \u2265 1 vaga coletada): <b>${f.aceitos_com_vagas}</b> de ${f.aceitos} aceitas; as sem vagas (limita\u00e7\u00e3o do coletor, vazio, falha) n\u00e3o contam. Vagas de fontes novas: <b>${f.vagas_e6}</b>.</p>`+candTable(r,{fil:c=>c.status==='ACEITO'})+`<h4 style="margin:14px 0 6px">Vagas das fontes novas</h4>`+jobsTable(r),after=()=>{fillCands(r,{fil:c=>c.status==='ACEITO'});};
   else if(id==='E7') h=head+`<p>Jev (${esc(D.jev.modelo)}, concorr\u00eancia 6): ${f.classificadas} de ${f.vagas_unicas} vagas \u00fanicas classificadas (teto 60, fontes novas primeiro). Relevantes: <b>${f.relevantes}</b>, borderline: <b>${f.borderline}</b>. Custo medido: <b>${usd(r.custo.usd)}</b> (${r.custo.tokens_in} tokens).</p>`+jobsTable(r);
   $('#detail').innerHTML=h;
   after();
@@ -373,7 +373,7 @@ function renderCmp(){
 }
 
 /* ---------- Funil ---------- */
-const FUN=[['consultas_ok','Consultas web com resultado'],['dominios_brutos','Dom\u00ednios (busca + plano)'],['pos_filtro','Candidatos p\u00f3s-filtro'],['sondados','Sondados (m\u00e1x. 14)'],['aceitos','Fontes aceitas'],['aceitos_com_vagas','Aceitas com vagas'],['vagas_coletadas','Vagas coletadas (E3a + E6)'],['vagas_unicas','Vagas \u00fanicas'],['classificadas','Classificadas pelo Jev'],['relevantes','Relevantes (fit \u2265 0,7)'],['relevantes_local_ok','Relevantes com local ok']];
+const FUN=[['consultas_ok','Consultas web com resultado'],['dominios_brutos','Dom\u00ednios (busca + plano)'],['pos_filtro','Candidatos p\u00f3s-filtro'],['sondados','Sondados (m\u00e1x. 14)'],['aceitos','Aceitas na sondagem (E5)'],['aceitos_com_vagas','Fontes v\u00e1lidas (aceitas com vagas)'],['vagas_coletadas','Vagas coletadas (E3a + E6)'],['vagas_unicas','Vagas \u00fanicas'],['classificadas','Classificadas pelo Jev'],['relevantes','Relevantes (fit \u2265 0,7)'],['relevantes_local_ok','Relevantes com local ok']];
 function renderFunnel(){
   const r=cur(),f=r.funil;f.consultas_ok=f.consultas_ok||0;
   $('#funTitle').textContent=rlabel(r)+` \u00b7 consultas planejadas: ${f.consultas}`;
@@ -384,7 +384,7 @@ function renderFunnel(){
 
 /* ---------- Comparacao ---------- */
 function renderCompare(){
-  const mets=[['Tempo total (s)',r=>r.marcos.fim_s,1],['At\u00e9 1\u00ba candidato (s)',r=>r.marcos.primeiro_candidato_s,1],['At\u00e9 1\u00aa fonte aceita (s)',r=>r.marcos.primeira_fonte_aceita_s,1],['Fontes aceitas',r=>r.funil.aceitos,0],['Vagas coletadas',r=>r.funil.vagas_coletadas,0],['Relevantes',r=>r.funil.relevantes,0],['Custo Jev (US$)',r=>r.custo.usd,5]];
+  const mets=[['Tempo total (s)',r=>r.marcos.fim_s,1],['At\u00e9 1\u00ba candidato (s)',r=>r.marcos.primeiro_candidato_s,1],['At\u00e9 1\u00aa fonte aceita (s)',r=>r.marcos.primeira_fonte_aceita_s,1],['Fontes aceitas',r=>r.funil.aceitos,0],['Fontes v\u00e1lidas (com vagas)',r=>r.funil.aceitos_com_vagas,0],['Vagas coletadas',r=>r.funil.vagas_coletadas,0],['Relevantes',r=>r.funil.relevantes,0],['Custo Jev (US$)',r=>r.custo.usd,5]];
   const cols=['#3b78d8','#2e9e55','#e08a1e','#8b5cf6'];
   let h=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px">`;
   mets.forEach(([n,fn,d])=>{
@@ -446,8 +446,8 @@ function renderFindings(){
   }));
   const nsem=Object.keys(sem).length,ntm=Object.keys(tmo).length;
   F.push(['warn','Extra\u00e7\u00e3o que falhou',`<ul><li><b>${nsem}</b> dom\u00ednio(s) sem ATS/JSON-LD/sitemap/feed leg\u00edvel por m\u00e1quina: ${Object.keys(sem).map(esc).join(', ')||'\u2014'}. Sites corporativos com vagas em JavaScript ou ATS n\u00e3o detectado ficam sem fonte.</li>
-    <li><b>${ntm}</b> dom\u00ednio(s) estouraram o prazo de 10 s (cadeias de redirecionamento + robots + p\u00e1ginas lentas): ${Object.keys(tmo).map(k=>esc(k)+' ('+tmo[k].length+' exec.)').join(', ')||'\u2014'}. N\u00e3o \u00e9 prova de aus\u00eancia de vagas.</li>
-    <li>Fontes ACEITAS mas <b>sem coletor no prot\u00f3tipo</b> (ATS detectado, E6 n\u00e3o implementada): ${lim.join('; ')||'nenhuma'}. Contam como \u201cv\u00e1lidas\u201d no crit\u00e9rio, mas renderam 0 vagas: o crit\u00e9rio de \u2265 3 fontes ficaria mais dif\u00edcil se exigirmos vagas coletadas.</li>
+    <li><b>${ntm}</b> dom\u00ednio(s) estouraram o prazo de 10 s: ${Object.keys(tmo).map(k=>esc(k)+' ('+tmo[k].length+' exec.)').join(', ')||'\u2014'}. N\u00e3o \u00e9 prova de aus\u00eancia de vagas.${RUNS.some(r=>r.candidatos.some(c=>c.desistencia_antecipada))?` ${RUNS.reduce((a,r)=>a+r.candidatos.filter(c=>c.desistencia_antecipada).length,0)} sondagem(ns) desistiram antes (p\u00e1gina de vagas est\u00e1tica sem lista), contadas no item acima.`:''}</li>
+    <li>Fontes ACEITAS mas <b>sem coletor no prot\u00f3tipo</b> (ATS detectado, E6 n\u00e3o implementada; hoje s\u00f3 o Solides, por n\u00e3o haver API p\u00fablica documentada): ${lim.join('; ')||'nenhuma'}. Renderam 0 vagas e <b>n\u00e3o contam como fonte v\u00e1lida</b> no crit\u00e9rio de \u2265 3 fontes.</li>
     ${e6t.length?`<li>Coletas com problema: ${e6t.join('; ')}.</li>`:''}</ul>`]);
   // E3a
   const z=RUNS.filter(r=>r.funil.vagas_e3a===0);
