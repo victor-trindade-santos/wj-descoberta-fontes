@@ -1705,7 +1705,7 @@ def main():
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
-    ap.add_argument("--planner-model", default="gpt-4o-mini", help="modelo OpenAI do planejador (padrao gpt-4o-mini)")
+    ap.add_argument("--planner-model", default="gpt-4.1-mini", help="modelo OpenAI do planejador (padrao gpt-4.1-mini)")
     ap.add_argument("--search", choices=["auto", "ddg", "brave", "tavily", "searxng"], default="auto",
                     help="provedor da busca web (E3b): searxng = instancia propria e gratuita (SEARXNG_URL, padrao http://localhost:8888; "
                          "veja docker-compose.searxng.yml); auto = brave se BRAVE_API_KEY, senao tavily se TAVILY_API_KEY, senao searxng se SEARXNG_URL, senao ddg")
