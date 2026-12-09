@@ -441,7 +441,10 @@ def api_search(ctx, q, provider):
     """E3b via API paga/gratuita com chave: brave (BRAVE_API_KEY) ou tavily (TAVILY_API_KEY)."""
     s = now()
     try:
-        if provider == "brave":
+        if provider == "searxng":
+            r = http(ctx, SEARCH_KEY.rstrip("/") + "/search?" + urlencode(
+                {"q": q, "format": "json", "language": "pt-BR", "categories": "general"}), stage="E3b", robots=False, timeout=25)
+        elif provider == "brave":
             r = http(ctx, "https://api.search.brave.com/res/v1/web/search?" + urlencode(
                 {"q": q, "country": "BR", "search_lang": "pt", "count": 10}), stage="E3b", robots=False, timeout=15,
                 headers={"X-Subscription-Token": SEARCH_KEY, "Accept": "application/json"})
@@ -452,6 +455,7 @@ def api_search(ctx, q, provider):
         if r.status != 200: raise ConnError(f"HTTP {r.status}: {r.text[:80]}")
         j = json.loads(r.text)
         raw = j.get("web", {}).get("results", []) if provider == "brave" else j.get("results", [])
+        if provider == "searxng" and not raw: raise ConnError("0 resultados (motores do SearXNG sem resposta?)")
         res = [{"url": x["url"], "title": clean(x.get("title", ""))[:120]} for x in raw if str(x.get("url", "")).startswith("http")]
     except Exception as e:
         msg = f"{type(e).__name__}: {str(e)[:100]}"
@@ -1086,8 +1090,9 @@ def main():
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
     ap.add_argument("--planner-model", default="gpt-4o-mini", help="modelo OpenAI do planejador (padrao gpt-4o-mini)")
-    ap.add_argument("--search", choices=["auto", "ddg", "brave", "tavily"], default="auto",
-                    help="provedor da busca web (E3b): auto = brave se BRAVE_API_KEY, senao tavily se TAVILY_API_KEY, senao ddg (HTML, pode bloquear)")
+    ap.add_argument("--search", choices=["auto", "ddg", "brave", "tavily", "searxng"], default="auto",
+                    help="provedor da busca web (E3b): searxng = instancia propria e gratuita (SEARXNG_URL, padrao http://localhost:8888; "
+                         "veja docker-compose.searxng.yml); auto = brave se BRAVE_API_KEY, senao tavily se TAVILY_API_KEY, senao searxng se SEARXNG_URL, senao ddg")
     ap.add_argument("--only", default=None, help='lista separada por virgula, ex.: "aeroespacial#run 1,enfermagem#run 1"')
     ap.add_argument("--env-file", default=None, help="caminho de um .env com as chaves")
     ap.add_argument("--out", default="results.json", help="arquivo de saida (padrao results.json)")
@@ -1096,10 +1101,13 @@ def main():
     provider = args.search
     if provider == "auto":
         provider = "ddg"
-        for p, var in (("brave", "BRAVE_API_KEY"), ("tavily", "TAVILY_API_KEY")):
+        for p, var in (("brave", "BRAVE_API_KEY"), ("tavily", "TAVILY_API_KEY"), ("searxng", "SEARXNG_URL")):
             try: read_key(var); provider = p; break
             except SystemExit: pass
-    if provider != "ddg": SEARCH_KEY = read_key("BRAVE_API_KEY" if provider == "brave" else "TAVILY_API_KEY")
+    if provider == "searxng":
+        try: SEARCH_KEY = read_key("SEARXNG_URL")
+        except SystemExit: SEARCH_KEY = "http://localhost:8888"
+    elif provider != "ddg": SEARCH_KEY = read_key("BRAVE_API_KEY" if provider == "brave" else "TAVILY_API_KEY")
     SEARCH_PROVIDER = provider
     print(f"busca web: {provider} | planejador: {args.planner}", flush=True)
     niches = {n["id"]: n for n in json.load(open(os.path.join(HERE, "plans.json"), encoding="utf-8"))["niches"]}

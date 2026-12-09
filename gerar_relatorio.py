@@ -136,7 +136,7 @@ TEMPLATE = r'''<!doctype html>
 <div id="tip"></div>
 <script>
 const D = __DATA__;
-const PROVN = ({ddg:'DuckDuckGo',brave:'Brave Search',tavily:'Tavily'})[D.busca||'ddg'];
+const PROVN = ({ddg:'DuckDuckGo',brave:'Brave Search',tavily:'Tavily',searxng:'SearXNG'})[D.busca||'ddg'];
 const PROVD = (D.busca||'ddg')==='ddg';
 const EST = D.estimativas, RUNS = D.runs;
 const STAGES = [

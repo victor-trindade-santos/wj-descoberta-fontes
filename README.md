@@ -13,7 +13,7 @@ E5 sondagem (robots, JSON-LD, ATS), E6 coleta imediata, E7 relevância (Jev). E1
 - Chaves (variável de ambiente **ou** arquivo `.env` ao lado do script, nunca commitado):
   - `TYPESAFE_API_KEY`: Jev, classificador de relevância (E7). Obrigatória.
   - `OPENAI_API_KEY`: só com `--planner openai`.
-  - `BRAVE_API_KEY` **ou** `TAVILY_API_KEY`: busca web (E3b) por API. Opcional; sem elas usa o HTML do DuckDuckGo, que bloqueia.
+  - Busca web (E3b), opcional; escolha uma: **SearXNG local (gratuito, sem chave, sem cota)**, `TAVILY_API_KEY` (1.000 créditos grátis/mês, sem cartão) ou `BRAVE_API_KEY` (US$ 5 grátis/mês, exige cartão). Sem nenhuma, usa o HTML do DuckDuckGo, que bloqueia.
 
 Exemplo de `.env`:
 
@@ -33,7 +33,11 @@ python descoberta.py
 python descoberta.py --planner openai
 python descoberta.py --planner openai --planner-model gpt-4.1-mini
 
-# busca web por API (recomendado; o DuckDuckGo bloqueia)
+# busca web 100% gratuita: SearXNG local (precisa do Docker)
+docker compose -f docker-compose.searxng.yml up -d
+python descoberta.py --planner openai --search searxng   # SEARXNG_URL opcional (padrão http://localhost:8888)
+
+# busca web por API (o DuckDuckGo bloqueia)
 python descoberta.py --planner openai --search brave
 python descoberta.py --planner openai --search tavily
 
@@ -44,7 +48,7 @@ python descoberta.py --planner openai --only "aeroespacial#run 1,enfermagem#run 
 python gerar_relatorio.py
 ```
 
-Opções de `descoberta.py`: `--planner {file,openai}`, `--planner-model`, `--search {auto,ddg,brave,tavily}` (auto = Brave se houver chave, senão Tavily, senão DuckDuckGo), `--only`, `--env-file`, `--out` (padrão `results.json`).
+Opções de `descoberta.py`: `--planner {file,openai}`, `--planner-model`, `--search {auto,ddg,brave,tavily,searxng}` (auto = Brave se houver chave, senão Tavily, senão SearXNG se SEARXNG_URL, senão DuckDuckGo), `--only`, `--env-file`, `--out` (padrão `results.json`).
 Opções de `gerar_relatorio.py`: `--in` (padrão `results.json`), `--out` (padrão `relatorio-descoberta.html`).
 
 Com `--planner openai` o E2 entra no tempo total e no custo; se a chamada falhar, o script usa o plano de `plans.json`,
