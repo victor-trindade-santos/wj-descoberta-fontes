@@ -49,9 +49,12 @@ STOP_TERM = {"vaga", "vagas", "emprego", "empregos", "carreira", "carreiras", "o
              "area", "areas", "programa", "pleno", "plena", "junior", "jr", "senior", "sr", "remoto", "remota", "presencial",
              "hibrido", "home", "office", "com", "por", "sobre", "brasil", "brazil", "job", "jobs", "opening", "openings"}
 GENERIC_TERM = {"estagio", "estagiario", "engenheiro", "engenheira", "engenharia", "analista", "assistente", "tecnico", "trainee",
-                "auxiliar", "gerente", "coordenador", "profissional", "especialista", "sistemas", "consultor", "consultora",
-                "pesquisador", "pesquisadora", "supervisor", "tecnologia"}
+                "auxiliar", "gerente", "coordenador", "profissional", "especialista"}
+# degraus ENCURTADOS da escada (prefixos / sem o nivel) que sao so palavras destas nao valem uma consulta; o termo completo sempre roda
+SHORTEN_STOP = GENERIC_TERM | {"consultor", "consultora", "pesquisador", "pesquisadora", "supervisor", "supervisora"}
 E3A_MAX_QUERIES, GUPY_MIN_LOCAL = 8, 10
+# teto da E3a inteira (area + prioritarios + reserva + passada nacional): tempo de parede desde o inicio do run e n. de consultas
+E3A_WALL_S, E3A_MAX_REQ = 20.0, 30
 LEVEL_WORDS = {"estagio", "trainee"}
 # palavras genericas de nome de empresa: nao servem como palpite de slug ("grupo.gupy.io" e outra empresa)
 SLUG_NAME_STOP = {"grupo", "hospital", "banco", "instituto", "universidade", "empresa", "companhia", "cia", "centro", "clinica",
@@ -66,9 +69,13 @@ COUNTRY_CODES = {"brasil": "BR", "brazil": "BR", "portugal": "PT", "estados unid
                  "alemanha": "DE", "germany": "DE", "franca": "FR", "france": "FR", "italia": "IT", "italy": "IT"}
 USE_CACHE = True  # cache de termos por (area, nivel, pais); so e lido/gravado com o planejador openai (--sem-cache desliga)
 CACHE_FILE = os.path.join(HERE, "cache_areas.json")
-# vaga que e cadastro de curriculo e nao oportunidade aberta (so o titulo conta; "Pagina de Carreiras" e nome de empresa no Gupy)
-TALENT_POOL = re.compile(r"\b(banco (de )?(talentos?|curriculos?)|cadastro (de )?(curriculos?|reserva)|talent (pool|community|network)|"
-                         r"(cadastre|envie|deixe)( o| seu| sua)? (curriculo|cv))\b")
+# vaga que e cadastro de curriculo e nao oportunidade aberta (so o titulo conta; "Pagina de Carreiras" e nome de empresa no Gupy).
+# Titulo normalizado (sem acento/pontuacao): marca so se o titulo COMECA com o cadastro ("banco de talentos - X", "cadastro de curriculo");
+# "Analista de Banco de Talentos", "Talent Pool Manager", "Banco de Dados" e "Tecnico de Enfermagem - Cadastro Reserva" sao vagas reais.
+TP_START = re.compile(r"^(bancos? (de )?(talentos?|curriculos?)|cadastros? (de )?(curriculos?|talentos?)|"
+                      r"(cadastre|envie|deixe)( o| seu| sua)? (curriculo|cv))\b")
+TP_WHOLE = re.compile(r"^(cadastros? (de )?reserva|(join )?(our |the )?talent (pool|community|network))$")
+TP_SEP = re.compile(r"^(join )?(our |the )?talent (pool|community|network)\s*[-:|(]")
 # prioridade dos resultados da busca web na fila de sondagem (E4)
 ATS_HOSTS = ("gupy.io", "kenoby", "izirh", "solides", "recrutei", "pandape", "greenhouse", "lever.co", "ashbyhq", "workable",
              "smartrecruiters", "recruitee", "breezy.hr", "bamboohr", "jobvite", "inhire", "abler.", "vagas.solides", "talentos.")
@@ -424,8 +431,10 @@ def normalize_plan(plan, cached=()):
     return plan
 
 def is_talent_pool(title):
-    """True se o TITULO da vaga e banco de talentos / cadastro de curriculo (nao e vaga aberta)."""
-    return bool(TALENT_POOL.search(norm(title)))
+    """True se o TITULO da vaga e essencialmente um banco de talentos / cadastro de curriculo (nao e vaga aberta)."""
+    raw = re.sub(r"\s+", " ", norm(title)).strip()
+    t = re.sub(r"[^a-z0-9]+", " ", raw).strip()
+    return bool(TP_START.search(t) or TP_WHOLE.search(t) or TP_SEP.search(raw))
 
 def cache_key(prof):
     name, code = profile_country(prof)
@@ -495,15 +504,38 @@ def gupy_search(ctx, prof, term, remote, seen, jobs, national=False):
             return -1
     return total
 
-def e3a(ctx, prof, terms, seen, tried, reserve=(), info=None):
-    """Escada de relaxamento por termo: termo completo, depois removendo palavras do fim, ate a 1a rodada com resultado.
+def e3a(ctx, prof, terms, seen, tried, reserve=(), info=None, on_jobs=None, budget=None):
+    """Escada de relaxamento por termo: termo completo, depois sem o nivel (estagio/trainee) e removendo palavras do fim, ate a 1a rodada
+    com resultado. O termo completo sempre e consultado; os degraus encurtados que so tem palavras genericas sao pulados.
     `terms` (a area do perfil + termos prioritarios) rodam sempre; `reserve` so roda se ainda faltarem vagas (< GUPY_MIN_LOCAL).
     Se o filtro remoto zerar, repete sem ele (a vaga traz o proprio tipo de local).
     Se a busca no estado do perfil achar menos de GUPY_MIN_LOCAL vagas, repete em todo o Brasil (as vagas vem marcadas como fora do local).
+    `on_jobs` recebe as vagas novas a cada consulta (o E7 comeca sem esperar a escada acabar). Teto da E3a inteira: E3A_WALL_S desde o
+    inicio do run (ctx.rel) e E3A_MAX_REQ consultas em `budget` (compartilhado entre chamadas); ao estourar, para e `info["teto"]` diz qual.
     A Gupy portal e brasileira: para outro pais nao ha busca."""
-    jobs, n = [], 0
+    jobs, n, flushed = [], 0, 0
     if not is_br(prof): return jobs
     remote = "REMOTO" in prof["modo"] and "PRESENCIAL" not in prof["modo"]
+    budget = budget if budget is not None else {"calls": 0}
+    info = info if info is not None else {}
+    def flush():
+        nonlocal flushed
+        if on_jobs and len(jobs) > flushed:
+            on_jobs(jobs[flushed:]); flushed = len(jobs)
+    def over():
+        if info.get("teto"): return True
+        if ctx.rel() >= E3A_WALL_S: info["teto"] = "tempo"
+        elif budget["calls"] >= E3A_MAX_REQ: info["teto"] = "requisicoes"
+        return bool(info.get("teto"))
+    def search(cur, national):
+        if over(): return None
+        budget["calls"] += 1
+        total = gupy_search(ctx, prof, cur, remote, seen, jobs, national)
+        if remote and total == 0 and not over():
+            budget["calls"] += 1
+            total = gupy_search(ctx, prof, cur, False, seen, jobs, national)
+        flush()
+        return total
     def ladder(national, tlist, limit):
         nonlocal n
         pre = "BR|" if national else ""
@@ -514,27 +546,27 @@ def e3a(ctx, prof, terms, seen, tried, reserve=(), info=None):
             cands = [toks]
             if len(toks) > 1 and toks[0] in LEVEL_WORDS: cands.append(toks[1:])
             cands += [toks[:k] for k in range(len(toks) - 1, 0, -1)]
-            for ws in cands:
+            for i, ws in enumerate(cands):
                 cur = " ".join(ws)
-                if all(w in GENERIC_TERM for w in ws): continue
+                if i > 0 and all(w in SHORTEN_STOP for w in ws): continue
                 if pre + cur in tried:
                     if tried[pre + cur] > 0: break
                     continue
                 if n >= limit: return
-                total = gupy_search(ctx, prof, cur, remote, seen, jobs, national)
-                if remote and total == 0: total = gupy_search(ctx, prof, cur, False, seen, jobs, national)
+                total = search(cur, national)
+                if total is None: return
                 n += 1
                 tried[pre + cur] = total
                 if total < 0: return
                 if total > 0: break
     main_t, res_t = gupy_terms(prof, terms), [t for t in gupy_terms(prof, reserve) if t not in gupy_terms(prof, terms)]
     def use_reserve(national):
-        if res_t and len(seen) < GUPY_MIN_LOCAL:
-            if info is not None: info["reserva_usada"] = True
+        if res_t and len(seen) < GUPY_MIN_LOCAL and not over():
+            info["reserva_usada"] = True
             ladder(national, res_t, n + E3A_MAX_RESERVE)
     ladder(False, main_t, E3A_MAX_QUERIES)
     use_reserve(False)
-    if UF_STATE.get(prof.get("uf")) and len(seen) < GUPY_MIN_LOCAL:
+    if UF_STATE.get(prof.get("uf")) and len(seen) < GUPY_MIN_LOCAL and not over():
         ladder(True, main_t, max(E3A_MAX_QUERIES, n + 4))
         use_reserve(True)
     return jobs
@@ -1402,10 +1434,10 @@ def run_niche(niche, label, jev, planner=None):
     def run_searches(queries):
         with ThreadPoolExecutor(3) as sp:
             return list(sp.map(lambda q: web_search(ctx, q, SEARCH_PROVIDER), queries))
+    plan_uso = {"reserva_usada": False, "teto": None}
+    gupy_budget = {"calls": 0}
     def gupy_first():
-        jobs = e3a(ctx, prof, [], seen, tried)
-        stream.add(jobs)
-        return jobs
+        return e3a(ctx, prof, [], seen, tried, info=plan_uso, on_jobs=stream.add, budget=gupy_budget)
     # com o planejador real, a Gupy (pela area do perfil) e a busca web basica ja rodam enquanto o E2 espera a OpenAI
     fa0 = top.submit(gupy_first) if planner else None
     fs0 = top.submit(run_searches, baseline_queries(prof)) if planner else None
@@ -1434,11 +1466,10 @@ def run_niche(niche, label, jev, planner=None):
     term_tokens = tokens(" ".join(plan["terms_pt"] + plan["terms_en"] + [prof["area"]]))
     pl_t, en_t = plan["terms_pt_prioritarios"], plan["terms_en"]
     wd_terms = gupy_terms(prof, [t for pair in zip_longest(en_t, pl_t) for t in pair if t])
-    plan_uso = {"reserva_usada": False}
     def gupy_all():
         base = fa0.result() if fa0 else []
-        more = e3a(ctx, prof, plan["terms_pt_prioritarios"], seen, tried, plan["terms_pt_reserva"], plan_uso)
-        stream.add(more)
+        more = e3a(ctx, prof, plan["terms_pt_prioritarios"], seen, tried, plan["terms_pt_reserva"], plan_uso,
+                   on_jobs=stream.add, budget=gupy_budget)
         return base + more
     fa, fsearch = top.submit(gupy_all), top.submit(run_searches, niche["plan"]["web_queries"])
     # o plano dispara a sondagem de imediato; os resultados das buscas web entram como candidatos extras quando chegam
@@ -1507,7 +1538,8 @@ def run_niche(niche, label, jev, planner=None):
     cost = (jev.tokens - tok0) * JEV_PRICE / 1e6
     run = {
         "id": f"{niche['id']}#{label}", "nicho": niche["id"], "run": label, "titulo": niche["titulo"], "profile": prof,
-        "plan": niche["plan"], "plano_uso": {"reserva_usada": plan_uso["reserva_usada"], "gupy_por_termo": por_termo,
+        "plan": niche["plan"], "plano_uso": {"reserva_usada": plan_uso["reserva_usada"], "teto_e3a": plan_uso["teto"], "gupy_consultas": gupy_budget["calls"],
+                                             "gupy_por_termo": por_termo,
                                              "cache": bool(planner and USE_CACHE)},
         "eventos": ctx.events,
         "consultas": [{"query": s_["query"], "status": s_["status"], "n_resultados": len(s_["results"]), "detalhe": s_["detail"],
