@@ -7,8 +7,10 @@ Uso:
   python descoberta.py                                   # plano de plans.json (E2 nao medido)
   python descoberta.py --planner openai                  # E2 medido com a API da OpenAI (OPENAI_API_KEY)
   python descoberta.py --planner openai --planner-model gpt-4.1-mini
+  python descoberta.py --planner openai --search brave   # busca web por API (BRAVE_API_KEY); tambem: tavily (TAVILY_API_KEY)
   python descoberta.py --only "aeroespacial#run 1,enfermagem#run 1"
-Chaves (variavel de ambiente ou arquivo .env na pasta do script / --env-file): TYPESAFE_API_KEY (Jev), OPENAI_API_KEY.
+Chaves (variavel de ambiente ou arquivo .env na pasta do script / --env-file): TYPESAFE_API_KEY (Jev), OPENAI_API_KEY,
+BRAVE_API_KEY ou TAVILY_API_KEY (opcional; sem elas a busca usa o HTML do DuckDuckGo, que costuma bloquear).
 """
 import argparse, json, os, re, sys, time, socket, threading, html as htmllib, unicodedata, datetime
 from concurrent.futures import ThreadPoolExecutor, wait
@@ -25,15 +27,27 @@ BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x86_64) AppleWebKit/537.36 (
               "Chrome/124.0.0.0 Safari/537.36")
 now = time.perf_counter
 
-MAX_CANDIDATES = 14
-PROBE_PAR, PROBE_DEADLINE, PROBE_PAGE_BUDGET = 5, 15.0, 8
+MAX_CANDIDATES = 20
+PROBE_PAR, PROBE_DEADLINE, PROBE_PAGE_BUDGET = 8, 15.0, 8
 COLLECT_BUDGET, COLLECT_PAGES = 8.0, 8
 JEV_URL, JEV_MODEL, JEV_PRICE = "https://api.typesafe.ai/v1/systemone", "jev-1.14.0", 0.042
 JEV_BUDGET_USD = 0.05
 MAX_JOBS_E7, JEV_PAR = 60, 6
 JOBS_PER_SOURCE = 50
-UF_STATE = {"GO": "Goiás"}
+UF_STATE = {"AC": "Acre", "AL": "Alagoas", "AP": "Amapá", "AM": "Amazonas", "BA": "Bahia", "CE": "Ceará", "DF": "Distrito Federal",
+            "ES": "Espírito Santo", "GO": "Goiás", "MA": "Maranhão", "MT": "Mato Grosso", "MS": "Mato Grosso do Sul",
+            "MG": "Minas Gerais", "PA": "Pará", "PB": "Paraíba", "PR": "Paraná", "PE": "Pernambuco", "PI": "Piauí",
+            "RJ": "Rio de Janeiro", "RN": "Rio Grande do Norte", "RS": "Rio Grande do Sul", "RO": "Rondônia", "RR": "Roraima",
+            "SC": "Santa Catarina", "SP": "São Paulo", "SE": "Sergipe", "TO": "Tocantins"}
 UF_NAMES = {"GO": ["goias", "go"]}
+# A busca da Gupy exige TODAS as palavras do termo: palavras de enchimento zeram o resultado ("vagas agronomia" = 0, "agronomia" = 40)
+STOP_TERM = {"vaga", "vagas", "emprego", "empregos", "carreira", "carreiras", "oportunidade", "oportunidades", "trabalho", "trabalhos",
+             "trabalhe", "conosco", "de", "da", "do", "das", "dos", "em", "para", "na", "no", "nas", "nos", "a", "o", "e", "as", "os",
+             "area", "areas", "programa", "pleno", "plena", "junior", "jr", "senior", "sr", "remoto", "remota", "presencial",
+             "hibrido", "home", "office", "com", "por", "sobre", "brasil", "brazil", "job", "jobs", "opening", "openings"}
+GENERIC_TERM = {"estagio", "estagiario", "engenheiro", "engenheira", "engenharia", "analista", "assistente", "tecnico", "trainee",
+                "auxiliar", "gerente", "coordenador", "profissional", "especialista"}
+E3A_MAX_QUERIES = 8
 EST = {"E0": [0.01, 0.03, 0.05], "E1": [1, 2, 3], "E2": [2, 3, 5], "E3a": [1, 3, 10], "E3b": [1, 1.5, 3],
        "E4": [0.1, 0.3, 1], "E5": [4, 10, 15], "E6": [5, 12, 20], "E7": [2, 6, 12],
        "E8": [0.2, 0.5, 1], "E9": [0.05, 0.1, 0.3]}
@@ -191,6 +205,8 @@ def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None
         if robots and not ctx.robots_ok(url, deadline, stage):
             raise RobotsDisallow(url)
         if counter: counter.hit()
+        if pre_send and not pre_send():
+            raise Skipped()
         rate_wait(host, deadline)
         if pre_send and not pre_send():
             raise Skipped()
@@ -326,35 +342,67 @@ def local_check(profile, job):
     return bool(hit), city_match
 
 # ---------------------------------------------------------------- E3a / E3b
-def e3a(ctx, niche):
-    prof, terms = niche["profile"], niche["plan"]["terms_pt"]
-    jobs, seen = [], set()
-    for term in terms:
-        for page in range(2):
-            params = {"jobName": term, "limit": 12, "offset": page * 12}
-            if prof.get("uf"): params["state"] = UF_STATE[prof["uf"]]
-            if "REMOTO" in prof["modo"] and "PRESENCIAL" not in prof["modo"]: params["workplaceType"] = "remote"
-            s = now()
-            try:
-                r = http(ctx, "https://portal.gupy.io/api/job-search/jobs?" + urlencode(params), stage="E3a", robots=False, timeout=20)
-                if r.status != 200: raise ConnError(f"HTTP {r.status}")
-                j = json.loads(r.text)
-                total = j.get("pagination", {}).get("total", 0)
-                n_new = 0
-                for k, d in enumerate(j.get("data", [])):
-                    if d["id"] in seen: continue
-                    seen.add(d["id"]); n_new += 1
-                    wt = d.get("workplaceType")
-                    jb = mkjob(d.get("name"), d.get("careerPageName"), ", ".join(x for x in (d.get("city"), d.get("state")) if x),
-                               (d.get("jobUrl") or "").split("?")[0], "gupy-portal", d.get("description") or "",
-                               remote=(wt == "remote") if wt else None, uf=d.get("state"), city=d.get("city"))
-                    jb["rank"], jb["term"] = k + page * 12, term
-                    jobs.append(jb)
-                ctx.ev("E3a", f"{term} p{page + 1}", s, now(), True, f"{len(j.get('data', []))} vagas ({n_new} novas), total na API {total}")
-                if (page + 1) * 12 >= total: break
-            except Exception as e:
-                ctx.ev("E3a", f"{term} p{page + 1}", s, now(), False, f"{type(e).__name__}: {str(e)[:100]}")
-                break
+def gupy_terms(prof, terms):
+    """Termos curtos para a Gupy: sem palavras de enchimento, cidade ou nivel; a propria area do perfil vem primeiro."""
+    loc = " ".join(str(x) for x in (prof.get("cidade"), prof.get("local"), prof.get("uf")) if x)
+    drop = STOP_TERM | set(re.findall(r"[a-z0-9]+", norm(loc)))
+    out = []
+    for raw in [prof["area"]] + list(terms):
+        ws = [w for w in re.findall(r"[a-z0-9]+", norm(raw)) if w not in drop and len(w) > 1][:3]
+        if ws and " ".join(ws) not in out: out.append(" ".join(ws))
+    return out
+
+def gupy_search(ctx, prof, term, remote, seen, jobs):
+    """Consulta o portal da Gupy (ate 2 paginas). Devolve o total da API, ou -1 em erro."""
+    total = 0
+    for page in range(2):
+        params = {"jobName": term, "limit": 12, "offset": page * 12}
+        if UF_STATE.get(prof.get("uf")): params["state"] = UF_STATE[prof["uf"]]
+        if remote: params["workplaceType"] = "remote"
+        label = f"{term}{' [remoto]' if remote else ''} p{page + 1}"
+        s = now()
+        try:
+            r = http(ctx, "https://portal.gupy.io/api/job-search/jobs?" + urlencode(params), stage="E3a", robots=False, timeout=20)
+            if r.status != 200: raise ConnError(f"HTTP {r.status}")
+            j = json.loads(r.text)
+            total = j.get("pagination", {}).get("total", 0)
+            n_new = 0
+            for k, d in enumerate(j.get("data", [])):
+                if d["id"] in seen: continue
+                seen.add(d["id"]); n_new += 1
+                wt = d.get("workplaceType")
+                jb = mkjob(d.get("name"), d.get("careerPageName"), ", ".join(x for x in (d.get("city"), d.get("state")) if x),
+                           (d.get("jobUrl") or "").split("?")[0], "gupy-portal", d.get("description") or "",
+                           remote=(wt == "remote") if wt else None, uf=d.get("state"), city=d.get("city"))
+                jb["rank"], jb["term"] = k + page * 12, term
+                jobs.append(jb)
+            ctx.ev("E3a", label, s, now(), True, f"{len(j.get('data', []))} vagas ({n_new} novas), total na API {total}")
+            if (page + 1) * 12 >= total: break
+        except Exception as e:
+            ctx.ev("E3a", label, s, now(), False, f"{type(e).__name__}: {str(e)[:100]}")
+            return -1
+    return total
+
+def e3a(ctx, prof, terms, seen, tried):
+    """Escada de relaxamento por termo: termo completo, depois removendo palavras do fim, ate a 1a rodada com resultado.
+    Se o filtro remoto zerar, repete sem ele (a vaga traz o proprio tipo de local)."""
+    jobs, n = [], 0
+    remote = "REMOTO" in prof["modo"] and "PRESENCIAL" not in prof["modo"]
+    for term in gupy_terms(prof, terms):
+        toks = term.split()
+        for k in range(len(toks), 0, -1):
+            cur = " ".join(toks[:k])
+            if k == 1 and cur in GENERIC_TERM: break
+            if cur in tried:
+                if tried[cur] > 0: break
+                continue
+            if n >= E3A_MAX_QUERIES: return jobs
+            total = gupy_search(ctx, prof, cur, remote, seen, jobs)
+            if remote and total == 0: total = gupy_search(ctx, prof, cur, False, seen, jobs)
+            n += 1
+            tried[cur] = total
+            if total < 0: return jobs
+            if total > 0: break
     return jobs
 
 
@@ -386,6 +434,35 @@ def ddg_query(ctx, q):
     return {"query": q, "ok": True, "status": "OK", "results": res, "detail": f"{len(res)} resultados"}
 
 # ---------------------------------------------------------------- E4
+SEARCH_KEY = None  # chave da API de busca (Brave/Tavily), definida em main()
+SEARCH_PROVIDER = "ddg"
+
+def api_search(ctx, q, provider):
+    """E3b via API paga/gratuita com chave: brave (BRAVE_API_KEY) ou tavily (TAVILY_API_KEY)."""
+    s = now()
+    try:
+        if provider == "brave":
+            r = http(ctx, "https://api.search.brave.com/res/v1/web/search?" + urlencode(
+                {"q": q, "country": "BR", "search_lang": "pt", "count": 10}), stage="E3b", robots=False, timeout=15,
+                headers={"X-Subscription-Token": SEARCH_KEY, "Accept": "application/json"})
+        else:
+            r = http(ctx, "https://api.tavily.com/search", method="POST", stage="E3b", robots=False, timeout=20,
+                     data=json.dumps({"query": q, "max_results": 10, "country": "brazil"}),
+                     headers={"Authorization": "Bearer " + SEARCH_KEY, "Content-Type": "application/json", "Accept": "application/json"})
+        if r.status != 200: raise ConnError(f"HTTP {r.status}: {r.text[:80]}")
+        j = json.loads(r.text)
+        raw = j.get("web", {}).get("results", []) if provider == "brave" else j.get("results", [])
+        res = [{"url": x["url"], "title": clean(x.get("title", ""))[:120]} for x in raw if str(x.get("url", "")).startswith("http")]
+    except Exception as e:
+        msg = f"{type(e).__name__}: {str(e)[:100]}"
+        ctx.ev("E3b", q, s, now(), False, f"{provider} falhou: {msg}")
+        return {"query": q, "ok": False, "status": "ERRO", "results": [], "detail": msg}
+    ctx.ev("E3b", q, s, now(), True, f"{len(res)} resultados ({provider})")
+    return {"query": q, "ok": True, "status": "OK", "results": res, "detail": f"{len(res)} resultados"}
+
+def web_search(ctx, q, provider):
+    return ddg_query(ctx, q) if provider == "ddg" else api_search(ctx, q, provider)
+
 def canon(url):
     p = urlparse(url if "//" in url else "https://" + url)
     host = p.netloc.lower().split(":")[0]
@@ -407,12 +484,24 @@ def policy(key, host):
                 return f"ignorado por politica (bloqueio/ToS): {reason}"
     return None
 
-def e4(ctx, niche, searches):
+def gupy_slugs(name):
+    """Palpites de slug da pagina de carreiras na Gupy (slug.gupy.io) a partir do nome do empregador."""
+    base = re.sub(r"\(.*?\)", " ", name or "")
+    ws = [w for w in re.findall(r"[a-z0-9]+", norm(base)) if w not in STOP_TERM]
+    out = []
+    for s in ("".join(ws), ws[0] if ws else ""):
+        if len(s) >= 4 and s not in out: out.append(s)
+    return out
+
+def e4(ctx, niche, searches, cands=None, taken=0):
+    """1a chamada (cands=None): candidatos do plano (dominio + palpites de slug Gupy). Chamadas seguintes: resultados da busca web."""
     s = now()
-    cands, order_plan, order_search = {}, [], []
-    ignored, dups = [], 0
-    def add(url, origem, nome=None, search_url=None, query=None):
-        nonlocal dups
+    first = cands is None
+    cands = {} if first else cands
+    order_plan, order_search = [], []
+    ignored, dups = 0, 0
+    def add(url, origem, nome=None, search_url=None, query=None, guess=False):
+        nonlocal dups, ignored
         key, host = canon(url)
         if not host or "." not in host: return
         if key in cands:
@@ -425,31 +514,35 @@ def e4(ctx, niche, searches):
         reason = policy(key, host)
         c = {"key": key, "host": host, "origem": [origem], "nome": nome, "result_url": search_url, "queries": [query] if query else [],
              "status": "IGNORADO" if reason else "PENDENTE", "motivo": reason, "estrategia": None, "ats": None, "slug": None,
-             "e6": None}
+             "e6": None, "guess_gupy": guess}
         cands[key] = c
-        if not reason:
-            (order_plan if origem == "plano IA" else order_search).append(key)
-    for e in niche["plan"]["employers"]:
-        add(e["domain_hint"], "plano IA", nome=e["name"])
-    raw_domains = set(canon(e["domain_hint"])[0] for e in niche["plan"]["employers"])
+        if reason: ignored += 1
+        else: (order_plan if origem in ("plano IA", "slug Gupy") else order_search).append(key)
+    raw_domains = set()
+    if first:
+        for e in niche["plan"]["employers"]:
+            for slug in gupy_slugs(e["name"]):
+                add(f"{slug}.gupy.io", "slug Gupy", nome=e["name"], guess=True)
+            add(e["domain_hint"], "plano IA", nome=e["name"])
+        raw_domains |= set(canon(e["domain_hint"])[0] for e in niche["plan"]["employers"])
     for sr in searches:
         for rr in sr["results"]:
             raw_domains.add(canon(rr["url"])[0])
             add(rr["url"], "busca web", search_url=rr["url"], query=sr["query"])
-    keep, i = [], 0
+    keep = []
     pl, se = list(order_plan), list(order_search)
     # intercala plano IA e busca web ate o teto
-    while len(keep) < MAX_CANDIDATES and (pl or se):
+    while len(keep) + taken < MAX_CANDIDATES and (pl or se):
         for lst in (pl, se):
-            if lst and len(keep) < MAX_CANDIDATES:
+            if lst and len(keep) + taken < MAX_CANDIDATES:
                 keep.append(lst.pop(0))
     for k in pl + se:
         cands[k]["status"], cands[k]["motivo"] = "ADIADO", f"limite de {MAX_CANDIDATES} candidatos sondados por nicho"
-    for pos, k in enumerate(keep): cands[k]["posicao"] = pos + 1
-    ctx.ev("E4", "filtro e dedup", s, now(), True,
+    for pos, k in enumerate(keep): cands[k]["posicao"] = taken + pos + 1
+    ctx.ev("E4", "filtro e dedup (plano)" if first else "filtro e dedup (busca web)", s, now(), True,
            f"{len(raw_domains)} dominios brutos, {len(order_plan) + len(order_search)} apos politica, {len(keep)} a sondar, {dups} duplicados")
     return cands, keep, {"dominios_brutos": len(raw_domains), "pos_filtro": len(order_plan) + len(order_search), "duplicados": dups,
-                         "ignorados_politica": sum(1 for c in cands.values() if c["status"] == "IGNORADO")}
+                         "ignorados_politica": ignored}
 
 # ---------------------------------------------------------------- E5
 def rank_links(links, host_set):
@@ -522,6 +615,11 @@ def probe(ctx, c):
 def _probe(ctx, c, dl, cnt, x):
     host, keyhost = c["host"], c["key"].split("/")[0]
     hosts = {keyhost, keyhost.removeprefix("www.")}
+    if c.get("guess_gupy"):
+        # palpite de slug: so aceita se a pagina de carreiras existir (um slug inexistente tambem resolve DNS e responde 404)
+        r = http(ctx, f"https://{keyhost}/", stage="E5", deadline=dl, counter=cnt)
+        x["pages"] = 1
+        if r.status != 200: return ("REJEITADO", "slug_gupy_inexistente", None, f"HTTP {r.status} em {keyhost}")
     # candidato que ja e um ATS (vindo da busca ou do plano): detecta pela URL
     if c.get("result_url") and any(keyhost.endswith(d) for d in MULTITENANT + ("gupy.io", "pandape.infojobs.com.br")) or keyhost.endswith(".gupy.io"):
         ats = detect_ats(c.get("result_url") or "https://" + c["key"])
@@ -791,33 +889,38 @@ PLAN_SCHEMA = {
     },
 }
 PLAN_SYSTEM = (
-    "Voce e o planejador de fontes de um agregador de vagas brasileiro. Dado o perfil de um candidato, devolva um plano para "
-    "encontrar vagas dele: familias profissionais adjacentes; 4 a 6 termos de busca em portugues (terms_pt) e 2 a 4 em ingles "
-    "(terms_en), do mais especifico ao mais amplo; 4 a 5 consultas de busca na web (web_queries) para achar portais de vagas e "
-    "paginas de carreira desse nicho e da regiao; 5 a 8 empregadores provaveis (name e domain_hint = dominio principal, ex.: "
-    "empresa.com.br, SOMENTE se tiver certeza de que o dominio existe; nao invente); e tipos de fonte (source_types). "
-    "Nao inclua grandes portais generalistas (Indeed, LinkedIn, Glassdoor, Catho, Vagas.com). Responda apenas com o JSON do esquema.")
+    "Voce e o planejador de fontes de um agregador de vagas brasileiro. Dado o perfil de um candidato, devolva um plano compacto "
+    "para encontrar vagas dele. Regras: (1) terms_pt: 3 a 4 termos de busca de vaga em portugues com 1 a 2 palavras, do mais "
+    "especifico ao mais amplo (ex.: 'engenheiro agronomo', 'agronomia'); NUNCA use palavras como vagas, emprego, carreira, "
+    "oportunidade, nivel (junior, pleno), cidade ou modalidade, pois o buscador exige todas as palavras. (2) terms_en: 2 termos em "
+    "ingles. (3) web_queries: 3 consultas de busca na web para achar portais de vagas e paginas de carreira desse nicho e da regiao. "
+    "(4) employers: 5 a 6 empregadores que realmente contratam essa profissao nessa regiao ou remoto; name = nome oficial e "
+    "domain_hint = dominio principal, SOMENTE se tiver certeza de que existe; nao invente nem inclua empresas de outra area. "
+    "(5) familias_adjacentes e source_types: listas curtas. Nao inclua Indeed, LinkedIn, Glassdoor, Catho nem Vagas.com. "
+    "Responda apenas com o JSON do esquema.")
 
 class Planner:
     """E2 real: pede a um LLM da OpenAI o plano de fontes para o perfil. Registra tokens, custo e tempo."""
     def __init__(self, model):
         self.model, self.key = model, read_key("OPENAI_API_KEY")
+        self.http = requests.Session()
         if model not in OPENAI_PRICES: print(f"aviso: preco de {model} desconhecido; custo E2 sera 0", flush=True)
     def plan(self, prof):
         user = (f"Perfil: area {prof['area']}; nivel {prof['nivel']}; modo de trabalho {prof['modo']}; "
                 f"local {prof['local']}; UF {prof.get('uf') or 'n/a'}.")
-        body = {"model": self.model, "max_completion_tokens": 900,
+        body = {"model": self.model, "max_completion_tokens": 700,
                 "messages": [{"role": "system", "content": PLAN_SYSTEM}, {"role": "user", "content": user}],
                 "response_format": {"type": "json_schema", "json_schema": {"name": "plano", "strict": True, "schema": PLAN_SCHEMA}}}
         for attempt in range(3):
-            r = requests.post(OPENAI_URL, json=body, timeout=45, headers={"Authorization": "Bearer " + self.key})
+            r = self.http.post(OPENAI_URL, json=body, timeout=45, headers={"Authorization": "Bearer " + self.key})
             if r.status_code == 200:
                 j = r.json()
                 plan = json.loads(j["choices"][0]["message"]["content"])
                 u = j.get("usage", {})
                 pin, pout = OPENAI_PRICES.get(self.model, (0, 0))
                 usd = u.get("prompt_tokens", 0) * pin / 1e6 + u.get("completion_tokens", 0) * pout / 1e6
-                return plan, {"tokens_in": u.get("prompt_tokens", 0), "tokens_out": u.get("completion_tokens", 0), "usd": round(usd, 6)}
+                return plan, {"tokens_in": u.get("prompt_tokens", 0), "tokens_out": u.get("completion_tokens", 0), "usd": round(usd, 6),
+                              "servidor_ms": r.headers.get("openai-processing-ms"), "tentativas": attempt + 1}
             if r.status_code in (429, 500, 502, 503):
                 time.sleep(min(10.0, float(r.headers.get("retry-after", 2 ** attempt)))); continue
             raise ConnError(f"OpenAI HTTP {r.status_code}: {r.text[:150].replace(self.key, '***')}")
@@ -879,6 +982,10 @@ def run_niche(niche, label, jev, planner=None):
     # E0: lookup trivial da "ficha" (dict), sempre miss para nicho desconhecido
     s = now(); FICHAS = {}; _ = FICHAS.get((prof["area"], prof.get("uf"))); ctx.ev("E0", "lookup ficha (miss)", s, now(), True, "nicho desconhecido: sem ficha")
     pinfo = {"modo": "arquivo (plans.json)", "modelo": None, "e2_medido": False, "usd": 0.0, "erro": None}
+    seen, tried = set(), {}
+    top = ThreadPoolExecutor(4)
+    # com o planejador real, a Gupy ja busca pela area do perfil enquanto o E2 roda
+    fa0 = top.submit(e3a, ctx, prof, [], seen, tried) if planner else None
     if planner:
         s = now()
         try:
@@ -886,7 +993,8 @@ def run_niche(niche, label, jev, planner=None):
             niche = dict(niche, plan=plan)
             pinfo.update({"modo": "openai", "modelo": planner.model, "e2_medido": True, "usd": u["usd"]})
             ctx.ev("E2", f"planejador {planner.model}", s, now(), True,
-                   f"{u['tokens_in']} tok entrada, {u['tokens_out']} tok saida, US$ {u['usd']:.5f}; {len(plan['employers'])} empregadores, {len(plan['web_queries'])} consultas")
+                   f"{u['tokens_in']} tok entrada, {u['tokens_out']} tok saida, US$ {u['usd']:.5f}; servidor {u['servidor_ms']} ms, "
+                   f"{u['tentativas']} tentativa(s); {len(plan['employers'])} empregadores, {len(plan['web_queries'])} consultas")
         except Exception as e:
             pinfo.update({"modo": "openai_falhou", "modelo": planner.model, "erro": f"{type(e).__name__}: {str(e)[:150]}"})
             ctx.ev("E2", f"planejador {planner.model}", s, now(), False, f"falhou: {pinfo['erro']}; usando o plano de plans.json")
@@ -898,26 +1006,35 @@ def run_niche(niche, label, jev, planner=None):
         ctx.events.append({"stage": st, "item": txt, "lane": 0, "start_s": None, "end_s": None, "ok": None,
                            "detail": f"nao medido, estimado {EST[st][0]}-{EST[st][2]} s", "medido": False, "est": EST[st]})
     term_tokens = tokens(" ".join(niche["plan"]["terms_pt"] + niche["plan"]["terms_en"] + [prof["area"]]))
-    with ThreadPoolExecutor(2) as top:
-        fa = top.submit(e3a, ctx, niche)
+    def gupy_all():
+        return (fa0.result() if fa0 else []) + e3a(ctx, prof, niche["plan"]["terms_pt"], seen, tried)
+    def run_searches():
         with ThreadPoolExecutor(3) as sp:
-            searches = list(sp.map(lambda q: ddg_query(ctx, q), niche["plan"]["web_queries"]))
-        cands, keep, f4 = e4(ctx, niche, searches)
-        t_e4 = ctx.rel()
-        e6_futs = []
-        e6_jobs = []
-        e6_pool = ThreadPoolExecutor(5)
-        def probe_then_collect(k):
-            c = probe(ctx, cands[k])
-            if c["status"] == "ACEITO":
-                e6_futs.append(e6_pool.submit(collect, ctx, c, term_tokens))
-            return c
-        with ThreadPoolExecutor(PROBE_PAR) as pp:
-            list(pp.map(probe_then_collect, keep))
-        wait(e6_futs)
-        for f in e6_futs: e6_jobs += f.result()
-        e6_pool.shutdown()
-        gupy_jobs = fa.result()
+            return list(sp.map(lambda q: web_search(ctx, q, SEARCH_PROVIDER), niche["plan"]["web_queries"]))
+    fa, fsearch = top.submit(gupy_all), top.submit(run_searches)
+    # o plano dispara a sondagem de imediato; os resultados da busca web entram como candidatos extras quando chegam
+    cands, keep, f4 = e4(ctx, niche, [])
+    t_e4 = ctx.rel()
+    e6_futs, e6_jobs = [], []
+    e6_pool = ThreadPoolExecutor(5)
+    def probe_then_collect(k):
+        c = probe(ctx, cands[k])
+        if c["status"] == "ACEITO":
+            e6_futs.append(e6_pool.submit(collect, ctx, c, term_tokens))
+        return c
+    pp = ThreadPoolExecutor(PROBE_PAR)
+    pfuts = [pp.submit(probe_then_collect, k) for k in keep]
+    searches = fsearch.result()
+    _, keep2, f4b = e4(ctx, niche, searches, cands, taken=len(keep))
+    pfuts += [pp.submit(probe_then_collect, k) for k in keep2]
+    wait(pfuts)
+    for pf in pfuts: pf.result()
+    wait(e6_futs)
+    for f in e6_futs: e6_jobs += f.result()
+    gupy_jobs = fa.result()
+    pp.shutdown(); e6_pool.shutdown(); top.shutdown()
+    keep = keep + keep2
+    f4 = {k: f4[k] + f4b[k] for k in f4}
     all_jobs = e6_jobs + gupy_jobs
     for j in all_jobs:
         j["local_ok"], j["city_match"] = local_check(prof, j)
@@ -954,7 +1071,7 @@ def run_niche(niche, label, jev, planner=None):
                   "relevantes_fonte_nova": sum(1 for j in rel if j["new_source"]),
                   "duplicados": f4["duplicados"], "ignorados_politica": f4["ignorados_politica"]},
         "custo": {"tokens_in": jev.tokens - tok0, "usd": round(cost, 6), "e2_estimado_usd": 0.0005, "e2_usd": pinfo["usd"]},
-        "planner": pinfo,
+        "planner": pinfo, "busca": SEARCH_PROVIDER,
         "marcos": {"primeiro_candidato_s": t_e4, "primeira_fonte_aceita_s": min((e["end_s"] for e in ev5), default=None),
                    "primeira_vaga_relevante_s": min(ev7r, default=None), "fim_s": total_s},
         "requisicoes": {"por_etapa": ctx.reqs, "total": sum(ctx.reqs.values())},
@@ -964,15 +1081,27 @@ def run_niche(niche, label, jev, planner=None):
 
 
 def main():
+    global SEARCH_KEY, SEARCH_PROVIDER
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
     ap.add_argument("--planner-model", default="gpt-4o-mini", help="modelo OpenAI do planejador (padrao gpt-4o-mini)")
+    ap.add_argument("--search", choices=["auto", "ddg", "brave", "tavily"], default="auto",
+                    help="provedor da busca web (E3b): auto = brave se BRAVE_API_KEY, senao tavily se TAVILY_API_KEY, senao ddg (HTML, pode bloquear)")
     ap.add_argument("--only", default=None, help='lista separada por virgula, ex.: "aeroespacial#run 1,enfermagem#run 1"')
     ap.add_argument("--env-file", default=None, help="caminho de um .env com as chaves")
     ap.add_argument("--out", default="results.json", help="arquivo de saida (padrao results.json)")
     args = ap.parse_args()
     if args.env_file: ENV_FILES.insert(0, args.env_file)
+    provider = args.search
+    if provider == "auto":
+        provider = "ddg"
+        for p, var in (("brave", "BRAVE_API_KEY"), ("tavily", "TAVILY_API_KEY")):
+            try: read_key(var); provider = p; break
+            except SystemExit: pass
+    if provider != "ddg": SEARCH_KEY = read_key("BRAVE_API_KEY" if provider == "brave" else "TAVILY_API_KEY")
+    SEARCH_PROVIDER = provider
+    print(f"busca web: {provider} | planejador: {args.planner}", flush=True)
     niches = {n["id"]: n for n in json.load(open(os.path.join(HERE, "plans.json"), encoding="utf-8"))["niches"]}
     seq = [("aeroespacial", "run 1"), ("agronomia", "run 1"), ("enfermagem", "run 1"), ("aeroespacial", "run 2")]
     only = [x.strip() for x in args.only.split(",")] if args.only else None
@@ -990,6 +1119,7 @@ def main():
         print(f"   total {run['marcos']['fim_s']} s | aceitos {f['aceitos']} | vagas {f['vagas_coletadas']} | relevantes {f['relevantes']} "
               f"| US$ {run['custo']['usd']:.5f} | req {run['requisicoes']['total']} | jev acumulado US$ {jev.cost():.5f}", flush=True)
         out = {"gerado_em": datetime.datetime.now().isoformat(timespec="seconds"), "user_agent": UA, "estimativas": EST,
+               "busca": provider,
                "jev": {"modelo": JEV_MODEL, "tokens_in": jev.tokens, "usd": round(jev.cost(), 6), "teto_usd": JEV_BUDGET_USD},
                "runs": runs}
         json.dump(out, open(os.path.join(HERE, args.out), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

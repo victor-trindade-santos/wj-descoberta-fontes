@@ -136,13 +136,15 @@ TEMPLATE = r'''<!doctype html>
 <div id="tip"></div>
 <script>
 const D = __DATA__;
+const PROVN = ({ddg:'DuckDuckGo',brave:'Brave Search',tavily:'Tavily'})[D.busca||'ddg'];
+const PROVD = (D.busca||'ddg')==='ddg';
 const EST = D.estimativas, RUNS = D.runs;
 const STAGES = [
   {id:'E0',nome:'E0 Perfil + ficha',cor:'#64748b'},
   {id:'E1',nome:'E1 Resposta imediata',cor:'#9aa5b1',nm:1},
   {id:'E2',nome:'E2 Planejador por IA',cor:'#d98e04'},
   {id:'E3a',nome:'E3a Fontes atuais (Gupy portal)',cor:'#2e9e55'},
-  {id:'E3b',nome:'E3b Busca web (DuckDuckGo)',cor:'#e08a1e'},
+  {id:'E3b',nome:'E3b Busca web ('+PROVN+')',cor:'#e08a1e'},
   {id:'E4',nome:'E4 Filtro de dom\u00ednios',cor:'#0f9aa8'},
   {id:'E5',nome:'E5 Sondagem',cor:'#3b78d8'},
   {id:'E6',nome:'E6 Coleta imediata',cor:'#8b5cf6'},
@@ -194,7 +196,7 @@ function renderTop(){
   const tot = RUNS.reduce((a,r)=>a+r.consultas.length,0);
   const okq = RUNS.reduce((a,r)=>a+r.consultas.filter(q=>q.status==='OK').length,0);
   let h='';
-  if(bl>0) h+=`<div class="banner"><b>Aten\u00e7\u00e3o:</b> o DuckDuckGo devolveu desafio anti-bot (HTTP 202 / &ldquo;anomaly&rdquo;) em ${bl} consulta(s); as demais foram puladas para n\u00e3o insistir (${okq} de ${tot} consultas retornaram resultados). N\u00e3o contornamos o bloqueio. Consequ\u00eancia: <b>nenhum candidato de origem &ldquo;busca web&rdquo; foi avaliado</b>; os n\u00fameros abaixo cobrem principalmente candidatos do plano da IA.</div>`;
+  if(bl>0) h+=`<div class="banner"><b>Aten\u00e7\u00e3o:</b> o ${PROVN} devolveu desafio anti-bot (HTTP 202 / &ldquo;anomaly&rdquo;) em ${bl} consulta(s); as demais foram puladas para n\u00e3o insistir (${okq} de ${tot} consultas retornaram resultados). N\u00e3o contornamos o bloqueio. Consequ\u00eancia: <b>nenhum candidato de origem &ldquo;busca web&rdquo; foi avaliado</b>; os n\u00fameros abaixo cobrem principalmente candidatos do plano da IA.</div>`;
   const nm2=RUNS.filter(r=>!e2m(r)).length, m2=RUNS.length-nm2;
   const falhou=RUNS.filter(r=>r.planner&&r.planner.erro);
   if(nm2) h+=`<div class="banner" style="background:#e8f0fb;border-color:#b6cdee;color:#1b3a63">E1 ${m2?'':'e E2 '}<b>n\u00e3o ${m2?'foi medido':'foram medidos'}</b>${m2?'':' (o plano de IA veio de plans.json, escrito manualmente; use <code>--planner openai</code> para medir o E2)'}. ${nm2} de ${RUNS.length} execu\u00e7\u00f5es sem E2 medido; estimativas aparecem separadas e nunca entram no tempo medido.</div>`;
@@ -298,7 +300,7 @@ function fillCands(r,opts){
   $('#cb').innerHTML=rows.map((c,i)=>{
     const d=c.e5_start_s!=null?c.e5_end_s-c.e5_start_s:null, e6=c.e6;
     return `<tr><td>${c.posicao||''}</td><td><b>${esc(c.key)}</b>${c.nome?`<br><span class="mut">${esc(c.nome)}</span>`:''}</td>
-      <td>${c.origem.map(o=>`<span class="tag ${o==='plano IA'?'t-pl':'t-mid'}">${esc(o)}</span>`).join(' ')}</td>
+      <td>${c.origem.map(o=>`<span class="tag ${(o==='plano IA'||o==='slug Gupy')?'t-pl':'t-mid'}">${esc(o)}</span>`).join(' ')}</td>
       <td><span class="tag ${tagStatus(c.status)}">${esc(c.status)}</span></td><td>${esc(c.motivo||'')}</td><td>${esc(c.estrategia||'')}</td>
       <td>${c.ats?esc(c.ats+' / '+c.slug):''}</td><td class="n">${d!=null?f1(d):''}</td>
       <td>${e6?`<span class="tag ${e6.status==='OK'?'t-ok':(e6.status==='VAZIO'?'t-warn':'t-bad')}" title="${esc(e6.detalhe)}">${esc(e6.status)}</span>`:''}</td>
@@ -334,7 +336,7 @@ function renderDetail(){
   const head=`<p class="mut" style="margin:0 0 8px">Estimado no prot\u00f3tipo: ${EST[id].join(' / ')} s (m\u00edn / t\u00edpico / m\u00e1x).</p>`;
   if(id==='E0') h=head+`<p>Lookup da ficha por fam\u00edlia/UF (dict em mem\u00f3ria). Nicho desconhecido: <b>miss</b>. Medido: ${fs(sp&&sp.d,4)}.</p>`;
   else if(id==='E3a') h=head+`<p>API p\u00fablica da Gupy portal com os <code>terms_pt</code> do plano${r.profile.uf?` e <code>state</code>=${esc(r.profile.uf)}`:''}${/REMOTO/.test(r.profile.modo)&&!/PRESENCIAL/.test(r.profile.modo)?' e <code>workplaceType=remote</code>':''}; 1 req/s; cidade s\u00f3 filtrada localmente. Vagas coletadas: <b>${f.vagas_e3a}</b>.</p>`+evTable(r,'E3a')+`<h4 style="margin:14px 0 6px">Vagas da Gupy portal</h4>`+jobsTable(r);
-  else if(id==='E3b') h=head+`<p>Provedor de prot\u00f3tipo (DuckDuckGo HTML); em produ\u00e7\u00e3o seria API paga. At\u00e9 3 em paralelo, mas 1 req/s por host.</p>`+evTable(r,'E3b')+
+  else if(id==='E3b') h=head+`<p>Provedor: ${PROVN}${PROVD?' (HTML, s\u00f3 de prot\u00f3tipo; em produ\u00e7\u00e3o seria API paga)':' (API)'}. At\u00e9 3 em paralelo, em paralelo ao E2/E3a/E5.</p>`+evTable(r,'E3b')+
     `<div class="scroll" style="max-height:260px;margin-top:10px"><table><thead><tr><th>Consulta</th><th>Status</th><th class="n">Resultados</th><th>Dom\u00ednios</th></tr></thead><tbody>${r.consultas.map(q=>`<tr><td>${esc(q.query)}</td><td><span class="tag ${q.status==='OK'?'t-ok':(q.status==='BLOQUEADO'?'t-bad':'t-warn')}">${q.status}</span></td><td class="n">${q.n_resultados}</td><td>${[...new Set(q.resultados.map(x=>{try{return new URL(x.url).hostname}catch(e){return ''}}))].map(esc).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
   else if(id==='E4') h=head+`<p>${esc(evs(r,'E4')[0].detail)}. Ignorados por pol\u00edtica: <b>${f.ignorados_politica}</b>; duplicados mesclados: <b>${f.duplicados}</b>. Tabela completa (inclui ignorados e adiados):</p>`+candTable(r,{}),after=()=>fillCands(r,{});
   else if(id==='E5') h=head+`<p>At\u00e9 5 em paralelo, prazo de 15 s por candidato, m\u00e1x. 14 por nicho. Aceitos: <b>${f.aceitos}</b> de ${f.sondados} sondados.</p>`+candTable(r,{fil:c=>c.status!=='IGNORADO'}),after=()=>fillCands(r,{fil:c=>c.status!=='IGNORADO'});
@@ -423,7 +425,7 @@ function renderFindings(){
   const orgBusca=RUNS.reduce((a,r)=>a+r.candidatos.filter(c=>c.origem.includes('busca web')).length,0);
   const agro=RUNS.find(r=>r.nicho==='agronomia');
   const orgAgro=agro?agro.candidatos.filter(c=>c.origem.includes('busca web')&&/agrobase|bne|gupy/i.test(c.key)):[];
-  if(okq===0) F.push(['bad','Busca web: n\u00e3o foi poss\u00edvel medir a descoberta org\u00e2nica',`<p>Das ${nq} consultas planejadas em ${RUNS.length} execu\u00e7\u00f5es, ${bq} receberam desafio anti-bot do DuckDuckGo, ${sq} foram puladas por n\u00e3o insistirmos e ${okq} retornaram resultados. Candidatos de origem \u201cbusca web\u201d: <b>${orgBusca}</b>.</p><p>Por isso <b>n\u00e3o d\u00e1 para afirmar</b> se, no nicho agronomia, a busca encontraria Agrobase, BNE ou Gupy fora do plano${agro?` (candidatos de busca com esses nomes: ${orgAgro.length})`:''}. A hip\u00f3tese central \u2014 buscar portais nichados desconhecidos \u2014 continua <b>n\u00e3o validada</b>. Provedor de prot\u00f3tipo; em produ\u00e7\u00e3o seria API paga (custo e tempo da E3b n\u00e3o representados). N\u00e3o contornamos o bloqueio.</p>`]);
+  if(okq===0) F.push(['bad','Busca web: n\u00e3o foi poss\u00edvel medir a descoberta org\u00e2nica',`<p>Das ${nq} consultas planejadas em ${RUNS.length} execu\u00e7\u00f5es, ${bq} receberam desafio anti-bot do ${PROVN}, ${sq} foram puladas por n\u00e3o insistirmos e ${okq} retornaram resultados. Candidatos de origem \u201cbusca web\u201d: <b>${orgBusca}</b>.</p><p>Por isso <b>n\u00e3o d\u00e1 para afirmar</b> se, no nicho agronomia, a busca encontraria Agrobase, BNE ou Gupy fora do plano${agro?` (candidatos de busca com esses nomes: ${orgAgro.length})`:''}. A hip\u00f3tese central \u2014 buscar portais nichados desconhecidos \u2014 continua <b>n\u00e3o validada</b>. ${PROVD?'Provedor de prot\u00f3tipo; em produ\u00e7\u00e3o seria API paga (custo e tempo da E3b n\u00e3o representados). ':''}N\u00e3o contornamos o bloqueio.</p>`]);
   else F.push(['ok','Busca web',`<p>${okq} de ${nq} consultas retornaram resultados; ${orgBusca} candidatos de origem busca web. ${agro?`No agronomia, candidatos de busca com Agrobase/BNE/Gupy: ${orgAgro.length?orgAgro.map(c=>esc(c.key)).join(', '):'nenhum'}.`:''}</p>`]);
   // alucinacao
   const al=RUNS.map(r=>{const inv=r.alucinacao.invalidos;return `<li><b>${esc(r.nicho)} (${esc(r.run)})</b>: ${inv.length} inv\u00e1lido(s) de ${r.alucinacao.sondados} dom\u00ednios de empregadores efetivamente sondados (${r.alucinacao.employers_plano} no plano)${inv.length?': '+inv.map(esc).join(', '):''}</li>`}).join('');
@@ -461,7 +463,7 @@ function renderFindings(){
   const jn=RUNS.reduce((a,r)=>a+r.funil.classificadas,0);
   F.push(['warn','Vieses e limites desta medi\u00e7\u00e3o',`<ul>
     ${semE2?'<li><b>E2 n\u00e3o medido</b> em '+semE2+' execu\u00e7\u00e3o(\u00f5es): tempo/custo do planejador s\u00e3o estimativas do prot\u00f3tipo e o plano veio de plans.json (escrito manualmente; qualidade possivelmente melhor que a de um modelo barato). Rode com <code>--planner openai</code>.</li>':'<li><b>E2 medido</b> com um LLM barato: a qualidade do plano (dom\u00ednios inventados, termos) \u00e9 parte do resultado.</li>'}
-    <li><b>DuckDuckGo \u00e9 s\u00f3 provedor de prot\u00f3tipo</b> e foi bloqueado: E3b n\u00e3o representa uma API de busca paga.</li>
+    ${PROVD?'<li><b>DuckDuckGo \u00e9 s\u00f3 provedor de prot\u00f3tipo</b>: E3b n\u00e3o representa uma API de busca paga (use --search brave|tavily).</li>':''}
     <li><b>Amostra pequena</b>: 3 nichos, 4 execu\u00e7\u00f5es, 1 hor\u00e1rio, 1 rede. Tempos de sites externos variam com hor\u00e1rio e cache.</li>
     <li><b>Relev\u00e2ncia</b> = julgamento do Jev (${jn} classifica\u00e7\u00f5es) sobre t\u00edtulo/empresa/local/trecho de 300 caracteres, sem r\u00f3tulo humano; fit \u2265 0,7 pode superestimar (ex.: t\u00e9cnico de enfermagem para perfil de enfermeiro) ou subestimar vagas sem descri\u00e7\u00e3o.</li>
     <li>Relevantes do <b>Gupy portal</b> n\u00e3o s\u00e3o descoberta: j\u00e1 eram coletados sem a arquitetura nova. Reporte sempre as de fontes novas separadamente.</li>

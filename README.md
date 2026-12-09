@@ -13,12 +13,14 @@ E5 sondagem (robots, JSON-LD, ATS), E6 coleta imediata, E7 relevância (Jev). E1
 - Chaves (variável de ambiente **ou** arquivo `.env` ao lado do script, nunca commitado):
   - `TYPESAFE_API_KEY`: Jev, classificador de relevância (E7). Obrigatória.
   - `OPENAI_API_KEY`: só com `--planner openai`.
+  - `BRAVE_API_KEY` **ou** `TAVILY_API_KEY`: busca web (E3b) por API. Opcional; sem elas usa o HTML do DuckDuckGo, que bloqueia.
 
 Exemplo de `.env`:
 
 ```
 TYPESAFE_API_KEY=...
 OPENAI_API_KEY=...
+BRAVE_API_KEY=...
 ```
 
 ## Uso
@@ -31,6 +33,10 @@ python descoberta.py
 python descoberta.py --planner openai
 python descoberta.py --planner openai --planner-model gpt-4.1-mini
 
+# busca web por API (recomendado; o DuckDuckGo bloqueia)
+python descoberta.py --planner openai --search brave
+python descoberta.py --planner openai --search tavily
+
 # só algumas execuções
 python descoberta.py --planner openai --only "aeroespacial#run 1,enfermagem#run 1"
 
@@ -38,7 +44,7 @@ python descoberta.py --planner openai --only "aeroespacial#run 1,enfermagem#run 
 python gerar_relatorio.py
 ```
 
-Opções de `descoberta.py`: `--planner {file,openai}`, `--planner-model`, `--only`, `--env-file`, `--out` (padrão `results.json`).
+Opções de `descoberta.py`: `--planner {file,openai}`, `--planner-model`, `--search {auto,ddg,brave,tavily}` (auto = Brave se houver chave, senão Tavily, senão DuckDuckGo), `--only`, `--env-file`, `--out` (padrão `results.json`).
 Opções de `gerar_relatorio.py`: `--in` (padrão `results.json`), `--out` (padrão `relatorio-descoberta.html`).
 
 Com `--planner openai` o E2 entra no tempo total e no custo; se a chamada falhar, o script usa o plano de `plans.json`,
@@ -50,10 +56,16 @@ registra o erro no relatório e segue.
 
 ## Cuidados
 
-- O E3b usa o HTML do DuckDuckGo só como provedor de protótipo; ele pode devolver desafio anti-bot (o script não contorna e
-  registra "BLOQUEADO"). Em produção usar uma API de busca (Brave, Tavily).
+- Sem chave de busca, o E3b usa o HTML do DuckDuckGo, que costuma devolver desafio anti-bot (o script não contorna e
+  registra "BLOQUEADO"). Use `--search brave` ou `tavily`.
 - Rede corporativa pode bloquear OpenAI/APIs; o script usa `truststore` para aceitar o certificado do sistema.
 - Educado com os sites: User-Agent identificado, respeito ao robots.txt e no máximo 1 requisição por segundo por host.
 - Teto de gasto do Jev: US$ 0,05 por execução do script.
 - A pasta `exemplo/` traz o resultado e o relatório da medição anterior (E2 não medido, DuckDuckGo bloqueado).
   `results.json` e `relatorio-descoberta.html` gerados por você ficam fora do git (`.gitignore`).
+
+## Mudanças da v2 (após a 1ª medição em outra máquina)
+
+- E3a (portal Gupy): a API exige TODAS as palavras do termo; agora os termos são curtos (sem "vagas"/"emprego", cidade e nível), com escada de relaxamento, filtro por UF e busca pela área já em paralelo ao E2.
+- E4/E5: o plano dispara a sondagem de imediato (8 em paralelo, até 20 candidatos); para cada empregador também se testa o slug `slug.gupy.io` (verificado por GET); resultados da busca web entram depois como candidatos extras.
+- Pulos por bloqueio não esperam mais 1 s; o E2 registra o tempo do servidor (`openai-processing-ms`) e as tentativas.
