@@ -1453,12 +1453,15 @@ class E7Stream:
         self.syn = out[:SYN_ENOUGH]
         self.syn_ready.set()
 
+    def pdesc_for(self, syn):
+        s = f"Candidate profile: area {self.prof['area']}; level {self.prof['nivel']}; work mode {self.prof['modo']}; location {self.prof['local']}."
+        if syn:
+            s += f" Equivalent job titles and specialties of the same professional area (they also fit): {'; '.join(syn)}."
+        return s
+
     @property
     def pdesc(self):
-        s = f"Candidate profile: area {self.prof['area']}; level {self.prof['nivel']}; work mode {self.prof['modo']}; location {self.prof['local']}."
-        if self.syn:
-            s += f" Equivalent job titles and specialties of the same professional area (they also fit): {'; '.join(self.syn)}."
-        return s
+        return self.pdesc_for(self.syn)
 
     def add(self, jobs):
         with self.lock:
@@ -1477,15 +1480,24 @@ class E7Stream:
                 self.sel += 1
                 self.futs.append(self.pool.submit(self._one, j))
 
-    def _one(self, j):
-        self.syn_ready.wait(SYN_WAIT_S)
-        ctx, s = self.ctx, now()
-        state = (f"{self.pdesc} Job posting: title: {j['title']}; company: {j['company']}; location: {j['location'] or 'n/a'}; "
+    def _fit(self, desc, j):
+        state = (f"{desc} Job posting: title: {j['title']}; company: {j['company']}; location: {j['location'] or 'n/a'}; "
                  f"excerpt: {j['snippet'] or 'n/a'}")
+        return round(float(self.jev.ask(state, FIT_Q)["fit"]["noul"]), 4)
+
+    def _one(self, j):
+        ctx, s = self.ctx, now()
         try:
-            a = self.jev.ask(state, FIT_Q)
-            j["fit"] = round(float(a["fit"]["noul"]), 4)
-            ctx.ev("E7", short(j["title"], 50), s, now(), True, f"fit {j['fit']:.2f}")
+            # o perfil original sempre classifica; os sinonimos so ACRESCENTAM: 2a chamada se nao deu relevante, fit final = maximo
+            j["fit"] = self._fit(self.pdesc_for(()), j)
+            self.syn_ready.wait(SYN_WAIT_S)
+            if self.syn and j["fit"] < 0.7:
+                try:
+                    f2 = self._fit(self.pdesc_for(self.syn), j)
+                    j["fit_sinonimo"] = f2
+                    if f2 > j["fit"]: j["fit"], j["via_sinonimo"] = f2, True
+                except Exception: pass  # falha na 2a chamada mantem o fit do perfil original
+            ctx.ev("E7", short(j["title"], 50), s, now(), True, f"fit {j['fit']:.2f}" + (" (via sinonimos)" if j.get("via_sinonimo") else ""))
         except JevBudget as e:
             j["fit"] = None; j["erro"] = str(e)
             ctx.ev("E7", short(j["title"], 50), s, now(), False, str(e))
