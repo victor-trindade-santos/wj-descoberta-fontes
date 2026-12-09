@@ -1301,7 +1301,8 @@ class Jev:
         raise ConnError("Jev falhou apos tentativas")
 
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
-OPENAI_PRICES = {"gpt-4o-mini": (0.15, 0.60), "gpt-4.1-mini": (0.40, 1.60), "gpt-4.1-nano": (0.10, 0.40)}  # US$/1M tokens (entrada, saida)
+OPENAI_PRICES = {"gpt-4o-mini": (0.15, 0.60), "gpt-4.1-mini": (0.40, 1.60), "gpt-4.1-nano": (0.10, 0.40),
+                 "gpt-5-mini": (0.25, 2.00), "gpt-5-nano": (0.05, 0.40)}  # US$/1M tokens (entrada, saida); outros: --planner-preco
 PLAN_SCHEMA = {
     "type": "object", "additionalProperties": False,
     "required": ["familias_adjacentes", "terms_pt", "terms_en", "web_queries", "employers", "source_types"],
@@ -1407,22 +1408,26 @@ def plan_request(prof, known=()):
 
 class Planner:
     """E2 real: pede a um LLM da OpenAI o plano de fontes para o perfil. Registra tokens, custo e tempo."""
-    def __init__(self, model):
+    def __init__(self, model, price=None):
         self.model, self.key = model, read_key("OPENAI_API_KEY")
         self.http = requests.Session()
-        if model not in OPENAI_PRICES: print(f"aviso: preco de {model} desconhecido; custo E2 sera 0", flush=True)
+        self.price = price or OPENAI_PRICES.get(model)
+        # modelos de raciocinio (gpt-5*, o*): sem raciocinio longo (reasoning_effort baixo) e mais tokens, pois o raciocinio conta na saida
+        self.reasoning = model.startswith(("gpt-5", "o1", "o3", "o4"))
+        if not self.price: print(f"aviso: preco de {model} desconhecido; custo E2 sera 0 (use --planner-preco ENTRADA,SAIDA)", flush=True)
     def plan(self, prof, known=()):
         system, user, schema, _ = plan_request(prof, known)
-        body = {"model": self.model, "max_completion_tokens": 900,
+        body = {"model": self.model, "max_completion_tokens": 4000 if self.reasoning else 900,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                 "response_format": {"type": "json_schema", "json_schema": {"name": "plano", "strict": True, "schema": schema}}}
+        if self.reasoning: body["reasoning_effort"] = "minimal" if self.model.startswith("gpt-5") else "low"
         for attempt in range(3):
-            r = self.http.post(OPENAI_URL, json=body, timeout=45, headers={"Authorization": "Bearer " + self.key})
+            r = self.http.post(OPENAI_URL, json=body, timeout=90 if self.reasoning else 45, headers={"Authorization": "Bearer " + self.key})
             if r.status_code == 200:
                 j = r.json()
                 plan = json.loads(j["choices"][0]["message"]["content"])
                 u = j.get("usage", {})
-                pin, pout = OPENAI_PRICES.get(self.model, (0, 0))
+                pin, pout = self.price or (0, 0)
                 usd = u.get("prompt_tokens", 0) * pin / 1e6 + u.get("completion_tokens", 0) * pout / 1e6
                 return plan, {"tokens_in": u.get("prompt_tokens", 0), "tokens_out": u.get("completion_tokens", 0), "usd": round(usd, 6),
                               "servidor_ms": r.headers.get("openai-processing-ms"), "tentativas": attempt + 1}
@@ -1705,7 +1710,10 @@ def main():
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
-    ap.add_argument("--planner-model", default="gpt-4.1-mini", help="modelo OpenAI do planejador (padrao gpt-4.1-mini)")
+    ap.add_argument("--planner-model", default="gpt-4.1-mini",
+                    help="modelo OpenAI do planejador (padrao gpt-4.1-mini); ex.: gpt-4.1-nano, gpt-4o-mini, gpt-5-mini, gpt-5-nano ou qualquer outro")
+    ap.add_argument("--planner-preco", default=None, metavar="ENTRADA,SAIDA",
+                    help="US$ por 1M tokens (entrada,saida) para modelos sem preco mapeado, ex.: 0.40,1.60")
     ap.add_argument("--search", choices=["auto", "ddg", "brave", "tavily", "searxng"], default="auto",
                     help="provedor da busca web (E3b): searxng = instancia propria e gratuita (SEARXNG_URL, padrao http://localhost:8888; "
                          "veja docker-compose.searxng.yml); auto = brave se BRAVE_API_KEY, senao tavily se TAVILY_API_KEY, senao searxng se SEARXNG_URL, senao ddg")
@@ -1736,7 +1744,11 @@ def main():
             n["profile"] = dict(n["profile"], pais=args.pais, pais_codigo=(args.pais_codigo or "").upper() or None)
     seq = [("aeroespacial", "run 1"), ("agronomia", "run 1"), ("enfermagem", "run 1"), ("aeroespacial", "run 2")]
     only = [x.strip() for x in args.only.split(",")] if args.only else None
-    planner = Planner(args.planner_model) if args.planner == "openai" else None
+    price = None
+    if args.planner_preco:
+        try: price = tuple(float(x) for x in args.planner_preco.replace(";", ",").split(","))[:2]; assert len(price) == 2
+        except Exception: sys.exit("--planner-preco invalido: use ENTRADA,SAIDA em US$ por 1M tokens, ex.: 0.40,1.60")
+    planner = Planner(args.planner_model, price) if args.planner == "openai" else None
     jev, runs = Jev(), []
     for i, (nid, label) in enumerate(seq):
         if only and f"{nid}#{label}" not in only: continue
