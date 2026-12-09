@@ -49,12 +49,26 @@ STOP_TERM = {"vaga", "vagas", "emprego", "empregos", "carreira", "carreiras", "o
              "area", "areas", "programa", "pleno", "plena", "junior", "jr", "senior", "sr", "remoto", "remota", "presencial",
              "hibrido", "home", "office", "com", "por", "sobre", "brasil", "brazil", "job", "jobs", "opening", "openings"}
 GENERIC_TERM = {"estagio", "estagiario", "engenheiro", "engenheira", "engenharia", "analista", "assistente", "tecnico", "trainee",
-                "auxiliar", "gerente", "coordenador", "profissional", "especialista"}
+                "auxiliar", "gerente", "coordenador", "profissional", "especialista", "sistemas", "consultor", "consultora",
+                "pesquisador", "pesquisadora", "supervisor", "tecnologia"}
 E3A_MAX_QUERIES, GUPY_MIN_LOCAL = 8, 10
+LEVEL_WORDS = {"estagio", "trainee"}
 # palavras genericas de nome de empresa: nao servem como palpite de slug ("grupo.gupy.io" e outra empresa)
 SLUG_NAME_STOP = {"grupo", "hospital", "banco", "instituto", "universidade", "empresa", "companhia", "cia", "centro", "clinica",
                   "laboratorio", "sistema", "servicos", "industria", "comercio", "associacao", "fundacao", "cooperativa", "santa", "sao"}
 NIVEL_PT = {"ESTAGIO": "estágio", "JUNIOR": "júnior", "SENIOR": "sênior", "TRAINEE": "trainee"}
+# E2: termos de busca do plano (validados em codigo) e pais do perfil
+MAX_TERMS, PRIORITY_TERMS, TERM_MAX_WORDS, E3A_MAX_RESERVE = 8, 4, 3, 4
+DEFAULT_COUNTRY = ("Brasil", "BR")
+COUNTRY_CODES = {"brasil": "BR", "brazil": "BR", "portugal": "PT", "estados unidos": "US", "united states": "US", "usa": "US",
+                 "argentina": "AR", "chile": "CL", "colombia": "CO", "mexico": "MX", "uruguai": "UY", "uruguay": "UY",
+                 "espanha": "ES", "spain": "ES", "reino unido": "GB", "united kingdom": "GB", "canada": "CA",
+                 "alemanha": "DE", "germany": "DE", "franca": "FR", "france": "FR", "italia": "IT", "italy": "IT"}
+USE_CACHE = True  # cache de termos por (area, nivel, pais); so e lido/gravado com o planejador openai (--sem-cache desliga)
+CACHE_FILE = os.path.join(HERE, "cache_areas.json")
+# vaga que e cadastro de curriculo e nao oportunidade aberta (so o titulo conta; "Pagina de Carreiras" e nome de empresa no Gupy)
+TALENT_POOL = re.compile(r"\b(banco (de )?(talentos?|curriculos?)|cadastro (de )?(curriculos?|reserva)|talent (pool|community|network)|"
+                         r"(cadastre|envie|deixe)( o| seu| sua)? (curriculo|cv))\b")
 # prioridade dos resultados da busca web na fila de sondagem (E4)
 ATS_HOSTS = ("gupy.io", "kenoby", "izirh", "solides", "recrutei", "pandape", "greenhouse", "lever.co", "ashbyhq", "workable",
              "smartrecruiters", "recruitee", "breezy.hr", "bamboohr", "jobvite", "inhire", "abler.", "vagas.solides", "talentos.")
@@ -371,6 +385,74 @@ def local_check(profile, job):
         profile.get("cidade") and norm(profile["cidade"]) in loc)
     return bool(hit), city_match
 
+# ---------------------------------------------------------------- plano: termos, pais, cache, banco de talentos
+def profile_country(prof):
+    """(nome, codigo) do pais do perfil; sem o campo, Brasil/BR."""
+    name = clean(str(prof.get("pais") or prof.get("country") or "")) or DEFAULT_COUNTRY[0]
+    code = str(prof.get("pais_codigo") or prof.get("country_code") or "").upper() or COUNTRY_CODES.get(norm(name), "")
+    if norm(name) in ("brasil", "brazil"): code = code or "BR"
+    return name, code
+
+def is_br(prof):
+    name, code = profile_country(prof)
+    return code == "BR" or norm(name) in ("brasil", "brazil")
+
+def validate_terms(raw, limit=MAX_TERMS):
+    """Termos de busca validos: texto nao vazio, 1 a 3 palavras, sem duplicados (ignora caixa/acento), no maximo `limit`."""
+    out, seen = [], set()
+    for t in raw or []:
+        if not isinstance(t, str): continue
+        t = re.sub(r"\s+", " ", t).strip().strip(".,;:\"'")
+        if not t or len(t.split()) > TERM_MAX_WORDS or norm(t) in seen: continue
+        seen.add(norm(t)); out.append(t)
+        if len(out) >= limit: break
+    return out
+
+def normalize_plan(plan, cached=()):
+    """Valida os termos do plano. Ordem final: termos do cache da area, prioritarios do modelo, demais termos (ate 8);
+    os 4 primeiros viram terms_pt_prioritarios (rodam ja) e o resto terms_pt_reserva (so se faltarem vagas).
+    Aceita plano sem terms_pt_prioritarios (plans.json antigo): os prioritarios sao os 4 primeiros."""
+    plan = dict(plan)
+    terms = validate_terms(plan.get("terms_pt"))
+    prio = validate_terms(plan.get("terms_pt_prioritarios"), PRIORITY_TERMS) or terms[:PRIORITY_TERMS]
+    cached = validate_terms(cached, 2)
+    allt = validate_terms(cached + prio + terms)
+    plan["terms_pt"] = allt
+    plan["terms_pt_prioritarios"] = allt[:PRIORITY_TERMS]
+    plan["terms_pt_reserva"] = allt[PRIORITY_TERMS:]
+    plan["terms_cache"] = [t for t in cached if t in allt]
+    return plan
+
+def is_talent_pool(title):
+    """True se o TITULO da vaga e banco de talentos / cadastro de curriculo (nao e vaga aberta)."""
+    return bool(TALENT_POOL.search(norm(title)))
+
+def cache_key(prof):
+    name, code = profile_country(prof)
+    return "|".join((norm(prof.get("area", "")), norm(prof.get("nivel", "")), code or norm(name)))
+
+def load_cache(path=None):
+    try: return json.load(open(path or CACHE_FILE, encoding="utf-8"))
+    except Exception: return {}
+
+def cached_terms(prof, n=2, path=None):
+    """Termos que ja renderam vagas relevantes para (area, nivel, pais), do mais ao menos produtivo."""
+    ent = load_cache(path).get(cache_key(prof)) or {}
+    best = sorted((ent.get("terms") or {}).items(), key=lambda kv: -kv[1])
+    return validate_terms([t for t, k in best if k > 0], n)
+
+def update_cache(prof, per_term, path=None):
+    """Grava os termos (da Gupy) que renderam >= 1 vaga relevante; guarda o maior numero visto por termo."""
+    good = {t: n for t, n in per_term.items() if n > 0 and t in validate_terms([t]) and t not in GENERIC_TERM}
+    if not good: return
+    cache = load_cache(path)
+    ent = cache.setdefault(cache_key(prof), {"area": prof.get("area"), "nivel": prof.get("nivel"), "pais": profile_country(prof)[0], "terms": {}})
+    for t, n in good.items(): ent["terms"][t] = max(n, ent["terms"].get(t, 0))
+    ent["atualizado"] = datetime.datetime.now().isoformat(timespec="seconds")
+    tmp = (path or CACHE_FILE) + ".tmp"
+    json.dump(cache, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    os.replace(tmp, path or CACHE_FILE)
+
 # ---------------------------------------------------------------- E3a / E3b
 def gupy_terms(prof, terms):
     """Termos curtos para a Gupy: sem palavras de enchimento, cidade ou nivel; a propria area do perfil vem primeiro."""
@@ -413,32 +495,48 @@ def gupy_search(ctx, prof, term, remote, seen, jobs, national=False):
             return -1
     return total
 
-def e3a(ctx, prof, terms, seen, tried):
+def e3a(ctx, prof, terms, seen, tried, reserve=(), info=None):
     """Escada de relaxamento por termo: termo completo, depois removendo palavras do fim, ate a 1a rodada com resultado.
+    `terms` (a area do perfil + termos prioritarios) rodam sempre; `reserve` so roda se ainda faltarem vagas (< GUPY_MIN_LOCAL).
     Se o filtro remoto zerar, repete sem ele (a vaga traz o proprio tipo de local).
-    Se a busca no estado do perfil achar menos de GUPY_MIN_LOCAL vagas, repete em todo o Brasil (as vagas vem marcadas como fora do local)."""
+    Se a busca no estado do perfil achar menos de GUPY_MIN_LOCAL vagas, repete em todo o Brasil (as vagas vem marcadas como fora do local).
+    A Gupy portal e brasileira: para outro pais nao ha busca."""
     jobs, n = [], 0
+    if not is_br(prof): return jobs
     remote = "REMOTO" in prof["modo"] and "PRESENCIAL" not in prof["modo"]
-    def ladder(national):
+    def ladder(national, tlist, limit):
         nonlocal n
         pre = "BR|" if national else ""
-        for term in gupy_terms(prof, terms):
+        for term in tlist:
             toks = term.split()
-            for k in range(len(toks), 0, -1):
-                cur = " ".join(toks[:k])
-                if k == 1 and cur in GENERIC_TERM: break
+            # a Gupy exige todas as palavras: 'estagio avionica' zera; depois do termo completo tenta so a especialidade
+            # (o Jev filtra o nivel) e so entao encurta pelo fim
+            cands = [toks]
+            if len(toks) > 1 and toks[0] in LEVEL_WORDS: cands.append(toks[1:])
+            cands += [toks[:k] for k in range(len(toks) - 1, 0, -1)]
+            for ws in cands:
+                cur = " ".join(ws)
+                if all(w in GENERIC_TERM for w in ws): continue
                 if pre + cur in tried:
                     if tried[pre + cur] > 0: break
                     continue
-                if n >= E3A_MAX_QUERIES: return
+                if n >= limit: return
                 total = gupy_search(ctx, prof, cur, remote, seen, jobs, national)
                 if remote and total == 0: total = gupy_search(ctx, prof, cur, False, seen, jobs, national)
                 n += 1
                 tried[pre + cur] = total
                 if total < 0: return
                 if total > 0: break
-    ladder(False)
-    if UF_STATE.get(prof.get("uf")) and len(seen) < GUPY_MIN_LOCAL: ladder(True)
+    main_t, res_t = gupy_terms(prof, terms), [t for t in gupy_terms(prof, reserve) if t not in gupy_terms(prof, terms)]
+    def use_reserve(national):
+        if res_t and len(seen) < GUPY_MIN_LOCAL:
+            if info is not None: info["reserva_usada"] = True
+            ladder(national, res_t, n + E3A_MAX_RESERVE)
+    ladder(False, main_t, E3A_MAX_QUERIES)
+    use_reserve(False)
+    if UF_STATE.get(prof.get("uf")) and len(seen) < GUPY_MIN_LOCAL:
+        ladder(True, main_t, max(E3A_MAX_QUERIES, n + 4))
+        use_reserve(True)
     return jobs
 
 
@@ -1124,10 +1222,11 @@ OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 OPENAI_PRICES = {"gpt-4o-mini": (0.15, 0.60), "gpt-4.1-mini": (0.40, 1.60), "gpt-4.1-nano": (0.10, 0.40)}  # US$/1M tokens (entrada, saida)
 PLAN_SCHEMA = {
     "type": "object", "additionalProperties": False,
-    "required": ["familias_adjacentes", "terms_pt", "terms_en", "web_queries", "employers", "source_types"],
+    "required": ["familias_adjacentes", "terms_pt", "terms_pt_prioritarios", "terms_en", "web_queries", "employers", "source_types"],
     "properties": {
         "familias_adjacentes": {"type": "array", "items": {"type": "string"}},
         "terms_pt": {"type": "array", "items": {"type": "string"}},
+        "terms_pt_prioritarios": {"type": "array", "items": {"type": "string"}},
         "terms_en": {"type": "array", "items": {"type": "string"}},
         "web_queries": {"type": "array", "items": {"type": "string"}},
         "employers": {"type": "array", "items": {
@@ -1136,16 +1235,56 @@ PLAN_SCHEMA = {
         "source_types": {"type": "array", "items": {"type": "string"}},
     },
 }
-PLAN_SYSTEM = (
-    "Voce e o planejador de fontes de um agregador de vagas brasileiro. Dado o perfil de um candidato, devolva um plano compacto "
-    "para encontrar vagas dele. Regras: (1) terms_pt: 3 a 4 termos de busca de vaga em portugues com 1 a 2 palavras, do mais "
-    "especifico ao mais amplo (ex.: 'engenheiro agronomo', 'agronomia'); NUNCA use palavras como vagas, emprego, carreira, "
-    "oportunidade, nivel (junior, pleno), cidade ou modalidade, pois o buscador exige todas as palavras. (2) terms_en: 2 termos em "
-    "ingles. (3) web_queries: 3 consultas de busca na web para achar portais de vagas e paginas de carreira desse nicho e da regiao. "
-    "(4) employers: 5 a 6 empregadores que realmente contratam essa profissao nessa regiao ou remoto; name = nome oficial e "
-    "domain_hint = dominio principal, SOMENTE se tiver certeza de que existe; nao invente nem inclua empresas de outra area. "
-    "(5) familias_adjacentes e source_types: listas curtas. Nao inclua Indeed, LinkedIn, Glassdoor, Catho nem Vagas.com. "
+# O pais e variavel do perfil: os prompts abaixo recebem {pais} e nao citam nenhum pais fixo. Exemplos de areas nao testadas (TI, Direito).
+PLAN_SYSTEM_PT = (
+    "Voce e o planejador de fontes de um agregador de vagas de {pais}. Dado o perfil de um candidato, devolva um plano compacto "
+    "para encontrar vagas dele. Regras: (1) terms_pt: 6 a 8 termos de busca de vaga em portugues, com 1 a 3 palavras cada, com as "
+    "ESPECIALIDADES e os titulos que o mercado de {pais} usa para o MESMO cargo do perfil, em ordem decrescente de frequencia de uso, "
+    "com a variacao de genero (-o/-a) dos titulos mais comuns. Aplique o nivel do perfil: se for ESTAGIO, todo termo comeca com "
+    "'estagio'; se for TRAINEE, com 'trainee'; para os demais niveis NAO escreva o nivel (junior, pleno, senior). NAO inclua areas "
+    "adjacentes nem cargos de outra profissao. NUNCA use as palavras vagas, emprego, carreira, oportunidade, nem cidade ou modalidade "
+    "(remoto, presencial), pois o buscador exige todas as palavras. "
+    "Exemplo (area Tecnologia da Informacao, desenvolvimento de software; nivel ESTAGIO): terms_pt = ['estagio desenvolvedor', "
+    "'estagio programador', 'estagio desenvolvimento', 'estagio software', 'estagio backend', 'estagio frontend', 'estagio full stack', "
+    "'estagio mobile']. Exemplo (area Direito; nivel PLENO): terms_pt = ['advogado', 'advogada', 'advogado civel', 'advogado trabalhista', "
+    "'advogado tributario', 'advogado empresarial', 'advogado contencioso', 'advogado societario']. "
+    "(2) terms_pt_prioritarios: copie exatamente os 4 primeiros termos de terms_pt (os 4 mais usados). "
+    "(3) terms_en: 2 termos em ingles. (4) web_queries: 3 consultas de busca na web para achar portais de vagas e paginas de carreira "
+    "desse nicho e da regiao. (5) employers: 5 a 6 empregadores que realmente contratam essa profissao nessa regiao ou remoto; "
+    "name = nome oficial e domain_hint = dominio principal, SOMENTE se tiver certeza de que existe; nao invente nem inclua empresas de "
+    "outra area. (6) familias_adjacentes e source_types: listas curtas. Nao inclua Indeed, LinkedIn, Glassdoor nem outros agregadores generalistas. "
     "Responda apenas com o JSON do esquema.")
+PLAN_SYSTEM_EN = (
+    "You are the source planner of a job aggregator for {pais}. Given a candidate profile, return a compact plan to find jobs for them. "
+    "Rules: (1) terms_pt (the field name is kept for compatibility; it holds the local-language search terms): 6 to 8 short job-search "
+    "terms of 1 to 3 words each, in the language used in job postings in {pais} (English if unsure), with the SPECIALTIES and job titles "
+    "the {pais} market uses for the SAME role as the profile, in decreasing order of how commonly they are used, including gender "
+    "variants where the language has them. Apply the profile level: if it is ESTAGIO (internship), every term includes the local word for "
+    "internship ('intern' or 'internship' in English); if it is TRAINEE, 'trainee' or 'graduate'; for other levels do NOT write the level "
+    "(junior, mid, senior). Do NOT include adjacent fields or roles of another profession. NEVER use the words jobs, vacancies, careers, "
+    "openings, nor city or work-mode words (remote, onsite), because the search engine requires all words. "
+    "Example (area Information Technology, software development; level ESTAGIO): terms_pt = ['software developer intern', "
+    "'software engineering intern', 'backend intern', 'frontend intern', 'full stack intern', 'mobile developer intern', "
+    "'programmer intern', 'web developer intern']. Example (area Law; level PLENO): terms_pt = ['lawyer', 'attorney', "
+    "'litigation attorney', 'corporate lawyer', 'tax lawyer', 'employment lawyer', 'legal counsel', 'contracts lawyer']. "
+    "(2) terms_pt_prioritarios: copy exactly the first 4 terms of terms_pt (the 4 most used). "
+    "(3) terms_en: 2 English terms. (4) web_queries: 3 web search queries (in the local language) to find job boards and career pages "
+    "for this niche and region. (5) employers: 5 to 6 employers that really hire this profession in this region or remotely; "
+    "name = official name and domain_hint = main domain, ONLY if you are sure it exists; do not invent companies or include other fields. "
+    "(6) familias_adjacentes and source_types: short lists. Do not include Indeed, LinkedIn, Glassdoor or similar aggregators. "
+    "Reply only with the JSON of the schema.")
+
+def plan_system(prof):
+    """Prompt do E2 montado por template: portugues quando o pais do perfil e o Brasil, ingles nos demais."""
+    return (PLAN_SYSTEM_PT if is_br(prof) else PLAN_SYSTEM_EN).replace("{pais}", profile_country(prof)[0])
+
+def plan_user(prof):
+    pais, code = profile_country(prof)
+    if is_br(prof):
+        return (f"Perfil: area {prof['area']}; nivel {prof['nivel']}; modo de trabalho {prof['modo']}; "
+                f"local {prof['local']}; UF {prof.get('uf') or 'n/a'}; pais {pais}.")
+    return (f"Profile: area {prof['area']}; level {prof['nivel']}; work mode {prof['modo']}; location {prof['local']}; "
+            f"country {pais}{' (' + code + ')' if code else ''}.")
 
 class Planner:
     """E2 real: pede a um LLM da OpenAI o plano de fontes para o perfil. Registra tokens, custo e tempo."""
@@ -1154,10 +1293,8 @@ class Planner:
         self.http = requests.Session()
         if model not in OPENAI_PRICES: print(f"aviso: preco de {model} desconhecido; custo E2 sera 0", flush=True)
     def plan(self, prof):
-        user = (f"Perfil: area {prof['area']}; nivel {prof['nivel']}; modo de trabalho {prof['modo']}; "
-                f"local {prof['local']}; UF {prof.get('uf') or 'n/a'}.")
-        body = {"model": self.model, "max_completion_tokens": 700,
-                "messages": [{"role": "system", "content": PLAN_SYSTEM}, {"role": "user", "content": user}],
+        body = {"model": self.model, "max_completion_tokens": 900,
+                "messages": [{"role": "system", "content": plan_system(prof)}, {"role": "user", "content": plan_user(prof)}],
                 "response_format": {"type": "json_schema", "json_schema": {"name": "plano", "strict": True, "schema": PLAN_SCHEMA}}}
         for attempt in range(3):
             r = self.http.post(OPENAI_URL, json=body, timeout=45, headers={"Authorization": "Bearer " + self.key})
@@ -1192,12 +1329,13 @@ class E7Stream:
             fresh = []
             for j in jobs:
                 j["local_ok"], j["city_match"] = local_check(self.prof, j)
+                if is_talent_pool(j["title"]): j["tipo"] = "banco_de_talentos"
                 k = (j["url"] or "").split("?")[0] or (norm(j["title"]) + "|" + norm(j["company"]))
                 k2 = norm(j["title"]) + "|" + norm(j["company"]) + "|" + norm(j["location"])
                 if k in self.seen or k2 in self.seen2: continue
                 self.seen.add(k); self.seen2.add(k2); fresh.append(j)
             self.uniq += fresh
-            fresh.sort(key=lambda j: (not j["new_source"], j.get("local_ok") is False, j.get("rank", 0)))
+            fresh.sort(key=lambda j: (j.get("tipo") == "banco_de_talentos", not j["new_source"], j.get("local_ok") is False, j.get("rank", 0)))
             for j in fresh:
                 if self.sel >= MAX_JOBS_E7: break
                 self.sel += 1
@@ -1246,7 +1384,10 @@ def baseline_queries(prof):
     """Buscas web que nao dependem do planejador (E2); saem em t=0, junto com a Gupy."""
     area, cid = prof["area"], prof.get("cidade") or ""
     nivel = NIVEL_PT.get(prof.get("nivel"), "")
-    return [" ".join(x for x in ("vagas", nivel, area, cid) if x), f"trabalhe conosco {area} {cid or 'Brasil'}".strip()]
+    pais = profile_country(prof)[0]
+    if not is_br(prof):
+        return [" ".join(x for x in ("jobs", area, cid or pais) if x), f"careers {area} {cid or pais}".strip()]
+    return [" ".join(x for x in ("vagas", nivel, area, cid) if x), f"trabalhe conosco {area} {cid or pais}".strip()]
 
 def run_niche(niche, label, jev, planner=None):
     ctx = Ctx()
@@ -1272,27 +1413,31 @@ def run_niche(niche, label, jev, planner=None):
         s = now()
         try:
             plan, u = planner.plan(prof)
-            niche = dict(niche, plan=plan)
+            niche = dict(niche, plan=normalize_plan(plan, cached_terms(prof) if USE_CACHE else ()))
             pinfo.update({"modo": "openai", "modelo": planner.model, "e2_medido": True, "usd": u["usd"]})
             ctx.ev("E2", f"planejador {planner.model}", s, now(), True,
                    f"{u['tokens_in']} tok entrada, {u['tokens_out']} tok saida, US$ {u['usd']:.5f}; servidor {u['servidor_ms']} ms, "
-                   f"{u['tentativas']} tentativa(s); {len(plan['employers'])} empregadores, {len(plan['web_queries'])} consultas")
+                   f"{u['tentativas']} tentativa(s); {len(niche['plan']['terms_pt'])} termos ({len(niche['plan']['terms_pt_prioritarios'])} prioritarios), "
+                   f"{len(plan['employers'])} empregadores, {len(plan['web_queries'])} consultas")
         except Exception as e:
             pinfo.update({"modo": "openai_falhou", "modelo": planner.model, "erro": f"{type(e).__name__}: {str(e)[:150]}"})
             ctx.ev("E2", f"planejador {planner.model}", s, now(), False, f"falhou: {pinfo['erro']}; usando o plano de plans.json")
             print(f"   E2 falhou ({pinfo['erro']}); usando plans.json", flush=True)
     pending = [("E1", "corpus atual + avisos: nao medido aqui")]
+    if "terms_cache" not in niche["plan"]: niche = dict(niche, plan=normalize_plan(niche["plan"]))  # plano de plans.json
     if not pinfo["e2_medido"]:
         pending.append(("E2", "planejador por IA: nao medido; plano escrito em plans.json"))
     for st, txt in pending:
         ctx.events.append({"stage": st, "item": txt, "lane": 0, "start_s": None, "end_s": None, "ok": None,
                            "detail": f"nao medido, estimado {EST[st][0]}-{EST[st][2]} s", "medido": False, "est": EST[st]})
-    term_tokens = tokens(" ".join(niche["plan"]["terms_pt"] + niche["plan"]["terms_en"] + [prof["area"]]))
-    pl_t, en_t = niche["plan"]["terms_pt"], niche["plan"]["terms_en"]
+    plan = niche["plan"]
+    term_tokens = tokens(" ".join(plan["terms_pt"] + plan["terms_en"] + [prof["area"]]))
+    pl_t, en_t = plan["terms_pt_prioritarios"], plan["terms_en"]
     wd_terms = gupy_terms(prof, [t for pair in zip_longest(en_t, pl_t) for t in pair if t])
+    plan_uso = {"reserva_usada": False}
     def gupy_all():
         base = fa0.result() if fa0 else []
-        more = e3a(ctx, prof, niche["plan"]["terms_pt"], seen, tried)
+        more = e3a(ctx, prof, plan["terms_pt_prioritarios"], seen, tried, plan["terms_pt_reserva"], plan_uso)
         stream.add(more)
         return base + more
     fa, fsearch = top.submit(gupy_all), top.submit(run_searches, niche["plan"]["web_queries"])
@@ -1337,7 +1482,22 @@ def run_niche(niche, label, jev, planner=None):
     for j in uniq:
         j["classificada"] = j.get("fit") is not None
         j["fit_class"] = None if j.get("fit") is None else ("relevante" if j["fit"] >= 0.7 else ("borderline" if j["fit"] >= 0.5 else "descartada"))
+        # banco de talentos nao e vaga aberta: fica separado (mantem o fit) e fora de relevantes/meta
+        if j.get("tipo") == "banco_de_talentos" and j["fit_class"] is not None: j["fit_class"] = "banco_de_talentos"
+    bt = [j for j in uniq if j.get("tipo") == "banco_de_talentos"]
+    por_termo = {}
+    for j in gupy_jobs:
+        if j.get("term") is None: continue
+        d = por_termo.setdefault(j["term"], {"vagas": 0, "relevantes": 0})
+        d["vagas"] += 1
+    for j in uniq:
+        d = por_termo.get(j.get("term")) if j.get("source") == "gupy-portal" else None
+        if d and j.get("fit_class") == "relevante": d["relevantes"] += 1
     total_s = ctx.rel()
+    if planner and USE_CACHE:
+        # so grava termos do proprio plano (a escada pode ter encurtado o termo para algo amplo demais, que nao deve virar prioridade)
+        orig = {norm(t) for t in gupy_terms(prof, plan["terms_pt"])} - {norm(prof["area"])}
+        update_cache(prof, {t: d["relevantes"] for t, d in por_termo.items() if norm(t) in orig})
     assign_lanes(ctx.events)
     rel = [j for j in uniq if j.get("fit_class") == "relevante"]
     ev5 = [e for e in ctx.events if e["stage"] == "E5" and e["ok"]]
@@ -1347,7 +1507,8 @@ def run_niche(niche, label, jev, planner=None):
     cost = (jev.tokens - tok0) * JEV_PRICE / 1e6
     run = {
         "id": f"{niche['id']}#{label}", "nicho": niche["id"], "run": label, "titulo": niche["titulo"], "profile": prof,
-        "plan": niche["plan"],
+        "plan": niche["plan"], "plano_uso": {"reserva_usada": plan_uso["reserva_usada"], "gupy_por_termo": por_termo,
+                                             "cache": bool(planner and USE_CACHE)},
         "eventos": ctx.events,
         "consultas": [{"query": s_["query"], "status": s_["status"], "n_resultados": len(s_["results"]), "detalhe": s_["detail"],
                        "resultados": s_["results"]} for s_ in searches],
@@ -1360,6 +1521,7 @@ def run_niche(niche, label, jev, planner=None):
                   "vagas_e3a": len(gupy_jobs), "vagas_e6": len(e6_jobs), "vagas_coletadas": len(all_jobs),
                   "vagas_unicas": len(uniq), "classificadas": n_sel,
                   "relevantes": len(rel), "borderline": sum(1 for j in uniq if j.get("fit_class") == "borderline"),
+                  "banco_talentos": len(bt), "banco_talentos_relevantes": sum(1 for j in bt if (j.get("fit") or 0) >= 0.7),
                   "relevantes_local_ok": sum(1 for j in rel if j["local_ok"] is True),
                   "relevantes_local_desconhecido": sum(1 for j in rel if j["local_ok"] is None),
                   "relevantes_fonte_nova": sum(1 for j in rel if j["new_source"]),
@@ -1375,7 +1537,7 @@ def run_niche(niche, label, jev, planner=None):
 
 
 def main():
-    global SEARCH_KEY, SEARCH_PROVIDER
+    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
@@ -1386,7 +1548,11 @@ def main():
     ap.add_argument("--only", default=None, help='lista separada por virgula, ex.: "aeroespacial#run 1,enfermagem#run 1"')
     ap.add_argument("--env-file", default=None, help="caminho de um .env com as chaves")
     ap.add_argument("--out", default="results.json", help="arquivo de saida (padrao results.json)")
+    ap.add_argument("--pais", default=None, help="pais do perfil (padrao: o de plans.json, senao Brasil); fora do Brasil o prompt do E2 e em ingles")
+    ap.add_argument("--pais-codigo", default=None, help="codigo ISO do pais (ex.: BR, US); padrao deduzido do nome")
+    ap.add_argument("--sem-cache", action="store_true", help="nao le nem grava cache_areas.json (termos por area/nivel/pais)")
     args = ap.parse_args()
+    if args.sem_cache: USE_CACHE = False
     if args.env_file: ENV_FILES.insert(0, args.env_file)
     provider = args.search
     if provider == "auto":
@@ -1401,6 +1567,9 @@ def main():
     SEARCH_PROVIDER = provider
     print(f"busca web: {provider} | planejador: {args.planner}", flush=True)
     niches = {n["id"]: n for n in json.load(open(os.path.join(HERE, "plans.json"), encoding="utf-8"))["niches"]}
+    if args.pais:
+        for n in niches.values():
+            n["profile"] = dict(n["profile"], pais=args.pais, pais_codigo=(args.pais_codigo or "").upper() or None)
     seq = [("aeroespacial", "run 1"), ("agronomia", "run 1"), ("enfermagem", "run 1"), ("aeroespacial", "run 2")]
     only = [x.strip() for x in args.only.split(",")] if args.only else None
     planner = Planner(args.planner_model) if args.planner == "openai" else None

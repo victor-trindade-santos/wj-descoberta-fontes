@@ -307,22 +307,36 @@ function fillCands(r,opts){
       <td class="n">${e6?e6.vagas+(e6.total_na_fonte>e6.vagas?' / '+e6.total_na_fonte:''):''}</td><td class="mut">${esc(c.detalhe||'')}${e6&&e6.status!=='OK'?'<br>E6: '+esc(e6.detalhe):''}</td></tr>`}).join('')||'<tr><td colspan="11" class="mut">nenhum candidato</td></tr>';
   $('#cc').textContent=rows.length+' linha(s)';
 }
+function planTerms(r){
+  const p=r.plan||{},u=r.plano_uso||{},pt=u.gupy_por_termo||{};
+  const prio=p.terms_pt_prioritarios||(p.terms_pt||[]).slice(0,4), res=p.terms_pt_reserva||(p.terms_pt||[]).slice(prio.length), ca=p.terms_cache||[];
+  const tag=(t,k)=>`<span class="tag ${k}" style="margin:0 4px 4px 0">${esc(t)}${ca.includes(t)?' (cache)':''}</span>`;
+  const rows=Object.entries(pt).map(([t,x])=>`<tr><td>${esc(t)}</td><td class="n">${x.vagas}</td><td class="n">${x.relevantes}</td></tr>`).join('');
+  return `<p style="margin:6px 0"><b>Termos priorit\u00e1rios</b> (rodam j\u00e1): ${prio.map(t=>tag(t,'t-ok')).join('')||'\u2014'}</p>
+    <p style="margin:6px 0"><b>Termos de reserva</b> (s\u00f3 se faltarem vagas): ${res.map(t=>tag(t,'t-es')).join('')||'\u2014'} <span class="mut">${u.reserva_usada?'reserva usada neste run':'reserva n\u00e3o usada'}</span></p>
+    ${rows?`<div class="scroll" style="max-height:220px"><table><thead><tr><th>Termo efetivo na Gupy portal</th><th class="n">Vagas coletadas</th><th class="n">Relevantes</th></tr></thead><tbody>${rows}</tbody></table></div>`:''}`;
+}
+function btTable(r){
+  const bt=r.vagas.filter(j=>j.tipo==='banco_de_talentos');
+  if(!bt.length) return '';
+  return `<h4 style="margin:14px 0 6px">Bancos de talentos (${bt.length}) <small class="mut">n\u00e3o s\u00e3o vagas abertas: fora de relevantes e da meta</small></h4><div class="scroll" style="max-height:200px"><table><thead><tr><th>T\u00edtulo</th><th>Empresa</th><th>Local</th><th class="n">Fit</th></tr></thead><tbody>${bt.map(j=>`<tr><td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></td><td>${esc(j.company)}</td><td>${esc(j.location)}</td><td class="n">${j.fit==null?'\u2014':f1(j.fit,2)}</td></tr>`).join('')}</tbody></table></div>`;
+}
 function jobsTable(r,def){
-  return `<div class="toolbar"><label>Classe <select id="jc"><option value="">todas</option><option value="relevante">relevante (\u2265 0,7)</option><option value="borderline">borderline (0,5\u20130,7)</option><option value="descartada">descartada (&lt; 0,5)</option><option value="nc">n\u00e3o classificada</option></select></label>
+  return `<div class="toolbar"><label>Classe <select id="jc"><option value="">todas</option><option value="relevante">relevante (\u2265 0,7)</option><option value="borderline">borderline (0,5\u20130,7)</option><option value="descartada">descartada (&lt; 0,5)</option><option value="banco_de_talentos">banco de talentos</option><option value="nc">n\u00e3o classificada</option></select></label>
     <label>Fonte <select id="js"><option value="">todas</option><option value="nova">fontes novas (E6)</option><option value="gupy-portal">gupy-portal (E3a)</option></select></label>
     <input type="text" id="jt" placeholder="buscar t\u00edtulo, empresa, local\u2026" value="${esc(S.jt)}" size="34"><span class="mut" id="jcnt"></span></div>
     <div class="scroll"><table><thead><tr><th>T\u00edtulo</th><th>Empresa</th><th>Local</th><th>Fonte</th><th class="n">Fit</th><th>Classe</th><th>Local ok</th></tr></thead><tbody id="jb"></tbody></table></div>`;
 }
 function fillJobs(r){
   const q=S.jt.toLowerCase();
-  const rows=r.vagas.filter(j=>(!S.jc||(S.jc==='nc'?j.fit==null:j.fit_class===S.jc))&&(!S.js||(S.js==='nova'?j.new_source:j.source===S.js))&&(!q||(j.title+' '+j.company+' '+j.location+' '+j.snippet).toLowerCase().includes(q)));
+  const rows=r.vagas.filter(j=>(!S.jc||(S.jc==='nc'?(j.fit==null&&j.tipo!=='banco_de_talentos'):(S.jc==='banco_de_talentos'?j.tipo==='banco_de_talentos':j.fit_class===S.jc)))&&(!S.js||(S.js==='nova'?j.new_source:j.source===S.js))&&(!q||(j.title+' '+j.company+' '+j.location+' '+j.snippet).toLowerCase().includes(q)));
   rows.sort((a,b)=>(b.fit==null?-1:b.fit)-(a.fit==null?-1:a.fit));
   $('#jb').innerHTML=rows.slice(0,300).map(j=>{
-    const cl=j.fit_class,cls=cl==='relevante'?'t-ok':(cl==='borderline'?'t-warn':'t-es');
+    const bt=j.tipo==='banco_de_talentos',cl=j.fit_class,cls=bt?'t-mid':(cl==='relevante'?'t-ok':(cl==='borderline'?'t-warn':'t-es'));
     const lo=j.local_ok===true?'<span class="tag t-ok">sim</span>':(j.local_ok===false?'<span class="tag t-bad">n\u00e3o</span>':'<span class="tag t-es">?</span>');
     return `<tr><td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a><br><span class="mut">${esc(j.snippet.slice(0,110))}</span></td><td>${esc(j.company)}</td><td>${esc(j.location)}</td><td>${esc(j.source)}</td>
       <td class="n">${j.fit==null?'\u2014':`<i class="fitbar" style="width:${Math.round(j.fit*50)}px;background:${j.fit>=0.7?'#2e9e55':(j.fit>=0.5?'#e08a1e':'#b8c2cc')}"></i>${f1(j.fit,2)}`}</td>
-      <td><span class="tag ${cls}">${cl||'n\u00e3o classificada'}</span></td><td>${lo}${j.city_match===true?' <span class="mut">(cidade)</span>':''}</td></tr>`}).join('')||'<tr><td colspan="7" class="mut">nenhuma vaga</td></tr>';
+      <td><span class="tag ${cls}">${bt?'banco de talentos':(cl||'n\u00e3o classificada')}</span></td><td>${lo}${j.city_match===true?' <span class="mut">(cidade)</span>':''}</td></tr>`}).join('')||'<tr><td colspan="7" class="mut">nenhuma vaga</td></tr>';
   $('#jcnt').textContent=rows.length+' vaga(s)'+(rows.length>300?' (mostrando 300)':'');
 }
 function evTable(r,st){
@@ -330,18 +344,19 @@ function evTable(r,st){
   return `<div class="scroll" style="max-height:260px"><table><thead><tr><th>Item</th><th class="n">In\u00edcio</th><th class="n">Fim</th><th class="n">Dura\u00e7\u00e3o</th><th>Status</th><th>Detalhe</th></tr></thead><tbody>${l.sort((a,b)=>a.start_s-b.start_s).map(e=>`<tr><td>${esc(e.item)}</td><td class="n">${f1(e.start_s,2)}</td><td class="n">${f1(e.end_s,2)}</td><td class="n">${f1(e.end_s-e.start_s,2)}</td><td><span class="tag ${e.ok===true?'t-ok':(e.ok===false?'t-bad':'t-es')}">${e.ok===true?'ok':(e.ok===false?'falha':'n/a')}</span></td><td>${esc(e.detail)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function renderDetail(){
-  const r=cur(),id=S.stage,st=stg(id),sp=span(r,id),f=r.funil;
+  const r=cur(),id=S.stage,st=stg(id),sp=span(r,id),f=r.funil,p0=r.profile;
   $('#stageName').textContent=st.nome+(sp?` \u00b7 ${fs(sp.d,2)} (${sp.n} itens)`:'');
   let h='',after=()=>{};
   const head=`<p class="mut" style="margin:0 0 8px">Estimado no prot\u00f3tipo: ${EST[id].join(' / ')} s (m\u00edn / t\u00edpico / m\u00e1x).</p>`;
   if(id==='E0') h=head+`<p>Lookup da ficha por fam\u00edlia/UF (dict em mem\u00f3ria). Nicho desconhecido: <b>miss</b>. Medido: ${fs(sp&&sp.d,4)}.</p>`;
-  else if(id==='E3a') h=head+`<p>API p\u00fablica da Gupy portal com os <code>terms_pt</code> do plano${r.profile.uf?` e <code>state</code>=${esc(r.profile.uf)}`:''}${/REMOTO/.test(r.profile.modo)&&!/PRESENCIAL/.test(r.profile.modo)?' e <code>workplaceType=remote</code>':''}; 1 req/s; cidade s\u00f3 filtrada localmente. Vagas coletadas: <b>${f.vagas_e3a}</b>.</p>`+evTable(r,'E3a')+`<h4 style="margin:14px 0 6px">Vagas da Gupy portal</h4>`+jobsTable(r);
+  else if(id==='E2') h=head+`<p>${e2m(r)?`Plano gerado por ${esc(r.planner.modelo)} (${usd(r.planner.usd)}).`:'Plano lido de <code>plans.json</code> (E2 n\u00e3o medido).'} Pa\u00eds do perfil: <b>${esc(p0.pais||'Brasil')}</b>${p0.pais&&!/^(brasil|brazil)$/i.test(p0.pais)?' (prompt em ingl\u00eas)':' (prompt em portugu\u00eas)'}. 6 a 8 termos curtos (1 a 3 palavras) com as especialidades do cargo, em ordem de uso; os 4 primeiros s\u00e3o priorit\u00e1rios.</p>`+planTerms(r)+evTable(r,'E2');
+  else if(id==='E3a') h=head+`<p>API p\u00fablica da Gupy portal com a \u00e1rea do perfil e os termos <b>priorit\u00e1rios</b> do plano (<code>terms_pt_prioritarios</code>); os de <b>reserva</b> s\u00f3 rodam se faltarem vagas (&lt; 10 vagas no estado)${r.profile.uf?` e <code>state</code>=${esc(r.profile.uf)}`:''}${/REMOTO/.test(r.profile.modo)&&!/PRESENCIAL/.test(r.profile.modo)?' e <code>workplaceType=remote</code>':''}; 1 req/s; cidade s\u00f3 filtrada localmente. Vagas coletadas: <b>${f.vagas_e3a}</b>.</p>`+planTerms(r)+evTable(r,'E3a')+`<h4 style="margin:14px 0 6px">Vagas da Gupy portal</h4>`+jobsTable(r);
   else if(id==='E3b') h=head+`<p>Provedor: ${PROVN}${PROVD?' (HTML, s\u00f3 de prot\u00f3tipo; em produ\u00e7\u00e3o seria API paga)':' (API)'}. At\u00e9 3 em paralelo, em paralelo ao E2/E3a/E5.</p>`+evTable(r,'E3b')+
     `<div class="scroll" style="max-height:260px;margin-top:10px"><table><thead><tr><th>Consulta</th><th>Status</th><th class="n">Resultados</th><th>Dom\u00ednios</th></tr></thead><tbody>${r.consultas.map(q=>`<tr><td>${esc(q.query)}</td><td><span class="tag ${q.status==='OK'?'t-ok':(q.status==='BLOQUEADO'?'t-bad':'t-warn')}">${q.status}</span></td><td class="n">${q.n_resultados}</td><td>${[...new Set(q.resultados.map(x=>{try{return new URL(x.url).hostname}catch(e){return ''}}))].map(esc).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
   else if(id==='E4') h=head+`<p>${esc(evs(r,'E4')[0].detail)}. Ignorados por pol\u00edtica: <b>${f.ignorados_politica}</b>; duplicados mesclados: <b>${f.duplicados}</b>. Tabela completa (inclui ignorados e adiados):</p>`+candTable(r,{}),after=()=>fillCands(r,{});
   else if(id==='E5') h=head+`<p>At\u00e9 8 candidatos em paralelo, prazo de 10 s cada, m\u00e1x. 20 por nicho (al\u00e9m dos palpites de slug Gupy, que custam 1 GET). Em cada candidato: p\u00e1ginas e home s\u00e3o lidas em paralelo (at\u00e9 3 por vez, 2,5 req/s por host; o sitemap \u00e9 lido em paralelo se a p\u00e1gina n\u00e3o decidir) e a URL do resultado vai direto quando j\u00e1 parece p\u00e1gina de vagas. Se essa p\u00e1gina \u00e9 est\u00e1tica e n\u00e3o tem ATS, JSON-LD, link de vaga nem feed, a sondagem consulta s\u00f3 o sitemap (at\u00e9 3 s) e, se ele tamb\u00e9m n\u00e3o render, <b>desiste antes</b> (motivo <code>sem_vagas_legiveis_por_maquina</code>, \u201cdesist\u00eancia antecipada\u201d): ${r.candidatos.filter(c=>c.desistencia_antecipada).length} neste nicho. Aceitos: <b>${f.aceitos}</b> de ${f.sondados} sondados.</p>`+candTable(r,{fil:c=>c.status!=='IGNORADO'}),after=()=>fillCands(r,{fil:c=>c.status!=='IGNORADO'});
   else if(id==='E6') h=head+`<p>Coleta das fontes ACEITAS, or\u00e7amento de 8 s por fonte. <b>Fontes v\u00e1lidas</b> (aceitas com \u2265 1 vaga coletada): <b>${f.aceitos_com_vagas}</b> de ${f.aceitos} aceitas; as sem vagas (limita\u00e7\u00e3o do coletor, vazio, falha) n\u00e3o contam. Vagas de fontes novas: <b>${f.vagas_e6}</b>.</p>`+candTable(r,{fil:c=>c.status==='ACEITO'})+`<h4 style="margin:14px 0 6px">Vagas das fontes novas</h4>`+jobsTable(r),after=()=>{fillCands(r,{fil:c=>c.status==='ACEITO'});};
-  else if(id==='E7') h=head+`<p>Jev (${esc(D.jev.modelo)}, concorr\u00eancia 6): ${f.classificadas} de ${f.vagas_unicas} vagas \u00fanicas classificadas (teto 60, fontes novas primeiro). Relevantes: <b>${f.relevantes}</b>, borderline: <b>${f.borderline}</b>. Custo medido: <b>${usd(r.custo.usd)}</b> (${r.custo.tokens_in} tokens).</p>`+jobsTable(r);
+  else if(id==='E7') h=head+`<p>Jev (${esc(D.jev.modelo)}, concorr\u00eancia 6): ${f.classificadas} de ${f.vagas_unicas} vagas \u00fanicas classificadas (teto 60, fontes novas primeiro). Relevantes: <b>${f.relevantes}</b>, borderline: <b>${f.borderline}</b>${f.banco_talentos!=null?`, bancos de talentos (fora das m\u00e9tricas): <b>${f.banco_talentos}</b>`:''}. Custo medido: <b>${usd(r.custo.usd)}</b> (${r.custo.tokens_in} tokens).</p>`+jobsTable(r)+btTable(r);
   $('#detail').innerHTML=h;
   after();
   if($('#jb')){ $('#jc').value=S.jc; $('#js').value=S.js; if(id==='E3a'&&!S.js){S.js='gupy-portal';$('#js').value=S.js} if(id==='E6'&&!S.js){S.js='nova';$('#js').value=S.js} fillJobs(r);
@@ -373,7 +388,7 @@ function renderCmp(){
 }
 
 /* ---------- Funil ---------- */
-const FUN=[['consultas_ok','Consultas web com resultado'],['dominios_brutos','Dom\u00ednios (busca + plano)'],['pos_filtro','Candidatos p\u00f3s-filtro'],['sondados','Sondados (m\u00e1x. 14)'],['aceitos','Aceitas na sondagem (E5)'],['aceitos_com_vagas','Fontes v\u00e1lidas (aceitas com vagas)'],['vagas_coletadas','Vagas coletadas (E3a + E6)'],['vagas_unicas','Vagas \u00fanicas'],['classificadas','Classificadas pelo Jev'],['relevantes','Relevantes (fit \u2265 0,7)'],['relevantes_local_ok','Relevantes com local ok']];
+const FUN=[['consultas_ok','Consultas web com resultado'],['dominios_brutos','Dom\u00ednios (busca + plano)'],['pos_filtro','Candidatos p\u00f3s-filtro'],['sondados','Sondados (m\u00e1x. 14)'],['aceitos','Aceitas na sondagem (E5)'],['aceitos_com_vagas','Fontes v\u00e1lidas (aceitas com vagas)'],['vagas_coletadas','Vagas coletadas (E3a + E6)'],['vagas_unicas','Vagas \u00fanicas'],['classificadas','Classificadas pelo Jev'],['relevantes','Relevantes (fit \u2265 0,7)'],['relevantes_local_ok','Relevantes com local ok'],['banco_talentos','Bancos de talentos (fora das m\u00e9tricas)']];
 function renderFunnel(){
   const r=cur(),f=r.funil;f.consultas_ok=f.consultas_ok||0;
   $('#funTitle').textContent=rlabel(r)+` \u00b7 consultas planejadas: ${f.consultas}`;
