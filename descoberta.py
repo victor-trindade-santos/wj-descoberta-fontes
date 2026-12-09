@@ -61,14 +61,18 @@ SLUG_NAME_STOP = {"grupo", "hospital", "banco", "instituto", "universidade", "em
                   "laboratorio", "sistema", "servicos", "industria", "comercio", "associacao", "fundacao", "cooperativa", "santa", "sao"}
 NIVEL_PT = {"ESTAGIO": "estágio", "JUNIOR": "júnior", "SENIOR": "sênior", "TRAINEE": "trainee"}
 # E2: termos de busca do plano (validados em codigo) e pais do perfil
-MAX_TERMS, PRIORITY_TERMS, TERM_MAX_WORDS, E3A_MAX_RESERVE = 8, 4, 3, 4
+MAX_TERMS, PRIORITY_TERMS, TERM_MAX_WORDS, E3A_MAX_RESERVE = 10, 4, 3, 4
 DEFAULT_COUNTRY = ("Brasil", "BR")
 COUNTRY_CODES = {"brasil": "BR", "brazil": "BR", "portugal": "PT", "estados unidos": "US", "united states": "US", "usa": "US",
                  "argentina": "AR", "chile": "CL", "colombia": "CO", "mexico": "MX", "uruguai": "UY", "uruguay": "UY",
                  "espanha": "ES", "spain": "ES", "reino unido": "GB", "united kingdom": "GB", "canada": "CA",
                  "alemanha": "DE", "germany": "DE", "franca": "FR", "france": "FR", "italia": "IT", "italy": "IT"}
-USE_CACHE = True  # cache de termos por (area, nivel, pais); so e lido/gravado com o planejador openai (--sem-cache desliga)
+USE_CACHE = True  # banco de sinonimos/termos por (area, nivel, pais); so e lido/gravado com o planejador openai (--sem-cache desliga)
 CACHE_FILE = os.path.join(HERE, "cache_areas.json")
+# o banco de sinonimos de (area, nivel, pais) cresce a cada execucao (o E2 gera de SYN_MIN ate as vagas restantes) ate SYN_ENOUGH; completo, o E2 deixa de gerar termos
+SYN_ENOUGH, SYN_MIN = 10, 2   # teto do banco; minimo pedido ao E2 (o modelo pode gerar ate as vagas restantes do banco)
+SYN_WAIT_S = 10.0  # o Jev espera ate isto pelos sinonimos do plano antes de classificar a primeira vaga
+BASE_KEYS = ("terms_en", "web_queries", "employers", "familias_adjacentes", "source_types")
 # vaga que e cadastro de curriculo e nao oportunidade aberta (so o titulo conta; "Pagina de Carreiras" e nome de empresa no Gupy).
 # Titulo normalizado (sem acento/pontuacao): marca so se o titulo COMECA com o cadastro ("banco de talentos - X", "cadastro de curriculo");
 # "Analista de Banco de Talentos", "Talent Pool Manager", "Banco de Dados" e "Tecnico de Enfermagem - Cadastro Reserva" sao vagas reais.
@@ -444,23 +448,69 @@ def load_cache(path=None):
     try: return json.load(open(path or CACHE_FILE, encoding="utf-8"))
     except Exception: return {}
 
-def cached_terms(prof, n=2, path=None):
-    """Termos que ja renderam vagas relevantes para (area, nivel, pais), do mais ao menos produtivo."""
-    ent = load_cache(path).get(cache_key(prof)) or {}
-    best = sorted((ent.get("terms") or {}).items(), key=lambda kv: -kv[1])
-    return validate_terms([t for t, k in best if k > 0], n)
-
-def update_cache(prof, per_term, path=None):
-    """Grava os termos (da Gupy) que renderam >= 1 vaga relevante; guarda o maior numero visto por termo."""
-    good = {t: n for t, n in per_term.items() if n > 0 and t in validate_terms([t]) and t not in GENERIC_TERM}
-    if not good: return
-    cache = load_cache(path)
-    ent = cache.setdefault(cache_key(prof), {"area": prof.get("area"), "nivel": prof.get("nivel"), "pais": profile_country(prof)[0], "terms": {}})
-    for t, n in good.items(): ent["terms"][t] = max(n, ent["terms"].get(t, 0))
-    ent["atualizado"] = datetime.datetime.now().isoformat(timespec="seconds")
+def save_cache(cache, path=None):
     tmp = (path or CACHE_FILE) + ".tmp"
     json.dump(cache, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     os.replace(tmp, path or CACHE_FILE)
+
+def usable_term(t):
+    """Termo que pode entrar no banco: valido e com ao menos uma palavra nao generica (nao so 'estagio engenharia')."""
+    return t in validate_terms([t]) and any(w not in SHORTEN_STOP for w in re.findall(r"[a-z0-9]+", norm(t)))
+
+def known_terms(prof, path=None):
+    """Banco de sinonimos de (area, nivel, pais): [(termo, relevantes)], os que mais renderam vagas primeiro (estavel)."""
+    ent = load_cache(path).get(cache_key(prof)) or {}
+    return sorted(((t, n) for t, n in (ent.get("terms") or {}).items() if usable_term(t)), key=lambda kv: -kv[1])
+
+def new_synonyms(plan, known):
+    """Termos novos do E2: validos, ainda fora do banco, ate completar SYN_ENOUGH. Banco completo -> nenhum."""
+    if len(known) >= SYN_ENOUGH: return []
+    have = {norm(t) for t, _ in known}
+    out = [t for t in validate_terms(plan.get("terms_pt")) if usable_term(t) and norm(t) not in have]
+    return out[:SYN_ENOUGH - len(known)]
+
+def add_synonyms(prof, terms, path=None, base=None):
+    """Grava no banco os sinonimos novos (relevantes = 0); o banco nunca passa de SYN_ENOUGH. `base` = plano do E2 (empregadores,
+    consultas, termos em ingles...), guardado para reaproveitar sem chamar o agente quando o banco completar. Devolve os gravados."""
+    cache = load_cache(path)
+    ent = cache.setdefault(cache_key(prof), {"area": prof.get("area"), "nivel": prof.get("nivel"), "pais": profile_country(prof)[0], "terms": {}})
+    have = {norm(t) for t in ent["terms"]}
+    new = []
+    for t in validate_terms(terms):
+        if usable_term(t) and norm(t) not in have and len(ent["terms"]) < SYN_ENOUGH:
+            ent["terms"][t] = 0; have.add(norm(t)); new.append(t)
+    if base: ent["plano_base"] = {k: base[k] for k in BASE_KEYS if k in base}
+    ent["geracoes"] = ent.get("geracoes", 0) + 1
+    ent["atualizado"] = datetime.datetime.now().isoformat(timespec="seconds")
+    save_cache(cache, path)
+    return new
+
+def cached_base(prof, path=None):
+    """Plano do E2 salvo (sem os termos) para (area, nivel, pais), ou None se o banco ainda nao guardou um."""
+    base = (load_cache(path).get(cache_key(prof)) or {}).get("plano_base")
+    return base if base and all(k in base for k in BASE_KEYS) else None
+
+def merge_known(plan, known, new=()):
+    """Termos do plano = os 2 do banco que mais renderam vagas, os novos do E2, o resto dos que renderam e os ainda sem vaga
+    relevante registrada. Os 4 primeiros sao os prioritarios (normalize_plan). Devolve (plano, termos_do_banco_que_renderam)."""
+    plan = dict(plan)
+    prod = [t for t, n in known if n > 0]
+    plan["terms_pt"] = validate_terms(prod[:2] + list(new) + prod[2:] + [t for t, n in known if n <= 0])
+    plan.pop("terms_pt_prioritarios", None)
+    return plan, prod[:2]
+
+def update_cache(prof, per_term, path=None):
+    """Grava os termos (da Gupy) que renderam >= 1 vaga relevante; guarda o maior numero visto por termo."""
+    good = {t: n for t, n in per_term.items() if n > 0 and usable_term(t)}
+    if not good: return
+    cache = load_cache(path)
+    ent = cache.setdefault(cache_key(prof), {"area": prof.get("area"), "nivel": prof.get("nivel"), "pais": profile_country(prof)[0], "terms": {}})
+    keys = {norm(t): t for t in ent["terms"]}
+    for t, n in good.items():
+        k = keys.setdefault(norm(t), t)
+        ent["terms"][k] = max(n, ent["terms"].get(k, 0))
+    ent["atualizado"] = datetime.datetime.now().isoformat(timespec="seconds")
+    save_cache(cache, path)
 
 # ---------------------------------------------------------------- E3a / E3b
 def gupy_terms(prof, terms):
@@ -1254,11 +1304,10 @@ OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 OPENAI_PRICES = {"gpt-4o-mini": (0.15, 0.60), "gpt-4.1-mini": (0.40, 1.60), "gpt-4.1-nano": (0.10, 0.40)}  # US$/1M tokens (entrada, saida)
 PLAN_SCHEMA = {
     "type": "object", "additionalProperties": False,
-    "required": ["familias_adjacentes", "terms_pt", "terms_pt_prioritarios", "terms_en", "web_queries", "employers", "source_types"],
+    "required": ["familias_adjacentes", "terms_pt", "terms_en", "web_queries", "employers", "source_types"],
     "properties": {
         "familias_adjacentes": {"type": "array", "items": {"type": "string"}},
         "terms_pt": {"type": "array", "items": {"type": "string"}},
-        "terms_pt_prioritarios": {"type": "array", "items": {"type": "string"}},
         "terms_en": {"type": "array", "items": {"type": "string"}},
         "web_queries": {"type": "array", "items": {"type": "string"}},
         "employers": {"type": "array", "items": {
@@ -1270,61 +1319,91 @@ PLAN_SCHEMA = {
 # O pais e variavel do perfil: os prompts abaixo recebem {pais} e nao citam nenhum pais fixo. Exemplos de areas nao testadas (TI, Direito).
 PLAN_SYSTEM_PT = (
     "Voce e o planejador de fontes de um agregador de vagas de {pais}. Dado o perfil de um candidato, devolva um plano compacto "
-    "para encontrar vagas dele. Regras: (1) terms_pt: 8 termos de busca de vaga em portugues, com 1 a 3 palavras cada, em ordem "
-    "decrescente de chance de existir vaga. O buscador exige TODAS as palavras do termo no titulo da vaga, entao use as palavras que "
+    "para encontrar vagas dele. Regras: (1) terms_pt: de {n} a {m} termos (quantos termos bons e distintos voce conseguir; nao complete "
+    "com termos fracos) de busca de vaga em portugues, com 1 a 3 palavras cada, que sejam "
+    "sinonimos do cargo ou especialidades da profissao do perfil, em ordem decrescente de chance de existir vaga (os 4 primeiros: o "
+    "titulo mais comum do cargo e as especialidades mais contratadas). O buscador exige TODAS as palavras "
+    "do termo no titulo da vaga, entao use as palavras que "
     "aparecem de fato em titulos de vagas publicadas em {pais}. Cada termo deve trazer uma ESPECIALIDADE, subarea ou setor DIFERENTE da "
-    "profissao (a segunda palavra nao pode se repetir entre termos). Os 4 primeiros termos: titulo mais comum do cargo e as 3 "
-    "especialidades mais contratadas, SEM a variacao de genero (-o/-a) e sem repetir a palavra do nome da area em mais de 2 termos. "
-    "Os 4 ultimos: palavras do vocabulario do mercado (setor, produto ou atividade onde essa profissao trabalha, como aparece nos "
-    "titulos) e a disciplina mais ampla e proxima que contrata esse perfil. Aplique o nivel do perfil: se for ESTAGIO, todo termo "
+    "profissao (a segunda palavra nao pode se repetir entre termos), SEM a variacao de genero (-o/-a) e sem repetir em todos os termos "
+    "a palavra do nome da area. Todo termo deve conter "
+    "uma palavra que identifique a profissao ou uma especialidade tecnica dela: NUNCA use palavra de setor, local ou cargo que serviria "
+    "para outras profissoes (ex.: 'empresa', 'industria', 'escritorio', 'consultor tecnico', 'gerente'); palavra de setor so vale se for "
+    "exclusiva dessa profissao. Aplique o nivel do perfil: se for ESTAGIO, todo termo "
     "comeca com 'estagio'; se for TRAINEE, com 'trainee'; para os demais niveis NAO escreva o nivel (junior, pleno, senior). NUNCA "
     "use as palavras vagas, emprego, carreira, oportunidade, nem cidade ou modalidade (remoto, presencial), nem termo so com o nivel "
     "e uma palavra generica como 'engenharia' ou 'analista'. "
-    "Exemplo (area Tecnologia da Informacao, desenvolvimento de software; nivel ESTAGIO): terms_pt = ['estagio desenvolvedor', "
-    "'estagio backend', 'estagio frontend', 'estagio mobile', 'estagio dados', 'estagio qa', 'estagio devops', 'estagio suporte ti']. "
-    "Exemplo (area Direito; nivel PLENO): terms_pt = ['advogado', 'advogado trabalhista', 'advogado civel', 'advogado tributario', "
-    "'advogado contratos', 'advogado societario', 'juridico', 'compliance']. "
-    "(2) terms_pt_prioritarios: copie exatamente os 4 primeiros termos de terms_pt (os 4 mais usados). "
-    "(3) terms_en: 2 termos em ingles. (4) web_queries: 3 consultas de busca na web para achar portais de vagas e paginas de carreira "
-    "desse nicho e da regiao. (5) employers: 5 a 6 empregadores que realmente contratam essa profissao nessa regiao ou remoto; "
+    "Exemplo (abreviado, so 2 termos; area Tecnologia da Informacao, desenvolvimento de software; nivel ESTAGIO): terms_pt = ['estagio desenvolvedor', "
+    "'estagio backend']. Exemplo (area Direito; nivel PLENO): terms_pt = ['advogado trabalhista', 'advogado tributario']. "
+    "(2) terms_en: 2 termos em ingles. (3) web_queries: 3 consultas de busca na web para achar portais de vagas e paginas de carreira "
+    "desse nicho e da regiao. (4) employers: 5 a 6 empregadores que realmente contratam essa profissao nessa regiao ou remoto; "
     "name = nome oficial e domain_hint = dominio principal, SOMENTE se tiver certeza de que existe; nao invente nem inclua empresas de "
-    "outra area. (6) familias_adjacentes e source_types: listas curtas. Nao inclua Indeed, LinkedIn, Glassdoor nem outros agregadores generalistas. "
+    "outra area. (5) familias_adjacentes e source_types: listas curtas. Nao inclua Indeed, LinkedIn, Glassdoor nem outros agregadores generalistas. "
     "Responda apenas com o JSON do esquema.")
 PLAN_SYSTEM_EN = (
     "You are the source planner of a job aggregator for {pais}. Given a candidate profile, return a compact plan to find jobs for them. "
-    "Rules: (1) terms_pt (the field name is kept for compatibility; it holds the local-language search terms): 8 short job-search "
-    "terms of 1 to 3 words each, in the language used in job postings in {pais} (English if unsure), in decreasing order of how likely "
-    "a vacancy exists. The search engine requires ALL words of a term in the job title, so use words that really appear in published "
+    "    Rules: (1) terms_pt (the field name is kept for compatibility; it holds the local-language search terms): from {n} to {m} short "
+        "job-search terms (as many good, distinct terms as you can; do not pad with weak ones) of 1 to 3 words each, in the language used in job postings in {pais} (English if unsure), that are synonyms of the job title "
+    "or specialties of the profile's profession, in decreasing order of how likely a vacancy exists (the first 4: the most common job "
+    "title and the most hired specialties). "
+    "The search engine requires ALL words of a term in the job title, so use words that really appear in published "
     "job titles in {pais}. Each term must carry a DIFFERENT specialty, subfield or sector of the profession (the second word must not "
-    "repeat across terms). The first 4 terms: the most common job title and the 3 most hired specialties, WITHOUT gender variants and "
-    "without repeating the area-name word in more than 2 terms. The last 4: market vocabulary (sector, product or activity where this "
-    "profession works, as it appears in titles) and the closest broader discipline that hires this profile. Apply the profile level: "
+    "repeat across terms), WITHOUT gender variants and without repeating the area-name word in every term. "
+    "Every term must contain a word that identifies the profession or a technical specialty of it: NEVER use a "
+    "sector, place or job-rank word that would fit other professions (e.g. 'company', 'industry', 'office', 'technical consultant', "
+    "'manager'); a sector word is only valid if it is exclusive to this profession. Apply the profile level: "
     "if it is ESTAGIO (internship), every term includes the local word for internship ('intern' or 'internship' in English); if it is "
     "TRAINEE, 'trainee' or 'graduate'; for other levels do NOT write the level (junior, mid, senior). NEVER use the words jobs, "
     "vacancies, careers, openings, nor city or work-mode words (remote, onsite), nor a term made only of the level and a generic word "
     "such as 'engineering' or 'analyst'. "
-    "Example (area Information Technology, software development; level ESTAGIO): terms_pt = ['software developer intern', "
-    "'backend intern', 'frontend intern', 'mobile intern', 'data intern', 'qa intern', 'devops intern', 'it support intern']. "
-    "Example (area Law; level PLENO): terms_pt = ['lawyer', 'litigation attorney', 'corporate lawyer', 'tax lawyer', "
-    "'contracts lawyer', 'employment lawyer', 'legal', 'compliance']. "
-    "(2) terms_pt_prioritarios: copy exactly the first 4 terms of terms_pt (the 4 most used). "
-    "(3) terms_en: 2 English terms. (4) web_queries: 3 web search queries (in the local language) to find job boards and career pages "
-    "for this niche and region. (5) employers: 5 to 6 employers that really hire this profession in this region or remotely; "
+    "Example (shortened, only 2 terms; area Information Technology, software development; level ESTAGIO): terms_pt = ['software developer intern', "
+    "'backend intern']. Example (area Law; level PLENO): terms_pt = ['litigation attorney', 'tax lawyer']. "
+    "(2) terms_en: 2 English terms. (3) web_queries: 3 web search queries (in the local language) to find job boards and career pages "
+    "for this niche and region. (4) employers: 5 to 6 employers that really hire this profession in this region or remotely; "
     "name = official name and domain_hint = main domain, ONLY if you are sure it exists; do not invent companies or include other fields. "
-    "(6) familias_adjacentes and source_types: short lists. Do not include Indeed, LinkedIn, Glassdoor or similar aggregators. "
+    "(5) familias_adjacentes and source_types: short lists. Do not include Indeed, LinkedIn, Glassdoor or similar aggregators. "
     "Reply only with the JSON of the schema.")
 
-def plan_system(prof):
-    """Prompt do E2 montado por template: portugues quando o pais do perfil e o Brasil, ingles nos demais."""
-    return (PLAN_SYSTEM_PT if is_br(prof) else PLAN_SYSTEM_EN).replace("{pais}", profile_country(prof)[0])
+def plan_system(prof, enough=False, slots=SYN_ENOUGH):
+    """Prompt do E2 montado por template: portugues quando o pais do perfil e o Brasil, ingles nos demais.
+    enough=True (banco de sinonimos completo): remove a regra (1) e o modelo nao gera termos."""
+    br = is_br(prof)
+    s = PLAN_SYSTEM_PT if br else PLAN_SYSTEM_EN
+    if enough:
+        a, b = s.index("(1) terms_pt"), s.index("(2) terms_en")
+        skip = ("(1) NAO gere terms_pt: os termos ja estao completos e nao fazem parte da resposta. " if br else
+                "(1) Do NOT generate terms_pt: the terms are already complete and are not part of the answer. ")
+        s = s[:a] + skip + s[b:]
+    lo = min(SYN_MIN, slots)
+    return s.replace("{pais}", profile_country(prof)[0]).replace("{n}", str(lo)).replace("{m}", str(max(slots, lo)))
 
-def plan_user(prof):
+def plan_user(prof, known=()):
     pais, code = profile_country(prof)
+    known = [t for t in known if t]
     if is_br(prof):
-        return (f"Perfil: area {prof['area']}; nivel {prof['nivel']}; modo de trabalho {prof['modo']}; "
-                f"local {prof['local']}; UF {prof.get('uf') or 'n/a'}; pais {pais}.")
-    return (f"Profile: area {prof['area']}; level {prof['nivel']}; work mode {prof['modo']}; location {prof['local']}; "
-            f"country {pais}{' (' + code + ')' if code else ''}.")
+        s = (f"Perfil: area {prof['area']}; nivel {prof['nivel']}; modo de trabalho {prof['modo']}; "
+             f"local {prof['local']}; UF {prof.get('uf') or 'n/a'}; pais {pais}.")
+        if known:
+            s += (f" Termos JA CONHECIDOS (NAO repita nem use variacoes deles; gere termos NOVOS, de outras especialidades; no maximo {max(SYN_ENOUGH - len(known), 1)}): "
+                  + "; ".join(known) + ".")
+        return s
+    s = (f"Profile: area {prof['area']}; level {prof['nivel']}; work mode {prof['modo']}; location {prof['local']}; "
+         f"country {pais}{' (' + code + ')' if code else ''}.")
+    if known:
+        s += (f" ALREADY KNOWN terms (do NOT repeat them or use variations of them; generate NEW terms from other specialties; at most {max(SYN_ENOUGH - len(known), 1)}): "
+              + "; ".join(known) + ".")
+    return s
+
+def plan_schema(enough=False):
+    if not enough: return PLAN_SCHEMA
+    sch = json.loads(json.dumps(PLAN_SCHEMA))
+    sch["properties"].pop("terms_pt"); sch["required"].remove("terms_pt")
+    return sch
+
+def plan_request(prof, known=()):
+    """(system, user, schema, enough) do E2 para o perfil e o banco de sinonimos atual (known = [(termo, relevantes)])."""
+    enough = len(known) >= SYN_ENOUGH
+    return plan_system(prof, enough, SYN_ENOUGH - len(known)), plan_user(prof, [] if enough else [t for t, _ in known]), plan_schema(enough), enough
 
 class Planner:
     """E2 real: pede a um LLM da OpenAI o plano de fontes para o perfil. Registra tokens, custo e tempo."""
@@ -1332,10 +1411,11 @@ class Planner:
         self.model, self.key = model, read_key("OPENAI_API_KEY")
         self.http = requests.Session()
         if model not in OPENAI_PRICES: print(f"aviso: preco de {model} desconhecido; custo E2 sera 0", flush=True)
-    def plan(self, prof):
+    def plan(self, prof, known=()):
+        system, user, schema, _ = plan_request(prof, known)
         body = {"model": self.model, "max_completion_tokens": 900,
-                "messages": [{"role": "system", "content": plan_system(prof)}, {"role": "user", "content": plan_user(prof)}],
-                "response_format": {"type": "json_schema", "json_schema": {"name": "plano", "strict": True, "schema": PLAN_SCHEMA}}}
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                "response_format": {"type": "json_schema", "json_schema": {"name": "plano", "strict": True, "schema": schema}}}
         for attempt in range(3):
             r = self.http.post(OPENAI_URL, json=body, timeout=45, headers={"Authorization": "Bearer " + self.key})
             if r.status_code == 200:
@@ -1360,9 +1440,25 @@ class E7Stream:
     sem esperar as demais fontes."""
     def __init__(self, ctx, prof, jev):
         self.ctx, self.prof, self.jev = ctx, prof, jev
-        self.pdesc = f"Candidate profile: area {prof['area']}; level {prof['nivel']}; work mode {prof['modo']}; location {prof['local']}."
+        self.syn, self.syn_ready = [], threading.Event()
         self.seen, self.seen2, self.uniq, self.futs, self.sel = set(), set(), [], [], 0
         self.lock, self.pool = threading.Lock(), ThreadPoolExecutor(JEV_PAR)
+
+    def set_synonyms(self, terms):
+        """Sinonimos do plano (sem a palavra do nivel) que o Jev aceita como a MESMA area; libera a classificacao."""
+        area, out = norm(self.prof["area"]), []
+        for t in terms:
+            c = " ".join(w for w in t.split() if norm(w) not in LEVEL_WORDS | {"intern", "internship", "graduate"})
+            if c and norm(c) != area and c not in out: out.append(c)
+        self.syn = out[:SYN_ENOUGH]
+        self.syn_ready.set()
+
+    @property
+    def pdesc(self):
+        s = f"Candidate profile: area {self.prof['area']}; level {self.prof['nivel']}; work mode {self.prof['modo']}; location {self.prof['local']}."
+        if self.syn:
+            s += f" Equivalent job titles and specialties of the same professional area (they also fit): {'; '.join(self.syn)}."
+        return s
 
     def add(self, jobs):
         with self.lock:
@@ -1382,6 +1478,7 @@ class E7Stream:
                 self.futs.append(self.pool.submit(self._one, j))
 
     def _one(self, j):
+        self.syn_ready.wait(SYN_WAIT_S)
         ctx, s = self.ctx, now()
         state = (f"{self.pdesc} Job posting: title: {j['title']}; company: {j['company']}; location: {j['location'] or 'n/a'}; "
                  f"excerpt: {j['snippet'] or 'n/a'}")
@@ -1449,22 +1546,37 @@ def run_niche(niche, label, jev, planner=None):
     # com o planejador real, a Gupy (pela area do perfil) e a busca web basica ja rodam enquanto o E2 espera a OpenAI
     fa0 = top.submit(gupy_first) if planner else None
     fs0 = top.submit(run_searches, baseline_queries(prof)) if planner else None
+    plan_syn = {"banco": 0, "gerou_termos": None, "novos": 0}
     if planner:
         s = now()
         try:
-            plan, u = planner.plan(prof)
-            niche = dict(niche, plan=normalize_plan(plan, cached_terms(prof) if USE_CACHE else ()))
-            pinfo.update({"modo": "openai", "modelo": planner.model, "e2_medido": True, "usd": u["usd"]})
-            ctx.ev("E2", f"planejador {planner.model}", s, now(), True,
-                   f"{u['tokens_in']} tok entrada, {u['tokens_out']} tok saida, US$ {u['usd']:.5f}; servidor {u['servidor_ms']} ms, "
-                   f"{u['tentativas']} tentativa(s); {len(niche['plan']['terms_pt'])} termos ({len(niche['plan']['terms_pt_prioritarios'])} prioritarios), "
-                   f"{len(plan['employers'])} empregadores, {len(plan['web_queries'])} consultas")
+            known = known_terms(prof) if USE_CACHE else []
+            base = cached_base(prof) if USE_CACHE and len(known) >= SYN_ENOUGH else None
+            if base:  # banco completo: nem chama o agente; empregadores/consultas vem do plano salvo
+                plan, u, gerou, novos = dict(base), {"tokens_in": 0, "tokens_out": 0, "usd": 0.0, "servidor_ms": "-", "tentativas": 0}, False, []
+            else:
+                plan, u = planner.plan(prof, known)
+                gerou = len(known) < SYN_ENOUGH
+                novos = new_synonyms(plan, known) if USE_CACHE else validate_terms(plan.get("terms_pt"))[:SYN_ENOUGH]
+                if USE_CACHE and (novos or gerou): add_synonyms(prof, novos, base=plan)
+            nplan, cached = merge_known(plan, known, novos)
+            plan_syn = {"banco": len(known), "gerou_termos": gerou, "novos": len(novos), "agente_chamado": not base}
+            niche = dict(niche, plan=normalize_plan(nplan, cached))
+            pinfo.update({"modo": "banco_sinonimos" if base else "openai", "modelo": planner.model, "e2_medido": True, "usd": u["usd"]})
+            ctx.ev("E2", f"planejador {planner.model}" if not base else "banco de sinonimos (agente nao chamado)", s, now(), True,
+                   (f"{u['tokens_in']} tok entrada, {u['tokens_out']} tok saida, US$ {u['usd']:.5f}; servidor {u['servidor_ms']} ms, "
+                    f"{u['tentativas']} tentativa(s); " if not base else "sem chamada ao agente, US$ 0; ")
+                   + f"{len(niche['plan']['terms_pt'])} termos ({len(niche['plan']['terms_pt_prioritarios'])} prioritarios), "
+                   f"{len(plan.get('employers', []))} empregadores, {len(plan.get('web_queries', []))} consultas; "
+                   + (f"banco de sinonimos: {len(known)} conhecidos, {'gerou ' + str(len(novos)) + ' novos' if gerou else 'completo'}"
+                      if USE_CACHE else "banco de sinonimos desligado"))
         except Exception as e:
             pinfo.update({"modo": "openai_falhou", "modelo": planner.model, "erro": f"{type(e).__name__}: {str(e)[:150]}"})
             ctx.ev("E2", f"planejador {planner.model}", s, now(), False, f"falhou: {pinfo['erro']}; usando o plano de plans.json")
             print(f"   E2 falhou ({pinfo['erro']}); usando plans.json", flush=True)
     pending = [("E1", "corpus atual + avisos: nao medido aqui")]
     if "terms_cache" not in niche["plan"]: niche = dict(niche, plan=normalize_plan(niche["plan"]))  # plano de plans.json
+    stream.set_synonyms(niche["plan"]["terms_pt"])
     if not pinfo["e2_medido"]:
         pending.append(("E2", "planejador por IA: nao medido; plano escrito em plans.json"))
     for st, txt in pending:
@@ -1548,7 +1660,7 @@ def run_niche(niche, label, jev, planner=None):
         "id": f"{niche['id']}#{label}", "nicho": niche["id"], "run": label, "titulo": niche["titulo"], "profile": prof,
         "plan": niche["plan"], "plano_uso": {"reserva_usada": plan_uso["reserva_usada"], "teto_e3a": plan_uso["teto"], "gupy_consultas": gupy_budget["calls"],
                                              "gupy_por_termo": por_termo,
-                                             "cache": bool(planner and USE_CACHE)},
+                                             "cache": bool(planner and USE_CACHE), "sinonimos": plan_syn},
         "eventos": ctx.events,
         "consultas": [{"query": s_["query"], "status": s_["status"], "n_resultados": len(s_["results"]), "detalhe": s_["detail"],
                        "resultados": s_["results"]} for s_ in searches],
