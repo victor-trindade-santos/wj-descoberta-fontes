@@ -30,6 +30,7 @@ now = time.perf_counter
 
 MAX_CANDIDATES = 20
 PROBE_PAR, PROBE_DEADLINE, PROBE_PAGE_BUDGET, PROBE_MAX_PAGES = 8, 10.0, 8, 5
+EARLY_SITEMAP_WAIT = 3.0  # com desistencia antecipada, espera no maximo isto pelo sitemap antes de rejeitar
 PROBE_HOST_GAP, PROBE_BATCH = 0.4, 3   # sondagem: ate 2,5 req/s por host (so E5; coleta de API continua em 1 req/s) e 3 paginas em paralelo
 COLLECT_BUDGET, COLLECT_PAGES = 8.0, 8
 JEV_URL, JEV_MODEL, JEV_PRICE = "https://api.typesafe.ai/v1/systemone", "jev-1.14.0", 0.042
@@ -148,10 +149,11 @@ class Resp:
         self.status, self.url, self.text, self.headers = status, url, text, headers
 
 class Counter:
-    def __init__(self, cap): self.n, self.cap = 0, cap
+    def __init__(self, cap): self.n, self.cap, self.lock = 0, cap, threading.Lock()
     def hit(self):
-        if self.n >= self.cap: raise BudgetExhausted()
-        self.n += 1
+        with self.lock:
+            if self.n >= self.cap: raise BudgetExhausted()
+            self.n += 1
 
 DNS_PAT = re.compile(r"getaddrinfo|Name or service not known|NameResolutionError|No address associated|nodename nor servname", re.I)
 CHALLENGE = re.compile(r"just a moment|attention required|captcha|cf-chl|access denied|unusual traffic", re.I)
@@ -642,8 +644,11 @@ def feed_items(text, base):
 SPA_MARK = re.compile(r"__NEXT_DATA__|__NUXT__|id=[\"'](?:root|app|__next|__nuxt)[\"']|ng-version|data-reactroot|<app-root|__INITIAL_STATE__", re.I)
 EMBED_IGNORE = re.compile(r"youtube|youtu\.be|vimeo|google\.com/maps|maps\.google|facebook|instagram|googletagmanager|recaptcha", re.I)
 
+GENERIC_LAST = re.compile(r"^(trabalhe-conosco|trabalhe-na-[a-z0-9-]+|vagas?-abertas?|nossas?-vagas|banco-de-talentos|politica[a-z0-9-]*|termos[a-z0-9-]*)$", re.I)
+
 def detail_links(a, url):
-    """Links para vagas individuais (caminho de vaga mais fundo que o da pagina e com id/slug longo) no mesmo host."""
+    """Links para vagas individuais no mesmo host: caminho de vaga, profundidade >= a da pagina e ultimo segmento com
+    digito ou hifen (slug), exceto nomes genericos de menu (trabalhe-conosco, vagas-abertas...)."""
     p = urlparse(url)
     host, depth = p.netloc.lower().removeprefix("www."), len([x for x in p.path.split("/") if x])
     out = []
@@ -651,14 +656,15 @@ def detail_links(a, url):
         q = urlparse(h)
         if q.netloc.lower().removeprefix("www.") != host or h.split("#")[0] == url.split("#")[0]: continue
         parts = [x for x in q.path.split("/") if x]
-        if JOB_PATH.search(q.path) and len(parts) > depth and (re.search(r"\d", parts[-1]) or parts[-1].count("-") >= 2) and h not in out:
+        if not parts or not JOB_PATH.search(q.path) or len(parts) < depth or GENERIC_LAST.match(parts[-1]): continue
+        if (re.search(r"\d", parts[-1]) or "-" in parts[-1]) and h not in out:
             out.append(h)
     return out
 
 def has_job_list_signal(a, url, text):
     """True se a pagina lista vagas individuais ou provavelmente monta a lista no navegador (JS/iframe): vale explorar mais.
     False = pagina estatica sem sinal de lista (tipico 'trabalhe conosco' com formulario/e-mail), onde explorar mais so gasta prazo."""
-    if len(detail_links(a, url)) >= 2 or SPA_MARK.search(text): return True
+    if detail_links(a, url) or SPA_MARK.search(text): return True
     soup = a["soup"]
     if any(not EMBED_IGNORE.search(i["src"]) for i in soup.find_all("iframe", src=True)): return True
     for t in soup(["script", "style", "noscript"]): t.decompose()
@@ -682,7 +688,7 @@ def probe(ctx, c):
     c["_x"] = x
     if x.get("ats"): c["ats"], c["slug"] = x["ats"]
     c["paginas_lidas"], c["requisicoes_e5"] = x.get("pages", 0), cnt.n
-    if x.get("early"): c["desistencia_antecipada"] = True
+    if x.get("early") and c["status"] == "REJEITADO": c["desistencia_antecipada"] = True
     c["e5_start_s"], c["e5_end_s"] = ctx.rel(s), ctx.rel()
     ctx.ev("E5", c["key"], s, now(), c["status"] == "ACEITO",
            f"{c['status']} {c['estrategia'] or c['motivo'] or ''} ({cnt.n} pag.)".strip())
@@ -706,6 +712,7 @@ def _probe(ctx, c, dl, cnt, x):
             return ("ACEITO", None, "ATS_API", f"ATS {ats[0][0]} slug {ats[0][1]} (pela URL)")
     base = None
     st = {"robots": 0, "blocked": None, "timeout": False, "ld": [], "ats": [], "feeds": [], "links": [], "pages": 0}
+    st_lock = threading.Lock()
     first = c.get("result_url")
     tried_hosts = [host] if host.startswith("www.") else [host, "www." + host]
     home = None
@@ -739,7 +746,7 @@ def _probe(ctx, c, dl, cnt, x):
         try:
             return http(ctx, u, stage="E5", deadline=dl, counter=cnt)
         except RobotsDisallow:
-            st["robots"] += 1
+            with st_lock: st["robots"] += 1
             if first_page: raise
         except Blocked as e:
             st["blocked"] = str(e)
@@ -751,8 +758,8 @@ def _probe(ctx, c, dl, cnt, x):
         return None
     def hit(): return bool(st["ats"] or st["ld"])
     def follow(a, url):
-        # uma vaga individual de amostra (onde costuma estar o JSON-LD) e ate 2 paginas de carreira
-        return [l for l in detail_links(a, url)[:1] + rank_links(a["links"], hosts)[:2] if l not in seen]
+        # ate 2 vagas individuais de amostra (onde costuma estar o JSON-LD) e ate 2 paginas de carreira
+        return [l for l in detail_links(a, url)[:2] + rank_links(a["links"], hosts)[:2] if l not in seen]
     def take(resp, u):
         a = analyze(resp.url, resp.text)
         st["pages"] += 1
@@ -779,7 +786,8 @@ def _probe(ctx, c, dl, cnt, x):
                 a = take(resp, resp.url)
                 hosts.add(urlparse(resp.url).netloc.lower().removeprefix("www."))
                 if direct and not hit() and not has_job_list_signal(a, resp.url, resp.text):
-                    x["early"] = True  # pagina de vagas estatica e sem lista: nao ha o que explorar
+                    x["early"] = True  # pagina de vagas estatica e sem lista: so o sitemap ainda pode render
+                    start_sitemap()
                 elif st["pages"] <= 2:
                     queue += follow(a, resp.url)
             if direct and not st["pages"] and not x.get("early"):
@@ -793,7 +801,7 @@ def _probe(ctx, c, dl, cnt, x):
                 a = take(home, base)
                 hosts.add(urlparse(home.url).netloc.lower().removeprefix("www."))
                 queue = follow(a, home.url)
-        if not x.get("early") and not hit(): start_sitemap()
+        if not hit(): start_sitemap()
         guess_added = False
         while pages_done < PROBE_MAX_PAGES and not hit() and not x.get("early"):
             if not queue:
@@ -826,7 +834,8 @@ def _probe(ctx, c, dl, cnt, x):
         if st["pages"]:
             if sm_fut is not None:
                 try:
-                    sm = sm_fut.result(timeout=max(0.1, dl - now()))
+                    left = dl - now()
+                    sm = sm_fut.result(timeout=max(0.1, min(EARLY_SITEMAP_WAIT, left) if x.get("early") else left))
                 except Exception:
                     sm = None
                 if sm:
@@ -853,7 +862,7 @@ def _probe(ctx, c, dl, cnt, x):
         return ("REJEITADO", "timeout", None, f"prazo de {PROBE_DEADLINE:.0f} s apos {st['pages']} pag.")
     if x.get("early"):
         return ("REJEITADO", "sem_vagas_legiveis_por_maquina", None,
-                f"desistencia antecipada: pagina de vagas estatica ({st['pages']} pag.) sem ATS/JSON-LD/feed e sem lista de vagas; nao explorou outros caminhos")
+                f"desistencia antecipada: pagina de vagas estatica ({st['pages']} pag.) sem ATS/JSON-LD/feed, sem lista de vagas e sem sitemap de vagas; nao explorou outros caminhos")
     extra = f" ({st['robots']} pag. bloqueadas por robots)" if st["robots"] else ""
     return ("REJEITADO", "sem_vagas_legiveis_por_maquina", None, f"{st['pages']} pag. lidas, sem ATS/JSON-LD/sitemap/feed{extra}")
 
@@ -868,10 +877,10 @@ def find_jobs(o, out=None):
         for v in o.values(): find_jobs(v, out)
     return out
 
-WORKDAY_QUERIES = 4
+WORKDAY_QUERIES, WORKDAY_BUDGET = 3, 12.0  # buscas por termo (alem da busca/filtro por Brasil) e prazo proprio do E6 do Workday
 
 def workday_queries(terms, term_tokens):
-    """Ate 4 buscas curtas (2 palavras) para o searchText do Workday: a area do perfil primeiro, termos da IA depois."""
+    """Ate 3 buscas curtas (2 palavras) para o searchText do Workday: a area do perfil primeiro, termos da IA depois."""
     out = []
     for raw in list(terms) or sorted(term_tokens, key=lambda t: -len(t)):
         ws = [w for w in re.findall(r"[a-z0-9]+", norm(raw)) if w not in STOP_TERM and len(w) > 1][:2]
@@ -879,43 +888,84 @@ def workday_queries(terms, term_tokens):
         if q and q not in out and q not in GENERIC_TERM: out.append(q)
     return out[:WORKDAY_QUERIES]
 
+def workday_brazil_id(j):
+    """Id da faceta locationCountry = Brasil na resposta do Workday (a faceta pode estar aninhada em locationMainGroup)."""
+    stack = list(j.get("facets") or [])
+    while stack:
+        f = stack.pop()
+        if f.get("facetParameter") == "locationCountry":
+            for v in f.get("values") or []:
+                if norm(v.get("descriptor") or "") in ("brazil", "brasil") and v.get("id"): return v["id"]
+        stack += [v for v in (f.get("values") or []) if isinstance(v, dict) and "values" in v]
+    return None
+
 def workday_collect(ctx, slug, src, dl, terms, term_tokens):
     """API publica cxs do Workday (a mesma que a propria pagina de carreiras usa): POST /wday/cxs/{tenant}/{site}/jobs.
-    Uma busca por termo (searchText), em paralelo mas respeitando 1 req/s por host."""
+    Filtra por Brasil (faceta locationCountry) quando existe; senao prioriza a busca 'brazil'. Buscas em paralelo respeitando
+    1 req/s por host; erro em uma busca nao descarta as demais. Devolve (vagas, total, nota)."""
     tenant, wd, site = (slug.split("/") + ["", ""])[:3]
     base = f"https://{tenant}.{wd}.myworkdayjobs.com"
     if not wd: raise ConnError("workday sem host wdN na URL detectada")
     qs = workday_queries(terms, term_tokens) or [""]
-    def search(q, site_):
-        body = json.dumps({"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": q})
+    errors, excs, site_excs = [], [], []
+    def search(q, site_, facets=None, offset=0, limit=20):
+        body = json.dumps({"appliedFacets": facets or {}, "limit": limit, "offset": offset, "searchText": q})
         r = http(ctx, f"{base}/wday/cxs/{tenant}/{site_}/jobs", stage="E6", deadline=dl, method="POST", data=body,
                  headers={"Content-Type": "application/json", "Accept": "application/json"})
         if r.status != 200: raise ConnError(f"workday HTTP {r.status} em {tenant}/{site_} (site invalido?)")
         return json.loads(r.text)
-    if not site:
+    if site:
+        first = search("", site, limit=1)
+    else:
         # URL so com o tenant: os sites de carreiras aparecem como Sitemap no robots.txt; vale o que tiver mais vagas
         sms = ctx.robots_info(base, dl, "E6")["sitemaps"]
-        cands = [m.group(1) for u in sms if (m := re.match(re.escape(base) + r"/([A-Za-z0-9_-]+)/", u, re.I))]
-        totals = {s_: search("", s_).get("total") or 0 for s_ in cands[:3]}
-        site = max(totals, key=totals.get, default="")
-        if not totals.get(site): site = ""
-        if not site: raise ConnError("site de carreiras do Workday nao identificado")
-    with ThreadPoolExecutor(len(qs)) as pool:
-        futs = [pool.submit(search, q, site) for q in qs]
-    jobs, seen, total, partial = [], set(), 0, False
-    for f in futs:
-        try: j = f.result()
-        except DeadlineExceeded: partial = True; continue
-        total = max(total, j.get("total") or 0)
-        for d in j.get("jobPostings", []):
+        cands = list(dict.fromkeys(m.group(1) for u in sms if (m := re.match(re.escape(base) + r"/([A-Za-z0-9_-]+)/", u, re.I))))[:3]
+        def try_site(s_):
+            try: return s_, search("", s_, limit=1)
+            except Exception as e:
+                errors.append(f"site {s_}: {type(e).__name__}"); site_excs.append(e); return s_, None
+        if not cands: raise ConnError("site de carreiras do Workday nao identificado (sem Sitemap no robots.txt)")
+        with ThreadPoolExecutor(len(cands)) as pool: probed = [t for t in pool.map(try_site, cands) if t[1] and (t[1].get("total") or 0)]
+        if not probed:
+            if site_excs and all(isinstance(e, DeadlineExceeded) for e in site_excs): raise site_excs[0]
+            raise ConnError("site de carreiras do Workday nao identificado" + (f" ({'; '.join(errors)})" if errors else ""))
+        site, first = max(probed, key=lambda t: t[1].get("total") or 0)
+    br = workday_brazil_id(first)
+    fac = {"locationCountry": [br]} if br else None
+    def run(q, pages):
+        out, total = [], 0
+        for off in range(0, 20 * pages, 20):
+            try: j = search(q, site, fac, off)
+            except Exception as e:
+                if off == 0: raise
+                errors.append(f"pagina {off // 20 + 1}: {type(e).__name__}"); break
+            out += j.get("jobPostings", []); total = max(total, j.get("total") or 0)
+            if total <= off + 20: break
+        return out, total
+    # com a faceta: todas as vagas do Brasil (ate 2 paginas) + buscas por termo dentro do Brasil; sem ela: busca 'brazil' primeiro
+    tasks = [("", 2)] if br else [("brazil", 1)]
+    tasks += [(q, 1) for q in qs if q]
+    with ThreadPoolExecutor(len(tasks)) as pool:
+        futs = [pool.submit(run, q, p) for q, p in tasks]
+    jobs, seen, total = [], set(), 0
+    for i, f in enumerate(futs):
+        try: got, tot = f.result()
+        except Exception as e:
+            errors.append(f"busca '{tasks[i][0]}': {type(e).__name__}"); excs.append(e); continue
+        total = max(total, tot)
+        for d in got:
             path = d.get("externalPath")
             if not d.get("title") or not path or path in seen: continue
             seen.add(path)
             loc = d.get("locationsText") or ""
-            jobs.append(mkjob(d["title"], tenant, loc, f"{base}/{site}{path}", src,
-                              " ".join(x for x in (d.get("timeType"), d.get("postedOn")) if x), remote_from_text(loc), new=True))
-    if partial and not jobs: raise DeadlineExceeded("prazo")
-    return jobs, total, partial
+            j = mkjob(d["title"], tenant, loc, f"{base}/{site}{path}", src,
+                      " ".join(x for x in (d.get("timeType"), d.get("postedOn")) if x), remote_from_text(loc), new=True)
+            if br or i == 0: j["br"] = True
+            jobs.append(j)
+    if not jobs and excs: raise excs[0]
+    note = ("filtro Brasil por faceta" if br else "sem faceta de pais: vagas da busca 'brazil' priorizadas")
+    if errors: note += f"; erros parciais: {'; '.join(errors[:3])}"
+    return jobs, total, note
 
 def pandape_collect(ctx, slug, src, dl):
     """Pagina de carreiras publica da Pandape ({slug}.pandape.infojobs.com.br): HTML renderizado no servidor, robots.txt libera /."""
@@ -939,6 +989,7 @@ def collect(ctx, c, term_tokens, terms=()):
     s, dl = now(), ctx.at(COLLECT_BUDGET)
     x, jobs, status, detail, total = c.get("_x", {}), [], "OK", "", None
     est, host = c["estrategia"], c["host"]
+    if est == "ATS_API" and (x.get("ats") or ("",))[0] == "workday": dl = ctx.at(WORKDAY_BUDGET)
     src = c["key"]
     reqs0 = 0
     try:
@@ -987,8 +1038,8 @@ def collect(ctx, c, term_tokens, terms=()):
                 if not jobs:
                     status, detail = "LIMITACAO", "pagina Gupy da empresa sem __NEXT_DATA__ com vagas nem JSON-LD (lista carregada via JS); coletor nao cobre"
             elif name == "workday":
-                jobs, total, partial = workday_collect(ctx, slug, src, dl, terms, term_tokens)
-                detail = f"{len(jobs)} vagas das buscas por termo; {total} no maior resultado" + (" (parcial: prazo)" if partial else "")
+                jobs, total, note = workday_collect(ctx, slug, src, dl, terms, term_tokens)
+                detail = f"{len(jobs)} vagas ({note}); {total} no maior resultado"
             elif name == "pandape":
                 jobs = pandape_collect(ctx, slug, src, dl)
                 if not jobs: status, detail = "VAZIO", "pagina Pandape sem cards de vaga"
@@ -1031,7 +1082,7 @@ def collect(ctx, c, term_tokens, terms=()):
     if status == "OK" and not jobs: status = "VAZIO"
     total = len(jobs)
     jobs = [j for j in jobs if j["title"]]
-    jobs.sort(key=lambda j: -len(tokens(j["title"]) & term_tokens))
+    jobs.sort(key=lambda j: (not j.get("br"), -len(tokens(j["title"]) & term_tokens)))
     jobs = jobs[:JOBS_PER_SOURCE]
     c["e6"] = {"status": status, "detalhe": detail or f"{total} vagas", "total_na_fonte": total, "vagas": len(jobs),
                "start_s": ctx.rel(s), "end_s": ctx.rel()}
