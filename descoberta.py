@@ -604,10 +604,11 @@ def job_uf(j):
     u = (j.get("uf") or "").strip()
     if len(u) == 2 and u.upper() in UF_STATE: return u.upper()
     loc = norm(j.get("location") or u)
-    for ab, nome in UF_BY_LEN:
-        if norm(nome) in loc: return ab
     m = re.search(r"[,\-]\s*([A-Z]{2})(?:\s*,\s*(?:BR|Brasil))?\s*$", j.get("location") or "")
-    return m.group(1) if m and m.group(1) in UF_STATE else None
+    if m and m.group(1) in UF_STATE: return m.group(1)
+    for ab, nome in UF_BY_LEN:
+        if re.search(r"(?<![a-z])" + re.escape(norm(nome)) + r"(?![a-z])", loc): return ab
+    return None
 
 def fontes_key(prof):
     """Fontes valem para a area e o pais em qualquer nivel (um portal bom de estagio aeroespacial tambem serve ao pleno)."""
@@ -645,7 +646,9 @@ def record_sources(prof, delivered, visited, path=None):
             fontes[k]["sem_vaga_seguidas"] = fontes[k].get("sem_vaga_seguidas", 0) + 1
     for k in [k for k, v in fontes.items() if v.get("sem_vaga_seguidas", 0) >= FONTE_SEM_VAGA_MAX]: del fontes[k]
     if len(fontes) > FONTES_MAX:
-        for k in sorted(fontes, key=lambda k: fontes[k].get("relevantes", 0))[: len(fontes) - FONTES_MAX]: del fontes[k]
+        # nunca remove o que foi gravado agora; entre as demais sai a que rendeu menos e foi vista ha mais tempo
+        cand = sorted((k for k in fontes if k not in delivered), key=lambda k: (fontes[k].get("relevantes", 0), fontes[k].get("atualizado", "")))
+        for k in cand[: len(fontes) - FONTES_MAX]: del fontes[k]
     save_cache(mem, path or FONTES_FILE)
 
 # ---------------------------------------------------------------- E3a / E3b
@@ -690,6 +693,9 @@ def gupy_search(ctx, prof, term, remote, seen, jobs, national=False, internship=
             if (page + 1) * 12 >= total: break
         except Exception as e:
             ctx.ev("E3a", label, s, now(), False, f"{type(e).__name__}: {str(e)[:100]}")
+            if done is not None:  # a pagina anterior deu certo: a fase 2 pode continuar daqui
+                ctx.gupy_queries[(term, remote, national, internship)] = {"term": term, "remote": remote, "national": national,
+                                                                          "intern": internship, "total": total, "next": done}
             return -1
     if done is not None:
         ctx.gupy_queries[(term, remote, national, internship)] = {"term": term, "remote": remote, "national": national,
@@ -1432,9 +1438,9 @@ def collect(ctx, c, term_tokens, terms=()):
     ctx.ev("E6", c["key"], s, now(), status == "OK", f"{status}: {len(jobs)} vagas. {detail}".strip())
     return jobs
 
-def collect_more(ctx, c):
+def collect_more(ctx, c, budget=None):
     """Fase 2: proximo lote de paginas de vaga de uma fonte JSON-LD/sitemap que ainda tinha paginas nao lidas (so as de vaga; nada de nova sondagem)."""
-    s, dl = now(), ctx.at(FASE2_COLLECT_BUDGET)
+    s, dl = now(), ctx.at(min(FASE2_COLLECT_BUDGET, budget) if budget else FASE2_COLLECT_BUDGET)
     x = c.get("_x") or {}
     rest = x.get("rest") or []
     batch = rest[:COLLECT_PAGES]
@@ -1448,7 +1454,7 @@ def collect_more(ctx, c):
         except DeadlineExceeded:
             x["rest"] = batch[i:] + x["rest"]; status, detail = "TIMEOUT", "orcamento do lote estourou"; break
         except Exception as e:
-            status, detail = "FALHA", f"{type(e).__name__}: {str(e)[:80]}"; break
+            x["rest"] = batch[i + 1:] + x["rest"]; status, detail = "FALHA", f"{type(e).__name__}: {str(e)[:80]}"; break
         if r.status == 200:
             for o in jobpostings(BeautifulSoup(r.text, "lxml")):
                 jobs.append(ld_job(o, r.url, c["key"], c["host"]))
@@ -1778,12 +1784,13 @@ def top_up(ctx, prof, stream, jev, cands, seen, term_tokens, meta=None):
         return sum(1 for j in list(stream.uniq) if (j.get("fit") or 0) >= 0.7 and j.get("tipo") != "banco_de_talentos" and pred(j))
     def gupy_task(k, q):
         jobs = []
-        total = gupy_search(ctx, prof, q["term"], q["remote"], seen, jobs, q["national"], q["intern"], pages=range(q["next"], q["next"] + 2))
+        n_pag = 2 if FASE2_S - (now() - s0) > 15 else 1  # perto do limite de tempo, 1 pagina por vez
+        total = gupy_search(ctx, prof, q["term"], q["remote"], seen, jobs, q["national"], q["intern"], pages=range(q["next"], q["next"] + n_pag))
         if total < 0: batches[k] = FASE2_LOTES
         return jobs
     while True:
         if meta_count(stream.uniq) >= meta: st["parou_por"] = "meta"; break
-        if now() - s0 >= FASE2_S: st["parou_por"] = "tempo"; break
+        if now() - s0 >= FASE2_S - 3: st["parou_por"] = "tempo"; break
         if (jev.tokens - tok0) * JEV_PRICE / 1e6 >= FASE2_USD: st["parou_por"] = "custo"; break
         if stream.sel >= stream.cap: st["parou_por"] = "limite_vagas"; break
         tasks = []
@@ -1794,7 +1801,7 @@ def top_up(ctx, prof, stream, jev, cands, seen, term_tokens, meta=None):
         for key, c in cands.items():
             n = rel(lambda j, key=key: j.get("source") == key)
             if n > 0 and (c.get("_x") or {}).get("rest") and batches.get(key, 0) < FASE2_LOTES:
-                tasks.append((n, key, lambda c=c: collect_more(ctx, c), "s"))
+                tasks.append((n, key, lambda c=c: collect_more(ctx, c, FASE2_S - (now() - s0)), "s"))
         tasks = sorted(tasks, key=lambda t: -t[0])[:FASE2_PAR]
         if not tasks: break
         with ThreadPoolExecutor(len(tasks)) as ex:
@@ -1950,7 +1957,12 @@ def run_niche(niche, label, jev, planner=None):
              "relevantes_compativeis": meta_count(stream.uniq), "usd": round((jev.tokens - tok0) * JEV_PRICE / 1e6, 6)}
     f2_jobs = []
     if FASE2 and fase1["relevantes_compativeis"] < META_COMPATIVEIS:
-        fase2, f2_jobs = top_up(ctx, prof, stream, jev, cands, seen, term_tokens)
+        try:
+            fase2, f2_jobs = top_up(ctx, prof, stream, jev, cands, seen, term_tokens)
+        except Exception as e:  # a fase 1 ja esta pronta: um erro na fase 2 nao pode perder o resultado
+            fase2 = {"executada": True, "meta": META_COMPATIVEIS, "rodadas": 0, "paginas_gupy": 0, "lotes_fontes": 0, "vagas_novas": 0, "classificadas": 0,
+                     "compativeis_ganhas": 0, "usd": 0.0, "duracao_s": 0.0, "parou_por": f"erro: {type(e).__name__}: {str(e)[:100]}"}
+            f2_jobs = []
     else:
         fase2 = {"executada": False, "meta": META_COMPATIVEIS, "parou_por": "meta_ja_atingida" if FASE2 else "desligada"}
     all_jobs = e6_jobs + gupy_jobs + f2_jobs
@@ -1973,9 +1985,16 @@ def run_niche(niche, label, jev, planner=None):
             if u: por_uf[u] = por_uf.get(u, 0) + 1
         delivered[k] = {"host": c_["host"], "estrategia": c_["estrategia"], "ats": list((c_.get("_x") or {}).get("ats") or []) or None,
                         "relevantes": len(rel_k), "compativeis": sum(1 for j in rel_k if j.get("local_ok") is True), "por_uf": por_uf}
-    # falha transitoria (timeout, rede) ou fonte nem sondada nao conta como "seca" da fonte
-    sondada = lambda c_: c_["status"] == "ACEITO" or (c_["status"] == "REJEITADO" and c_["motivo"] not in ("timeout", "erro_conexao", "erro_interno"))
-    if USE_FONTES: record_sources(prof, delivered, [c_["key"] for c_ in learned_c if sondada(c_)])
+    # so conta "seca" quando a fonte foi sondada, coletada sem falha e, se trouxe vagas, alguma foi classificada pelo Jev (sem relevante).
+    # Falha transitoria, Jev fora do ar, pre-filtro e dedupe contra outra fonte (ex.: slug.gupy.io x portal) nao sao seca da fonte.
+    def seca(c_):
+        if c_["status"] != "ACEITO" and not (c_["status"] == "REJEITADO" and c_["motivo"] not in ("timeout", "erro_conexao", "erro_interno")): return False
+        if c_["status"] == "REJEITADO": return True
+        e6 = c_.get("e6") or {}
+        if e6.get("status") == "VAZIO": return True
+        if e6.get("status") != "OK": return False
+        return any(j.get("source") == c_["key"] and j.get("fit") is not None for j in uniq)
+    if USE_FONTES: record_sources(prof, delivered, [c_["key"] for c_ in learned_c if seca(c_)])
     por_termo = {}
     for j in gupy_jobs + [j for j in f2_jobs if j.get("source") == "gupy-portal"]:
         if j.get("term") is None: continue
