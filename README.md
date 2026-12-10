@@ -188,3 +188,13 @@ Para nichos com pouca oferta (ex.: estágio remoto aeroespacial) as vagas que n�
 - **Empregadores inventados saem do banco**: domínio inexistente de um empregador do plano é removido do `plano_base` em `cache_areas.json` (`alucinacao.removidos_do_banco`). No R15 o plano veio desse banco e 6 domínios deram `dominio_inexistente`.
 - **Gupy sem consultas inúteis**: a API exige todas as palavras do termo, então termo que contém todas as palavras de uma consulta já lida por inteiro não é consultado (`plano_uso.gupy_podadas`); a palavra inicial comum a ≥ 2 termos (ex.: `enfermeiro`) é consultada no lugar (`gupy_cabecas`). Em Goiás a Gupy tem só ~28 vagas de enfermagem (`enfermagem` 21, `enfermeiro` 8; especialidades dão 0): mais termos não trazem vaga nova.
 - **Esperas do tipo "filtro" limitadas a 72 h** (`SECA_FILTRO_MAX_H`), inclusive as já gravadas; as estruturais continuam até 30 dias. `--sem-esperas` ignora só as esperas (mantém as fontes aprendidas).
+
+## Mudanças da v8.5 (o que os relatórios 2–15 dizem do plano e dos sinônimos)
+
+Medido em todos os relatórios (enfermagem, agronomia, aeroespacial):
+- **Palpites de slug Gupy desligados** (`GUPY_SLUG_GUESS = False`): ocupavam ~5 s de slot de sondagem cada (7 no R15, 9 no agro R10) e renderam 2 vagas relevantes em ~40 execuções (`cocamar.gupy.io`). As 3 do `unimedgoiania.gupy.io` no R6 eram técnicos de enfermagem, que hoje ficam no teto de 0,69. O portal da Gupy (E3a) já cobre essas empresas.
+- **Domínios dos empregadores do plano mantidos**: os inventados custam 0,1–0,3 s (o DNS barra antes de qualquer requisição) e saem do banco (v8.4); os reais às vezes rendem (`raizen.com`: 5 das 8 relevantes do agro no R10). Mesmo com o domínio real (`hugo.org.br`, `hospitalanisrassi.com.br`, HC-UFG/Ebserh), os hospitais de Goiânia não têm vaga legível por máquina.
+- **2ª classificação do Jev com sinônimos desligada** (`SYN_FIT_2A = False`): ~600 chamadas nos relatórios 8–15 e nenhuma vaga virou relevante. Os sinônimos continuam no flex (passo "nível acima").
+- **Sinônimos na Gupy**: termos de especialidade nunca trouxeram vaga relevante em nenhum perfil (Goiás: 0 em todos); a ajuda real é indireta, a palavra comum `enfermeiro` (4 das 5 relevantes da Gupy no R15), que a v8.4 consulta primeiro e usa para podar as especialidades.
+- **Sinônimos na busca web** (testado ao vivo, não implementado): consultas por especialidade ("vaga enfermeiro UTI Goiânia") trazem páginas de hospitais locais em `rhgestor`, `sistemapeoplenet` e Solides, que hoje não conseguimos ler (Solides sem API pública; rhgestor deu timeout); só `empregoshub.com.br` rendeu 1 vaga compatível.
+

@@ -1,6 +1,6 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: v8.4 (ver `git log`), branch `main`. Último relatório real: R15 (v8.3). A v8.4 foi testada só localmente (Jev simulado); falta um relatório real (R16).
+Briefing para retomar em um chat novo. Estado: v8.5 (ver `git log`), branch `main`. Último relatório real: R15 (v8.3). A v8.4/v8.5 foi testada só localmente (Jev simulado); falta um relatório real (R16).
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
@@ -32,7 +32,7 @@ Ler um relatório: `m=re.search(r'const D\s*=\s*',html); D=json.JSONDecoder().ra
 - **E5** sonda cada candidato (robots, páginas, detecção de lista de vagas), numa fila por prioridade (`PrioPool`: busca web/aprendidas → plano IA → slugs Gupy) com prazo adaptativo à latência. **E6** coleta as vagas.
 - **E7** Jev classifica o fit (OpenAI). Depois: **fase 2** (mais fontes/páginas até a meta) e **flex** (v8: relaxa filtros em 5 passos, cortes 0,70/0,65/0,60/0,55/0,50, não conta no `fim_s`).
 - Memória: `cache_fontes.json` e `cache_areas.json` (gitignored). Fontes aprendidas guardam `entrada`. Esperas ("seca") dobram de 24 h até 30 dias (tipo "filtro": teto de 72 h).
-- Constantes: `PROBE_DEADLINE=10.0`, `PROBE_PAR=8`, `PROBE_PAGE_BUDGET=8`, `PROBE_MAX_PAGES=5`, `PROBE_LAT_K=5`, `PROBE_DEADLINE_MAX=15.0`, `REPROBE_MOTIVOS`, `REPROBE_FATOR=1.5`, `FASE1_ALVO_S=35.0`, `SECA_FILTRO_MAX_H=72`, `SEARX_RETRY_S=(4.0,8.0)`, `LEARNED_MAX=6`, `FONTE_SEM_VAGA_MAX=3`.
+- Constantes: `PROBE_DEADLINE=10.0`, `PROBE_PAR=8`, `PROBE_PAGE_BUDGET=8`, `PROBE_MAX_PAGES=5`, `PROBE_LAT_K=5`, `PROBE_DEADLINE_MAX=15.0`, `REPROBE_MOTIVOS`, `REPROBE_FATOR=1.5`, `FASE1_ALVO_S=35.0`, `SECA_FILTRO_MAX_H=72`, `GUPY_SLUG_GUESS=False`, `SYN_FIT_2A=False` (v8.5), `SEARX_RETRY_S=(4.0,8.0)`, `LEARNED_MAX=6`, `FONTE_SEM_VAGA_MAX=3`.
 - Observabilidade: `run.rastro` (cada requisição: `t, ms, etapa, fonte, url, status, erro, como, achou, para`) e a seção "Rastro da busca" do relatório.
 
 ## 4. Histórico recente (compatíveis em Enfermagem)
@@ -61,10 +61,13 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
 8. Re-sondagem (v8.3 e a nova por "promissora") ainda não disparou em relatório real.
 9. Teste local da v8.4 (planner `file`, Jev simulado, SearXNG com bing/google): `fim_s` 22–24 s, 9–10 fontes válidas. Não comparável ao R15 (outro planejador e outros resultados de busca).
 
+10. **v8.5 (plano e sinônimos, medido nos R2–R15)**: slugs Gupy chutados e 2ª classificação do Jev com sinônimos desligados (custo sem retorno). Domínios do plano mantidos (inventados custam 0,1–0,3 s; `raizen.com` rendeu no agro). Sinônimos só ajudam na Gupy pela palavra comum (`enfermeiro`). As 26 vagas da Gupy em GO são as mesmas do R6 ao R15; a queda de 15 para 5 compatíveis é o teto de técnico (`TIER_CAP`), não perda de fonte.
+
 ## 6. Ideias pendentes
 - Validar domínios do plano de IA (DNS barato) antes de sondar, ou tirar a IA da geração de domínios e usar só busca web.
 - O limite de 20 candidatos sondados (`MAX_CANDIDATES`) pode adiar `.gov.br` úteis quando a busca traz muito ruído (`nfe.fazenda.gov.br`, `receitafederal`…); visto no teste local com planner `file`.
 - Gupy no Brasil inteiro só ajuda o flex (vagas fora do local). Mais vagas locais têm de vir de outras fontes (portais regionais, concursos/seletivos, ATS de hospitais).
+- Extratores para `rhgestor` e `sistemapeoplenet` (ATS de hospitais de Goiânia achados por consultas web de especialidade: Santa Bárbara, ACCG, Santa Casa). Verificar robots/ToS antes.
 - Coleta por famílias adjacentes (flex passo 4 não traz vagas novas); Workday por empresa; Adzuna/Jooble via API; blocklist de termos genéricos.
 - LinkedIn, Indeed, Glassdoor e Catho estão fora por política/ToS (ignorados por `ignorado por politica`). Não tentar contornar.
 
@@ -85,4 +88,4 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
 ## 9. Arquivos
 - `descoberta.py`: motor. `gerar_relatorio.py`: relatório HTML. `plans.json`: perfis de fallback.
 - `searxng/settings.yml` e `docker-compose.searxng.yml`: SearXNG local.
-- `README.md`: seções v4 a v8.4. `relatórios\`: HTML dos relatórios 1 a 15.
+- `README.md`: seções v4 a v8.5. `relatórios\`: HTML dos relatórios 1 a 15.

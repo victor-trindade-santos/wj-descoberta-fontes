@@ -92,6 +92,10 @@ CACHE_FILE = os.path.join(HERE, "cache_areas.json")
 SYN_ENOUGH, SYN_MIN = 10, 2   # teto do banco; minimo pedido ao E2 (o modelo pode gerar ate as vagas restantes do banco)
 SYN_WAIT_S = 10.0  # a 2a classificacao do Jev (com sinonimos) espera ate isto pelos sinonimos do plano
 SYN_FIT_MIN = 0.2  # so vagas com fit original entre isto e 0,7 ganham a 2a classificacao com sinonimos (menos que isso e outra area)
+# v8.5: desligados pelos relatorios 2-15 (todos os perfis): a 2a classificacao com sinonimos fez ~600 chamadas e nenhuma vaga virou relevante;
+# os palpites de slug Gupy custavam ~5 s de slot cada e renderam 2 relevantes em ~40 execucoes (o portal da Gupy ja cobre essas empresas)
+SYN_FIT_2A = False
+GUPY_SLUG_GUESS = False
 BASE_KEYS = ("terms_en", "web_queries", "employers", "familias_adjacentes", "source_types")
 # memoria de fontes: as fontes que ENTREGARAM vaga relevante para (area, pais) sao salvas e sondadas primeiro nas proximas execucoes
 # (--sem-fontes ou --sem-cache desligam)
@@ -1172,7 +1176,7 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
             if ctx.entradas.get(key) and key in cands: cands[key]["entrada_aprendida"] = True
     if use_plan:
         for e in niche["plan"]["employers"]:
-            for slug in gupy_slugs(e["name"]):
+            for slug in (gupy_slugs(e["name"]) if GUPY_SLUG_GUESS else []):
                 add(f"{slug}.gupy.io", "slug Gupy", nome=e["name"], guess=True)
             add(e["domain_hint"], "plano IA", nome=e["name"])
         raw_domains |= set(canon(e["domain_hint"])[0] for e in niche["plan"]["employers"])
@@ -2027,7 +2031,7 @@ class E7Stream:
             # o perfil original sempre classifica; os sinonimos so ACRESCENTAM: 2a chamada se nao deu relevante, fit final = maximo
             j["fit"] = self._fit(self.pdesc_for(()), j)
             # a 2a chamada so vale para vagas que ficaram no meio (< 0,2 e claramente de outra area): evita dobrar as chamadas e o tempo
-            if SYN_FIT_MIN <= j["fit"] < 0.7:
+            if SYN_FIT_2A and SYN_FIT_MIN <= j["fit"] < 0.7:
                 self.syn_ready.wait(SYN_WAIT_S)
                 try:
                     if not self.syn: raise LookupError
