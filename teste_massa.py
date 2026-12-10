@@ -1,0 +1,373 @@
+"""Teste em massa do motor de descoberta: ~120 perfis estratificados (area x nivel x regiao x modo) + 20 repeticoes.
+
+Criterio de acerto por perfil: >= 10 vagas relevantes compativeis com o local (funil.relevantes_local_ok) ao fim da fase 2.
+Tamanho da amostra: 120 perfis bastam para estimar a taxa de acerto com margem de ~+-9 pontos (IC 95%) e para provar
+"acerto >= 70%" com poder de 80% se a taxa real for 80%. Cada perfil roda num subprocesso (falha/trava nao derruba o lote)
+e o resumo vai para massa/resumo.jsonl, entao o lote pode ser interrompido e retomado.
+
+Uso:
+  python teste_massa.py --gerar-perfis                        # (re)escreve perfis_massa.json (deterministico)
+  python teste_massa.py --planner openai                      # lote real (Jev real; ~US$ 0,003 por perfil; ~2,5 h)
+  python teste_massa.py --sim --limite 8                      # validacao local: Jev e planejador simulados, caches isolados
+  python teste_massa.py --analisar                            # gera massa/relatorio-massa.html a partir do resumo
+"""
+import argparse, datetime, html, json, math, os, re, statistics, subprocess, sys, time, unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PERFIS_FILE = os.path.join(HERE, "perfis_massa.json")
+CRITERIO = 10
+REPETIR_A_CADA = 6  # 1 em cada 6 perfis roda 2x (20 repeticoes em 120)
+
+# (grupo, area, cargos (titulos reais de vaga; plano de reserva e Jev simulado), operacional, remoto_possivel)
+AREAS = [
+    ("saude", "Enfermagem", ["enfermeiro", "enfermeiro assistencial", "enfermeiro uti"], False, False),
+    ("saude", "Fisioterapia", ["fisioterapeuta"], False, False),
+    ("saude", "Farmácia", ["farmaceutico"], False, False),
+    ("saude", "Técnico de Enfermagem", ["tecnico de enfermagem"], True, False),
+    ("saude", "Psicologia", ["psicologo"], False, False),
+    ("saude", "Nutrição", ["nutricionista"], False, False),
+    ("ti", "Desenvolvimento de Software", ["desenvolvedor", "programador"], False, True),
+    ("ti", "Ciência de Dados", ["cientista de dados", "analista de dados"], False, True),
+    ("ti", "Suporte de TI", ["suporte tecnico", "analista de suporte", "tecnico de informatica"], False, False),
+    ("ti", "Design UX/UI", ["ux designer", "designer de produto", "ui designer"], False, True),
+    ("engenharia", "Engenharia Civil", ["engenheiro civil"], False, False),
+    ("engenharia", "Engenharia Mecânica", ["engenheiro mecanico"], False, False),
+    ("engenharia", "Engenharia Elétrica", ["engenheiro eletricista", "engenheiro eletrico"], False, False),
+    ("engenharia", "Engenharia de Produção", ["engenheiro de producao", "analista de producao"], False, False),
+    ("engenharia", "Engenharia Aeroespacial", ["engenheiro aeroespacial", "engenheiro aeronautico"], False, True),
+    ("engenharia", "Agronomia", ["engenheiro agronomo", "agronomo"], False, False),
+    ("negocios", "Contabilidade", ["contador", "analista contabil", "assistente contabil"], False, False),
+    ("negocios", "Recursos Humanos", ["analista de rh", "recursos humanos", "departamento pessoal"], False, True),
+    ("negocios", "Marketing Digital", ["analista de marketing", "marketing digital"], False, True),
+    ("negocios", "Vendas", ["vendedor", "consultor de vendas", "representante comercial"], True, False),
+    ("negocios", "Administração", ["assistente administrativo", "auxiliar administrativo", "analista administrativo"], False, False),
+    ("negocios", "Finanças", ["analista financeiro", "assistente financeiro"], False, False),
+    ("negocios", "Logística", ["analista de logistica", "assistente de logistica"], False, False),
+    ("negocios", "Direito", ["advogado"], False, False),
+    ("educacao", "Pedagogia", ["professor", "pedagogo"], False, False),
+    ("operacional", "Eletricista", ["eletricista"], True, False),
+    ("operacional", "Mecânico de Manutenção", ["mecanico", "mecanico de manutencao"], True, False),
+    ("operacional", "Motorista", ["motorista"], True, False),
+    ("operacional", "Cozinha", ["cozinheiro", "auxiliar de cozinha"], True, False),
+    ("operacional", "Atendimento ao Cliente", ["atendente", "operador de telemarketing", "atendimento ao cliente"], True, True),
+]
+# 30 cidades intercaladas por regiao (SE, NE, S, CO, N): perfis seguidos da mesma area caem em regioes diferentes
+CIDADES = [
+    ("São Paulo", "SP", "SE", "capital"), ("Recife", "PE", "NE", "capital"), ("Curitiba", "PR", "S", "capital"),
+    ("Goiânia", "GO", "CO", "capital"), ("Manaus", "AM", "N", "capital"),
+    ("Campinas", "SP", "SE", "interior"), ("Feira de Santana", "BA", "NE", "interior"), ("Joinville", "SC", "S", "interior"),
+    ("Rio Verde", "GO", "CO", "interior"), ("Santarém", "PA", "N", "interior"),
+    ("Rio de Janeiro", "RJ", "SE", "capital"), ("Salvador", "BA", "NE", "capital"), ("Porto Alegre", "RS", "S", "capital"),
+    ("Brasília", "DF", "CO", "capital"), ("Belém", "PA", "N", "capital"),
+    ("Ribeirão Preto", "SP", "SE", "interior"), ("Campina Grande", "PB", "NE", "interior"), ("Londrina", "PR", "S", "interior"),
+    ("Anápolis", "GO", "CO", "interior"), ("Marabá", "PA", "N", "interior"),
+    ("Belo Horizonte", "MG", "SE", "capital"), ("Fortaleza", "CE", "NE", "capital"), ("Florianópolis", "SC", "S", "capital"),
+    ("Campo Grande", "MS", "CO", "capital"), ("Palmas", "TO", "N", "capital"),
+    ("Uberlândia", "MG", "SE", "interior"), ("Petrolina", "PE", "NE", "interior"), ("Caxias do Sul", "RS", "S", "interior"),
+    ("Rondonópolis", "MT", "CO", "interior"), ("Ji-Paraná", "RO", "N", "interior"),
+]
+# perfis dos relatorios R1-R15 entram no lote (continuidade): na linha da area com o mesmo nivel, troca cidade/modo
+FIXOS = {"Enfermagem": ("PLENO", "Goiânia", "PRESENCIAL"),
+         "Agronomia": ("PLENO", "Goiânia", "PRESENCIAL_OU_HIBRIDO"),
+         "Engenharia Aeroespacial": ("ESTAGIO", None, "REMOTO")}
+
+
+def slug(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def gerar_perfis():
+    out = []
+    for a, (grupo, area, cargos, oper, remoto) in enumerate(AREAS):
+        niveis = ["JUNIOR", "PLENO", "SENIOR", "JUNIOR"] if oper else ["ESTAGIO", "JUNIOR", "PLENO", "SENIOR"]
+        for r in range(4):
+            nivel, (cid, uf, reg, porte) = niveis[(a + r) % 4], CIDADES[(a * 4 + r) % len(CIDADES)]
+            modo = "PRESENCIAL_OU_HIBRIDO" if grupo in ("ti", "negocios") else "PRESENCIAL"
+            fixo = FIXOS.get(area)
+            if remoto and r == 3 and not (fixo and fixo[1] is None): cid, modo = None, "REMOTO"
+            if fixo and fixo[0] == nivel:
+                _, cid0, modo = fixo
+                if cid0: cid, uf, reg, porte = next(c for c in CIDADES if c[0] == cid0)
+                else: cid = None
+            if cid is None: uf, reg, porte, local = None, "remoto", "remoto", "Brasil"
+            else: local = f"{cid}, {uf}"
+            pid = f"{slug(area)}-{nivel.lower()}-{slug(cid or 'remoto')}"
+            out.append({"id": pid, "grupo": grupo, "regiao": reg, "porte": porte, "cargos": cargos,
+                        "repetir": len(out) % REPETIR_A_CADA == 0,
+                        "profile": {"area": area, "nivel": nivel, "modo": modo, "local": local, "uf": uf, "cidade": cid,
+                                    "pais": "Brasil", "pais_codigo": "BR"}})
+    assert len({p["id"] for p in out}) == len(out), "ids repetidos"
+    json.dump({"_nota": "Gerado por teste_massa.py --gerar-perfis. Criterio de acerto: >= %d compativeis ao fim da fase 2." % CRITERIO,
+               "perfis": out}, open(PERFIS_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return out
+
+
+def carregar_perfis():
+    if not os.path.exists(PERFIS_FILE): return gerar_perfis()
+    return json.load(open(PERFIS_FILE, encoding="utf-8"))["perfis"]
+
+
+def plano_reserva(p):
+    """Plano sem IA, a partir dos cargos do perfil: usado pelo planejador simulado e se o E2 real falhar."""
+    prof, est = p["profile"], p["profile"]["nivel"] == "ESTAGIO"
+    terms = [("estagio " + c if est else c) for c in p["cargos"]]
+    onde = prof["cidade"] or "home office"
+    c0 = p["cargos"][0]
+    return {"familias_adjacentes": [], "terms_pt": terms, "terms_en": [], "employers": [], "source_types": [],
+            "web_queries": [f"vagas {c0} {onde}", f"trabalhe conosco {prof['area']} {onde}", f"vaga {c0} {prof['uf'] or 'remoto'}"]}
+
+
+# ---------------------------------------------------------------- execucao de um perfil (subprocesso)
+def _stems(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return {w[:6] for w in re.findall(r"[a-z0-9]+", s) if len(w) > 2 and w not in ("de", "da", "do", "dos", "das", "para", "com")}
+
+
+def rodar_um(args):
+    import descoberta as d
+    p = next(x for x in carregar_perfis() if x["id"] == args.um)
+    d.USE_ESPERAS = not args.sem_esperas
+    d.JEV_BUDGET_USD = args.teto_jev
+    d.META_COMPATIVEIS = CRITERIO
+    if args.env_file: d.ENV_FILES.insert(0, args.env_file)
+    if args.sim:
+        # caches isolados: o simulado nao suja o banco de sinonimos nem a memoria de fontes do lote real
+        d.CACHE_FILE = os.path.join(args.dir, "sim_cache_areas.json")
+        d.FONTES_FILE = os.path.join(args.dir, "sim_cache_fontes.json")
+        alvos = [_stems(c) for c in p["cargos"]]
+        def ask(self, state, questions):
+            m = re.search(r"Job posting: title: (.*?); company:", state)
+            t = _stems(m.group(1) if m else "")
+            return {k: {"noul": 0.8 if any(a and a <= t for a in alvos) else 0.1} for k in questions}
+        def init(self):
+            import threading
+            self.key, self.tokens, self.lock = None, 0, threading.Lock()
+        d.Jev.__init__, d.Jev.ask = init, ask
+
+        class PlannerSim:
+            model = "simulado"
+            def plan(self, prof, known=()):
+                return plano_reserva(p), {"tokens_in": 0, "tokens_out": 0, "usd": 0.0, "servidor_ms": "-", "tentativas": 1}
+        planner = PlannerSim()
+    else:
+        planner = d.Planner(args.planner_model) if args.planner == "openai" else None
+    d.SEARCH_PROVIDER = "searxng"
+    try: d.SEARCH_KEY = d.read_key("SEARXNG_URL")
+    except SystemExit: d.SEARCH_KEY = "http://localhost:8888"
+    niche = {"id": p["id"], "titulo": p["id"], "profile": dict(p["profile"]), "plan": plano_reserva(p)}
+    jev = d.Jev()
+    run = d.run_niche(niche, f"rodada {args.rodada}", jev, planner)
+    out = {"gerado_em": datetime.datetime.now().isoformat(timespec="seconds"), "user_agent": d.UA, "estimativas": d.EST,
+           "busca": "searxng", "simulado": bool(args.sim),
+           "jev": {"modelo": "simulado" if args.sim else d.JEV_MODEL, "tokens_in": jev.tokens,
+                   "usd": 0.0 if args.sim else round(jev.cost(), 6), "teto_usd": d.JEV_BUDGET_USD},
+           "runs": [run]}
+    json.dump(out, open(arquivo_run(args.dir, p["id"], args.rodada), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def arquivo_run(pasta, pid, rodada):
+    return os.path.join(pasta, "runs", f"{pid}-r{rodada}.json")
+
+
+# ---------------------------------------------------------------- resumo de um run
+def resumir(p, rodada, path, seg, erro=None):
+    base = {"id": p["id"], "rodada": rodada, "grupo": p["grupo"], "area": p["profile"]["area"], "nivel": p["profile"]["nivel"],
+            "modo": p["profile"]["modo"], "regiao": p["regiao"], "porte": p["porte"], "duracao_proc_s": round(seg, 1)}
+    if erro or not os.path.exists(path):
+        return dict(base, erro=erro or "sem arquivo de saida", acerto=False, compat=0)
+    D = json.load(open(path, encoding="utf-8"))
+    r = D["runs"][0]; f = r["funil"]; m = r["marcos"]
+    comp = [j for j in r["vagas"] if j.get("fit_class") == "relevante" and j.get("local_ok") is True]
+    gupy = sum(1 for j in comp if "gupy" in (j.get("source") or ""))
+    fontes = sorted({j.get("source") for j in comp if j.get("source")})
+    cons, ok = f.get("consultas", 0), f.get("consultas_ok", 0)
+    return dict(base, erro=None, compat=f["relevantes_local_ok"], acerto=f["relevantes_local_ok"] >= CRITERIO,
+                compat_fase1=(f.get("fase1") or {}).get("relevantes_compativeis"), relevantes=f["relevantes"],
+                fim_s=m.get("fim_s"), fase2_fim_s=m.get("fase2_fim_s"), fontes_validas=f["aceitos_com_vagas"],
+                vagas_coletadas=f["vagas_coletadas"], compat_gupy=gupy, compat_outras=len(comp) - gupy, fontes_compat=fontes,
+                consultas=cons, consultas_ok=ok, busca_ok=(cons == 0 or ok / cons >= 0.5),
+                usd=round((r.get("custo") or {}).get("usd", 0) + (r.get("planner") or {}).get("usd", 0), 6),
+                planner=(r.get("planner") or {}).get("modo"), simulado=D.get("simulado", False))
+
+
+# ---------------------------------------------------------------- lote
+def lote(args):
+    perfis = carregar_perfis()
+    os.makedirs(os.path.join(args.dir, "runs"), exist_ok=True)
+    resumo = os.path.join(args.dir, "resumo.jsonl")
+    feitos = set()
+    if os.path.exists(resumo):
+        for ln in open(resumo, encoding="utf-8"):
+            if ln.strip():
+                x = json.loads(ln)
+                if not x.get("erro"): feitos.add((x["id"], x["rodada"]))  # com erro: roda de novo na retomada
+    fila = [(p, 1) for p in perfis] + ([(p, 2) for p in perfis if p["repetir"]] if not args.sem_repeticao else [])
+    if args.so: fila = [(p, r) for p, r in fila if p["id"] in args.so.split(",")]
+    if args.limite: fila = fila[:args.limite]
+    fila = [(p, r) for p, r in fila if (p["id"], r) not in feitos]
+    gasto = sum(json.loads(ln).get("usd") or 0 for ln in open(resumo, encoding="utf-8") if ln.strip()) if os.path.exists(resumo) else 0.0
+    print(f"{len(fila)} execucoes na fila ({len(feitos)} ja feitas; gasto ate agora US$ {gasto:.4f})", flush=True)
+    import descoberta as d
+    try: url = d.read_key("SEARXNG_URL")
+    except SystemExit: url = "http://localhost:8888"
+    d.searx_warmup(url)
+    t0, durs = time.time(), []
+    for i, (p, rod) in enumerate(fila):
+        if gasto >= args.teto_total:
+            print(f"PARADO: teto total US$ {args.teto_total} atingido"); break
+        cmd = [sys.executable, os.path.abspath(__file__), "--um", p["id"], "--rodada", str(rod), "--dir", args.dir,
+               "--planner", args.planner, "--planner-model", args.planner_model, "--teto-jev", str(args.teto_jev)]
+        if args.sim: cmd.append("--sim")
+        if args.sem_esperas: cmd.append("--sem-esperas")
+        if args.env_file: cmd += ["--env-file", args.env_file]
+        log = open(os.path.join(args.dir, "runs", f"{p['id']}-r{rod}.log"), "w", encoding="utf-8")
+        s, erro = time.time(), None
+        try:
+            rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=args.timeout, cwd=HERE,
+                                env=dict(os.environ, PYTHONIOENCODING="utf-8")).returncode
+            if rc: erro = f"saiu com codigo {rc} (ver runs/{p['id']}-r{rod}.log)"
+        except subprocess.TimeoutExpired:
+            erro = f"passou de {args.timeout} s"
+        finally:
+            log.close()
+        seg = time.time() - s; durs.append(seg)
+        x = resumir(p, rod, arquivo_run(args.dir, p["id"], rod), seg, erro)
+        gasto += x.get("usd") or 0
+        with open(resumo, "a", encoding="utf-8") as fo: fo.write(json.dumps(x, ensure_ascii=False) + "\n")
+        eta = statistics.mean(durs) * (len(fila) - i - 1) / 60
+        print(f"[{i + 1}/{len(fila)}] {p['id']} r{rod}: {'ERRO ' + x['erro'] if x.get('erro') else str(x['compat']) + ' compativeis'}"
+              f"{' ACERTO' if x['acerto'] else ''} | fase1 {x.get('fim_s')} s | {seg:.0f} s | US$ {gasto:.4f} | faltam ~{eta:.0f} min", flush=True)
+        time.sleep(args.pausa)
+    print(f"fim do lote em {(time.time() - t0) / 60:.1f} min; gere o relatorio com --analisar", flush=True)
+
+
+# ---------------------------------------------------------------- analise
+def wilson(k, n, z=1.96):
+    if not n: return (0.0, 0.0, 0.0)
+    p = k / n; den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return (p, max(0.0, c - h), min(1.0, c + h))
+
+
+def pct(xs, q):
+    xs = sorted(xs)
+    if not xs: return None
+    k = (len(xs) - 1) * q; lo = math.floor(k)
+    return xs[lo] + (xs[min(lo + 1, len(xs) - 1)] - xs[lo]) * (k - lo)
+
+
+def analisar(args):
+    rows = [json.loads(ln) for ln in open(os.path.join(args.dir, "resumo.jsonl"), encoding="utf-8") if ln.strip()]
+    ult = {}
+    for x in rows: ult[(x["id"], x["rodada"])] = x  # retomada: vale a ultima linha de cada (perfil, rodada)
+    r1 = [x for (i, r), x in ult.items() if r == 1]
+    r2 = {i: x for (i, r), x in ult.items() if r == 2}
+    validos = [x for x in r1 if not x.get("erro") and x.get("busca_ok")]
+    sim = any(x.get("simulado") for x in r1)
+    E = html.escape
+
+    def linha_taxa(nome, xs):
+        k, n = sum(1 for x in xs if x["acerto"]), len(xs)
+        p, lo, hi = wilson(k, n)
+        comp = [x["compat"] for x in xs]
+        return (f"<tr><td>{E(nome)}</td><td>{n}</td><td>{k}</td><td><b>{p:.0%}</b></td><td>{lo:.0%} a {hi:.0%}</td>"
+                f"<td>{statistics.median(comp) if comp else '-'}</td><td>{sum(1 for c in comp if c == 0)}</td></tr>")
+
+    def tabela(chave, titulo):
+        grupos = {}
+        for x in validos: grupos.setdefault(x[chave], []).append(x)
+        corpo = "".join(linha_taxa(g, xs) for g, xs in sorted(grupos.items(), key=lambda kv: -sum(y["acerto"] for y in kv[1]) / len(kv[1])))
+        return (f"<h3>Por {titulo}</h3><table><tr><th>{titulo}</th><th>n</th><th>acertos</th><th>taxa</th><th>IC 95%</th>"
+                f"<th>mediana compat.</th><th>com 0</th></tr>{corpo}</table>")
+
+    k, n = sum(1 for x in validos if x["acerto"]), len(validos)
+    p, lo, hi = wilson(k, n)
+    fim = [x["fim_s"] for x in validos if x.get("fim_s") is not None]
+    tot = [x["fase2_fim_s"] for x in validos if x.get("fase2_fim_s") is not None]
+    comp = [x["compat"] for x in validos]
+    gupy_tot, outras_tot = sum(x.get("compat_gupy", 0) for x in validos), sum(x.get("compat_outras", 0) for x in validos)
+    so_gupy = sum(1 for x in validos if x.get("compat_gupy", 0) and not x.get("compat_outras", 0))
+    fontes = {}
+    for x in validos:
+        for f in x.get("fontes_compat") or []: fontes[f] = fontes.get(f, 0) + 1
+    pares = [(x, r2[x["id"]]) for x in r1 if x["id"] in r2 and not x.get("erro") and not r2[x["id"]].get("erro")]
+    conc = sum(1 for a, b in pares if a["acerto"] == b["acerto"])
+    difs = [b["compat"] - a["compat"] for a, b in pares]
+    erros = [x for x in r1 if x.get("erro")]
+    degr = [x for x in r1 if not x.get("erro") and not x.get("busca_ok")]
+    piores = sorted(validos, key=lambda x: x["compat"])[:15]
+    usd = sum(x.get("usd") or 0 for x in ult.values())
+
+    aviso = ("<p class=warn><b>SIMULADO</b>: Jev e planejador simulados (fit 0,8 se o titulo contem um dos cargos do perfil). "
+             "Valida o lote, o tempo e as fontes; NAO mede a qualidade real da classificacao.</p>") if sim else ""
+    corpo = f"""<!doctype html><meta charset=utf-8><title>Teste em massa do motor</title>
+<style>body{{font-family:Segoe UI,Arial;margin:24px;max-width:1100px}}table{{border-collapse:collapse;margin:8px 0 18px}}
+td,th{{border:1px solid #ccc;padding:4px 8px;font-size:13px;text-align:left}}th{{background:#f3f3f3}}.warn{{background:#fff3cd;padding:8px}}
+.big{{font-size:22px}}</style>
+<h1>Teste em massa do motor de descoberta</h1>{aviso}
+<p>Gerado em {datetime.datetime.now():%d/%m/%Y %H:%M}. Criterio de acerto: <b>&ge; {CRITERIO} vagas relevantes compativeis com o local ao fim da fase 2</b>.
+Perfis na 1a rodada: {len(r1)}; validos para a taxa: {n} (excluidos: {len(erros)} com erro, {len(degr)} com busca web degradada, &lt; 50% das consultas ok).
+Custo total: US$ {usd:.4f}.</p>
+<p class=big>Taxa de acerto: <b>{p:.0%}</b> ({k}/{n}), IC 95% de {lo:.0%} a {hi:.0%}</p>
+<table><tr><th>Medida</th><th>Valor</th></tr>
+<tr><td>Compativeis por perfil (mediana; p25-p75)</td><td>{statistics.median(comp) if comp else '-'} ({pct(comp, .25)} - {pct(comp, .75)})</td></tr>
+<tr><td>Perfis com 0 compativeis</td><td>{sum(1 for c in comp if c == 0)} de {n}</td></tr>
+<tr><td>Fase 1 (fim_s) &le; 40 s</td><td>{sum(1 for t in fim if t <= 40)} de {len(fim)} (mediana {round(statistics.median(fim), 1) if fim else '-'} s; p90 {round(pct(fim, .9) or 0, 1)} s)</td></tr>
+<tr><td>Tempo total com fase 2 (mediana; p90)</td><td>{round(statistics.median(tot), 1) if tot else '-'} s; {round(pct(tot, .9) or 0, 1)} s</td></tr>
+<tr><td>Compativeis vindas da Gupy</td><td>{gupy_tot} de {gupy_tot + outras_tot} ({(gupy_tot / max(1, gupy_tot + outras_tot)):.0%}); perfis que so tiveram Gupy: {so_gupy}</td></tr>
+<tr><td>Repeticoes (2a busca do mesmo perfil, com memoria de fontes)</td><td>{len(pares)} pares; mesmo resultado (acerto/erro) em {conc} ({(conc / max(1, len(pares))):.0%});
+ diferenca media de compativeis {statistics.mean(difs) if difs else 0:+.1f} (min {min(difs, default=0)}, max {max(difs, default=0)})</td></tr>
+</table>
+{tabela('grupo', 'grupo de area')}{tabela('nivel', 'nivel')}{tabela('regiao', 'regiao')}{tabela('porte', 'capital/interior')}{tabela('modo', 'modo')}
+<h3>Fontes que entregaram compativeis (n de perfis)</h3><table><tr><th>fonte</th><th>perfis</th></tr>
+{''.join(f'<tr><td>{E(f)}</td><td>{c}</td></tr>' for f, c in sorted(fontes.items(), key=lambda kv: -kv[1])[:25])}</table>
+<h3>15 piores perfis</h3><table><tr><th>perfil</th><th>compat.</th><th>fase 1</th><th>fontes validas</th><th>vagas coletadas</th><th>relevantes</th></tr>
+{''.join(f"<tr><td>{E(x['id'])}</td><td>{x['compat']}</td><td>{x.get('fim_s')}</td><td>{x.get('fontes_validas')}</td><td>{x.get('vagas_coletadas')}</td><td>{x.get('relevantes')}</td></tr>" for x in piores)}</table>
+<h3>Erros e buscas degradadas</h3><table><tr><th>perfil</th><th>motivo</th></tr>
+{''.join(f"<tr><td>{E(x['id'])}</td><td>{E(x.get('erro') or 'busca web: %s/%s consultas ok' % (x.get('consultas_ok'), x.get('consultas')))}</td></tr>" for x in erros + degr)}</table>
+<h3>Todos os perfis (1a rodada)</h3><table><tr><th>perfil</th><th>acerto</th><th>compat.</th><th>fase 1 compat.</th><th>Gupy/outras</th><th>fase 1 s</th><th>total s</th><th>US$</th></tr>
+{''.join(f"<tr><td>{E(x['id'])}</td><td>{'sim' if x['acerto'] else ''}</td><td>{x['compat']}</td><td>{x.get('compat_fase1')}</td><td>{x.get('compat_gupy', '-')}/{x.get('compat_outras', '-')}</td><td>{x.get('fim_s')}</td><td>{x.get('fase2_fim_s')}</td><td>{x.get('usd')}</td></tr>" for x in sorted(r1, key=lambda y: y['id']))}</table>
+<p>IC 95% pelo metodo de Wilson. Regioes tem o mesmo peso por desenho (cidades intercaladas SE, NE, S, CO, N), entao a taxa geral nao e ponderada pelo mercado.</p>"""
+    out = os.path.join(args.dir, "relatorio-massa.html")
+    open(out, "w", encoding="utf-8").write(corpo)
+    # runs completos (~200 KB cada) compactados para commit; a pasta runs/ fica fora do git
+    import zipfile
+    rd = os.path.join(args.dir, "runs")
+    if os.path.isdir(rd):
+        with zipfile.ZipFile(os.path.join(args.dir, "runs.zip"), "w", zipfile.ZIP_DEFLATED) as z:
+            for fn in sorted(os.listdir(rd)): z.write(os.path.join(rd, fn), fn)
+    print(f"acerto {p:.0%} ({k}/{n}), IC95 {lo:.0%}-{hi:.0%} | mediana compat {statistics.median(comp) if comp else '-'} | "
+          f"fase1<=40s {sum(1 for t in fim if t <= 40)}/{len(fim)} | erros {len(erros)} | busca degradada {len(degr)} | {out}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Teste em massa do motor de descoberta (perfis estratificados)")
+    ap.add_argument("--gerar-perfis", action="store_true", help="(re)escreve perfis_massa.json e sai")
+    ap.add_argument("--analisar", action="store_true", help="gera <dir>/relatorio-massa.html a partir do resumo e sai")
+    ap.add_argument("--sim", action="store_true", help="Jev e planejador simulados, caches isolados em <dir> (validacao local)")
+    ap.add_argument("--planner", choices=["file", "openai"], default="openai")
+    ap.add_argument("--planner-model", default="gpt-4.1-mini")
+    ap.add_argument("--dir", default=None, help="pasta de saida (padrao massa/ ou massa-sim/)")
+    ap.add_argument("--limite", type=int, default=0, help="roda so as N primeiras execucoes da fila")
+    ap.add_argument("--so", default=None, help="so estes ids de perfil (separados por virgula)")
+    ap.add_argument("--sem-repeticao", action="store_true", help="nao roda a 2a rodada dos perfis marcados para repetir")
+    ap.add_argument("--sem-esperas", action="store_true")
+    ap.add_argument("--timeout", type=int, default=360, help="segundos por perfil antes de matar o subprocesso")
+    ap.add_argument("--pausa", type=float, default=5, help="segundos entre perfis (alivia os motores do SearXNG)")
+    ap.add_argument("--teto-jev", type=float, default=0.05, help="teto do Jev por perfil (US$)")
+    ap.add_argument("--teto-total", type=float, default=1.0, help="para o lote quando o gasto somado passa disso (US$)")
+    ap.add_argument("--env-file", default=None)
+    ap.add_argument("--um", default=None, help=argparse.SUPPRESS)
+    ap.add_argument("--rodada", type=int, default=1, help=argparse.SUPPRESS)
+    args = ap.parse_args()
+    args.dir = os.path.abspath(args.dir or os.path.join(HERE, "massa-sim" if args.sim else "massa"))
+    if args.gerar_perfis:
+        ps = gerar_perfis(); print(f"{len(ps)} perfis ({sum(p['repetir'] for p in ps)} com repeticao) em {PERFIS_FILE}"); return
+    if args.analisar: return analisar(args)
+    if args.um: return rodar_um(args)
+    lote(args)
+
+
+if __name__ == "__main__":
+    main()

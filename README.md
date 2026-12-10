@@ -198,3 +198,25 @@ Medido em todos os relatórios (enfermagem, agronomia, aeroespacial):
 - **Sinônimos na Gupy**: termos de especialidade nunca trouxeram vaga relevante em nenhum perfil (Goiás: 0 em todos); a ajuda real é indireta, a palavra comum `enfermeiro` (4 das 5 relevantes da Gupy no R15), que a v8.4 consulta primeiro e usa para podar as especialidades.
 - **Sinônimos na busca web** (testado ao vivo, não implementado): consultas por especialidade ("vaga enfermeiro UTI Goiânia") trazem páginas de hospitais locais em `rhgestor`, `sistemapeoplenet` e Solides, que hoje não conseguimos ler (Solides sem API pública; rhgestor deu timeout); só `empregoshub.com.br` rendeu 1 vaga compatível.
 
+## Mudanças da v8.6: teste em massa e bug de local fora de Goiás
+
+**Bug corrigido**: `UF_NAMES` só tinha GO. Para qualquer outra UF, "Porto Alegre, Rio Grande do Sul" era comparado com "rs" e a vaga virava incompatível com o local, o que zerava as compatíveis de todo perfil fora de Goiás. Os relatórios R1–R15 não mostraram o bug porque só tinham perfis de GO ou remotos. Agora valem as 27 UFs (nome e sigla). "Mato Grosso" não casa com "Mato Grosso do Sul". "Pará" no título é ignorado (confunde com "para"). A sigla no título só conta depois de `-`, `/`, `(` ou `,`. No teste simulado, Administração em Fortaleza foi de 0 para 20 compatíveis, Direito em Campinas de 1 para 26 e Engenharia Civil em Porto Alegre de 0 para 5.
+
+**Teste em massa** (`teste_massa.py`, perfis em `perfis_massa.json`):
+- 120 perfis: 30 áreas (saúde, TI, engenharia, negócios, educação, operacional) × 4 combinações de nível e cidade. São 30 cidades das 5 regiões (capitais e interior), com o mesmo peso por região, mais 7 perfis remotos. Os 3 perfis antigos (enfermagem e agro em Goiânia, aeroespacial remoto) fazem parte do lote. 20 perfis rodam 2 vezes; a 2ª execução já usa a memória de fontes da 1ª.
+- Critério de acerto: ≥ 10 compatíveis ao fim da fase 2. Com 120 perfis, o IC 95% da taxa tem margem de cerca de ±9 pontos. É o suficiente para provar "acerto ≥ 70%" com poder de 80% se a taxa real for 80%.
+- Cada perfil roda num subprocesso (timeout de 360 s). O resumo vai para `massa/resumo.jsonl`, então o lote retoma de onde parou; perfis com erro rodam de novo. Há teto de gasto total (`--teto-total`, padrão US$ 1).
+- `--analisar` gera `massa/relatorio-massa.html` com:
+  - taxa de acerto e IC de Wilson, no geral e por grupo, nível, região, capital/interior e modo;
+  - tempos;
+  - quanto das compatíveis veio da Gupy;
+  - concordância nas repetições;
+  - piores perfis.
+  O mesmo comando gera `massa/runs.zip` com os runs completos.
+- `--sim` (só para validar o lote): Jev e planejador simulados, caches isolados em `massa-sim/`. Não mede a qualidade da classificação.
+
+```powershell
+python teste_massa.py --planner openai                 # real: ~140 execucoes, ~2-2,5 h, ~US$ 0,60
+python teste_massa.py --analisar                       # massa/relatorio-massa.html + massa/runs.zip
+```
+

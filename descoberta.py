@@ -49,7 +49,6 @@ UF_STATE = {"AC": "Acre", "AL": "Alagoas", "AP": "Amapá", "AM": "Amazonas", "BA
             "MG": "Minas Gerais", "PA": "Pará", "PB": "Paraíba", "PR": "Paraná", "PE": "Pernambuco", "PI": "Piauí",
             "RJ": "Rio de Janeiro", "RN": "Rio Grande do Norte", "RS": "Rio Grande do Sul", "RO": "Rondônia", "RR": "Roraima",
             "SC": "Santa Catarina", "SP": "São Paulo", "SE": "Sergipe", "TO": "Tocantins"}
-UF_NAMES = {"GO": ["goias", "go"]}
 # A busca da Gupy exige TODAS as palavras do termo: palavras de enchimento zeram o resultado ("vagas agronomia" = 0, "agronomia" = 40)
 STOP_TERM = {"vaga", "vagas", "emprego", "empregos", "carreira", "carreiras", "oportunidade", "oportunidades", "trabalho", "trabalhos",
              "trabalhe", "conosco", "de", "da", "do", "das", "dos", "em", "para", "na", "no", "nas", "nos", "a", "o", "e", "as", "os",
@@ -198,6 +197,8 @@ class JevBudget(Exception): pass
 def norm(s):
     s = unicodedata.normalize("NFKD", s or "")
     return "".join(ch for ch in s if not unicodedata.combining(ch)).lower().strip()
+
+UF_NAMES = {uf: [norm(n), uf.lower()] for uf, n in UF_STATE.items()}  # [nome, sigla] normalizados (antes so havia GO)
 
 def clean(s):
     return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
@@ -548,9 +549,17 @@ def local_check(profile, job):
         return ju in names, city_match
     if not norm(job.get("location") or ""):
         return None, city_match
-    hit = any(re.search(rf"(?<![a-z]){n}(?![a-z])", loc) for n in names) or (
+    hit = uf_hit(uf, norm(job.get("location") or ""), norm(job.get("title") or "")) or (
         profile.get("cidade") and norm(profile["cidade"]) in loc)
     return bool(hit), city_match
+
+def uf_hit(uf, loc, title):
+    """O estado aparece na localidade (nome ou sigla) ou no titulo (nome, ou sigla depois de '-', '/', '(' ou ',').
+    'Mato Grosso' nao casa com 'Mato Grosso do Sul'; 'Pará' no titulo e ignorado (confunde com a preposicao 'para')."""
+    name, code = UF_NAMES.get(uf, [norm(uf), norm(uf)])
+    pat = rf"(?<![a-z]){re.escape(name)}(?![a-z])" + (r"(?!\s+do\s+sul)" if uf == "MT" else "")
+    if re.search(pat, loc) or (uf != "PA" and re.search(pat, title)): return True
+    return bool(re.search(rf"(?<![a-z]){code}(?![a-z])", loc) or re.search(rf"[-/(,|]\s*{code}(?![a-z])", title))
 
 # ---------------------------------------------------------------- plano: termos, pais, cache, banco de talentos
 def tem_sinal_br(loc):

@@ -1,6 +1,6 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: v8.5 (ver `git log`), branch `main`. Último relatório real: R15 (v8.3). A v8.4/v8.5 foi testada só localmente (Jev simulado); falta um relatório real (R16).
+Briefing para retomar em um chat novo. Estado: v8.6 (ver `git log`), branch `main`. Último relatório real: R15 (v8.3). As versões v8.4 a v8.6 foram testadas só localmente (Jev simulado). Falta o teste em massa real (`teste_massa.py`, ver seção 2 e README v8.6); ele substitui o R16 isolado.
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
@@ -22,6 +22,13 @@ python descoberta.py --planner openai --search searxng --only "enfermagem#run 1"
 python gerar_relatorio.py                                     # gera o HTML do relatório
 ```
 Flags úteis: `--sem-fontes` (ignora toda a memória), `--sem-esperas` (ignora só as esperas), `--sem-cache`, `--sem-flex`, `--planner file` (usa `plans.json`), `--planner-model`.
+
+Teste em massa (120 perfis estratificados + 20 repetições; critério: ≥ 10 compatíveis ao fim da fase 2):
+```powershell
+python teste_massa.py --planner openai                 # ~2-2,5 h, ~US$ 0,60; retoma se interrompido
+python teste_massa.py --analisar                       # massa/relatorio-massa.html + massa/runs.zip (commitar os dois e massa/resumo.jsonl)
+```
+`--sim` valida o lote sem Jev nem OpenAI (caches isolados em `massa-sim/`); `--so id1,id2` roda só alguns perfis.
 Os relatórios commitados ficam em `relatórios\relatorio-descoberta{N}.html`. O usuário (Victor) roda em outra máquina, faz commit do HTML e pede para você avaliar.
 Ler um relatório: `m=re.search(r'const D\s*=\s*',html); D=json.JSONDecoder().raw_decode(html,m.end())[0]`; `D['runs'][i]` tem `candidatos, consultas, rastro, funil, marcos, plano_uso, vagas`.
 
@@ -62,13 +69,16 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
 9. Teste local da v8.4 (planner `file`, Jev simulado, SearXNG com bing/google): `fim_s` 22–24 s, 9–10 fontes válidas. Não comparável ao R15 (outro planejador e outros resultados de busca).
 
 10. **v8.5 (plano e sinônimos, medido nos R2–R15)**: slugs Gupy chutados e 2ª classificação do Jev com sinônimos desligados (custo sem retorno). Domínios do plano mantidos (inventados custam 0,1–0,3 s; `raizen.com` rendeu no agro). Sinônimos só ajudam na Gupy pela palavra comum (`enfermeiro`). As 26 vagas da Gupy em GO são as mesmas do R6 ao R15; a queda de 15 para 5 compatíveis é o teto de técnico (`TIER_CAP`), não perda de fonte.
+11. **v8.6**:
+   - Bug: `UF_NAMES` só tinha GO, então toda vaga fora de Goiás era marcada como incompatível com o local (perfis de outras UFs ficavam com 0 compatíveis). Corrigido para as 27 UFs; 17 casos testados.
+   - Criado o `teste_massa.py`. Na validação simulada com 8 perfis, 99% das compatíveis vieram da Gupy. Se o real confirmar, o ganho está em fontes além da Gupy.
 
 ## 6. Ideias pendentes
 - Validar domínios do plano de IA (DNS barato) antes de sondar, ou tirar a IA da geração de domínios e usar só busca web.
 - O limite de 20 candidatos sondados (`MAX_CANDIDATES`) pode adiar `.gov.br` úteis quando a busca traz muito ruído (`nfe.fazenda.gov.br`, `receitafederal`…); visto no teste local com planner `file`.
 - Gupy no Brasil inteiro só ajuda o flex (vagas fora do local). Mais vagas locais têm de vir de outras fontes (portais regionais, concursos/seletivos, ATS de hospitais).
 - Extratores para `rhgestor` e `sistemapeoplenet` (ATS de hospitais de Goiânia achados por consultas web de especialidade: Santa Bárbara, ACCG, Santa Casa). Verificar robots/ToS antes.
-- Coleta por famílias adjacentes (flex passo 4 não traz vagas novas); Workday por empresa; Adzuna/Jooble via API; blocklist de termos genéricos.
+- Coleta por famílias adjacentes (flex passo 4 não traz vagas novas); Workday por empresa (Adzuna/Jooble descartados: pagos); blocklist de termos genéricos.
 - LinkedIn, Indeed, Glassdoor e Catho estão fora por política/ToS (ignorados por `ignorado por politica`). Não tentar contornar.
 
 ## 7. Restrições do ambiente
