@@ -102,6 +102,7 @@ SEARX_RETRY_S = (4.0, 8.0)  # esperas antes de repetir uma consulta do SearXNG q
 SECA_BASE_H, SECA_MAX_DIAS = 24, 30
 SECA_ESTRUTURAL = ("dominio_inexistente", "slug_gupy_inexistente", "robots")  # certas mesmo com a sondagem lenta
 SECA_ESTRUTURAL_RAPIDA = ("sem_vagas_legiveis_por_maquina", "captcha/403")  # so contam se a sondagem terminou com folga (< 80% do prazo): lenta = inconclusiva
+REPROBE_MOTIVOS = ("sem_vagas_legiveis_por_maquina", "timeout", "erro_conexao")  # rejeicoes que uma URL melhor (resultado da busca) pode reverter
 # fase 2: depois da 1a entrega, se faltam vagas relevantes COMPATIVEIS para a meta, pagina as fontes que ja entregaram (mais paginas da Gupy,
 # mais paginas de vaga das fontes que estouraram o orcamento) e classifica so o que parece da area. Para por meta, tempo, custo ou falta de paginas.
 FASE2 = True
@@ -234,7 +235,7 @@ class Ctx:
         self.reqs, self.robots, self.robots_locks = {}, {}, {}
         self.ddg_blocked = False
         self.gupy_queries = {}  # consultas ja feitas ao portal da Gupy: total da API e proxima pagina (a fase 2 continua de onde parou)
-        self.espera = set()  # fontes em espera (memoria negativa) para este conjunto de filtros: o E4 nao as sonda
+        self.espera = {}  # fontes em espera (memoria negativa) para este conjunto de filtros: o E4 nao as sonda
         self.trace = []  # rastro: uma entrada por requisicao HTTP (onde foi, como respondeu e o que se achou na pagina)
         self.entradas = {}  # fontes aprendidas: chave -> URL de entrada que deu vagas da ultima vez
 
@@ -269,6 +270,8 @@ class Ctx:
             if key not in self.robots:
                 try:
                     self.robots[key] = self._load_robots(key, deadline, stage)
+                    fk = self.robots[key].get("final")
+                    if fk and fk != key: self.robots.setdefault(fk, self.robots[key])  # apex -> www: o robots.txt que veio do redirect vale para os dois hosts
                 except Exception as e:
                     self.robots[key] = e
             info = self.robots[key]
@@ -282,11 +285,13 @@ class Ctx:
             raise Blocked(f"robots.txt HTTP {r.status}")
         if r.status >= 500:
             raise RobotsUnavailable(f"robots.txt HTTP {r.status}")
+        pf = urlparse(r.url or "")
+        final = f"{pf.scheme}://{pf.netloc}" if pf.path == "/robots.txt" else None
         if r.status != 200 or r.text.lstrip()[:1] == "<":
-            return {"rp": None, "sitemaps": []}
+            return {"rp": None, "sitemaps": [], "final": final}
         rp = robotparser.RobotFileParser()
         rp.parse(r.text.splitlines())
-        return {"rp": rp, "sitemaps": list(rp.site_maps() or [])}
+        return {"rp": rp, "sitemaps": list(rp.site_maps() or []), "final": final}
 
     def robots_ok(self, url, deadline, stage):
         p = urlparse(url)
@@ -711,8 +716,8 @@ def seca_key(prof, estrutural=False):
     return "seca|" + "|".join((norm(prof.get("area", "")), norm(prof.get("nivel", "")), norm(prof.get("modo", "")),
                                 norm(prof.get("uf") or prof.get("cidade") or prof.get("local") or ""), code or norm(name)))
 
-def fontes_em_espera(prof, path=None, agora=None):
-    """{chave da fonte: ate quando} das fontes em espera para este conjunto de filtros (mais as rejeitadas estruturalmente)."""
+def esperas_detalhe(prof, path=None, agora=None):
+    """{chave da fonte: {ate, motivo, falhas, tipo}} das fontes em espera para este conjunto de filtros (mais as rejeitadas estruturalmente)."""
     mem, agora, out = load_cache(path or FONTES_FILE), agora or datetime.datetime.now(), {}
     produtivas = {k for kk, e in mem.items() if not kk.startswith("seca|") for k in (e.get("fontes") or {})}  # ja entregou vaga em alguma area
     for estrutural in (False, True):
@@ -720,8 +725,14 @@ def fontes_em_espera(prof, path=None, agora=None):
             if estrutural and k in produtivas: continue
             try: ate = datetime.datetime.fromisoformat(v["ate"])
             except Exception: continue
-            if ate > agora and ate > out.get(k, datetime.datetime.min): out[k] = ate
+            if ate > agora and ate > out.get(k, {}).get("ate", datetime.datetime.min):
+                out[k] = {"ate": ate, "motivo": v.get("motivo"), "falhas": v.get("falhas", 1), "tipo": "estrutural" if estrutural else "filtro",
+                          "ultima": v.get("ultima")}
     return out
+
+def fontes_em_espera(prof, path=None, agora=None):
+    """{chave da fonte: ate quando} das fontes em espera para este conjunto de filtros (mais as rejeitadas estruturalmente)."""
+    return {k: d["ate"] for k, d in esperas_detalhe(prof, path, agora).items()}
 
 def record_secas(prof, secas, delivered, path=None, agora=None):
     """secas = {chave: ('filtro'|'estrutural', motivo)} das fontes sondadas que nao deram vaga relevante; delivered = as que deram (saem da espera
@@ -1031,6 +1042,9 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
         c = {"key": key, "host": host, "origem": [origem], "nome": nome, "result_url": search_url, "queries": [query] if query else [],
              "status": "IGNORADO" if reason else "PENDENTE", "motivo": reason, "estrategia": None, "ats": None, "slug": None,
              "e6": None, "guess_gupy": guess}
+        if reason == "em_espera":
+            d = ctx.espera[key]
+            c["espera"] = {"tipo": d["tipo"], "motivo": d["motivo"], "falhas": d["falhas"], "ultima": d["ultima"], "ate": d["ate"].isoformat(timespec="minutes")}
         cands[key] = c
         if reason: ignored += 1
         else: (order_slug if origem == "slug Gupy" else order_learned if origem == "fonte aprendida"
@@ -1149,6 +1163,7 @@ def has_job_list_signal(a, url, text):
 def probe(ctx, c):
     s, dl, cnt = now(), ctx.at(PROBE_DEADLINE), Counter(PROBE_PAGE_BUDGET)
     x = {}
+    c["url_inicial"] = c.get("result_url")  # a busca web pode trazer uma URL melhor depois que a sondagem comecou
     try:
         res = _probe(ctx, c, dl, cnt, x)
     except RobotsDisallow: res = ("REJEITADO", "robots", None, "Disallow para o nosso User-Agent")
@@ -2053,7 +2068,7 @@ def run_niche(niche, label, jev, planner=None):
     plan_uso = {"reserva_usada": False, "teto": None}
     learned = known_sources(prof) if USE_FONTES else []
     if USE_FONTES:
-        ctx.espera = set(fontes_em_espera(prof))
+        ctx.espera = esperas_detalhe(prof)
         ctx.entradas = known_entries(prof)
     gupy_budget = {"calls": 0}
     def gupy_first():
@@ -2149,6 +2164,15 @@ def run_niche(niche, label, jev, planner=None):
         cands, keep, f4 = e4(ctx, niche, [], learned=learned)
         pfuts += [pp.submit(probe_then_collect, k) for k in keep]
         all_keep += keep
+    rfuts = []
+    def reprobar():
+        # fonte rejeitada (sem vaga legivel/timeout) que ganhou depois uma URL de resultado da busca: sondada de novo por ela
+        for k, c_ in cands.items():
+            if (c_["status"] == "REJEITADO" and c_["motivo"] in REPROBE_MOTIVOS and "url_inicial" in c_ and c_.get("result_url")
+                    and c_["url_inicial"] != c_["result_url"] and "reprobada" not in c_):
+                c_["reprobada"] = {"motivo": c_["motivo"], "paginas": c_.get("paginas_lidas")}
+                rfuts.append(pp.submit(probe_then_collect, k))
+    reprobar()
     t_e4 = ctx.rel()
     res = fsearch.result()
     searches += res
@@ -2156,6 +2180,7 @@ def run_niche(niche, label, jev, planner=None):
     _, k2, f4b = e4(ctx, niche, res, cands, taken=taken)
     pfuts += [pp.submit(probe_then_collect, k) for k in k2]
     all_keep += k2
+    reprobar()
     f4 = {k: f4[k] + f4b[k] for k in f4}
     # a chamada antecipada do E4 e a seguinte veem parte dos mesmos resultados: recalcula os totais sem contar duas vezes
     f4["dominios_brutos"] = len({canon(rr["url"])[0] for sr in searches for rr in sr["results"]}
@@ -2166,6 +2191,9 @@ def run_niche(niche, label, jev, planner=None):
     if planner: f4["duplicados"] -= sum(1 for k in k0 if not cands[k]["guess_gupy"])
     wait(pfuts)
     for pf in pfuts: pf.result()
+    reprobar()  # sondagens que so terminaram agora
+    wait(rfuts)
+    for pf in rfuts: pf.result()
     wait(e6_futs)
     for f in e6_futs: e6_jobs += f.result()
     gupy_jobs = fa.result()

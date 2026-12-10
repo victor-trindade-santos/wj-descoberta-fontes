@@ -170,3 +170,10 @@ Para nichos com pouca oferta (ex.: estágio remoto aeroespacial) as vagas que n�
 - **`searx_warmup`:** antes do primeiro nicho o motor faz uma consulta de aquecimento (até 4 tentativas) e imprime os motores que responderam e os que falharam. Se não responder, avisa no console.
 - **Retry escalonado:** consulta com 0 resultados é repetida após 4 s e depois 8 s (`SEARX_RETRY_S`); `consultas[].tentativas` guarda quantas foram feitas.
 - Direto da máquina de teste só Bing e Yahoo respondem (DuckDuckGo 202, Brave 429, Startpage/Mojeek captcha, Qwant 403); o Yahoo foi o que devolveu BNE e Trabalha Brasil para enfermagem.
+
+## Mudanças da v8.3 (o que o relatório 14 mostrou)
+
+- **Fonte aprendida sem URL de entrada era sondada pela home e rejeitada.** No relatório 14 o BNE deu `sem_vagas_legiveis_por_maquina` e o Trabalha Brasil deu timeout, mesmo com a busca web trazendo a URL certa (`result_url`): ela chegava depois que a sondagem já tinha começado. Agora a fonte rejeitada por `sem_vagas_legiveis_por_maquina`, `timeout` ou `erro_conexao` que ganha uma `result_url` nova é **sondada de novo por ela** (`REPROBE_MOTIVOS`; o candidato guarda `reprobada` e o relatório mostra a etiqueta "re-sondada"). Reproduzido localmente semeando a memória sem `entrada`: os dois voltaram a ser aceitos.
+- **`robots.txt` lido uma vez por site quando há redirect apex → www** (antes eram 3 leituras do BNE, ~8 s com a latência de 2 s por requisição).
+- **Relatório mostra por que cada fonte está em espera:** tipo (filtro/estrutural), motivo gravado, nº de falhas, última falha e até quando (`candidatos[].espera`). Relatórios anteriores à v8.3 não têm esse dado.
+- Dica de teste: `--sem-fontes` ignora a memória (aprendidas e esperas) e `--sem-cache` também a desliga.
