@@ -87,6 +87,16 @@ SYN_ENOUGH, SYN_MIN = 10, 2   # teto do banco; minimo pedido ao E2 (o modelo pod
 SYN_WAIT_S = 10.0  # a 2a classificacao do Jev (com sinonimos) espera ate isto pelos sinonimos do plano
 SYN_FIT_MIN = 0.2  # so vagas com fit original entre isto e 0,7 ganham a 2a classificacao com sinonimos (menos que isso e outra area)
 BASE_KEYS = ("terms_en", "web_queries", "employers", "familias_adjacentes", "source_types")
+# memoria de fontes: as fontes que ENTREGARAM vaga relevante para (area, pais) sao salvas e sondadas primeiro nas proximas execucoes
+# (--sem-fontes ou --sem-cache desligam)
+USE_FONTES = True
+FONTES_FILE = os.path.join(HERE, "cache_fontes.json")
+LEARNED_MAX, FONTES_MAX, FONTE_SEM_VAGA_MAX = 6, 30, 3  # fontes aprendidas sondadas por execucao; teto salvo por area; descarta apos N execucoes seguidas sem vaga
+# fase 2: depois da 1a entrega, se faltam vagas relevantes COMPATIVEIS para a meta, pagina as fontes que ja entregaram (mais paginas da Gupy,
+# mais paginas de vaga das fontes que estouraram o orcamento) e classifica so o que parece da area. Para por meta, tempo, custo ou falta de paginas.
+FASE2 = True
+META_COMPATIVEIS, FASE2_S, FASE2_USD = 10, 45.0, 0.01
+FASE2_LOTES, FASE2_JOBS, FASE2_COLLECT_BUDGET, FASE2_PAR = 3, 60, 12.0, 4  # lotes por fonte; vagas extras no Jev; prazo de cada lote; lotes em paralelo
 # vaga que e cadastro de curriculo e nao oportunidade aberta (so o titulo conta; "Pagina de Carreiras" e nome de empresa no Gupy).
 # Titulo normalizado (sem acento/pontuacao): marca so se o titulo COMECA com o cadastro ("banco de talentos - X", "cadastro de curriculo");
 # "Analista de Banco de Talentos", "Talent Pool Manager", "Banco de Dados" e "Tecnico de Enfermagem - Cadastro Reserva" sao vagas reais.
@@ -205,6 +215,7 @@ class Ctx:
         self.events, self.lock = [], threading.Lock()
         self.reqs, self.robots, self.robots_locks = {}, {}, {}
         self.ddg_blocked = False
+        self.gupy_queries = {}  # consultas ja feitas ao portal da Gupy: total da API e proxima pagina (a fase 2 continua de onde parou)
 
     def rel(self, t=None): return round((now() if t is None else t) - self.t0, 3)
     def at(self, seconds_from_now): return now() + seconds_from_now
@@ -585,6 +596,58 @@ def update_cache(prof, per_term, path=None):
     ent["atualizado"] = datetime.datetime.now().isoformat(timespec="seconds")
     save_cache(cache, path)
 
+# ---------------------------------------------------------------- memoria de fontes
+UF_BY_LEN = sorted(UF_STATE.items(), key=lambda kv: -len(kv[1]))
+
+def job_uf(j):
+    """UF da vaga (campo uf, nome do estado ou sigla no fim da localidade), ou None."""
+    u = (j.get("uf") or "").strip()
+    if len(u) == 2 and u.upper() in UF_STATE: return u.upper()
+    loc = norm(j.get("location") or u)
+    for ab, nome in UF_BY_LEN:
+        if norm(nome) in loc: return ab
+    m = re.search(r"[,\-]\s*([A-Z]{2})(?:\s*,\s*(?:BR|Brasil))?\s*$", j.get("location") or "")
+    return m.group(1) if m and m.group(1) in UF_STATE else None
+
+def fontes_key(prof):
+    """Fontes valem para a area e o pais em qualquer nivel (um portal bom de estagio aeroespacial tambem serve ao pleno)."""
+    name, code = profile_country(prof)
+    return "|".join((norm(prof.get("area", "")), code or norm(name)))
+
+def known_sources(prof, path=None):
+    """Chaves das fontes que ja entregaram vaga relevante para a area: primeiro as que renderam na UF do perfil, depois as que mais renderam."""
+    ent = load_cache(path or FONTES_FILE).get(fontes_key(prof)) or {}
+    uf = prof.get("uf")
+    ok = [(k, v) for k, v in (ent.get("fontes") or {}).items() if v.get("sem_vaga_seguidas", 0) < FONTE_SEM_VAGA_MAX]
+    ok.sort(key=lambda kv: (-(kv[1].get("por_uf") or {}).get(uf, 0), -kv[1].get("relevantes", 0)))
+    return [k for k, _ in ok[:LEARNED_MAX]]
+
+def record_sources(prof, delivered, visited, path=None):
+    """Grava as fontes que entregaram. delivered = {chave: {host, estrategia, ats, relevantes, compativeis, por_uf}};
+    visited = chaves das fontes aprendidas sondadas nesta execucao (as que nao entregaram contam uma execucao seca; apos
+    FONTE_SEM_VAGA_MAX seguidas saem da memoria). Em erro de leitura nao sobrescreve o arquivo."""
+    if not delivered and not visited: return
+    try: mem = load_cache(path or FONTES_FILE, strict=True)
+    except Exception as e:
+        print(f"   aviso: memoria de fontes nao gravada ({type(e).__name__})", flush=True); return
+    ent = mem.setdefault(fontes_key(prof), {"area": prof.get("area"), "pais": profile_country(prof)[0], "fontes": {}})
+    fontes, now_s = ent["fontes"], datetime.datetime.now().isoformat(timespec="seconds")
+    for k, d in delivered.items():
+        old = fontes.get(k, {})
+        por_uf = dict(old.get("por_uf") or {})
+        for uf, n in (d.get("por_uf") or {}).items(): por_uf[uf] = max(n, por_uf.get(uf, 0))
+        fontes[k] = {**{f: d[f] for f in ("host", "estrategia", "ats") if f in d}, "relevantes": max(d["relevantes"], old.get("relevantes", 0)),
+                     "compativeis": max(d["compativeis"], old.get("compativeis", 0)), "por_uf": por_uf,
+                     "vezes_entregou": old.get("vezes_entregou", 0) + 1, "sem_vaga_seguidas": 0,
+                     "primeira_vez": old.get("primeira_vez", now_s), "atualizado": now_s}
+    for k in visited:
+        if k in fontes and k not in delivered:
+            fontes[k]["sem_vaga_seguidas"] = fontes[k].get("sem_vaga_seguidas", 0) + 1
+    for k in [k for k, v in fontes.items() if v.get("sem_vaga_seguidas", 0) >= FONTE_SEM_VAGA_MAX]: del fontes[k]
+    if len(fontes) > FONTES_MAX:
+        for k in sorted(fontes, key=lambda k: fontes[k].get("relevantes", 0))[: len(fontes) - FONTES_MAX]: del fontes[k]
+    save_cache(mem, path or FONTES_FILE)
+
 # ---------------------------------------------------------------- E3a / E3b
 def gupy_terms(prof, terms):
     """Termos curtos para a Gupy: sem palavras de enchimento, cidade ou nivel; a propria area do perfil vem primeiro."""
@@ -596,11 +659,11 @@ def gupy_terms(prof, terms):
         if ws and " ".join(ws) not in out: out.append(" ".join(ws))
     return out
 
-def gupy_search(ctx, prof, term, remote, seen, jobs, national=False, internship=False):
-    """Consulta o portal da Gupy (ate 2 paginas). Devolve o total da API, ou -1 em erro.
+def gupy_search(ctx, prof, term, remote, seen, jobs, national=False, internship=False, pages=(0, 1)):
+    """Consulta o portal da Gupy (ate 2 paginas; a fase 2 passa as seguintes em `pages`). Devolve o total da API, ou -1 em erro.
     internship=True filtra pelo tipo de vaga 'estagio' da propria Gupy (o termo, sem a palavra do nivel, cai de ~600 para ~200 vagas na busca 'engenharia')."""
-    total = 0
-    for page in range(2):
+    total, done = 0, None
+    for page in pages:
         params = {"jobName": term, "limit": 12, "offset": page * 12}
         if internship: params["type"] = "vacancy_type_internship"
         if UF_STATE.get(prof.get("uf")) and not national: params["state"] = UF_STATE[prof["uf"]]
@@ -623,10 +686,14 @@ def gupy_search(ctx, prof, term, remote, seen, jobs, national=False, internship=
                 jb["rank"], jb["term"] = k + page * 12, term
                 jobs.append(jb)
             ctx.ev("E3a", label, s, now(), True, f"{len(j.get('data', []))} vagas ({n_new} novas), total na API {total}")
+            done = page + 1
             if (page + 1) * 12 >= total: break
         except Exception as e:
             ctx.ev("E3a", label, s, now(), False, f"{type(e).__name__}: {str(e)[:100]}")
             return -1
+    if done is not None:
+        ctx.gupy_queries[(term, remote, national, internship)] = {"term": term, "remote": remote, "national": national,
+                                                                  "intern": internship, "total": total, "next": done}
     return total
 
 def e3a(ctx, prof, terms, seen, tried, reserve=(), info=None, on_jobs=None, budget=None):
@@ -801,17 +868,18 @@ def search_score(c):
     if LOW_VALUE.search(h): sc -= 4
     return sc
 
-def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None):
+def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, learned=()):
     """1a chamada (cands=None): candidatos do plano (dominio + palpites de slug Gupy). Chamadas seguintes: resultados da busca web.
     with_plan=True/False forca (ou impede) a inclusao dos empregadores do plano; padrao: so na 1a chamada.
     limit (chamada antecipada, antes de o E2 terminar): sonda so os `limit` melhores candidatos e devolve o resto ao pool (nao os marca
-    ADIADO), para que a chamada seguinte os considere junto com o plano."""
+    ADIADO), para que a chamada seguinte os considere junto com o plano.
+    learned (1a chamada): fontes que ja entregaram vaga relevante para a area (memoria de fontes); sondadas primeiro e fora do teto."""
     s = now()
     first = cands is None
     cands = {} if first else cands
     use_plan = first if with_plan is None else with_plan
     cap = MAX_CANDIDATES if limit is None else min(MAX_CANDIDATES, taken + limit)
-    order_plan, order_search, order_slug = [], [], []
+    order_plan, order_search, order_slug, order_learned = [], [], [], []
     ignored, dups = 0, 0
     def add(url, origem, nome=None, search_url=None, query=None, guess=False):
         nonlocal dups, ignored
@@ -830,8 +898,11 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None):
              "e6": None, "guess_gupy": guess}
         cands[key] = c
         if reason: ignored += 1
-        else: (order_slug if origem == "slug Gupy" else order_plan if origem == "plano IA" else order_search).append(key)
+        else: (order_slug if origem == "slug Gupy" else order_learned if origem == "fonte aprendida"
+               else order_plan if origem == "plano IA" else order_search).append(key)
     raw_domains = set()
+    if first:
+        for key in learned: add(key, "fonte aprendida")
     if use_plan:
         for e in niche["plan"]["employers"]:
             for slug in gupy_slugs(e["name"]):
@@ -843,7 +914,7 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None):
             raw_domains.add(canon(rr["url"])[0])
             add(rr["url"], "busca web", search_url=rr["url"], query=sr["query"])
     # palpites de slug custam 1 GET cada e nao entram no teto; plano IA e busca web (por prioridade) se intercalam ate o teto
-    keep = list(order_slug)
+    keep = list(order_slug) + list(order_learned)
     pl, se = list(order_plan), sorted(order_search, key=lambda k: -search_score(cands[k]))
     n = 0
     while taken + n < cap and (pl or se):
@@ -858,8 +929,8 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None):
     for pos, k in enumerate(keep): cands[k]["posicao"] = len([x for x in cands.values() if x.get("posicao")]) + 1
     ctx.ev("E4", ("filtro e dedup (busca web basica, antes do plano)" if limit is not None else "filtro e dedup (plano)") if first
            else "filtro e dedup (plano + busca basica)" if use_plan else "filtro e dedup (busca web)", s, now(), True,
-           f"{len(raw_domains)} dominios brutos, {len(order_plan) + len(order_search) + len(order_slug)} apos politica, {len(keep)} a sondar, {dups} duplicados")
-    return cands, keep, {"dominios_brutos": len(raw_domains), "pos_filtro": len(order_plan) + len(order_search) + len(order_slug),
+           f"{len(raw_domains)} dominios brutos, {len(order_plan) + len(order_search) + len(order_slug) + len(order_learned)} apos politica, {len(keep)} a sondar, {dups} duplicados")
+    return cands, keep, {"dominios_brutos": len(raw_domains), "pos_filtro": len(order_plan) + len(order_search) + len(order_slug) + len(order_learned),
                          "duplicados": dups, "ignorados_politica": ignored}
 
 # ---------------------------------------------------------------- E5
@@ -1325,11 +1396,15 @@ def collect(ctx, c, term_tokens, terms=()):
             pool.sort(key=lambda u: -len(tokens(urlparse(u).path) & term_tokens))
             jobs += base_jobs
             fetched = 0
-            for u in pool[: max(0, COLLECT_PAGES - (1 if est == "SITEMAP_JSON_LD" else 0))]:
+            batch = pool[: max(0, COLLECT_PAGES - (1 if est == "SITEMAP_JSON_LD" else 0))]
+            x["rest"] = pool[len(batch):]  # paginas de vaga nao lidas: a fase 2 continua daqui
+            for i, u in enumerate(batch):
                 try:
                     r = http(ctx, u, stage="E6", deadline=dl)
                 except (RobotsDisallow, Blocked) as e:
                     detail += f"[{type(e).__name__}] "; continue
+                except DeadlineExceeded:
+                    x["rest"] = batch[i:] + x["rest"]; raise
                 fetched += 1
                 if r.status == 200:
                     for o in jobpostings(BeautifulSoup(r.text, "lxml")):
@@ -1355,6 +1430,31 @@ def collect(ctx, c, term_tokens, terms=()):
     c["e6"] = {"status": status, "detalhe": detail or f"{total} vagas", "total_na_fonte": total, "vagas": len(jobs),
                "start_s": ctx.rel(s), "end_s": ctx.rel()}
     ctx.ev("E6", c["key"], s, now(), status == "OK", f"{status}: {len(jobs)} vagas. {detail}".strip())
+    return jobs
+
+def collect_more(ctx, c):
+    """Fase 2: proximo lote de paginas de vaga de uma fonte JSON-LD/sitemap que ainda tinha paginas nao lidas (so as de vaga; nada de nova sondagem)."""
+    s, dl = now(), ctx.at(FASE2_COLLECT_BUDGET)
+    x = c.get("_x") or {}
+    rest = x.get("rest") or []
+    batch = rest[:COLLECT_PAGES]
+    x["rest"] = rest[len(batch):]
+    jobs, status, detail = [], "OK", ""
+    for i, u in enumerate(batch):
+        try:
+            r = http(ctx, u, stage="E6", deadline=dl)
+        except (RobotsDisallow, Blocked):
+            continue
+        except DeadlineExceeded:
+            x["rest"] = batch[i:] + x["rest"]; status, detail = "TIMEOUT", "orcamento do lote estourou"; break
+        except Exception as e:
+            status, detail = "FALHA", f"{type(e).__name__}: {str(e)[:80]}"; break
+        if r.status == 200:
+            for o in jobpostings(BeautifulSoup(r.text, "lxml")):
+                jobs.append(ld_job(o, r.url, c["key"], c["host"]))
+    jobs = [j for j in jobs if j["title"]]
+    if c.get("e6"): c["e6"]["vagas"] += len(jobs)
+    ctx.ev("E6", f"{c['key']} [fase 2]", s, now(), status == "OK", f"{status}: {len(jobs)} vagas de {len(batch)} paginas; {len(x['rest'])} paginas restantes. {detail}".strip())
     return jobs
 
 # ---------------------------------------------------------------- E7 (Jev)
@@ -1540,6 +1640,7 @@ class E7Stream:
         self.syn, self.syn_ready = [], threading.Event()
         self.seen, self.seen2, self.seen3, self.uniq, self.futs, self.sel = set(), set(), {}, [], [], 0
         self.duplicadas = 0
+        self.cap, self.area_tokens = MAX_JOBS_E7, None  # fase 2: area_tokens = palavras da area; titulo sem nenhuma nao gasta Jev
         self.lock, self.pool = threading.Lock(), ThreadPoolExecutor(JEV_PAR)
 
     def set_synonyms(self, terms):
@@ -1581,8 +1682,10 @@ class E7Stream:
             self.uniq += fresh
             fresh.sort(key=lambda j: (j.get("tipo") == "banco_de_talentos", not j["new_source"], j.get("local_ok") is False, j.get("rank", 0)))
             for j in fresh:
-                if self.sel >= MAX_JOBS_E7: break
+                if self.sel >= self.cap: break
                 why = pre_filtro(self.prof, j)
+                if not why and self.area_tokens is not None and not (tokens(j["title"]) & self.area_tokens):
+                    why = "fase 2: titulo sem palavra da area"
                 if why:
                     j["pre_filtrada"] = why; continue
                 self.sel += 1
@@ -1620,12 +1723,16 @@ class E7Stream:
             ctx.ev("E7", short(j["title"], 50), s, now(), False, f"{type(e).__name__}: {str(e)[:80]}")
         j["e7_start_s"], j["e7_end_s"] = ctx.rel(s), ctx.rel()
 
-    def finish(self):
+    def drain(self):
+        """Espera todas as classificacoes pendentes (inclusive as que chegarem enquanto espera), sem encerrar o pool."""
         while True:
             with self.lock: futs = list(self.futs)
             wait(futs)
             with self.lock:
-                if len(self.futs) == len(futs): break
+                if len(self.futs) == len(futs): return
+
+    def finish(self):
+        self.drain()
         self.pool.shutdown()
         return self.uniq, self.sel
 
@@ -1652,6 +1759,58 @@ def baseline_queries(prof):
         return [" ".join(x for x in ("jobs", area, cid or pais) if x), f"careers {area} {cid or pais}".strip()]
     return [" ".join(x for x in ("vagas", nivel, area, cid) if x), f"trabalhe conosco {area} {cid or pais}".strip()]
 
+def meta_count(uniq):
+    """Vagas relevantes (fit >= 0,7) com local/modo compativel; banco de talentos nao conta."""
+    return sum(1 for j in list(uniq) if (j.get("fit") or 0) >= 0.7 and j.get("tipo") != "banco_de_talentos" and j.get("local_ok") is True)
+
+def top_up(ctx, prof, stream, jev, cands, seen, term_tokens, meta=None):
+    """Fase 2 (depois da 1a entrega): se faltam relevantes compativeis para a meta, pagina as fontes que JA entregaram vaga relevante
+    (proximas paginas da Gupy e proximo lote de paginas das fontes que ficaram com paginas por ler) e classifica so o que tem palavra da
+    area no titulo. Para por meta, tempo (FASE2_S), custo do Jev (FASE2_USD), limite de vagas (FASE2_JOBS) ou falta de paginas
+    (ate FASE2_LOTES lotes por fonte). Devolve (resumo, vagas novas)."""
+    meta = META_COMPATIVEIS if meta is None else meta
+    s0, tok0, sel0, n0, c0 = now(), jev.tokens, stream.sel, len(stream.uniq), meta_count(stream.uniq)
+    stream.area_tokens = term_tokens - GENERIC_TERM - STOP_TERM - SLUG_NAME_STOP - LEVEL_WORDS
+    stream.cap = stream.sel + FASE2_JOBS
+    st = {"executada": True, "meta": meta, "rodadas": 0, "paginas_gupy": 0, "lotes_fontes": 0, "parou_por": "sem_mais_paginas"}
+    batches, new_jobs = {}, []
+    def rel(pred):
+        return sum(1 for j in list(stream.uniq) if (j.get("fit") or 0) >= 0.7 and j.get("tipo") != "banco_de_talentos" and pred(j))
+    def gupy_task(k, q):
+        jobs = []
+        total = gupy_search(ctx, prof, q["term"], q["remote"], seen, jobs, q["national"], q["intern"], pages=range(q["next"], q["next"] + 2))
+        if total < 0: batches[k] = FASE2_LOTES
+        return jobs
+    while True:
+        if meta_count(stream.uniq) >= meta: st["parou_por"] = "meta"; break
+        if now() - s0 >= FASE2_S: st["parou_por"] = "tempo"; break
+        if (jev.tokens - tok0) * JEV_PRICE / 1e6 >= FASE2_USD: st["parou_por"] = "custo"; break
+        if stream.sel >= stream.cap: st["parou_por"] = "limite_vagas"; break
+        tasks = []
+        for k, q in list(ctx.gupy_queries.items()):
+            n = rel(lambda j, q=q: j.get("source") == "gupy-portal" and j.get("term") == q["term"])
+            if n > 0 and q["total"] > q["next"] * 12 and batches.get(k, 0) < FASE2_LOTES:
+                tasks.append((n, k, lambda k=k, q=q: gupy_task(k, q), "g"))
+        for key, c in cands.items():
+            n = rel(lambda j, key=key: j.get("source") == key)
+            if n > 0 and (c.get("_x") or {}).get("rest") and batches.get(key, 0) < FASE2_LOTES:
+                tasks.append((n, key, lambda c=c: collect_more(ctx, c), "s"))
+        tasks = sorted(tasks, key=lambda t: -t[0])[:FASE2_PAR]
+        if not tasks: break
+        with ThreadPoolExecutor(len(tasks)) as ex:
+            results = list(ex.map(lambda t: t[2](), tasks))
+        for (_, k, _, kind), jobs in zip(tasks, results):
+            batches[k] = batches.get(k, 0) + 1
+            st["paginas_gupy" if kind == "g" else "lotes_fontes"] += 1
+            new_jobs += jobs
+            stream.add(jobs)
+        st["rodadas"] += 1
+        stream.drain()
+    stream.drain()
+    st.update({"vagas_novas": len(stream.uniq) - n0, "classificadas": stream.sel - sel0, "compativeis_ganhas": meta_count(stream.uniq) - c0,
+               "usd": round((jev.tokens - tok0) * JEV_PRICE / 1e6, 6), "duracao_s": round(now() - s0, 2)})
+    return st, new_jobs
+
 def run_niche(niche, label, jev, planner=None):
     ctx = Ctx()
     prof = niche["profile"]
@@ -1666,6 +1825,7 @@ def run_niche(niche, label, jev, planner=None):
         with ThreadPoolExecutor(3) as sp:
             return list(sp.map(lambda q: web_search(ctx, q, SEARCH_PROVIDER), queries))
     plan_uso = {"reserva_usada": False, "teto": None}
+    learned = known_sources(prof) if USE_FONTES else []
     gupy_budget = {"calls": 0}
     def gupy_first():
         return e3a(ctx, prof, [], seen, tried, info=plan_uso, on_jobs=stream.add, budget=gupy_budget)
@@ -1724,7 +1884,7 @@ def run_niche(niche, label, jev, planner=None):
         if planner:
             res0 = fs0.result()
             searches += res0
-            cands, k0, f4 = e4(ctx, {"plan": {"employers": []}}, res0, limit=EARLY_CANDS)
+            cands, k0, f4 = e4(ctx, {"plan": {"employers": []}}, res0, limit=EARLY_CANDS, learned=learned)
             pfuts += [pp.submit(probe_then_collect, k) for k in k0]
             all_keep += k0
             niche = fp.result()
@@ -1757,7 +1917,7 @@ def run_niche(niche, label, jev, planner=None):
         all_keep += k1
         f4 = {k: f4[k] + f4b[k] for k in f4}
     else:
-        cands, keep, f4 = e4(ctx, niche, [])
+        cands, keep, f4 = e4(ctx, niche, [], learned=learned)
         pfuts += [pp.submit(probe_then_collect, k) for k in keep]
         all_keep += keep
     t_e4 = ctx.rel()
@@ -1784,7 +1944,16 @@ def run_niche(niche, label, jev, planner=None):
     for c_ in cands.values():
         # fonte valida = aceita na sondagem E coletou >=1 vaga (E6); aceita sem vaga (limitacao/vazio/falha) nao conta
         c_["fonte_valida"] = bool(c_["status"] == "ACEITO" and c_["e6"] and c_["e6"]["vagas"] > 0)
-    all_jobs = e6_jobs + gupy_jobs
+    stream.drain()
+    t_fase1 = ctx.rel()
+    fase1 = {"fim_s": t_fase1, "relevantes": sum(1 for j in stream.uniq if (j.get("fit") or 0) >= 0.7 and j.get("tipo") != "banco_de_talentos"),
+             "relevantes_compativeis": meta_count(stream.uniq), "usd": round((jev.tokens - tok0) * JEV_PRICE / 1e6, 6)}
+    f2_jobs = []
+    if FASE2 and fase1["relevantes_compativeis"] < META_COMPATIVEIS:
+        fase2, f2_jobs = top_up(ctx, prof, stream, jev, cands, seen, term_tokens)
+    else:
+        fase2 = {"executada": False, "meta": META_COMPATIVEIS, "parou_por": "meta_ja_atingida" if FASE2 else "desligada"}
+    all_jobs = e6_jobs + gupy_jobs + f2_jobs
     uniq, n_sel = stream.finish()
     for j in uniq:
         j["classificada"] = j.get("fit") is not None
@@ -1793,8 +1962,22 @@ def run_niche(niche, label, jev, planner=None):
         # banco de talentos nao e vaga aberta: fica separado (mantem o fit) e fora de relevantes/meta
         if j.get("tipo") == "banco_de_talentos" and j["fit_class"] is not None: j["fit_class"] = "banco_de_talentos"
     bt = [j for j in uniq if j.get("tipo") == "banco_de_talentos"]
+    learned_c = [c_ for c_ in cands.values() if "fonte aprendida" in c_["origem"]]
+    delivered = {}
+    for k, c_ in cands.items():
+        rel_k = [j for j in uniq if j.get("source") == k and j.get("fit_class") == "relevante"] if c_["fonte_valida"] else []
+        if not rel_k: continue
+        por_uf = {}
+        for j in rel_k:
+            u = job_uf(j)
+            if u: por_uf[u] = por_uf.get(u, 0) + 1
+        delivered[k] = {"host": c_["host"], "estrategia": c_["estrategia"], "ats": list((c_.get("_x") or {}).get("ats") or []) or None,
+                        "relevantes": len(rel_k), "compativeis": sum(1 for j in rel_k if j.get("local_ok") is True), "por_uf": por_uf}
+    # falha transitoria (timeout, rede) ou fonte nem sondada nao conta como "seca" da fonte
+    sondada = lambda c_: c_["status"] == "ACEITO" or (c_["status"] == "REJEITADO" and c_["motivo"] not in ("timeout", "erro_conexao", "erro_interno"))
+    if USE_FONTES: record_sources(prof, delivered, [c_["key"] for c_ in learned_c if sondada(c_)])
     por_termo = {}
-    for j in gupy_jobs:
+    for j in gupy_jobs + [j for j in f2_jobs if j.get("source") == "gupy-portal"]:
         if j.get("term") is None: continue
         d = por_termo.setdefault(j["term"], {"vagas": 0, "relevantes": 0})
         d["vagas"] += 1
@@ -1838,11 +2021,16 @@ def run_niche(niche, label, jev, planner=None):
                   "duplicadas_titulo_cidade": stream.duplicadas,
                   "rebaixadas_patamar": sum(1 for j in uniq if "fit_antes_patamar" in j),
                   "relevantes_fonte_nova": sum(1 for j in rel if j["new_source"]),
-                  "duplicados": f4["duplicados"], "ignorados_politica": f4["ignorados_politica"]},
+                  "duplicados": f4["duplicados"], "ignorados_politica": f4["ignorados_politica"],
+                  "fontes_aprendidas": {"usadas": len(learned_c), "chaves": [c_["key"] for c_ in learned_c],
+                                        "com_vagas": sum(1 for c_ in learned_c if c_["fonte_valida"]),
+                                        "relevantes": sum(delivered.get(c_["key"], {}).get("relevantes", 0) for c_ in learned_c),
+                                        "compativeis": sum(delivered.get(c_["key"], {}).get("compativeis", 0) for c_ in learned_c)},
+                  "fontes_gravadas": sorted(delivered), "fase1": fase1, "fase2": fase2},
         "custo": {"tokens_in": jev.tokens - tok0, "usd": round(cost, 6), "e2_estimado_usd": 0.0005, "e2_usd": pinfo["usd"]},
         "planner": pinfo, "busca": SEARCH_PROVIDER,
         "marcos": {"primeiro_candidato_s": t_e4, "primeira_fonte_aceita_s": min((e["end_s"] for e in ev5), default=None),
-                   "primeira_vaga_relevante_s": min(ev7r, default=None), "fim_s": total_s},
+                   "primeira_vaga_relevante_s": min(ev7r, default=None), "fim_s": t_fase1, "fase2_fim_s": total_s},
         "requisicoes": {"por_etapa": ctx.reqs, "total": sum(ctx.reqs.values())},
         "alucinacao": {"employers_plano": len(niche["plan"]["employers"]), "sondados": len(plan_c), "invalidos": invalid},
     }
@@ -1850,7 +2038,7 @@ def run_niche(niche, label, jev, planner=None):
 
 
 def main():
-    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE
+    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_FONTES, FASE2, META_COMPATIVEIS
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
@@ -1866,9 +2054,15 @@ def main():
     ap.add_argument("--out", default="results.json", help="arquivo de saida (padrao results.json)")
     ap.add_argument("--pais", default=None, help="pais do perfil (padrao: o de plans.json, senao Brasil); fora do Brasil o prompt do E2 e em ingles")
     ap.add_argument("--pais-codigo", default=None, help="codigo ISO do pais (ex.: BR, US); padrao deduzido do nome")
-    ap.add_argument("--sem-cache", action="store_true", help="nao le nem grava cache_areas.json (termos por area/nivel/pais)")
+    ap.add_argument("--sem-cache", action="store_true", help="nao le nem grava cache_areas.json (termos por area/nivel/pais) nem cache_fontes.json (fontes aprendidas)")
+    ap.add_argument("--sem-fontes", action="store_true", help="nao le nem grava cache_fontes.json (memoria de fontes que ja entregaram vaga)")
+    ap.add_argument("--sem-fase2", action="store_true", help="nao pagina mais fontes depois da 1a entrega (fase 2)")
+    ap.add_argument("--meta", type=int, default=META_COMPATIVEIS, help="relevantes compativeis que a fase 2 tenta alcancar (padrao 10)")
     args = ap.parse_args()
-    if args.sem_cache: USE_CACHE = False
+    if args.sem_cache: USE_CACHE = USE_FONTES = False
+    if args.sem_fontes: USE_FONTES = False
+    if args.sem_fase2: FASE2 = False
+    META_COMPATIVEIS = args.meta
     if args.env_file: ENV_FILES.insert(0, args.env_file)
     provider = args.search
     if provider == "auto":
@@ -1905,6 +2099,12 @@ def main():
         f = run["funil"]
         print(f"   total {run['marcos']['fim_s']} s | fontes validas {f['aceitos_com_vagas']} (aceitas {f['aceitos']}) | vagas {f['vagas_coletadas']} | relevantes {f['relevantes']} "
               f"| US$ {run['custo']['usd']:.5f} | req {run['requisicoes']['total']} | jev acumulado US$ {jev.cost():.5f}", flush=True)
+        f2 = f.get("fase2") or {}
+        if f2.get("executada"):
+            print(f"   fase 2: parou por {f2['parou_por']} | {f2['rodadas']} rodadas | +{f2['vagas_novas']} vagas | compativeis {f['fase1']['relevantes_compativeis']} -> {f['relevantes_local_ok']} "
+                  f"| {f2['duracao_s']} s | US$ {f2['usd']:.5f}", flush=True)
+        fa_ = f.get("fontes_aprendidas") or {}
+        if fa_.get("usadas"): print(f"   fontes aprendidas: {fa_['usadas']} usadas, {fa_['com_vagas']} com vagas, {fa_['relevantes']} relevantes", flush=True)
         out = {"gerado_em": datetime.datetime.now().isoformat(timespec="seconds"), "user_agent": UA, "estimativas": EST,
                "busca": provider,
                "jev": {"modelo": JEV_MODEL, "tokens_in": jev.tokens, "usd": round(jev.cost(), 6), "teto_usd": JEV_BUDGET_USD},
