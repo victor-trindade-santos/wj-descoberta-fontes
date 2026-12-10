@@ -214,6 +214,7 @@ Medido em todos os relatórios (enfermagem, agronomia, aeroespacial):
   - piores perfis.
   O mesmo comando gera `massa/runs.zip` com os runs completos.
 - `--sim` (só para validar o lote): Jev e planejador simulados, caches isolados em `massa-sim/`. Não mede a qualidade da classificação.
+- **Busca degradada**: o perfil sai da taxa de acerto quando menos de 50% das consultas dão certo ou quando 2 ou mais consultas diferentes devolvem o mesmo top-5. O segundo caso foi visto aqui: o SearXNG local, só com Bing, devolveu vagas.com.br/SP, Indeed e Catho para "vagas cozinheiro Palmas" e "vagas assistente administrativo Fortaleza". Nos relatórios reais R6–R15 isso não aconteceu nenhuma vez. Por isso o "99% das compatíveis vieram da Gupy" da validação simulada não vale para a busca web. Nos reais, a web entregou de 0 a 6 compatíveis por execução de enfermagem (4 de 9 no R15, 6 de 11 no R11).
 
 ```powershell
 python teste_massa.py --planner openai                 # real: ~140 execucoes, ~2-2,5 h, ~US$ 0,60

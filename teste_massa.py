@@ -182,11 +182,20 @@ def resumir(p, rodada, path, seg, erro=None):
     gupy = sum(1 for j in comp if "gupy" in (j.get("source") or ""))
     fontes = sorted({j.get("source") for j in comp if j.get("source")})
     cons, ok = f.get("consultas", 0), f.get("consultas_ok", 0)
+    # motor de busca degradado devolve o mesmo top-5 para consultas diferentes (visto com so o Bing no SearXNG local);
+    # nos relatorios reais R6-R15 isso nunca aconteceu
+    tops = {}
+    for c in r.get("consultas") or []:
+        if c.get("resultados"): tops.setdefault(c["query"], tuple(x.get("url") for x in c["resultados"][:5]))
+    cnt = {}
+    for t in tops.values(): cnt[t] = cnt.get(t, 0) + 1
+    iguais = sum(1 for t in tops.values() if cnt[t] > 1)
     return dict(base, erro=None, compat=f["relevantes_local_ok"], acerto=f["relevantes_local_ok"] >= CRITERIO,
                 compat_fase1=(f.get("fase1") or {}).get("relevantes_compativeis"), relevantes=f["relevantes"],
                 fim_s=m.get("fim_s"), fase2_fim_s=m.get("fase2_fim_s"), fontes_validas=f["aceitos_com_vagas"],
                 vagas_coletadas=f["vagas_coletadas"], compat_gupy=gupy, compat_outras=len(comp) - gupy, fontes_compat=fontes,
-                consultas=cons, consultas_ok=ok, busca_ok=(cons == 0 or ok / cons >= 0.5),
+                consultas=cons, consultas_ok=ok, consultas_mesmo_resultado=iguais,
+                busca_ok=(cons == 0 or ok / cons >= 0.5) and iguais < 2,
                 usd=round((r.get("custo") or {}).get("usd", 0) + (r.get("planner") or {}).get("usd", 0), 6),
                 planner=(r.get("planner") or {}).get("modo"), simulado=D.get("simulado", False))
 
@@ -237,7 +246,8 @@ def lote(args):
         with open(resumo, "a", encoding="utf-8") as fo: fo.write(json.dumps(x, ensure_ascii=False) + "\n")
         eta = statistics.mean(durs) * (len(fila) - i - 1) / 60
         print(f"[{i + 1}/{len(fila)}] {p['id']} r{rod}: {'ERRO ' + x['erro'] if x.get('erro') else str(x['compat']) + ' compativeis'}"
-              f"{' ACERTO' if x['acerto'] else ''} | fase1 {x.get('fim_s')} s | {seg:.0f} s | US$ {gasto:.4f} | faltam ~{eta:.0f} min", flush=True)
+              f"{' ACERTO' if x['acerto'] else ''}{'' if x.get('erro') or x.get('busca_ok') else ' BUSCA WEB DEGRADADA'}"
+              f" | fase1 {x.get('fim_s')} s | {seg:.0f} s | US$ {gasto:.4f} | faltam ~{eta:.0f} min", flush=True)
         time.sleep(args.pausa)
     print(f"fim do lote em {(time.time() - t0) / 60:.1f} min; gere o relatorio com --analisar", flush=True)
 
@@ -307,7 +317,7 @@ td,th{{border:1px solid #ccc;padding:4px 8px;font-size:13px;text-align:left}}th{
 .big{{font-size:22px}}</style>
 <h1>Teste em massa do motor de descoberta</h1>{aviso}
 <p>Gerado em {datetime.datetime.now():%d/%m/%Y %H:%M}. Criterio de acerto: <b>&ge; {CRITERIO} vagas relevantes compativeis com o local ao fim da fase 2</b>.
-Perfis na 1a rodada: {len(r1)}; validos para a taxa: {n} (excluidos: {len(erros)} com erro, {len(degr)} com busca web degradada, &lt; 50% das consultas ok).
+Perfis na 1a rodada: {len(r1)}; validos para a taxa: {n} (excluidos: {len(erros)} com erro, {len(degr)} com busca web degradada: &lt; 50% das consultas ok ou 2+ consultas com o mesmo top-5).
 Custo total: US$ {usd:.4f}.</p>
 <p class=big>Taxa de acerto: <b>{p:.0%}</b> ({k}/{n}), IC 95% de {lo:.0%} a {hi:.0%}</p>
 <table><tr><th>Medida</th><th>Valor</th></tr>
@@ -325,7 +335,7 @@ Custo total: US$ {usd:.4f}.</p>
 <h3>15 piores perfis</h3><table><tr><th>perfil</th><th>compat.</th><th>fase 1</th><th>fontes validas</th><th>vagas coletadas</th><th>relevantes</th></tr>
 {''.join(f"<tr><td>{E(x['id'])}</td><td>{x['compat']}</td><td>{x.get('fim_s')}</td><td>{x.get('fontes_validas')}</td><td>{x.get('vagas_coletadas')}</td><td>{x.get('relevantes')}</td></tr>" for x in piores)}</table>
 <h3>Erros e buscas degradadas</h3><table><tr><th>perfil</th><th>motivo</th></tr>
-{''.join(f"<tr><td>{E(x['id'])}</td><td>{E(x.get('erro') or 'busca web: %s/%s consultas ok' % (x.get('consultas_ok'), x.get('consultas')))}</td></tr>" for x in erros + degr)}</table>
+{''.join(f"<tr><td>{E(x['id'])}</td><td>{E(x.get('erro') or 'busca web: %s/%s consultas ok, %s com o mesmo top-5 de outra consulta' % (x.get('consultas_ok'), x.get('consultas'), x.get('consultas_mesmo_resultado')))}</td></tr>" for x in erros + degr)}</table>
 <h3>Todos os perfis (1a rodada)</h3><table><tr><th>perfil</th><th>acerto</th><th>compat.</th><th>fase 1 compat.</th><th>Gupy/outras</th><th>fase 1 s</th><th>total s</th><th>US$</th></tr>
 {''.join(f"<tr><td>{E(x['id'])}</td><td>{'sim' if x['acerto'] else ''}</td><td>{x['compat']}</td><td>{x.get('compat_fase1')}</td><td>{x.get('compat_gupy', '-')}/{x.get('compat_outras', '-')}</td><td>{x.get('fim_s')}</td><td>{x.get('fase2_fim_s')}</td><td>{x.get('usd')}</td></tr>" for x in sorted(r1, key=lambda y: y['id']))}</table>
 <p>IC 95% pelo metodo de Wilson. Regioes tem o mesmo peso por desenho (cidades intercaladas SE, NE, S, CO, N), entao a taxa geral nao e ponderada pelo mercado.</p>"""

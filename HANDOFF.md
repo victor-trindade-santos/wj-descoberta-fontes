@@ -71,7 +71,7 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
 10. **v8.5 (plano e sinônimos, medido nos R2–R15)**: slugs Gupy chutados e 2ª classificação do Jev com sinônimos desligados (custo sem retorno). Domínios do plano mantidos (inventados custam 0,1–0,3 s; `raizen.com` rendeu no agro). Sinônimos só ajudam na Gupy pela palavra comum (`enfermeiro`). As 26 vagas da Gupy em GO são as mesmas do R6 ao R15; a queda de 15 para 5 compatíveis é o teto de técnico (`TIER_CAP`), não perda de fonte.
 11. **v8.6**:
    - Bug: `UF_NAMES` só tinha GO, então toda vaga fora de Goiás era marcada como incompatível com o local (perfis de outras UFs ficavam com 0 compatíveis). Corrigido para as 27 UFs; 17 casos testados.
-   - Criado o `teste_massa.py`. Na validação simulada com 8 perfis, 99% das compatíveis vieram da Gupy. Se o real confirmar, o ganho está em fontes além da Gupy.
+   - Criado o `teste_massa.py`. Na validação simulada, 99% das compatíveis vieram da Gupy, mas a causa foi o ambiente: o SearXNG desta máquina, só com Bing, devolve o mesmo top-5 genérico para qualquer consulta. O lote agora marca a busca como degradada (2+ consultas com o mesmo top-5) e tira esses perfis da taxa. Nos reais R6–R15, a busca web entregou de 0 a 6 compatíveis por execução de enfermagem. Só o teste em massa real diz se ela funciona em outras áreas e regiões.
 
 ## 6. Ideias pendentes
 - Validar domínios do plano de IA (DNS barato) antes de sondar, ou tirar a IA da geração de domínios e usar só busca web.
