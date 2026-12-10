@@ -1895,7 +1895,7 @@ def flex_step(prof, j, fit_up=None, fit_area=None):
     if lok is True and fit >= FLEX_CORTE[0]: return 0
     if want_remote and j.get("remote") is False and fit >= FLEX_CORTE[1]:
         ok, cm = local_check(dict(prof, modo="PRESENCIAL"), j)
-        if (not prof.get("uf") or ok is True) and (not prof.get("cidade") or cm is not False): return 1
+        if (not prof.get("uf") or ok is True) and (not prof.get("cidade") or cm is True): return 1
     if lok is True and fit_up is not None and fit_up >= FLEX_CORTE[2]: return 2
     if not want_remote and lok is False and j.get("remote") is not True and fit >= FLEX_CORTE[3]: return 3
     if lok is True and fit_area is not None and fit_area >= FLEX_CORTE[4]: return 4
@@ -1907,19 +1907,27 @@ def flex_run(prof, stream, jev, uniq, familias):
     s0, tok0 = now(), jev.tokens
     up = NIVEL_ACIMA.get(prof.get("nivel"))
     cand = sorted((j for j in uniq if j.get("fit") is not None and j.get("tipo") != "banco_de_talentos" and j.get("local_ok") is True
-                   and j["fit"] < FLEX_CORTE[0]), key=lambda j: -j["fit"])
+                   and j["fit"] < FLEX_CORTE[0] and "fit_antes_patamar" not in j), key=lambda j: -j["fit"])  # cargo tecnico/auxiliar rebaixado nao sobe de passo
     tasks = []
     if up: tasks += [(j, "fit_nivel_acima", stream.pdesc_for(stream.syn, nivel=up)) for j in cand if j["fit"] >= SYN_FIT_MIN][:FLEX_JOBS]
     if familias: tasks += [(j, "fit_area_adjacente", stream.pdesc_for((), areas=familias[:5])) for j in cand][:FLEX_JOBS]
     st = {"consultas": 0, "parou_por": "concluida"}
     def one(t):
         j, key, desc = t
-        if now() - s0 >= FLEX_S: st["parou_por"] = "tempo"; return
-        if (jev.tokens - tok0) * JEV_PRICE / 1e6 >= FLEX_USD: st["parou_por"] = "custo"; return
-        try: j[key] = stream._fit(desc, j); st["consultas"] += 1
-        except Exception: pass  # sem o fit extra a vaga so pode entrar pelos passos que nao dependem dele
+        if now() - s0 >= FLEX_S: return "tempo"
+        if (jev.tokens - tok0) * JEV_PRICE / 1e6 >= FLEX_USD: return "custo"
+        try: return (j, key, stream._fit(desc, j))
+        except Exception: return None  # sem o fit extra a vaga so pode entrar pelos passos que nao dependem dele
     if tasks:
-        with ThreadPoolExecutor(JEV_PAR) as ex: list(ex.map(one, tasks))
+        ex = ThreadPoolExecutor(JEV_PAR)
+        futs = [ex.submit(one, t) for t in tasks]
+        done, late = wait(futs, timeout=FLEX_S)
+        ex.shutdown(wait=False, cancel_futures=True)  # consulta em voo alem do prazo e descartada (o prazo vale para a espera, nao so para o inicio)
+        if late: st["parou_por"] = "tempo"
+        for f in done:
+            r = f.result()
+            if isinstance(r, tuple): r[0][r[1]] = r[2]; st["consultas"] += 1
+            elif r: st["parou_por"] = r
     por_passo = [0] * len(FLEX_PASSOS)
     for j in uniq:
         p = flex_step(prof, j, j.get("fit_nivel_acima"), j.get("fit_area_adjacente"))
