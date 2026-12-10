@@ -122,6 +122,9 @@ TEMPLATE = r'''<!doctype html>
     <div class="card"><div class="scroll" style="max-height:none"><table id="funTable"></table></div></div>
   </div>
 
+  <h2>Rastro da busca <small id="rastroTitle"></small></h2>
+  <div class="card" id="rastro"></div>
+
   <h2>Compara&ccedil;&atilde;o entre nichos e entre run 1 e run 2 do aeroespacial</h2>
   <div class="card" id="compare"></div>
 
@@ -402,6 +405,74 @@ function renderFunnel(){
   $('#funTable').innerHTML=`<thead><tr><th>Etapa</th>${RUNS.map((x,i)=>`<th class="n sc ${i===S.run?'selcol':''}">${esc(x.nicho)}<br>${esc(x.run)}</th>`).join('')}</tr></thead><tbody>${FUN.map(([k,l])=>`<tr><td>${l}</td>${RUNS.map((x,i)=>`<td class="n sc ${i===S.run?'selcol':''}">${x.funil[k]||0}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
 
+/* ---------- Rastro ---------- */
+function achouTxt(a){
+  if(!a) return '';
+  const p=[];
+  if(a.vagas!=null) p.push(`<b>${a.vagas}</b> vaga(s)`);
+  if(a.jsonld_vagas!=null) p.push(`JSON-LD: <b>${a.jsonld_vagas}</b> vaga(s)`);
+  if(a.itens_no_feed!=null) p.push(`feed: <b>${a.itens_no_feed}</b> itens`);
+  if(a.urls_de_vaga_no_sitemap!=null) p.push(`sitemap: ${a.urls_de_vaga_no_sitemap} URLs de vaga`);
+  if(a.ats) p.push(`ATS <b>${esc(a.ats)}</b>`);
+  if(a.links_de_vaga) p.push(`${a.links_de_vaga} link(s) de vaga`);
+  if(a.feeds) p.push(`${a.feeds} feed(s)`);
+  if(!p.length && a.links!=null) p.push(`${a.links} links; sem vaga, ATS nem JSON-LD`);
+  let h=p.join(' \u00b7 ');
+  if(a.titulo) h=`<span class="mut">\u201c${esc(a.titulo)}\u201d</span> `+h;
+  if(a.amostra&&a.amostra.length) h+=`<br><span class="mut">${a.amostra.map(esc).join(' | ')}</span>`;
+  return h;
+}
+function trRows(list){
+  return list.map(t=>{
+    const st=t.status==null?`<span class="tag t-bad">${esc(t.erro||'erro')}</span>`:`<span class="tag ${t.status<300?'t-ok':(t.status<400?'t-warn':'t-bad')}">${t.status}</span>${t.erro?' <span class="mut">'+esc(t.erro)+'</span>':''}`;
+    const como=t.como||(/\/robots\.txt$/.test(t.url)?'robots.txt (permiss\u00e3o de acesso)':'');
+    return `<tr><td class="n">${f1(t.t,1)}</td><td>${esc(t.etapa)}</td><td>${esc(como)}</td><td style="word-break:break-all"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.url)}</a>${t.para?`<br><span class="mut">\u2192 ${esc(t.para)}</span>`:''}</td><td>${st}</td><td class="n">${t.ms}</td><td>${achouTxt(t.achou)}</td></tr>`}).join('');
+}
+const TR_HEAD='<thead><tr><th class="n">t (s)</th><th>Etapa</th><th>Por que foi aqui</th><th>P\u00e1gina</th><th>HTTP</th><th class="n">ms</th><th>O que achou</th></tr></thead>';
+function renderRastro(){
+  const r=cur(),T=r.rastro||[],f=r.funil;
+  $('#rastroTitle').textContent=rlabel(r)+' \u00b7 '+T.length+' requisi\u00e7\u00f5es registradas';
+  const cls=(js,fn)=>js.filter(fn).length;
+  const srcRow=(key,origem,stat,paginas,coletadas)=>{
+    const js=r.vagas.filter(j=>j.source===key);
+    return `<tr><td><b>${esc(key)}</b></td><td>${origem}</td><td>${stat}</td><td class="n">${paginas==null?'':paginas}</td><td class="n">${coletadas==null?'':coletadas}</td><td class="n">${js.length}</td><td class="n"><b>${cls(js,j=>j.fit_class==='relevante')}</b></td><td class="n">${cls(js,j=>j.fit_class==='relevante'&&j.local_ok===true)}</td><td class="n">${cls(js,j=>j.fit_class==='borderline')}</td><td class="n">${cls(js,j=>j.fit_class==='descartada')}</td></tr>`};
+  const cands=r.candidatos.filter(c=>c.status!=='IGNORADO').sort((a,b)=>(a.posicao||99)-(b.posicao||99));
+  let h=`<p class="mut" style="margin:0 0 10px">Tudo o que o run fez, na ordem: <b>1)</b> de onde vieram as vagas; <b>2)</b> o que foi buscado na web; <b>3)</b> o que foi consultado na Gupy; <b>4)</b> p\u00e1gina a p\u00e1gina de cada fonte sondada (o que foi pedido, por qu\u00ea, como respondeu e o que se achou); <b>5)</b> o que nem foi sondado.${T.length?'':' <b>Este relat\u00f3rio \u00e9 anterior ao rastro por p\u00e1gina: s\u00f3 as se\u00e7\u00f5es 1 a 3 t\u00eam dados.</b>'}</p>`;
+  h+=`<h4 style="margin:6px 0">1) De onde vieram as vagas</h4><div class="scroll" style="max-height:none"><table><thead><tr><th>Fonte</th><th>Origem</th><th>Sondagem</th><th class="n">P\u00e1g. lidas</th><th class="n">Coletadas</th><th class="n">\u00danicas</th><th class="n">Relevantes</th><th class="n">Compat\u00edveis</th><th class="n">Borderline</th><th class="n">Descartadas</th></tr></thead><tbody>`
+    +srcRow('gupy-portal','<span class="tag t-mid">portal Gupy</span>','<span class="tag t-ok">API</span>',null,f.vagas_e3a)
+    +cands.map(c=>srcRow(c.key,c.origem.map(o=>`<span class="tag ${(o==='plano IA'||o==='slug Gupy')?'t-pl':'t-mid'}">${esc(o)}</span>`).join(' '),`<span class="tag ${tagStatus(c.status)}">${esc(c.status)}</span> <span class="mut">${esc(c.motivo||c.estrategia||'')}</span>`,c.paginas_lidas,c.e6?c.e6.vagas:null)).join('')
+    +`</tbody></table></div><p class="mut" style="font-size:11.5px">Coletadas &minus; \u00fanicas = repetidas entre fontes (e vagas sem t\u00edtulo). Relevante = fit \u2265 0,7; compat\u00edvel = relevante com local/modo ok.</p>`;
+  h+=`<h4 style="margin:14px 0 6px">2) Busca na web (${PROVN})</h4>`;
+  h+=r.consultas.length?`<div class="scroll" style="max-height:none"><table><thead><tr><th>Consulta</th><th>Status</th><th class="n">Tent.</th><th class="n">Resultados</th><th>Detalhe</th><th>Dom\u00ednios devolvidos</th></tr></thead><tbody>${r.consultas.map(q=>`<tr><td>${esc(q.query)}</td><td><span class="tag ${q.status==='OK'?'t-ok':(q.status==='BLOQUEADO'?'t-bad':'t-warn')}">${q.status}</span></td><td class="n">${q.tentativas||1}</td><td class="n">${q.n_resultados}</td><td class="mut">${esc(q.detalhe)}</td><td>${q.resultados.length?`<details><summary>${[...new Set(q.resultados.map(x=>{try{return new URL(x.url).hostname.replace(/^www\./,'')}catch(e){return ''}}))].slice(0,6).map(esc).join(', ')}\u2026</summary>${q.resultados.map(x=>`<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a></div>`).join('')}</details>`:'<span class="mut">nenhum</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">nenhuma consulta</p>';
+  if(!f.consultas_ok&&r.consultas.length) h+=`<div class="banner" style="margin-top:8px"><b>Nenhuma consulta web retornou resultado neste run.</b> Sem ela n\u00e3o h\u00e1 descoberta de fontes novas: s\u00f3 valem a Gupy, as fontes aprendidas e o plano da IA. Compare com um run em que a busca respondeu antes de comparar a quantidade de vagas.</div>`;
+  const g=evs(r,'E3a').sort((a,b)=>a.start_s-b.start_s);
+  h+=`<h4 style="margin:14px 0 6px">3) Portal da Gupy (${g.length} consultas)</h4>`;
+  h+=g.length?`<div class="scroll" style="max-height:none"><table><thead><tr><th>Consulta</th><th>Filtros enviados</th><th>Status</th><th class="n">Total na API</th><th>Devolveu</th></tr></thead><tbody>${g.map(e=>`<tr><td>${esc(e.item)}</td><td class="mut">${e.filtros?Object.entries(e.filtros).map(([k,v])=>esc(k+'='+v)).join('<br>'):''}</td><td><span class="tag ${e.ok?'t-ok':'t-bad'}">${e.ok?'ok':'falha'}</span></td><td class="n">${e.total_api==null?'':e.total_api}</td><td>${e.vagas&&e.vagas.length?`<details><summary>${esc(e.detail)}</summary>${e.vagas.map(v=>`<div>${v.nova?'<span class="tag t-ok">nova</span>':'<span class="tag t-es">repetida</span>'} ${esc(v.t)} <span class="mut">\u00b7 ${esc(v.e)} \u00b7 ${esc(v.l)}</span></div>`).join('')}</details>`:esc(e.detail)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">a Gupy n\u00e3o foi consultada</p>';
+  h+=`<h4 style="margin:14px 0 6px">4) Fontes sondadas, p\u00e1gina a p\u00e1gina (${cands.length})</h4><div class="toolbar"><button id="rAll" type="button">Abrir todas</button><button id="rNone" type="button">Fechar todas</button><span class="mut">as fontes aprendidas v\u00eam abertas</span></div>`;
+  h+=cands.map(c=>{
+    const k0=c.key.split('/')[0].replace(/^www\./,''),sub=c.key.split('/')[1]||'';
+    const tl=T.filter(t=>t.fonte===k0&&(!sub||t.url.includes(sub))).sort((a,b)=>a.t-b.t);
+    const js=r.vagas.filter(j=>j.source===c.key).sort((a,b)=>(b.fit||0)-(a.fit||0));
+    const e6=c.e6;
+    const ent=c.result_url?`<div style="margin:4px 0"><b>${c.entrada_aprendida?'URL de entrada aprendida':'URL do resultado da busca'}:</b> <a href="${esc(c.result_url)}" target="_blank" rel="noopener">${esc(c.result_url)}</a></div>`:`<div style="margin:4px 0" class="mut">sem URL de entrada: a sondagem come\u00e7ou pela home do site${c.origem.includes('fonte aprendida')?' (a mem\u00f3ria n\u00e3o tinha a p\u00e1gina que deu vagas)':''}</div>`;
+    const qs=(c.queries||[]).filter(Boolean);
+    return `<details style="border:1px solid var(--line);border-radius:6px;margin:6px 0;padding:6px 10px;background:#fff" ${c.origem.includes('fonte aprendida')?'open':''}><summary style="cursor:pointer"><b>${esc(c.key)}</b> <span class="tag ${tagStatus(c.status)}">${esc(c.status)}</span> <span class="mut">${esc(c.motivo||c.estrategia||'')} \u00b7 ${tl.length} requisi\u00e7\u00e3o(\u00f5es) \u00b7 ${c.paginas_lidas||0} p\u00e1g. lidas \u00b7 ${e6?e6.vagas+' vaga(s) coletada(s)':'sem coleta'} \u00b7 ${js.filter(j=>j.fit_class==='relevante').length} relevante(s)</span> ${c.origem.map(o=>`<span class="tag t-mid">${esc(o)}</span>`).join(' ')}</summary>
+      ${ent}${qs.length?`<div class="mut" style="margin:4px 0">apareceu nas buscas: ${[...new Set(qs)].map(esc).join(' \u00b7 ')}</div>`:''}
+      <div style="margin:4px 0"><b>Sondagem (E5):</b> ${esc(c.detalhe||'')}${c.e5_start_s!=null?` <span class="mut">(${f1(c.e5_end_s-c.e5_start_s)} s)</span>`:''}</div>
+      ${e6?`<div style="margin:4px 0"><b>Coleta (E6):</b> <span class="tag ${e6.status==='OK'?'t-ok':(e6.status==='VAZIO'?'t-warn':'t-bad')}">${esc(e6.status)}</span> ${esc(e6.detalhe)}</div>`:''}
+      ${tl.length?`<div class="scroll" style="max-height:340px"><table>${TR_HEAD}<tbody>${trRows(tl)}</tbody></table></div>`:'<div class="mut">nenhuma requisi\u00e7\u00e3o registrada (ou relat\u00f3rio antigo)</div>'}
+      ${js.length?`<div style="margin:8px 0 2px"><b>Vagas desta fonte</b> (${js.length})</div><div class="scroll" style="max-height:260px"><table><thead><tr><th>T\u00edtulo</th><th>Local</th><th class="n">Fit</th><th>Classe</th><th>Local ok</th></tr></thead><tbody>${js.slice(0,60).map(j=>`<tr><td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></td><td>${esc(j.location)}</td><td class="n">${j.fit==null?'\u2014':f1(j.fit,2)}</td><td>${esc(j.tipo==='banco_de_talentos'?'banco de talentos':(j.fit_class||'n\u00e3o classificada'))}</td><td>${j.local_ok===true?'sim':(j.local_ok===false?'n\u00e3o':'?')}</td></tr>`).join('')}</tbody></table></div>`:''}
+    </details>`}).join('')||'<p class="mut">nenhuma fonte sondada</p>';
+  const ig=r.candidatos.filter(c=>c.status==='IGNORADO'),by={};
+  ig.forEach(c=>{(by[c.motivo||'ignorado']=by[c.motivo||'ignorado']||[]).push(c.key)});
+  h+=`<h4 style="margin:14px 0 6px">5) N\u00e3o sondadas (${ig.length}) e adiadas</h4>`;
+  const ad=r.candidatos.filter(c=>c.status==='ADIADO');
+  h+=Object.keys(by).length||ad.length?`<table><thead><tr><th>Motivo</th><th class="n">Qtde</th><th>Dom\u00ednios</th></tr></thead><tbody>${Object.entries(by).map(([m,l])=>`<tr><td>${esc(m==='em_espera'?'em espera (j\u00e1 testado sem vaga para este filtro; ver mem\u00f3ria negativa)':m)}</td><td class="n">${l.length}</td><td class="mut">${l.map(esc).join(', ')}</td></tr>`).join('')}${ad.length?`<tr><td>adiadas (limite de candidatos)</td><td class="n">${ad.length}</td><td class="mut">${ad.map(c=>esc(c.key)).join(', ')}</td></tr>`:''}</tbody></table>`:'<p class="mut">nenhuma</p>';
+  $('#rastro').innerHTML=h;
+  const ab=v=>document.querySelectorAll('#rastro details').forEach(d=>{if(d.querySelector(':scope > summary > b'))d.open=v});
+  $('#rAll').onclick=()=>ab(true);$('#rNone').onclick=()=>ab(false);
+}
+
 /* ---------- Comparacao ---------- */
 function renderCompare(){
   const mets=[['Tempo total (s)',r=>r.marcos.fim_s,1],['At\u00e9 1\u00ba candidato (s)',r=>r.marcos.primeiro_candidato_s,1],['At\u00e9 1\u00aa fonte aceita (s)',r=>r.marcos.primeira_fonte_aceita_s,1],['Fontes aceitas',r=>r.funil.aceitos,0],['Fontes v\u00e1lidas (com vagas)',r=>r.funil.aceitos_com_vagas,0],['Vagas coletadas',r=>r.funil.vagas_coletadas,0],['Relevantes',r=>r.funil.relevantes,0],['Custo Jev (US$)',r=>r.custo.usd,5]];
@@ -493,7 +564,7 @@ function renderFindings(){
   $('#foot').textContent='Relat\u00f3rio standalone gerado por gerar_relatorio.py a partir de results.json. Nenhum dado de produ\u00e7\u00e3o foi lido ou gravado.';
 }
 
-function renderAll(){renderCards();renderTabs();renderGantt();renderDetail();renderCmp();renderFunnel();renderCompare();renderVerdict();renderFindings()}
+function renderAll(){renderCards();renderTabs();renderGantt();renderDetail();renderCmp();renderFunnel();renderRastro();renderCompare();renderVerdict();renderFindings()}
 document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x===b));renderGantt()});
 renderTop();renderAll();
 </script>

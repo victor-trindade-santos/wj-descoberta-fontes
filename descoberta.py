@@ -94,6 +94,8 @@ BASE_KEYS = ("terms_en", "web_queries", "employers", "familias_adjacentes", "sou
 USE_FONTES = True
 FONTES_FILE = os.path.join(HERE, "cache_fontes.json")
 LEARNED_MAX, FONTES_MAX, FONTE_SEM_VAGA_MAX = 6, 30, 3  # fontes aprendidas sondadas por execucao; teto salvo por area; descarta apos N execucoes seguidas sem vaga
+TRACE_MAX = 900  # teto de requisicoes registradas no rastro por nicho
+SEARX_RETRY_S = 2.0  # espera antes de repetir uma consulta do SearXNG que voltou com 0 resultados
 # memoria negativa: fonte sondada que nao deu vaga relevante fica em ESPERA (nao e sondada de novo) por SECA_BASE_H horas, dobrando a cada seca seguida
 # (ate SECA_MAX_DIAS). Vale so para o mesmo conjunto de filtros (area, nivel, modo, UF, pais): em outro conjunto a fonte volta a ser sondada.
 # Rejeicao estrutural (robots, dominio inexistente, sem vaga legivel por maquina...) nao depende do filtro e vale para todos.
@@ -211,6 +213,7 @@ def rate_wait(host, deadline, gap=1.0):
 class Resp:
     def __init__(self, status, url, text, headers):
         self.status, self.url, self.text, self.headers = status, url, text, headers
+        self.tr = None  # entrada do rastro desta requisicao (o chamador a enriquece com o que achou na pagina)
 
 class Counter:
     def __init__(self, cap): self.n, self.cap, self.lock = 0, cap, threading.Lock()
@@ -232,6 +235,18 @@ class Ctx:
         self.ddg_blocked = False
         self.gupy_queries = {}  # consultas ja feitas ao portal da Gupy: total da API e proxima pagina (a fase 2 continua de onde parou)
         self.espera = set()  # fontes em espera (memoria negativa) para este conjunto de filtros: o E4 nao as sonda
+        self.trace = []  # rastro: uma entrada por requisicao HTTP (onde foi, como respondeu e o que se achou na pagina)
+        self.entradas = {}  # fontes aprendidas: chave -> URL de entrada que deu vagas da ultima vez
+
+    def tr(self, stage, url, status, t_req, nbytes=0, erro=None, para=None):
+        p = urlparse(url)
+        e = {"t": self.rel(t_req), "ms": round((now() - t_req) * 1000), "etapa": stage, "fonte": p.netloc.lower().removeprefix("www."),
+             "url": url[:300], "status": status, "bytes": nbytes}
+        if erro: e["erro"] = erro
+        if para: e["para"] = para[:200]
+        with self.lock:
+            if len(self.trace) < TRACE_MAX: self.trace.append(e)
+        return e
 
     def rel(self, t=None): return round((now() if t is None else t) - self.t0, 3)
     def at(self, seconds_from_now): return now() + seconds_from_now
@@ -299,6 +314,7 @@ def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None
             raise DeadlineExceeded("prazo")
         to = timeout if rem is None else min(timeout, rem)
         ctx.count(stage)
+        t_req = now()
         try:
             r = requests.request(method, url, data=data, headers=hdrs, timeout=to, allow_redirects=False, stream=True)
             chunks, size = [], 0
@@ -308,12 +324,18 @@ def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None
             r.close()
             body = b"".join(chunks)
         except requests.exceptions.Timeout:
+            ctx.tr(stage, url, None, t_req, erro="timeout")
             raise DeadlineExceeded("timeout")
         except requests.exceptions.ConnectionError as e:
             s = str(e)
-            raise (DnsError(s[:150]) if DNS_PAT.search(s) else ConnError(s[:150]))
+            dns = bool(DNS_PAT.search(s))
+            ctx.tr(stage, url, None, t_req, erro="dominio nao resolve" if dns else "erro de conexao")
+            raise (DnsError(s[:150]) if dns else ConnError(s[:150]))
         except requests.exceptions.RequestException as e:
+            ctx.tr(stage, url, None, t_req, erro=type(e).__name__)
             raise ConnError(repr(e)[:150])
+        tr = ctx.tr(stage, url, r.status_code, t_req, len(body),
+                    para=urljoin(url, r.headers["Location"]) if 300 <= r.status_code < 400 and r.headers.get("Location") else None)
         if 300 <= r.status_code < 400 and r.headers.get("Location"):
             url, method, data = urljoin(url, r.headers["Location"]), "GET", None
             continue
@@ -322,9 +344,18 @@ def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None
         except UnicodeDecodeError:
             text = body.decode(r.encoding or "latin-1", errors="replace")
         if r.status_code in (401, 403, 429) or (r.status_code == 503 and CHALLENGE.search(text[:4000])):
+            tr["erro"] = "bloqueio (nao contornado)"
             raise Blocked(f"HTTP {r.status_code}")
-        return Resp(r.status_code, url, text, r.headers)
+        resp = Resp(r.status_code, url, text, r.headers)
+        resp.tr = tr
+        return resp
     raise ConnError("redirecionamentos demais")
+
+def tnote(r, como, n=None, amostra=()):
+    """Anota no rastro da requisicao por que foi feita e quantas vagas ela trouxe."""
+    if r is not None and r.tr is not None:
+        r.tr["como"] = como
+        if n is not None: r.tr["achou"] = {"vagas": n, "amostra": [short(a, 70) for a in list(amostra)[:4] if a]}
 
 # ---------------------------------------------------------------- extracao
 WORKDAY_NOT_SITE = {"wday", "job", "jobs", "login", "assets", "apply", "details", "userhome", "robots.txt", "sitemap.xml"}
@@ -639,6 +670,11 @@ def known_sources(prof, path=None):
     ok.sort(key=lambda kv: (-(kv[1].get("por_uf") or {}).get(uf, 0), -kv[1].get("relevantes", 0)))
     return [k for k, _ in ok[:LEARNED_MAX]]
 
+def known_entries(prof, path=None):
+    """{chave: URL de entrada} das fontes aprendidas: a pagina que deu vagas da ultima vez (sem ela a sondagem recomeca pela home, que
+    muitas vezes nao tem JSON-LD, e a fonte boa parece vazia)."""
+    ent = load_cache(path or FONTES_FILE).get(fontes_key(prof)) or {}
+    return {k: v["entrada"] for k, v in (ent.get("fontes") or {}).items() if v.get("entrada")}
 def record_sources(prof, delivered, visited, path=None):
     """Grava as fontes que entregaram. delivered = {chave: {host, estrategia, ats, relevantes, compativeis, por_uf}};
     visited = chaves das fontes aprendidas sondadas nesta execucao (as que nao entregaram contam uma execucao seca; apos
@@ -654,6 +690,7 @@ def record_sources(prof, delivered, visited, path=None):
         por_uf = dict(old.get("por_uf") or {})
         for uf, n in (d.get("por_uf") or {}).items(): por_uf[uf] = max(n, por_uf.get(uf, 0))
         fontes[k] = {**{f: d[f] for f in ("host", "estrategia", "ats") if f in d}, "relevantes": max(d["relevantes"], old.get("relevantes", 0)),
+                     "entrada": d.get("entrada") or old.get("entrada"),
                      "compativeis": max(d["compativeis"], old.get("compativeis", 0)), "por_uf": por_uf,
                      "vezes_entregou": old.get("vezes_entregou", 0) + 1, "sem_vaga_seguidas": 0,
                      "primeira_vez": old.get("primeira_vez", now_s), "atualizado": now_s}
@@ -734,17 +771,22 @@ def gupy_search(ctx, prof, term, remote, seen, jobs, national=False, internship=
             if r.status != 200: raise ConnError(f"HTTP {r.status}")
             j = json.loads(r.text)
             total = j.get("pagination", {}).get("total", 0)
-            n_new = 0
+            tnote(r, "consulta ao portal Gupy: " + label, len(j.get("data", [])), [d.get("name") for d in j.get("data", [])])
+            n_new, new_ids = 0, set()
             for k, d in enumerate(j.get("data", [])):
                 if d["id"] in seen: continue
-                seen.add(d["id"]); n_new += 1
+                seen.add(d["id"]); n_new += 1; new_ids.add(d["id"])
                 wt = d.get("workplaceType")
                 jb = mkjob(d.get("name"), d.get("careerPageName"), ", ".join(x for x in (d.get("city"), d.get("state")) if x),
                            (d.get("jobUrl") or "").split("?")[0], "gupy-portal", d.get("description") or "",
                            remote=(wt == "remote") if wt else None, uf=d.get("state"), city=d.get("city"))
                 jb["rank"], jb["term"] = k + page * 12, term
                 jobs.append(jb)
-            ctx.ev("E3a", label, s, now(), True, f"{len(j.get('data', []))} vagas ({n_new} novas), total na API {total}")
+            ctx.ev("E3a", label, s, now(), True, f"{len(j.get('data', []))} vagas ({n_new} novas), total na API {total}",
+                   filtros={k: v for k, v in params.items() if k != "limit"}, total_api=total,
+                   vagas=[{"t": short(clean(d.get("name")), 80), "e": short(clean(d.get("careerPageName")), 40),
+                           "l": ", ".join(x for x in (d.get("city"), d.get("state")) if x), "nova": d["id"] in new_ids}
+                          for d in j.get("data", [])])
             done = page + 1
             if (page + 1) * 12 >= total: break
         except Exception as e:
@@ -878,17 +920,26 @@ def api_search(ctx, q, provider):
         if r.status != 200: raise ConnError(f"HTTP {r.status}: {r.text[:80]}")
         j = json.loads(r.text)
         raw = j.get("web", {}).get("results", []) if provider == "brave" else j.get("results", [])
-        if provider == "searxng" and not raw: raise ConnError("0 resultados (motores do SearXNG sem resposta?)")
+        if provider == "searxng" and not raw:
+            eng = "; ".join(f"{a}: {b}" for a, b in (j.get("unresponsive_engines") or [])[:6])
+            raise ConnError("0 resultados (motores do SearXNG sem resposta?)" + (f" motores com problema: {eng}" if eng else ""))
         res = [{"url": x["url"], "title": clean(x.get("title", ""))[:120]} for x in raw if str(x.get("url", "")).startswith("http")]
     except Exception as e:
-        msg = f"{type(e).__name__}: {str(e)[:100]}"
+        msg = f"{type(e).__name__}: {str(e)[:240]}"
         ctx.ev("E3b", q, s, now(), False, f"{provider} falhou: {msg}")
         return {"query": q, "ok": False, "status": "ERRO", "results": [], "detail": msg}
     ctx.ev("E3b", q, s, now(), True, f"{len(res)} resultados ({provider})")
     return {"query": q, "ok": True, "status": "OK", "results": res, "detail": f"{len(res)} resultados"}
 
 def web_search(ctx, q, provider):
-    return ddg_query(ctx, q) if provider == "ddg" else api_search(ctx, q, provider)
+    if provider == "ddg": return ddg_query(ctx, q)
+    r = api_search(ctx, q, provider)
+    if provider == "searxng" and r["status"] == "ERRO" and "0 resultados" in r["detail"]:
+        time.sleep(SEARX_RETRY_S)  # motores do SearXNG costumam falhar em rajada; uma nova tentativa curta resolve parte dos casos
+        r2 = api_search(ctx, q, provider)
+        r2["tentativas"] = 2
+        return r2
+    return r
 
 def canon(url):
     p = urlparse(url if "//" in url else "https://" + url)
@@ -965,7 +1016,9 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
                else order_plan if origem == "plano IA" else order_search).append(key)
     raw_domains = set()
     if first:
-        for key in learned: add(key, "fonte aprendida")
+        for key in learned:
+            add(key, "fonte aprendida", search_url=ctx.entradas.get(key))
+            if ctx.entradas.get(key) and key in cands: cands[key]["entrada_aprendida"] = True
     if use_plan:
         for e in niche["plan"]["employers"]:
             for slug in gupy_slugs(e["name"]):
@@ -1121,12 +1174,14 @@ def _probe(ctx, c, dl, cnt, x):
         try:
             http_probe = http(ctx, f"https://{h}/", stage="E5", deadline=dl, counter=cnt) if not first else None
             home, base = http_probe, f"https://{h}"
+            if home is not None and home.tr is not None: home.tr["como"] = "home do site"
             break
         except DnsError:
             if h == tried_hosts[-1]: raise
     seen, queue = set(), []
     base_home = f"{base}/"
     ex = ThreadPoolExecutor(max_workers=PROBE_BATCH + 1)
+    why = {}  # URL -> por que a sondagem foi a ela (aparece no rastro)
     def sitemap_task():
         try:
             info = ctx.robots_info(base, dl, "E5")
@@ -1135,6 +1190,7 @@ def _probe(ctx, c, dl, cnt, x):
                 r = http(ctx, urls[0], stage="E5", deadline=dl, counter=cnt)
                 if r.status == 200:
                     ld = jobpostings(BeautifulSoup(r.text, "lxml"))
+                    if r.tr is not None: r.tr.update(como="vaga de amostra do sitemap", achou={"jsonld_vagas": len(ld), "urls_de_vaga_no_sitemap": len(urls)})
                     if ld: return urls, [ld_job(o, r.url, "", urlparse(r.url).netloc) for o in ld]
         except Exception:
             pass
@@ -1145,7 +1201,9 @@ def _probe(ctx, c, dl, cnt, x):
         if sm_fut is None: sm_fut = ex.submit(sitemap_task)
     def grab(u, first_page=False):
         try:
-            return http(ctx, u, stage="E5", deadline=dl, counter=cnt)
+            r = http(ctx, u, stage="E5", deadline=dl, counter=cnt)
+            if r.tr is not None and u in why: r.tr["como"] = why[u]
+            return r
         except RobotsDisallow:
             with st_lock: st["robots"] += 1
             if first_page: raise
@@ -1160,11 +1218,21 @@ def _probe(ctx, c, dl, cnt, x):
     def hit(): return bool(st["ats"] or st["ld"])
     def follow(a, url):
         # ate 2 vagas individuais de amostra (onde costuma estar o JSON-LD) e ate 2 paginas de carreira
-        return [l for l in detail_links(a, url)[:2] + rank_links(a["links"], hosts)[:2] if l not in seen]
+        dls = detail_links(a, url)[:2]
+        rls = rank_links(a["links"], hosts)[:2]
+        for l in dls: why.setdefault(l, "link de vaga individual (amostra)")
+        for l in rls: why.setdefault(l, "link de carreiras/vagas")
+        return [l for l in dls + rls if l not in seen]
     def take(resp, u):
         a = analyze(resp.url, resp.text)
         st["pages"] += 1
         x["pages"] = x.get("pages", 0) + 1
+        if resp.tr is not None:
+            dls = detail_links(a, resp.url)
+            ti = a["soup"].title
+            resp.tr["achou"] = {"titulo": clean(ti.get_text(" "))[:80] if ti else "", "jsonld_vagas": len(a["ld"]), "ats": a["ats"][0][0] if a["ats"] else None,
+                                "feeds": len(a["feeds"]), "links_de_vaga": len(dls), "links": len(a["links"]),
+                                "amostra": [short(clean(o.get("title") or o.get("name") or ""), 70) for o in a["ld"][:4]] or [h.rsplit("/", 1)[-1][:60] for h in dls[:3]]}
         st["ld"] += [ld_job(o, resp.url, "", urlparse(resp.url).netloc) for o in a["ld"]]
         if a["ld"]:
             x["listing_url"] = resp.url
@@ -1179,6 +1247,8 @@ def _probe(ctx, c, dl, cnt, x):
             direct = bool(JOB_PATH.search(urlparse(first).path))
             urls0 = [first] if direct else [first, base_home]
             seen.update(urls0)
+            why[first] = "URL de entrada aprendida (deu vagas antes)" if c.get("entrada_aprendida") else "URL do resultado da busca"
+            why[base_home] = "home do site"
             futs = [ex.submit(grab, u, u == first) for u in urls0]
             for f in futs:
                 resp = f.result()
@@ -1208,6 +1278,7 @@ def _probe(ctx, c, dl, cnt, x):
             if not queue:
                 if guess_added or st["pages"] > 1: break
                 queue += [base + g for g in GUESS_PATHS]; guess_added = True
+                for g in GUESS_PATHS: why[base + g] = "caminho comum (chute)"
             batch = []
             while queue and len(batch) < PROBE_BATCH:
                 u = queue.pop(0)
@@ -1245,9 +1316,11 @@ def _probe(ctx, c, dl, cnt, x):
                     return ("ACEITO", None, "SITEMAP_JSON_LD", f"{len(urls)} URLs de vaga no sitemap; JobPosting verificado")
             feeds = [f for f in dict.fromkeys(st["feeds"]) if "comments" not in f.lower()]
             for fu in feeds[:1]:
+                why[fu] = "feed RSS anunciado na pagina"
                 r = grab(fu)
                 if r and r.status == 200:
                     items = feed_items(r.text, fu)
+                    if r.tr is not None: r.tr["achou"] = {"itens_no_feed": len(items), "amostra": [short(i["title"], 70) for i in items[:4]]}
                     if any(JOB_PATH.search(urlparse(i["url"]).path) or re.search(r"vaga|job|carreir|estagi|oportunidade", norm(i["title"])) for i in items):
                         x["feed_items"] = items
                         return ("ACEITO", None, "FEED", f"feed com {len(items)} itens")
@@ -1403,12 +1476,14 @@ def collect(ctx, c, term_tokens, terms=()):
                 for d in json.loads(r.text).get("jobs", []):
                     loc = (d.get("location") or {}).get("name", "")
                     jobs.append(mkjob(d.get("title"), slug, loc, d.get("absolute_url"), src, "", remote_from_text(loc), new=True))
+                tnote(r, "coleta: API Greenhouse", len(jobs), [j["title"] for j in jobs])
             elif name == "lever":
                 r = http(ctx, f"https://api.lever.co/v0/postings/{slug}?mode=json", stage="E6", deadline=dl, robots=False)
                 if r.status != 200: raise ConnError(f"lever HTTP {r.status} (slug invalido?)")
                 for d in json.loads(r.text):
                     loc = (d.get("categories") or {}).get("location", "")
                     jobs.append(mkjob(d.get("text"), slug, loc, d.get("hostedUrl"), src, d.get("descriptionPlain") or "", remote_from_text(loc), new=True))
+                tnote(r, "coleta: API Lever", len(jobs), [j["title"] for j in jobs])
             elif name == "ashby":
                 r = http(ctx, f"https://api.ashbyhq.com/posting-api/job-board/{slug}", stage="E6", deadline=dl, robots=False)
                 if r.status != 200: raise ConnError(f"ashby HTTP {r.status} (slug invalido?)")
@@ -1416,6 +1491,7 @@ def collect(ctx, c, term_tokens, terms=()):
                     loc = d.get("location") or ""
                     rem = True if d.get("isRemote") else remote_from_text(loc)
                     jobs.append(mkjob(d.get("title"), slug, loc, d.get("jobUrl"), src, d.get("descriptionPlain") or "", rem, new=True))
+                tnote(r, "coleta: API Ashby", len(jobs), [j["title"] for j in jobs])
             elif name == "gupy":
                 r = http(ctx, f"https://{slug}.gupy.io/", stage="E6", deadline=dl)
                 if r.status != 200: raise ConnError(f"gupy empresa HTTP {r.status}")
@@ -1437,6 +1513,7 @@ def collect(ctx, c, term_tokens, terms=()):
                 if not jobs:
                     for o in jobpostings(soup):
                         jobs.append(ld_job(o, r.url, src, slug))
+                tnote(r, "coleta: pagina de vagas da empresa na Gupy", len(jobs), [j["title"] for j in jobs])
                 if not jobs:
                     status, detail = "LIMITACAO", "pagina Gupy da empresa sem __NEXT_DATA__ com vagas nem JSON-LD (lista carregada via JS); coletor nao cobre"
             elif name == "workday":
@@ -1470,8 +1547,9 @@ def collect(ctx, c, term_tokens, terms=()):
                     x["rest"] = batch[i:] + x["rest"]; raise
                 fetched += 1
                 if r.status == 200:
-                    for o in jobpostings(BeautifulSoup(r.text, "lxml")):
-                        jobs.append(ld_job(o, r.url, src, host))
+                    lds = [ld_job(o, r.url, src, host) for o in jobpostings(BeautifulSoup(r.text, "lxml"))]
+                    jobs += lds
+                    tnote(r, "coleta: pagina de vaga", len(lds), [j["title"] for j in lds])
             detail += f"{fetched} paginas de vaga lidas"
             if not jobs: status = "VAZIO"
         elif est == "FEED":
@@ -1513,8 +1591,9 @@ def collect_more(ctx, c, budget=None):
         except Exception as e:
             x["rest"] = batch[i + 1:] + x["rest"]; status, detail = "FALHA", f"{type(e).__name__}: {str(e)[:80]}"; break
         if r.status == 200:
-            for o in jobpostings(BeautifulSoup(r.text, "lxml")):
-                jobs.append(ld_job(o, r.url, c["key"], c["host"]))
+            lds = [ld_job(o, r.url, c["key"], c["host"]) for o in jobpostings(BeautifulSoup(r.text, "lxml"))]
+            jobs += lds
+            tnote(r, "fase 2: pagina de vaga", len(lds), [j["title"] for j in lds])
     jobs = [j for j in jobs if j["title"]]
     if c.get("e6"): c["e6"]["vagas"] += len(jobs)
     ctx.ev("E6", f"{c['key']} [fase 2]", s, now(), status == "OK", f"{status}: {len(jobs)} vagas de {len(batch)} paginas; {len(x['rest'])} paginas restantes. {detail}".strip())
@@ -1952,7 +2031,9 @@ def run_niche(niche, label, jev, planner=None):
             return list(sp.map(lambda q: web_search(ctx, q, SEARCH_PROVIDER), queries))
     plan_uso = {"reserva_usada": False, "teto": None}
     learned = known_sources(prof) if USE_FONTES else []
-    if USE_FONTES: ctx.espera = set(fontes_em_espera(prof))
+    if USE_FONTES:
+        ctx.espera = set(fontes_em_espera(prof))
+        ctx.entradas = known_entries(prof)
     gupy_budget = {"calls": 0}
     def gupy_first():
         return e3a(ctx, prof, [], seen, tried, info=plan_uso, on_jobs=stream.add, budget=gupy_budget)
@@ -2109,7 +2190,11 @@ def run_niche(niche, label, jev, planner=None):
         for j in rel_k:
             u = job_uf(j)
             if u: por_uf[u] = por_uf.get(u, 0) + 1
+        x_ = c_.get("_x") or {}
+        entrada = None if c_["estrategia"] == "ATS_API" else (
+            (x_.get("listing_url") or c_.get("result_url") or rel_k[0].get("url")) if c_["estrategia"] == "JSON_LD" else c_.get("result_url"))
         delivered[k] = {"host": c_["host"], "estrategia": c_["estrategia"], "ats": list((c_.get("_x") or {}).get("ats") or []) or None,
+                        "entrada": entrada,
                         "relevantes": len(rel_k), "compativeis": sum(1 for j in rel_k if j.get("local_ok") is True), "por_uf": por_uf}
     # so conta "seca" quando a fonte foi sondada, coletada sem falha e, se trouxe vagas, alguma foi classificada pelo Jev (sem relevante).
     # Falha transitoria, Jev fora do ar, pre-filtro e dedupe contra outra fonte (ex.: slug.gupy.io x portal) nao sao seca da fonte.
@@ -2155,9 +2240,9 @@ def run_niche(niche, label, jev, planner=None):
         "plan": niche["plan"], "plano_uso": {"reserva_usada": plan_uso["reserva_usada"], "teto_e3a": plan_uso["teto"], "gupy_consultas": gupy_budget["calls"],
                                              "gupy_por_termo": por_termo,
                                              "cache": bool(planner and USE_CACHE), "sinonimos": plan_syn},
-        "eventos": ctx.events,
+        "eventos": ctx.events, "rastro": ctx.trace,
         "consultas": [{"query": s_["query"], "status": s_["status"], "n_resultados": len(s_["results"]), "detalhe": s_["detail"],
-                       "resultados": s_["results"]} for s_ in searches],
+                       "tentativas": s_.get("tentativas", 1), "resultados": s_["results"]} for s_ in searches],
         "candidatos": [{k: v for k, v in c.items() if k != "_x"} for c in cands.values()],
         "vagas": uniq,
         "funil": {"consultas": len(searches), "consultas_ok": sum(1 for s_ in searches if s_["ok"]),
