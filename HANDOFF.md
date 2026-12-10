@@ -1,6 +1,6 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: commit `59c37cd` (v8.3 + relatório 15), branch `main`.
+Briefing para retomar em um chat novo. Estado: v8.4 (ver `git log`), branch `main`. Último relatório real: R15 (v8.3). A v8.4 foi testada só localmente (Jev simulado); falta um relatório real (R16).
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
@@ -21,18 +21,18 @@ Remove-Item cache_fontes.json -ErrorAction SilentlyContinue   # opcional: zera e
 python descoberta.py --planner openai --search searxng --only "enfermagem#run 1"
 python gerar_relatorio.py                                     # gera o HTML do relatório
 ```
-Flags úteis: `--sem-fontes` (ignora toda a memória), `--sem-cache`, `--sem-flex`, `--planner file` (usa `plans.json`), `--planner-model`.
+Flags úteis: `--sem-fontes` (ignora toda a memória), `--sem-esperas` (ignora só as esperas), `--sem-cache`, `--sem-flex`, `--planner file` (usa `plans.json`), `--planner-model`.
 Os relatórios commitados ficam em `relatórios\relatorio-descoberta{N}.html`. O usuário (Victor) roda em outra máquina, faz commit do HTML e pede para você avaliar.
 Ler um relatório: `m=re.search(r'const D\s*=\s*',html); D=json.JSONDecoder().raw_decode(html,m.end())[0]`; `D['runs'][i]` tem `candidatos, consultas, rastro, funil, marcos, plano_uso, vagas`.
 
-## 3. Pipeline (descoberta.py, ~2.400 linhas)
+## 3. Pipeline (descoberta.py, ~2.550 linhas)
 - **E2** planejador (OpenAI gpt-4.1-mini) ou banco de sinônimos / `plans.json`: termos, empregadores, consultas.
 - **E3a** busca na API do Gupy. **E3b** busca web (SearXNG; Brave/Tavily opcionais).
 - **E4** consolida candidatos (domínios, slugs Gupy, fontes aprendidas) e aplica política de ignorados e memória de esperas.
-- **E5** sonda cada candidato (robots, páginas, detecção de lista de vagas). **E6** coleta as vagas.
+- **E5** sonda cada candidato (robots, páginas, detecção de lista de vagas), numa fila por prioridade (`PrioPool`: busca web/aprendidas → plano IA → slugs Gupy) com prazo adaptativo à latência. **E6** coleta as vagas.
 - **E7** Jev classifica o fit (OpenAI). Depois: **fase 2** (mais fontes/páginas até a meta) e **flex** (v8: relaxa filtros em 5 passos, cortes 0,70/0,65/0,60/0,55/0,50, não conta no `fim_s`).
-- Memória: `cache_fontes.json` e `cache_areas.json` (gitignored). Fontes aprendidas guardam `entrada`. Esperas ("seca") dobram de 24 h até 30 dias.
-- Constantes: `PROBE_DEADLINE=10.0`, `PROBE_PAR=8`, `PROBE_PAGE_BUDGET=8`, `PROBE_MAX_PAGES=5`, `REPROBE_MOTIVOS`, `SEARX_RETRY_S=(4.0,8.0)`, `LEARNED_MAX=6`, `FONTE_SEM_VAGA_MAX=3`.
+- Memória: `cache_fontes.json` e `cache_areas.json` (gitignored). Fontes aprendidas guardam `entrada`. Esperas ("seca") dobram de 24 h até 30 dias (tipo "filtro": teto de 72 h).
+- Constantes: `PROBE_DEADLINE=10.0`, `PROBE_PAR=8`, `PROBE_PAGE_BUDGET=8`, `PROBE_MAX_PAGES=5`, `PROBE_LAT_K=5`, `PROBE_DEADLINE_MAX=15.0`, `REPROBE_MOTIVOS`, `REPROBE_FATOR=1.5`, `FASE1_ALVO_S=35.0`, `SECA_FILTRO_MAX_H=72`, `SEARX_RETRY_S=(4.0,8.0)`, `LEARNED_MAX=6`, `FONTE_SEM_VAGA_MAX=3`.
 - Observabilidade: `run.rastro` (cada requisição: `t, ms, etapa, fonte, url, status, erro, como, achou, para`) e a seção "Rastro da busca" do relatório.
 
 ## 4. Histórico recente (compatíveis em Enfermagem)
@@ -42,29 +42,29 @@ Ler um relatório: `m=re.search(r'const D\s*=\s*',html); D=json.JSONDecoder().ra
 | R8 | 16 | |
 | R9 | 8 | |
 | R10 | 8 | |
-| **R11** | **11** | melhor recente; `selecao.go.gov.br` e `goiania.go.gov.br` entregavam |
+| **R11** | **11** | melhor recente, graças a `melhoresempregos.com` e `trabalhabrasil.com.br`. Correção: `selecao.go.gov.br` foi rejeitado no R11 e `goiania.go.gov.br` foi aceito por um feed de notícias (fit ~0,02, falso positivo) |
 | R12 | 9 | |
 | R13 | 5 | SearXNG devolveu 0/5 (cold start + suspensão do motor) |
 | R14 | 5 | busca web OK; BNE e Trabalha Brasil rejeitados por sondagem pela home |
 | **R15** | **9** | cache zerado; 3 fontes; fase 1 = 6, fase 2 = +3; fase 2 terminou em 53 s |
 
-Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/Yahoo, aquecimento, retry escalonado), v8.3 (re-sondagem pela URL da busca, `robots` único por site, motivo das esperas no relatório).
+Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/Yahoo, aquecimento, retry escalonado), v8.3 (re-sondagem pela URL da busca, `robots` único por site, motivo das esperas no relatório), v8.4 (itens 1–4 e 6–7 abaixo; detalhes no README).
 
-## 5. Problemas abertos (R15)
-1. **Latência**: mediana de 2,5 s por requisição E5 (p90 3,4 s). Em R14 era 2,1 s. Com `PROBE_DEADLINE=10 s` cabem ~4 requisições sequenciais por fonte.
-2. **Timeouts**: `goias.gov.br`, `adzuna.com.br`, `ovg.org.br`, `goianesia.go.gov.br` (rejeitados por timeout, 1–2 páginas lidas).
-3. **`sem_vagas_legiveis_por_maquina`** com só 2 páginas lidas: `selecao.go.gov.br`, `saude.goiania.go.gov.br`, `hospitalsaolucasgoiania.com.br`. O primeiro entregou no R11, então provavelmente o prazo corta cedo.
-4. **Planejador de IA** inventa domínios: os 6 empregadores do plano no R15 deram `dominio_inexistente` (`hc.ufg.br`, `hugo.go.gov.br`, `unimedgo.com.br`…) e slugs Gupy inexistentes. Consome sondagens e tempo.
-5. **Tempo total**: fase 1 = 28 s, mas a fase 2 termina em ~53 s. Decidir se o critério de 40 s usa a fase 1 ou o total.
-6. **Memória de esperas** pune testes repetidos (24 h dobrando). Não foi exercitada no R15 (cache zerado). Não se sabe por que `goiania.go.gov.br` e `selecao.go.gov.br` ficaram em espera nos R12 a R14; o relatório novo registra o motivo, mas o R15 não tinha esperas.
-7. **Gupy**: poucos termos úteis (`enfermagem` 21 vagas/1 relevante; `enfermeiro` 7/4). Só 8 consultas.
-8. A re-sondagem do v8.3 foi reproduzida só em teste local com memória semeada; no relatório real ainda não disparou.
+## 5. Problemas do R15 e o que a v8.4 fez
+1. **Latência** (mediana 2,5 s por requisição E5): prazo agora adaptativo (5 × mediana, 10–15 s). Feito.
+2. **Timeouts** (`goias.gov.br`, `adzuna`, `ovg`, `goianesia`): parte era fila FIFO (os `.gov.br` da busca esperavam 7–12 s por slot atrás de slugs chutados) e `robots.txt` baixado 2–3×; `goias.gov.br` tinha feed, mas a espera pelo sitemap consumia o prazo. Feito: fila por prioridade, robots 1×, feed antes do sitemap. Teste ao vivo: `goias.gov.br` aceito por feed; os outros 3 agora terminam como `sem_vagas_legiveis_por_maquina` dentro do prazo (não têm vaga legível).
+3. **`selecao.go.gov.br`** não é problema de prazo: a exploração termina com 2 páginas sem links de vaga, e ele nunca entregou (nem no R11). Aberto, baixa prioridade.
+4. **Domínios inventados**: o plano do R15 veio do banco `plano_base` (`cache_areas.json`), não da IA. Feito: domínio inexistente é removido do banco; slugs Gupy vão para o fim da fila.
+5. **Tempo**: critério de 40 s vale para a **fase 1** (`fim_s`), decidido com o Victor. Re-sondagem só se couber até 35 s.
+6. **Esperas**: teto de 72 h para o tipo "filtro" e `--sem-esperas`. Feito.
+7. **Gupy**: em Goiás há ~28 vagas de enfermagem no total (`enfermagem` 21, `enfermeiro` 8; especialidades dão 0). A API exige todas as palavras, então mais termos não ajudam. Feito: poda de termos redundantes (8 → ~3 consultas). Nacional não serve (vagas fora do local).
+8. Re-sondagem (v8.3 e a nova por "promissora") ainda não disparou em relatório real.
+9. Teste local da v8.4 (planner `file`, Jev simulado, SearXNG com bing/google): `fim_s` 22–24 s, 9–10 fontes válidas. Não comparável ao R15 (outro planejador e outros resultados de busca).
 
 ## 6. Ideias pendentes
-- Prazo de sondagem adaptativo à latência medida (ex.: `max(10, k × mediana)`), e mais páginas para fontes promissoras.
-- Validar domínios do plano de IA (DNS/HEAD barato) antes de sondar, ou tirar a IA da geração de domínios e usar só busca web.
-- Teto para esperas do tipo "filtro" e flag de teste que ignore só as esperas.
-- Ampliar o Gupy para o Brasil inteiro quando o estado esgotar; um termo por palavra na escada do Gupy.
+- Validar domínios do plano de IA (DNS barato) antes de sondar, ou tirar a IA da geração de domínios e usar só busca web.
+- O limite de 20 candidatos sondados (`MAX_CANDIDATES`) pode adiar `.gov.br` úteis quando a busca traz muito ruído (`nfe.fazenda.gov.br`, `receitafederal`…); visto no teste local com planner `file`.
+- Gupy no Brasil inteiro só ajuda o flex (vagas fora do local). Mais vagas locais têm de vir de outras fontes (portais regionais, concursos/seletivos, ATS de hospitais).
 - Coleta por famílias adjacentes (flex passo 4 não traz vagas novas); Workday por empresa; Adzuna/Jooble via API; blocklist de termos genéricos.
 - LinkedIn, Indeed, Glassdoor e Catho estão fora por política/ToS (ignorados por `ignorado por politica`). Não tentar contornar.
 
@@ -85,4 +85,4 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
 ## 9. Arquivos
 - `descoberta.py`: motor. `gerar_relatorio.py`: relatório HTML. `plans.json`: perfis de fallback.
 - `searxng/settings.yml` e `docker-compose.searxng.yml`: SearXNG local.
-- `README.md`: seções v4 a v8.3. `relatórios\`: HTML dos relatórios 1 a 15.
+- `README.md`: seções v4 a v8.4. `relatórios\`: HTML dos relatórios 1 a 15.

@@ -12,8 +12,8 @@ Uso:
 Chaves (variavel de ambiente ou arquivo .env na pasta do script / --env-file): TYPESAFE_API_KEY (Jev), OPENAI_API_KEY,
 BRAVE_API_KEY ou TAVILY_API_KEY (opcional; sem elas a busca usa o HTML do DuckDuckGo, que costuma bloquear).
 """
-import argparse, json, os, re, sys, time, socket, threading, html as htmllib, unicodedata, datetime
-from concurrent.futures import ThreadPoolExecutor, wait
+import argparse, json, os, re, sys, time, socket, threading, html as htmllib, unicodedata, datetime, heapq, itertools, statistics
+from concurrent.futures import ThreadPoolExecutor, Future, wait
 from itertools import zip_longest
 from urllib.parse import urlparse, urljoin, parse_qs, urlencode, quote
 from urllib import robotparser
@@ -33,6 +33,10 @@ now = time.perf_counter
 MAX_CANDIDATES = 20
 EARLY_CANDS = 6  # candidatos da busca web basica sondados antes de o E2 terminar (o resto espera o plano para disputar as vagas com os empregadores)
 PROBE_PAR, PROBE_DEADLINE, PROBE_PAGE_BUDGET, PROBE_MAX_PAGES = 8, 10.0, 8, 5
+# prazo da sondagem adaptativo: PROBE_LAT_K requisicoes na mediana de latencia medida ate agora, entre PROBE_DEADLINE e PROBE_DEADLINE_MAX
+PROBE_LAT_K, PROBE_DEADLINE_MAX, PROBE_LAT_MIN_N = 5, 15.0, 3
+# fonte promissora (pagina com lista de vagas) que estourou o prazo: re-sondada 1 vez com o prazo x REPROBE_FATOR, se ainda couber ate FASE1_ALVO_S
+REPROBE_FATOR, FASE1_ALVO_S = 1.5, 35.0
 EARLY_SITEMAP_WAIT = 3.0  # com desistencia antecipada, espera no maximo isto pelo sitemap antes de rejeitar
 PROBE_HOST_GAP, PROBE_BATCH = 0.4, 3   # sondagem: ate 2,5 req/s por host (so E5; coleta de API continua em 1 req/s) e 3 paginas em paralelo
 COLLECT_BUDGET, COLLECT_PAGES = 8.0, 8
@@ -100,6 +104,8 @@ SEARX_RETRY_S = (4.0, 8.0)  # esperas antes de repetir uma consulta do SearXNG q
 # (ate SECA_MAX_DIAS). Vale so para o mesmo conjunto de filtros (area, nivel, modo, UF, pais): em outro conjunto a fonte volta a ser sondada.
 # Rejeicao estrutural (robots, dominio inexistente, sem vaga legivel por maquina...) nao depende do filtro e vale para todos.
 SECA_BASE_H, SECA_MAX_DIAS = 24, 30
+SECA_FILTRO_MAX_H = 72  # espera por filtro (fonte sem vaga relevante HOJE) tem teto curto: vagas mudam todo dia; a estrutural vai ate SECA_MAX_DIAS
+USE_ESPERAS = True  # --sem-esperas: nao le nem grava a memoria negativa (mantem as fontes aprendidas)
 SECA_ESTRUTURAL = ("dominio_inexistente", "slug_gupy_inexistente", "robots")  # certas mesmo com a sondagem lenta
 SECA_ESTRUTURAL_RAPIDA = ("sem_vagas_legiveis_por_maquina", "captcha/403")  # so contam se a sondagem terminou com folga (< 80% do prazo): lenta = inconclusiva
 REPROBE_MOTIVOS = ("sem_vagas_legiveis_por_maquina", "timeout", "erro_conexao")  # rejeicoes que uma URL melhor (resultado da busca) pode reverter
@@ -170,6 +176,7 @@ JOB_PATH = re.compile(r"/(vaga|vagas|job|jobs|career|careers|carreira|carreiras|
 CAREER_HINT = re.compile(r"carreira|trabalhe|vagas|careers|jobs", re.I)
 GUESS_PATHS = ["/carreiras", "/trabalhe-conosco", "/vagas"]
 MULTITENANT = ("lever.co", "greenhouse.io", "ashbyhq.com", "workable.com", "smartrecruiters.com", "recruitee.com")
+GUPY_SUB = re.compile(r"^https://(?!portal\.)[a-z0-9-]+\.gupy\.io$")
 
 # ---------------------------------------------------------------- erros
 class Blocked(Exception): pass
@@ -223,6 +230,35 @@ class Counter:
             if self.n >= self.cap: raise BudgetExhausted()
             self.n += 1
 
+class PrioPool:
+    """Pool de threads com fila de prioridade (menor primeiro; FIFO entre iguais). Na sondagem, resultado da busca e fonte aprendida passam
+    a frente de palpites (dominios do plano de IA e slugs Gupy chutados), que antes ocupavam os slots enquanto as fontes reais esperavam."""
+    def __init__(self, n):
+        self.heap, self.cv, self.seq, self.stop = [], threading.Condition(), itertools.count(), False
+        for _ in range(n): threading.Thread(target=self._work, daemon=True).start()
+    def submit(self, prio, fn, *a):
+        f = Future()
+        with self.cv:
+            heapq.heappush(self.heap, (prio, next(self.seq), f, fn, a)); self.cv.notify()
+        return f
+    def _work(self):
+        while True:
+            with self.cv:
+                while not self.heap and not self.stop: self.cv.wait()
+                if not self.heap: return
+                _, _, f, fn, a = heapq.heappop(self.heap)
+            if not f.set_running_or_notify_cancel(): continue
+            try: f.set_result(fn(*a))
+            except BaseException as e: f.set_exception(e)
+    def shutdown(self):
+        with self.cv:
+            self.stop = True; self.cv.notify_all()
+
+def probe_prio(c):
+    """0 = fonte aprendida ou resultado da busca web; 1 = dominio do plano de IA; 2 = slug Gupy chutado."""
+    if "fonte aprendida" in c["origem"] or "busca web" in c["origem"]: return 0
+    return 2 if c.get("guess_gupy") else 1
+
 DNS_PAT = re.compile(r"getaddrinfo|Name or service not known|NameResolutionError|No address associated|nodename nor servname", re.I)
 CHALLENGE = re.compile(r"just a moment|attention required|captcha|cf-chl|access denied|unusual traffic", re.I)
 
@@ -235,6 +271,7 @@ class Ctx:
         self.reqs, self.robots, self.robots_locks = {}, {}, {}
         self.ddg_blocked = False
         self.gupy_queries = {}  # consultas ja feitas ao portal da Gupy: total da API e proxima pagina (a fase 2 continua de onde parou)
+        self.gupy_lidas = []  # (nacional, estagio, palavras) das consultas da Gupy lidas por inteiro: termos que contem essas palavras sao podados
         self.espera = {}  # fontes em espera (memoria negativa) para este conjunto de filtros: o E4 nao as sonda
         self.trace = []  # rastro: uma entrada por requisicao HTTP (onde foi, como respondeu e o que se achou na pagina)
         self.entradas = {}  # fontes aprendidas: chave -> URL de entrada que deu vagas da ultima vez
@@ -263,24 +300,58 @@ class Ctx:
         with self.lock:
             self.reqs[stage] = self.reqs.get(stage, 0) + 1
 
-    def robots_info(self, key, deadline, stage):
+    def lat_med(self):
+        """Mediana (ms) das requisicoes a sites ja respondidas nesta execucao (sem o SearXNG local), ou None com poucas amostras."""
+        with self.lock:
+            ms = [e["ms"] for e in self.trace if e["status"] is not None and e["etapa"] in ("E3a", "E5", "E6") and "localhost" not in e["fonte"]]
+        return statistics.median(ms) if len(ms) >= PROBE_LAT_MIN_N else None
+
+    def robots_info(self, key, deadline, stage, _chain=()):
+        if key.startswith("http://") and key not in self.robots:
+            sec = self.robots.get("https://" + key[7:])  # link http:// de um host ja lido por https: mesmas regras
+            if isinstance(sec, dict): return sec
+        if GUPY_SUB.match(key) and key not in self.robots:
+            # os subdominios slug.gupy.io tem as mesmas regras (so a linha Sitemap muda): baixa um e reaproveita as regras nos outros
+            with self.lock:
+                glk = self.robots_locks.setdefault("*.gupy.io", threading.Lock())
+            with glk:
+                sh = self.robots.get("*.gupy.io")
+                if sh is None:
+                    info = self._robots_cached(key, deadline, stage, _chain)
+                    if info.get("rp") is not None: self.robots["*.gupy.io"] = info
+                    return info
+                with self.lock:
+                    self.robots.setdefault(key, {"rp": sh["rp"], "sitemaps": [key + "/sitemap.xml"], "final": None, "compartilhado": True})
+        return self._robots_cached(key, deadline, stage, _chain)
+
+    def _robots_cached(self, key, deadline, stage, _chain=()):
         with self.lock:
             lk = self.robots_locks.setdefault(key, threading.Lock())
         with lk:
             if key not in self.robots:
                 try:
-                    self.robots[key] = self._load_robots(key, deadline, stage)
-                    fk = self.robots[key].get("final")
+                    self.robots[key] = self._load_robots(key, deadline, stage, _chain + (key,))
+                    fk = self.robots[key].get("final") if isinstance(self.robots[key], dict) else None
                     if fk and fk != key: self.robots.setdefault(fk, self.robots[key])  # apex -> www: o robots.txt que veio do redirect vale para os dois hosts
                 except Exception as e:
                     self.robots[key] = e
             info = self.robots[key]
+        if isinstance(info, tuple):  # alias (o robots.txt redireciona para outro host): resolvido fora da trava, pelo cache do destino
+            info = self.robots_info(info[1], deadline, stage, _chain + (key,))
+            with self.lock: self.robots[key] = info
         if isinstance(info, Exception):
             raise info
         return info
 
-    def _load_robots(self, key, deadline, stage):
-        r = http(self, key + "/robots.txt", stage=stage, deadline=deadline, robots=False)
+    def _load_robots(self, key, deadline, stage, _chain=()):
+        r = http(self, key + "/robots.txt", stage=stage, deadline=deadline, robots=False, follow=False)
+        if 300 <= r.status < 400:
+            loc = urljoin(r.url, r.headers.get("Location", ""))
+            pl = urlparse(loc)
+            other = f"{pl.scheme}://{pl.netloc}"
+            if pl.path == "/robots.txt" and other not in _chain and len(_chain) < 4:
+                return ("alias", other)  # apex -> www (ou http -> https): nao baixa de novo se outra sondagem ja baixou
+            r = http(self, loc, stage=stage, deadline=deadline, robots=False)
         if r.status in (401, 403, 429):
             raise Blocked(f"robots.txt HTTP {r.status}")
         if r.status >= 500:
@@ -300,7 +371,7 @@ class Ctx:
 
 
 def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None, headers=None, counter=None,
-         pre_send=None, max_hops=4, timeout=8, ua=UA, max_bytes=1_500_000):
+         pre_send=None, max_hops=4, timeout=8, ua=UA, max_bytes=1_500_000, follow=True):
     hdrs = {"User-Agent": ua, "Accept": "text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.5",
             "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.5"}
     hdrs.update(headers or {})
@@ -342,6 +413,10 @@ def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None
         tr = ctx.tr(stage, url, r.status_code, t_req, len(body),
                     para=urljoin(url, r.headers["Location"]) if 300 <= r.status_code < 400 and r.headers.get("Location") else None)
         if 300 <= r.status_code < 400 and r.headers.get("Location"):
+            if not follow:
+                resp = Resp(r.status_code, url, "", r.headers)
+                resp.tr = tr
+                return resp
             url, method, data = urljoin(url, r.headers["Location"]), "GET", None
             continue
         try:
@@ -617,6 +692,20 @@ def cached_base(prof, path=None):
     base = (load_cache(path).get(cache_key(prof)) or {}).get("plano_base")
     return base if base and all(k in base for k in BASE_KEYS) else None
 
+def prune_employers(prof, names, path=None):
+    """Tira do plano salvo os empregadores inventados (dominio inexistente e nenhum slug Gupy valido). Devolve os nomes removidos."""
+    if not names: return []
+    try: cache = load_cache(path, strict=True)
+    except Exception as e:
+        print(f"   aviso: banco de sinonimos nao limpo ({type(e).__name__})", flush=True); return []
+    base = (cache.get(cache_key(prof)) or {}).get("plano_base")
+    if not base or not base.get("employers"): return []
+    out = [e.get("name") for e in base["employers"] if e.get("name") in names]
+    if out:
+        base["employers"] = [e for e in base["employers"] if e.get("name") not in names]
+        save_cache(cache, path)
+    return out
+
 def merge_known(plan, known, new=()):
     """Termos do plano = os 2 do banco que mais renderam vagas, os novos do E2, o resto dos que renderam e os ainda sem vaga
     relevante registrada. Os 4 primeiros sao os prioritarios (normalize_plan). Devolve (plano, termos_do_banco_que_renderam)."""
@@ -725,6 +814,9 @@ def esperas_detalhe(prof, path=None, agora=None):
             if estrutural and k in produtivas: continue
             try: ate = datetime.datetime.fromisoformat(v["ate"])
             except Exception: continue
+            if not estrutural and v.get("ultima"):
+                try: ate = min(ate, datetime.datetime.fromisoformat(v["ultima"]) + datetime.timedelta(hours=SECA_FILTRO_MAX_H))
+                except Exception: pass
             if ate > agora and ate > out.get(k, {}).get("ate", datetime.datetime.min):
                 out[k] = {"ate": ate, "motivo": v.get("motivo"), "falhas": v.get("falhas", 1), "tipo": "estrutural" if estrutural else "filtro",
                           "ultima": v.get("ultima")}
@@ -736,7 +828,8 @@ def fontes_em_espera(prof, path=None, agora=None):
 
 def record_secas(prof, secas, delivered, path=None, agora=None):
     """secas = {chave: ('filtro'|'estrutural', motivo)} das fontes sondadas que nao deram vaga relevante; delivered = as que deram (saem da espera
-    neste filtro). A espera dobra a cada seca seguida: SECA_BASE_H, 2x, 4x... ate SECA_MAX_DIAS. Em erro de leitura nao sobrescreve o arquivo."""
+    neste filtro). A espera dobra a cada seca seguida: SECA_BASE_H, 2x, 4x... ate SECA_MAX_DIAS (estrutural) ou SECA_FILTRO_MAX_H (filtro).
+    Em erro de leitura nao sobrescreve o arquivo."""
     if not secas and not delivered: return
     try: mem = load_cache(path or FONTES_FILE, strict=True)
     except Exception as e:
@@ -750,7 +843,7 @@ def record_secas(prof, secas, delivered, path=None, agora=None):
         kk = kg if tipo == "estrutural" else kf
         ent = mem.setdefault(kk, {"fontes": {}})["fontes"]
         n = ent.get(k, {}).get("falhas", 0) + 1
-        horas = min(SECA_BASE_H * 2 ** (n - 1), SECA_MAX_DIAS * 24)
+        horas = min(SECA_BASE_H * 2 ** (n - 1), SECA_MAX_DIAS * 24 if tipo == "estrutural" else SECA_FILTRO_MAX_H)
         ent[k] = {"falhas": n, "motivo": motivo, "ultima": agora.isoformat(timespec="seconds"),
                   "ate": (agora + datetime.timedelta(hours=horas)).isoformat(timespec="seconds")}
     save_cache(mem, path or FONTES_FILE)
@@ -841,8 +934,16 @@ def e3a(ctx, prof, terms, seen, tried, reserve=(), info=None, on_jobs=None, budg
         if remote and total == 0 and not over():
             budget["calls"] += 1
             total = gupy_search(ctx, prof, cur, False, seen, jobs, national, intern)
+        q = ctx.gupy_queries.get((cur, remote, national, intern))
+        if not remote and total >= 0 and q and q["next"] * 12 >= q["total"]:
+            lidas.append((national, intern, frozenset(cur.split())))
         flush()
         return total
+    # a Gupy exige todas as palavras do termo: se 'enfermeiro' ja foi lida inteira (8 vagas), 'enfermeiro uti' so pode trazer um subconjunto delas
+    lidas = ctx.gupy_lidas
+    def coberta(cur, national, intern):
+        ws = set(cur.split())
+        return any(n_ == national and i_ == intern and s_ <= ws for n_, i_, s_ in lidas)
     def ladder(national, tlist, limit):
         nonlocal n
         pre = "BR|" if national else ""
@@ -862,6 +963,9 @@ def e3a(ctx, prof, terms, seen, tried, reserve=(), info=None, on_jobs=None, budg
                 if key in tried:
                     if tried[key] > 0: break
                     continue
+                if coberta(cur, national, intern):
+                    info["podadas"] = info.get("podadas", 0) + 1
+                    break
                 if n >= limit: return
                 total = search(cur, national, intern)
                 if total is None: return
@@ -869,7 +973,19 @@ def e3a(ctx, prof, terms, seen, tried, reserve=(), info=None, on_jobs=None, budg
                 tried[key] = total
                 if total < 0: return
                 if total > 0: break
+    def heads(tlist):
+        """Palavra inicial compartilhada por >= 2 termos ('enfermeiro' em 'enfermeiro uti', 'enfermeiro auditor'), se nao for generica: consultada
+        antes dos termos; se a Gupy a devolver inteira, os termos que a contem sao podados."""
+        cnt = {}
+        for t in tlist:
+            ws = [w for w in t.split() if w not in LEVEL_WORDS]
+            if len(ws) > 1 and len(ws[0]) >= 4 and ws[0] not in SHORTEN_STOP and ws[0] not in STOP_TERM: cnt[ws[0]] = cnt.get(ws[0], 0) + 1
+        return [w for w, k in cnt.items() if k >= 2 and w not in tlist]
     main_t, res_t = gupy_terms(prof, terms), [t for t in gupy_terms(prof, reserve) if t not in gupy_terms(prof, terms)]
+    hd = heads(main_t + res_t)
+    if hd:
+        info["cabecas"] = hd
+        main_t = main_t[:1] + hd + main_t[1:]
     def use_reserve(national):
         if res_t and len(seen) < GUPY_MIN_LOCAL and not over():
             info["reserva_usada"] = True
@@ -1158,11 +1274,26 @@ def has_job_list_signal(a, url, text):
     if any(not EMBED_IGNORE.search(i["src"]) for i in soup.find_all("iframe", src=True)): return True
     for t in soup(["script", "style", "noscript"]): t.decompose()
     visible = soup.get_text(" ", strip=True)
-    return len(visible) < 400 or bool(re.search(r"\b[1-9]\d*\s+vagas?\b", visible, re.I))
+    return len(visible) < 400 or bool(VAGAS_N.search(visible))
+
+VAGAS_N = re.compile(r"\b[1-9]\d*\s+vagas?\b", re.I)
+FEED_JOB = re.compile(r"vaga|job|carreir|estagi|oportunidade|seletiv")
+
+def feed_jobby(items):
+    """Itens do feed que parecem vaga. O feed so vira fonte se >= 2 itens e >= 30% deles parecerem vaga (feed de noticias da prefeitura nao)."""
+    j = [i for i in items if JOB_PATH.search(urlparse(i["url"]).path) or FEED_JOB.search(norm(i["title"]))]
+    return j if len(j) >= 2 and len(j) >= 0.3 * len(items) else []
+
+def probe_deadline(ctx):
+    """Prazo da sondagem: PROBE_LAT_K requisicoes na mediana de latencia medida (rede lenta = mais tempo), entre PROBE_DEADLINE e PROBE_DEADLINE_MAX."""
+    ms = ctx.lat_med()
+    return PROBE_DEADLINE if ms is None else round(min(PROBE_DEADLINE_MAX, max(PROBE_DEADLINE, PROBE_LAT_K * ms / 1000)), 1)
 
 def probe(ctx, c):
-    s, dl, cnt = now(), ctx.at(PROBE_DEADLINE), Counter(PROBE_PAGE_BUDGET)
-    x = {}
+    prazo = round(probe_deadline(ctx) * c.get("prazo_fator", 1.0), 1)
+    s, dl, cnt = now(), ctx.at(prazo), Counter(PROBE_PAGE_BUDGET)
+    x = {"prazo": prazo}
+    c["prazo_e5"] = prazo
     c["url_inicial"] = c.get("result_url")  # a busca web pode trazer uma URL melhor depois que a sondagem comecou
     try:
         res = _probe(ctx, c, dl, cnt, x)
@@ -1171,12 +1302,13 @@ def probe(ctx, c):
     except DnsError as e: res = ("REJEITADO", "dominio_inexistente", None, "dns: dominio nao resolve")
     except Gone as e: res = ("REJEITADO", "dominio_inexistente", None, str(e))
     except RobotsUnavailable as e: res = ("ADIADO", "robots inacessivel", None, str(e))
-    except DeadlineExceeded: res = ("REJEITADO", "timeout", None, f"prazo de {PROBE_DEADLINE:.0f} s")
+    except DeadlineExceeded: res = ("REJEITADO", "timeout", None, f"prazo de {prazo:.1f} s")
     except ConnError as e: res = ("REJEITADO", "erro_conexao", None, str(e)[:100])
     except Exception as e: res = ("REJEITADO", "erro_interno", None, f"{type(e).__name__}: {str(e)[:100]}")
     c["status"], c["motivo"], c["estrategia"], c["detalhe"] = res
     c["_x"] = x
     if x.get("ats"): c["ats"], c["slug"] = x["ats"]
+    if x.get("sinal"): c["promissora"] = True
     c["paginas_lidas"], c["requisicoes_e5"] = x.get("pages", 0), cnt.n
     if x.get("early") and c["status"] == "REJEITADO": c["desistencia_antecipada"] = True
     c["e5_start_s"], c["e5_end_s"] = ctx.rel(s), ctx.rel()
@@ -1205,6 +1337,10 @@ def _probe(ctx, c, dl, cnt, x):
     st_lock = threading.Lock()
     first = c.get("result_url")
     tried_hosts = [host] if host.startswith("www.") else [host, "www." + host]
+    if first:
+        # com a URL da busca, o site base e o host dela (evita apex -> www: cada redirect custa uma requisicao inteira)
+        fh = urlparse(first).netloc.lower().split(":")[0]
+        if fh.removeprefix("www.") == host.removeprefix("www."): tried_hosts = [fh]
     home = None
     for h in tried_hosts:
         try:
@@ -1263,10 +1399,12 @@ def _probe(ctx, c, dl, cnt, x):
         a = analyze(resp.url, resp.text)
         st["pages"] += 1
         x["pages"] = x.get("pages", 0) + 1
+        dls = detail_links(a, resp.url)
+        ti = a["soup"].title
+        titulo = clean(ti.get_text(" "))[:80] if ti else ""
+        if len(dls) >= 3 or VAGAS_N.search(titulo): x["sinal"] = True  # pagina com lista de vagas: fonte promissora se o prazo cortar
         if resp.tr is not None:
-            dls = detail_links(a, resp.url)
-            ti = a["soup"].title
-            resp.tr["achou"] = {"titulo": clean(ti.get_text(" "))[:80] if ti else "", "jsonld_vagas": len(a["ld"]), "ats": a["ats"][0][0] if a["ats"] else None,
+            resp.tr["achou"] = {"titulo": titulo, "jsonld_vagas": len(a["ld"]), "ats": a["ats"][0][0] if a["ats"] else None,
                                 "feeds": len(a["feeds"]), "links_de_vaga": len(dls), "links": len(a["links"]),
                                 "amostra": [short(clean(o.get("title") or o.get("name") or ""), 70) for o in a["ld"][:4]] or [h.rsplit("/", 1)[-1][:60] for h in dls[:3]]}
         st["ld"] += [ld_job(o, resp.url, "", urlparse(resp.url).netloc) for o in a["ld"]]
@@ -1340,26 +1478,30 @@ def _probe(ctx, c, dl, cnt, x):
             x["ld_jobs"] = st["ld"]
             return ("ACEITO", None, "JSON_LD", f"{len(st['ld'])} JobPosting em {x.get('listing_url')}")
         if st["pages"]:
-            if sm_fut is not None:
-                try:
-                    left = dl - now()
-                    sm = sm_fut.result(timeout=max(0.1, min(EARLY_SITEMAP_WAIT, left) if x.get("early") else left))
-                except Exception:
-                    sm = None
-                if sm:
-                    urls, ld_jobs = sm
-                    x["sitemap_urls"], x["ld_jobs"] = urls, ld_jobs
-                    return ("ACEITO", None, "SITEMAP_JSON_LD", f"{len(urls)} URLs de vaga no sitemap; JobPosting verificado")
+            # o feed (1 requisicao) e lido antes de esperar o sitemap: a espera pelo sitemap lento consumia o prazo e o feed nem era tentado
+            feed_ok = None
             feeds = [f for f in dict.fromkeys(st["feeds"]) if "comments" not in f.lower()]
             for fu in feeds[:1]:
                 why[fu] = "feed RSS anunciado na pagina"
                 r = grab(fu)
                 if r and r.status == 200:
                     items = feed_items(r.text, fu)
-                    if r.tr is not None: r.tr["achou"] = {"itens_no_feed": len(items), "amostra": [short(i["title"], 70) for i in items[:4]]}
-                    if any(JOB_PATH.search(urlparse(i["url"]).path) or re.search(r"vaga|job|carreir|estagi|oportunidade", norm(i["title"])) for i in items):
-                        x["feed_items"] = items
-                        return ("ACEITO", None, "FEED", f"feed com {len(items)} itens")
+                    jobby = feed_jobby(items)
+                    if r.tr is not None: r.tr["achou"] = {"itens_no_feed": len(items), "itens_de_vaga": len(jobby), "amostra": [short(i["title"], 70) for i in items[:4]]}
+                    if jobby: feed_ok = (items, jobby)
+            if sm_fut is not None:
+                try:
+                    left = dl - now()
+                    sm = sm_fut.result(timeout=max(0.1, min(EARLY_SITEMAP_WAIT, left) if (x.get("early") or feed_ok) else left))
+                except Exception:
+                    sm = None
+                if sm:
+                    urls, ld_jobs = sm
+                    x["sitemap_urls"], x["ld_jobs"] = urls, ld_jobs
+                    return ("ACEITO", None, "SITEMAP_JSON_LD", f"{len(urls)} URLs de vaga no sitemap; JobPosting verificado")
+            if feed_ok:
+                x["feed_items"] = feed_ok[1]
+                return ("ACEITO", None, "FEED", f"feed com {len(feed_ok[0])} itens, {len(feed_ok[1])} com cara de vaga")
     except DeadlineExceeded:
         st["timeout"] = True
     finally:
@@ -1369,7 +1511,7 @@ def _probe(ctx, c, dl, cnt, x):
     if st["robots"] and not st["pages"]:
         return ("REJEITADO", "robots", None, "Disallow para o nosso User-Agent")
     if st["timeout"]:
-        return ("REJEITADO", "timeout", None, f"prazo de {PROBE_DEADLINE:.0f} s apos {st['pages']} pag.")
+        return ("REJEITADO", "timeout", None, f"prazo de {x['prazo']:.1f} s apos {st['pages']} pag.")
     if x.get("early"):
         return ("REJEITADO", "sem_vagas_legiveis_por_maquina", None,
                 f"desistencia antecipada: pagina de vagas estatica ({st['pages']} pag.) sem ATS/JSON-LD/feed, sem lista de vagas e sem sitemap de vagas; nao explorou outros caminhos")
@@ -2068,7 +2210,7 @@ def run_niche(niche, label, jev, planner=None):
     plan_uso = {"reserva_usada": False, "teto": None}
     learned = known_sources(prof) if USE_FONTES else []
     if USE_FONTES:
-        ctx.espera = esperas_detalhe(prof)
+        if USE_ESPERAS: ctx.espera = esperas_detalhe(prof)
         ctx.entradas = known_entries(prof)
     gupy_budget = {"calls": 0}
     def gupy_first():
@@ -2122,14 +2264,15 @@ def run_niche(niche, label, jev, planner=None):
         if c["status"] == "ACEITO":
             e6_futs.append(e6_pool.submit(collect_stream, c))
         return c
-    pp = ThreadPoolExecutor(PROBE_PAR)
+    pp = PrioPool(PROBE_PAR)
+    def sondar(keys): return [pp.submit(probe_prio(cands[k]), probe_then_collect, k) for k in keys]
     pfuts, all_keep, searches = [], [], []
     try:
         if planner:
             res0 = fs0.result()
             searches += res0
             cands, k0, f4 = e4(ctx, {"plan": {"employers": []}}, res0, limit=EARLY_CANDS, learned=learned)
-            pfuts += [pp.submit(probe_then_collect, k) for k in k0]
+            pfuts += sondar(k0)
             all_keep += k0
             niche = fp.result()
         pending = [("E1", "corpus atual + avisos: nao medido aqui")]
@@ -2157,28 +2300,34 @@ def run_niche(niche, label, jev, planner=None):
     if planner:
         taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"])
         _, k1, f4b = e4(ctx, niche, res0, cands, taken=taken, with_plan=True)
-        pfuts += [pp.submit(probe_then_collect, k) for k in k1]
+        pfuts += sondar(k1)
         all_keep += k1
         f4 = {k: f4[k] + f4b[k] for k in f4}
     else:
         cands, keep, f4 = e4(ctx, niche, [], learned=learned)
-        pfuts += [pp.submit(probe_then_collect, k) for k in keep]
+        pfuts += sondar(keep)
         all_keep += keep
     rfuts = []
     def reprobar():
-        # fonte rejeitada (sem vaga legivel/timeout) que ganhou depois uma URL de resultado da busca: sondada de novo por ela
+        # fonte rejeitada (sem vaga legivel/timeout) que ganhou depois uma URL de resultado da busca: sondada de novo por ela.
+        # Fonte promissora (pagina com lista de vagas) que estourou o prazo: sondada de novo com prazo maior, se ainda couber na fase 1.
         for k, c_ in cands.items():
-            if (c_["status"] == "REJEITADO" and c_["motivo"] in REPROBE_MOTIVOS and "url_inicial" in c_ and c_.get("result_url")
-                    and c_["url_inicial"] != c_["result_url"] and "reprobada" not in c_):
-                c_["reprobada"] = {"motivo": c_["motivo"], "paginas": c_.get("paginas_lidas")}
-                rfuts.append(pp.submit(probe_then_collect, k))
+            if c_["status"] != "REJEITADO" or "reprobada" in c_: continue
+            nova_url = (c_["motivo"] in REPROBE_MOTIVOS and "url_inicial" in c_ and c_.get("result_url") and c_["url_inicial"] != c_["result_url"])
+            prazo2 = (c_.get("prazo_e5") or PROBE_DEADLINE) * REPROBE_FATOR
+            promissora = c_["motivo"] == "timeout" and c_.get("promissora") and ctx.rel() + prazo2 <= FASE1_ALVO_S
+            if nova_url or promissora:
+                c_["reprobada"] = {"motivo": c_["motivo"], "paginas": c_.get("paginas_lidas"), "prazo": c_.get("prazo_e5"),
+                                   "por": "url_da_busca" if nova_url else "promissora"}
+                if not nova_url: c_["prazo_fator"] = REPROBE_FATOR
+                rfuts.append(pp.submit(0, probe_then_collect, k))
     reprobar()
     t_e4 = ctx.rel()
     res = fsearch.result()
     searches += res
     taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"])
     _, k2, f4b = e4(ctx, niche, res, cands, taken=taken)
-    pfuts += [pp.submit(probe_then_collect, k) for k in k2]
+    pfuts += sondar(k2)
     all_keep += k2
     reprobar()
     f4 = {k: f4[k] + f4b[k] for k in f4}
@@ -2260,10 +2409,11 @@ def run_niche(niche, label, jev, planner=None):
         for k, c_ in cands.items():
             if k in delivered: continue
             if c_["status"] == "REJEITADO" and (c_["motivo"] in SECA_ESTRUTURAL or (
-                    c_["motivo"] in SECA_ESTRUTURAL_RAPIDA and c_.get("e5_end_s") is not None and c_["e5_end_s"] - c_["e5_start_s"] < 0.8 * PROBE_DEADLINE)):
+                    c_["motivo"] in SECA_ESTRUTURAL_RAPIDA and c_.get("e5_end_s") is not None
+                    and c_["e5_end_s"] - c_["e5_start_s"] < 0.8 * (c_.get("prazo_e5") or PROBE_DEADLINE))):
                 secas[k] = ("estrutural", c_["motivo"])
             elif c_["status"] == "ACEITO" and seca(c_): secas[k] = ("filtro", "coleta vazia" if (c_.get("e6") or {}).get("status") == "VAZIO" else "sem vaga relevante")
-        record_secas(prof, secas, delivered)
+        if USE_ESPERAS: record_secas(prof, secas, delivered)
     por_termo = {}
     for j in gupy_jobs + [j for j in f2_jobs if j.get("source") == "gupy-portal"]:
         if j.get("term") is None: continue
@@ -2283,11 +2433,21 @@ def run_niche(niche, label, jev, planner=None):
     ev7r = [j["e7_end_s"] for j in rel]
     plan_c = [c for c in cands.values() if "plano IA" in c["origem"] and c["status"] not in ("ADIADO", "IGNORADO", "PENDENTE")]
     invalid = [c["key"] for c in plan_c if c["motivo"] == "dominio_inexistente"]
+    removidos = []
+    if planner and USE_CACHE:
+        # empregador do plano salvo cujo dominio nao existe e cujos slugs Gupy tambem nao: sai do banco (senao volta em toda execucao)
+        for e in niche["plan"]["employers"]:
+            def mot(c_): return (c_.get("espera") or {}).get("motivo") if c_.get("motivo") == "em_espera" else c_.get("motivo")
+            dom = cands.get(canon(e["domain_hint"])[0]) or {}
+            slugs = [cands.get(f"{s}.gupy.io") or {} for s in gupy_slugs(e["name"])]
+            if mot(dom) == "dominio_inexistente" and all(mot(s_) in (None, "slug_gupy_inexistente") and s_.get("status") != "ACEITO" for s_ in slugs):
+                removidos.append(e["name"])
+        removidos = prune_employers(prof, removidos)
     cost = (jev.tokens - tok0) * JEV_PRICE / 1e6
     run = {
         "id": f"{niche['id']}#{label}", "nicho": niche["id"], "run": label, "titulo": niche["titulo"], "profile": prof,
         "plan": niche["plan"], "plano_uso": {"reserva_usada": plan_uso["reserva_usada"], "teto_e3a": plan_uso["teto"], "gupy_consultas": gupy_budget["calls"],
-                                             "gupy_por_termo": por_termo,
+                                             "gupy_por_termo": por_termo, "gupy_cabecas": plan_uso.get("cabecas", []), "gupy_podadas": plan_uso.get("podadas", 0),
                                              "cache": bool(planner and USE_CACHE), "sinonimos": plan_syn},
         "eventos": ctx.events, "rastro": ctx.trace,
         "consultas": [{"query": s_["query"], "status": s_["status"], "n_resultados": len(s_["results"]), "detalhe": s_["detail"],
@@ -2320,13 +2480,15 @@ def run_niche(niche, label, jev, planner=None):
         "marcos": {"primeiro_candidato_s": t_e4, "primeira_fonte_aceita_s": min((e["end_s"] for e in ev5), default=None),
                    "primeira_vaga_relevante_s": min(ev7r, default=None), "fim_s": t_fase1, "fase2_fim_s": total_s},
         "requisicoes": {"por_etapa": ctx.reqs, "total": sum(ctx.reqs.values())},
-        "alucinacao": {"employers_plano": len(niche["plan"]["employers"]), "sondados": len(plan_c), "invalidos": invalid},
+        "alucinacao": {"employers_plano": len(niche["plan"]["employers"]), "sondados": len(plan_c), "invalidos": invalid, "removidos_do_banco": removidos},
+        "prazo_e5": {"base_s": PROBE_DEADLINE, "max_s": PROBE_DEADLINE_MAX, "k": PROBE_LAT_K, "latencia_mediana_ms": ctx.lat_med(),
+                     "esperas": "ligadas" if USE_FONTES and USE_ESPERAS else "desligadas"},
     }
     return run
 
 
 def main():
-    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_FONTES, FASE2, META_COMPATIVEIS, FLEX
+    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
@@ -2344,12 +2506,14 @@ def main():
     ap.add_argument("--pais-codigo", default=None, help="codigo ISO do pais (ex.: BR, US); padrao deduzido do nome")
     ap.add_argument("--sem-cache", action="store_true", help="nao le nem grava cache_areas.json (termos por area/nivel/pais) nem cache_fontes.json (fontes aprendidas)")
     ap.add_argument("--sem-fontes", action="store_true", help="nao le nem grava cache_fontes.json (memoria de fontes que ja entregaram vaga)")
+    ap.add_argument("--sem-esperas", action="store_true", help="nao le nem grava as esperas (memoria negativa); as fontes aprendidas continuam valendo (para testes repetidos)")
     ap.add_argument("--sem-fase2", action="store_true", help="nao pagina mais fontes depois da 1a entrega (fase 2)")
     ap.add_argument("--sem-flex", action="store_true", help="nao flexibiliza (modo, senioridade acima, localizacao, area adjacente) as vagas que nao batem no filtro original")
     ap.add_argument("--meta", type=int, default=META_COMPATIVEIS, help="relevantes compativeis que a fase 2 tenta alcancar (padrao 10)")
     args = ap.parse_args()
     if args.sem_cache: USE_CACHE = USE_FONTES = False
     if args.sem_fontes: USE_FONTES = False
+    if args.sem_esperas: USE_ESPERAS = False
     if args.sem_fase2: FASE2 = False
     if args.sem_flex: FLEX = False
     META_COMPATIVEIS = args.meta
