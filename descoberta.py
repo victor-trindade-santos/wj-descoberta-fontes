@@ -19,7 +19,9 @@ from urllib.parse import urlparse, urljoin, parse_qs, urlencode, quote
 from urllib import robotparser
 import requests, truststore
 truststore.inject_into_ssl()
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
+import warnings
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)  # feeds/sitemaps lidos pelo parser de HTML: so para achar links
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = "WatchJobsDiscoveryProbe/0.1"
@@ -92,6 +94,11 @@ BASE_KEYS = ("terms_en", "web_queries", "employers", "familias_adjacentes", "sou
 USE_FONTES = True
 FONTES_FILE = os.path.join(HERE, "cache_fontes.json")
 LEARNED_MAX, FONTES_MAX, FONTE_SEM_VAGA_MAX = 6, 30, 3  # fontes aprendidas sondadas por execucao; teto salvo por area; descarta apos N execucoes seguidas sem vaga
+# memoria negativa: fonte sondada que nao deu vaga relevante fica em ESPERA (nao e sondada de novo) por SECA_BASE_H horas, dobrando a cada seca seguida
+# (ate SECA_MAX_DIAS). Vale so para o mesmo conjunto de filtros (area, nivel, modo, UF, pais): em outro conjunto a fonte volta a ser sondada.
+# Rejeicao estrutural (robots, dominio inexistente, sem vaga legivel por maquina...) nao depende do filtro e vale para todos.
+SECA_BASE_H, SECA_MAX_DIAS = 24, 30
+SECA_ESTRUTURAL = ("robots", "dominio_inexistente", "sem_vagas_legiveis_por_maquina", "slug_gupy_inexistente", "captcha/403")
 # fase 2: depois da 1a entrega, se faltam vagas relevantes COMPATIVEIS para a meta, pagina as fontes que ja entregaram (mais paginas da Gupy,
 # mais paginas de vaga das fontes que estouraram o orcamento) e classifica so o que parece da area. Para por meta, tempo, custo ou falta de paginas.
 FASE2 = True
@@ -216,6 +223,7 @@ class Ctx:
         self.reqs, self.robots, self.robots_locks = {}, {}, {}
         self.ddg_blocked = False
         self.gupy_queries = {}  # consultas ja feitas ao portal da Gupy: total da API e proxima pagina (a fase 2 continua de onde parou)
+        self.espera = set()  # fontes em espera (memoria negativa) para este conjunto de filtros: o E4 nao as sonda
 
     def rel(self, t=None): return round((now() if t is None else t) - self.t0, 3)
     def at(self, seconds_from_now): return now() + seconds_from_now
@@ -651,6 +659,44 @@ def record_sources(prof, delivered, visited, path=None):
         for k in cand[: len(fontes) - FONTES_MAX]: del fontes[k]
     save_cache(mem, path or FONTES_FILE)
 
+def seca_key(prof, estrutural=False):
+    """Conjunto de filtros da memoria negativa: area, nivel, modo, UF/cidade e pais ('*' = vale para qualquer filtro)."""
+    if estrutural: return "seca|*"
+    name, code = profile_country(prof)
+    return "seca|" + "|".join((norm(prof.get("area", "")), norm(prof.get("nivel", "")), norm(prof.get("modo", "")),
+                                norm(prof.get("uf") or prof.get("cidade") or prof.get("local") or ""), code or norm(name)))
+
+def fontes_em_espera(prof, path=None, agora=None):
+    """{chave da fonte: ate quando} das fontes em espera para este conjunto de filtros (mais as rejeitadas estruturalmente)."""
+    mem, agora, out = load_cache(path or FONTES_FILE), agora or datetime.datetime.now(), {}
+    for estrutural in (False, True):
+        for k, v in ((mem.get(seca_key(prof, estrutural)) or {}).get("fontes") or {}).items():
+            try: ate = datetime.datetime.fromisoformat(v["ate"])
+            except Exception: continue
+            if ate > agora and ate > out.get(k, datetime.datetime.min): out[k] = ate
+    return out
+
+def record_secas(prof, secas, delivered, path=None, agora=None):
+    """secas = {chave: ('filtro'|'estrutural', motivo)} das fontes sondadas que nao deram vaga relevante; delivered = as que deram (saem da espera
+    neste filtro). A espera dobra a cada seca seguida: SECA_BASE_H, 2x, 4x... ate SECA_MAX_DIAS. Em erro de leitura nao sobrescreve o arquivo."""
+    if not secas and not delivered: return
+    try: mem = load_cache(path or FONTES_FILE, strict=True)
+    except Exception as e:
+        print(f"   aviso: memoria negativa nao gravada ({type(e).__name__})", flush=True); return
+    agora = agora or datetime.datetime.now()
+    kf, kg = seca_key(prof), seca_key(prof, True)
+    for k in delivered:
+        for kk in (kf, kg):
+            ((mem.get(kk) or {}).get("fontes") or {}).pop(k, None)
+    for k, (tipo, motivo) in secas.items():
+        kk = kg if tipo == "estrutural" else kf
+        ent = mem.setdefault(kk, {"fontes": {}})["fontes"]
+        n = ent.get(k, {}).get("falhas", 0) + 1
+        horas = min(SECA_BASE_H * 2 ** (n - 1), SECA_MAX_DIAS * 24)
+        ent[k] = {"falhas": n, "motivo": motivo, "ultima": agora.isoformat(timespec="seconds"),
+                  "ate": (agora + datetime.timedelta(hours=horas)).isoformat(timespec="seconds")}
+    save_cache(mem, path or FONTES_FILE)
+
 # ---------------------------------------------------------------- E3a / E3b
 def gupy_terms(prof, terms):
     """Termos curtos para a Gupy: sem palavras de enchimento, cidade ou nivel; a propria area do perfil vem primeiro."""
@@ -899,6 +945,7 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
             dups += 1
             return
         reason = policy(key, host)
+        if not reason and key in ctx.espera and origem != "fonte aprendida": reason = "em_espera"
         c = {"key": key, "host": host, "origem": [origem], "nome": nome, "result_url": search_url, "queries": [query] if query else [],
              "status": "IGNORADO" if reason else "PENDENTE", "motivo": reason, "estrategia": None, "ats": None, "slug": None,
              "e6": None, "guess_gupy": guess}
@@ -1646,6 +1693,7 @@ class E7Stream:
         self.syn, self.syn_ready = [], threading.Event()
         self.seen, self.seen2, self.seen3, self.uniq, self.futs, self.sel = set(), set(), {}, [], [], 0
         self.duplicadas = 0
+        self.dup_src = {}  # vagas repetidas por fonte (a 1a que chega fica com a vaga): fonte com repetidas nao e "seca"
         self.cap, self.area_tokens = MAX_JOBS_E7, None  # fase 2: area_tokens = palavras da area; titulo sem nenhuma nao gasta Jev
         self.lock, self.pool = threading.Lock(), ThreadPoolExecutor(JEV_PAR)
 
@@ -1676,12 +1724,14 @@ class E7Stream:
                 if is_talent_pool(j["title"]): j["tipo"] = "banco_de_talentos"
                 k = (j["url"] or "").split("?")[0] or (norm(j["title"]) + "|" + norm(j["company"]))
                 k2 = norm(j["title"]) + "|" + norm(j["company"]) + "|" + norm(j["location"])
-                if k in self.seen or k2 in self.seen2: continue
+                if k in self.seen or k2 in self.seen2:
+                    self.dup_src[j.get("source")] = self.dup_src.get(j.get("source"), 0) + 1; continue
                 # mesma vaga publicada em duas fontes (portal e pagina da empresa): mesmo titulo, mesma cidade e empresa com palavra em comum
                 city = norm(j.get("city") or (j["location"] or "").split(",")[0].split(" - ")[0])
                 k3, ck = norm(j["title"]) + "|" + city, company_key(j["company"])
                 if city and ck and any(same_company(ck, o) for o in self.seen3.get(k3, [])):
-                    j["duplicada_de"] = k3; self.duplicadas += 1; continue
+                    j["duplicada_de"] = k3; self.duplicadas += 1
+                    self.dup_src[j.get("source")] = self.dup_src.get(j.get("source"), 0) + 1; continue
                 self.seen.add(k); self.seen2.add(k2)
                 if city and ck: self.seen3.setdefault(k3, []).append(ck)
                 fresh.append(j)
@@ -1795,14 +1845,16 @@ def top_up(ctx, prof, stream, jev, cands, seen, term_tokens, meta=None):
         if stream.sel >= stream.cap: st["parou_por"] = "limite_vagas"; break
         tasks = []
         for k, q in list(ctx.gupy_queries.items()):
-            n = rel(lambda j, q=q: j.get("source") == "gupy-portal" and j.get("term") == q["term"])
+            f_ = lambda j, q=q: j.get("source") == "gupy-portal" and j.get("term") == q["term"]
+            n = rel(f_)
             if n > 0 and q["total"] > q["next"] * 12 and batches.get(k, 0) < FASE2_LOTES:
-                tasks.append((n, k, lambda k=k, q=q: gupy_task(k, q), "g"))
+                tasks.append(((rel(lambda j: f_(j) and j.get("local_ok") is True), n), k, lambda k=k, q=q: gupy_task(k, q), "g"))
         for key, c in cands.items():
-            n = rel(lambda j, key=key: j.get("source") == key)
+            f_ = lambda j, key=key: j.get("source") == key
+            n = rel(f_)
             if n > 0 and (c.get("_x") or {}).get("rest") and batches.get(key, 0) < FASE2_LOTES:
-                tasks.append((n, key, lambda c=c: collect_more(ctx, c, FASE2_S - (now() - s0)), "s"))
-        tasks = sorted(tasks, key=lambda t: -t[0])[:FASE2_PAR]
+                tasks.append(((rel(lambda j: f_(j) and j.get("local_ok") is True), n), key, lambda c=c: collect_more(ctx, c, FASE2_S - (now() - s0)), "s"))
+        tasks = sorted(tasks, key=lambda t: tuple(-x for x in t[0]))[:FASE2_PAR]  # primeiro quem ja deu relevante compativel
         if not tasks: break
         with ThreadPoolExecutor(len(tasks)) as ex:
             results = list(ex.map(lambda t: t[2](), tasks))
@@ -1811,6 +1863,9 @@ def top_up(ctx, prof, stream, jev, cands, seen, term_tokens, meta=None):
             st["paginas_gupy" if kind == "g" else "lotes_fontes"] += 1
             new_jobs += jobs
             stream.add(jobs)
+            # lote sem nenhuma vaga aproveitavel (vazio, so de outra area ou repetida): a fonte nao e paginada de novo
+            if not any(not j.get("pre_filtrada") and not j.get("duplicada_de") for j in jobs):
+                batches[k] = FASE2_LOTES; st["lotes_inuteis"] = st.get("lotes_inuteis", 0) + 1
         st["rodadas"] += 1
         stream.drain()
     stream.drain()
@@ -1833,6 +1888,7 @@ def run_niche(niche, label, jev, planner=None):
             return list(sp.map(lambda q: web_search(ctx, q, SEARCH_PROVIDER), queries))
     plan_uso = {"reserva_usada": False, "teto": None}
     learned = known_sources(prof) if USE_FONTES else []
+    if USE_FONTES: ctx.espera = set(fontes_em_espera(prof))
     gupy_budget = {"calls": 0}
     def gupy_first():
         return e3a(ctx, prof, [], seen, tried, info=plan_uso, on_jobs=stream.add, budget=gupy_budget)
@@ -1939,7 +1995,8 @@ def run_niche(niche, label, jev, planner=None):
     f4["dominios_brutos"] = len({canon(rr["url"])[0] for sr in searches for rr in sr["results"]}
                                 | {canon(e["domain_hint"])[0] for e in niche["plan"]["employers"]})
     f4["pos_filtro"] = sum(1 for c in cands.values() if c["status"] != "IGNORADO")
-    f4["ignorados_politica"] = sum(1 for c in cands.values() if c["status"] == "IGNORADO")
+    f4["ignorados_politica"] = sum(1 for c in cands.values() if c["status"] == "IGNORADO" and c["motivo"] != "em_espera")
+    f4["em_espera"] = sum(1 for c in cands.values() if c["motivo"] == "em_espera")
     if planner: f4["duplicados"] -= sum(1 for k in k0 if not cands[k]["guess_gupy"])
     wait(pfuts)
     for pf in pfuts: pf.result()
@@ -1992,9 +2049,16 @@ def run_niche(niche, label, jev, planner=None):
         if c_["status"] == "REJEITADO": return True
         e6 = c_.get("e6") or {}
         if e6.get("status") == "VAZIO": return True
-        if e6.get("status") != "OK": return False
+        if e6.get("status") != "OK" or stream.dup_src.get(c_["key"]): return False
         return any(j.get("source") == c_["key"] and j.get("fit") is not None for j in uniq)
-    if USE_FONTES: record_sources(prof, delivered, [c_["key"] for c_ in learned_c if seca(c_)])
+    if USE_FONTES:
+        record_sources(prof, delivered, [c_["key"] for c_ in learned_c if seca(c_)])
+        secas = {}
+        for k, c_ in cands.items():
+            if k in delivered: continue
+            if c_["status"] == "REJEITADO" and c_["motivo"] in SECA_ESTRUTURAL: secas[k] = ("estrutural", c_["motivo"])
+            elif c_["status"] == "ACEITO" and seca(c_): secas[k] = ("filtro", "coleta vazia" if (c_.get("e6") or {}).get("status") == "VAZIO" else "sem vaga relevante")
+        record_secas(prof, secas, delivered)
     por_termo = {}
     for j in gupy_jobs + [j for j in f2_jobs if j.get("source") == "gupy-portal"]:
         if j.get("term") is None: continue
@@ -2026,7 +2090,7 @@ def run_niche(niche, label, jev, planner=None):
         "candidatos": [{k: v for k, v in c.items() if k != "_x"} for c in cands.values()],
         "vagas": uniq,
         "funil": {"consultas": len(searches), "consultas_ok": sum(1 for s_ in searches if s_["ok"]),
-                  "dominios_brutos": f4["dominios_brutos"], "pos_filtro": f4["pos_filtro"], "sondados": len(keep),
+                  "dominios_brutos": f4["dominios_brutos"], "pos_filtro": f4["pos_filtro"], "sondados": len(keep), "em_espera": f4["em_espera"],
                   "aceitos": sum(1 for c in cands.values() if c["status"] == "ACEITO"),
                   "aceitos_com_vagas": sum(1 for c in cands.values() if c["fonte_valida"]),
                   "vagas_e3a": len(gupy_jobs), "vagas_e6": len(e6_jobs), "vagas_coletadas": len(all_jobs),

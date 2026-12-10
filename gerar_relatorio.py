@@ -391,7 +391,7 @@ function renderCmp(){
 }
 
 /* ---------- Funil ---------- */
-const FUN=[['consultas_ok','Consultas web com resultado'],['dominios_brutos','Dom\u00ednios (busca + plano)'],['pos_filtro','Candidatos p\u00f3s-filtro'],['sondados','Sondados (m\u00e1x. 14)'],['aceitos','Aceitas na sondagem (E5)'],['aceitos_com_vagas','Fontes v\u00e1lidas (aceitas com vagas)'],['vagas_coletadas','Vagas coletadas (E3a + E6)'],['vagas_unicas','Vagas \u00fanicas'],['classificadas','Classificadas pelo Jev'],['relevantes','Relevantes (fit \u2265 0,7)'],['relevantes_local_ok','Relevantes com local ok'],['banco_talentos','Bancos de talentos (fora das m\u00e9tricas)']];
+const FUN=[['consultas_ok','Consultas web com resultado'],['dominios_brutos','Dom\u00ednios (busca + plano)'],['pos_filtro','Candidatos p\u00f3s-filtro'],['em_espera','Em espera (sem vaga antes; n\u00e3o sondados)'],['sondados','Sondados (m\u00e1x. 14)'],['aceitos','Aceitas na sondagem (E5)'],['aceitos_com_vagas','Fontes v\u00e1lidas (aceitas com vagas)'],['vagas_coletadas','Vagas coletadas (E3a + E6)'],['vagas_unicas','Vagas \u00fanicas'],['classificadas','Classificadas pelo Jev'],['relevantes','Relevantes (fit \u2265 0,7)'],['relevantes_local_ok','Relevantes com local ok'],['banco_talentos','Bancos de talentos (fora das m\u00e9tricas)']];
 function renderFunnel(){
   const r=cur(),f=r.funil;f.consultas_ok=f.consultas_ok||0;
   $('#funTitle').textContent=rlabel(r)+` \u00b7 consultas planejadas: ${f.consultas}`;
