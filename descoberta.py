@@ -432,8 +432,22 @@ def abaixo_do_patamar(prof, j):
     words = lambda s: set(re.findall(r"[a-z0-9]+", norm(s)))
     return bool(words(j["title"]) & TIER_LOW) and not (words(prof["area"]) & TIER_LOW)
 
+# palavras de nome de empresa que sozinhas nao identificam a empresa (rede, casa de saude, estadual...) ou sao ruido de fonte
+# ("Trabalhe Conosco Unimed"): ficam fora da chave de dedupe
+COMPANY_DEDUPE_STOP = SLUG_NAME_STOP | {"rede", "casa", "saude", "estadual", "federal", "municipal", "hospitalar", "trabalhe", "conosco",
+                                        "carreira", "carreiras", "pagina", "vagas", "brasil", "ltda", "oficial", "portal"}
+
 def company_key(c):
-    return {w for w in re.findall(r"[a-z0-9]+", norm(c)) if len(w) >= 4 and w not in SLUG_NAME_STOP}
+    """Tokens significativos do nome da empresa, na ordem original."""
+    return [w for w in re.findall(r"[a-z0-9]+", norm(c)) if len(w) >= 4 and w not in COMPANY_DEDUPE_STOP]
+
+def same_company(a, b):
+    """Mesma empresa: nomes iguais depois de tirar palavras genericas (incluindo slug colado, 'unimedgoiania'),
+    ou todos os tokens de um nome contidos no outro. Uma palavra em comum, sozinha, nao basta quando sobram outras."""
+    if not a or not b: return False
+    if "".join(a) == "".join(b): return True
+    sa, sb = set(a), set(b)
+    return sa <= sb or sb <= sa
 
 # ---------------------------------------------------------------- plano: termos, pais, cache, banco de talentos
 def profile_country(prof):
@@ -1525,6 +1539,7 @@ class E7Stream:
         self.ctx, self.prof, self.jev = ctx, prof, jev
         self.syn, self.syn_ready = [], threading.Event()
         self.seen, self.seen2, self.seen3, self.uniq, self.futs, self.sel = set(), set(), {}, [], [], 0
+        self.duplicadas = 0
         self.lock, self.pool = threading.Lock(), ThreadPoolExecutor(JEV_PAR)
 
     def set_synonyms(self, terms):
@@ -1558,8 +1573,8 @@ class E7Stream:
                 # mesma vaga publicada em duas fontes (portal e pagina da empresa): mesmo titulo, mesma cidade e empresa com palavra em comum
                 city = norm(j.get("city") or (j["location"] or "").split(",")[0].split(" - ")[0])
                 k3, ck = norm(j["title"]) + "|" + city, company_key(j["company"])
-                if city and ck and any(ck & o for o in self.seen3.get(k3, [])):
-                    j["duplicada_de"] = k3; continue
+                if city and ck and any(same_company(ck, o) for o in self.seen3.get(k3, [])):
+                    j["duplicada_de"] = k3; self.duplicadas += 1; continue
                 self.seen.add(k); self.seen2.add(k2)
                 if city and ck: self.seen3.setdefault(k3, []).append(ck)
                 fresh.append(j)
@@ -1820,6 +1835,7 @@ def run_niche(niche, label, jev, planner=None):
                   "relevantes_incompativeis": sum(1 for j in rel if j["local_ok"] is False),
                   "relevantes_local_desconhecido": sum(1 for j in rel if j["local_ok"] is None),
                   "pre_filtradas": sum(1 for j in uniq if j.get("pre_filtrada")),
+                  "duplicadas_titulo_cidade": stream.duplicadas,
                   "rebaixadas_patamar": sum(1 for j in uniq if "fit_antes_patamar" in j),
                   "relevantes_fonte_nova": sum(1 for j in rel if j["new_source"]),
                   "duplicados": f4["duplicados"], "ignorados_politica": f4["ignorados_politica"]},
