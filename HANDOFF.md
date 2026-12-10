@@ -1,6 +1,6 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: v8.6 (ver `git log`), branch `main`. Último relatório real: R15 (v8.3). As versões v8.4 a v8.6 foram testadas só localmente (Jev simulado). Falta o teste em massa real (`teste_massa.py`, ver seção 2 e README v8.6); ele substitui o R16 isolado.
+Briefing para retomar em um chat novo. Estado: v8.7 (ver `git log`), branch `main`. Último teste real: teste em massa v8.6 (25% de acerto, 30/119; `massa/`). A v8.7 corrige as 5 causas achadas nele (README v8.7, seção 5 item 12) e foi testada só localmente (Jev simulado). Próximo passo: rerun real com `--so` em ~10 perfis e depois o lote inteiro.
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
@@ -32,13 +32,13 @@ python teste_massa.py --analisar                       # massa/relatorio-massa.h
 Os relatórios commitados ficam em `relatórios\relatorio-descoberta{N}.html`. O usuário (Victor) roda em outra máquina, faz commit do HTML e pede para você avaliar.
 Ler um relatório: `m=re.search(r'const D\s*=\s*',html); D=json.JSONDecoder().raw_decode(html,m.end())[0]`; `D['runs'][i]` tem `candidatos, consultas, rastro, funil, marcos, plano_uso, vagas`.
 
-## 3. Pipeline (descoberta.py, ~2.550 linhas)
+## 3. Pipeline (descoberta.py, ~2.800 linhas)
 - **E2** planejador (OpenAI gpt-4.1-mini) ou banco de sinônimos / `plans.json`: termos, empregadores, consultas.
 - **E3a** busca na API do Gupy. **E3b** busca web (SearXNG; Brave/Tavily opcionais).
 - **E4** consolida candidatos (domínios, slugs Gupy, fontes aprendidas) e aplica política de ignorados e memória de esperas.
 - **E5** sonda cada candidato (robots, páginas, detecção de lista de vagas), numa fila por prioridade (`PrioPool`: busca web/aprendidas → plano IA → slugs Gupy) com prazo adaptativo à latência. **E6** coleta as vagas.
 - **E7** Jev classifica o fit (OpenAI). Depois: **fase 2** (mais fontes/páginas até a meta) e **flex** (v8: relaxa filtros em 5 passos, cortes 0,70/0,65/0,60/0,55/0,50, não conta no `fim_s`).
-- Memória: `cache_fontes.json` e `cache_areas.json` (gitignored). Fontes aprendidas guardam `entrada`. Esperas ("seca") dobram de 24 h até 30 dias (tipo "filtro": teto de 72 h).
+- Memória: `cache_fontes.json` e `cache_areas.json` (gitignored). Fontes aprendidas guardam `entradas` por UF (v8.7; só página de lista). Esperas ("seca") dobram de 24 h até 30 dias (tipo "filtro": teto de 72 h).
 - Constantes: `PROBE_DEADLINE=10.0`, `PROBE_PAR=8`, `PROBE_PAGE_BUDGET=8`, `PROBE_MAX_PAGES=5`, `PROBE_LAT_K=5`, `PROBE_DEADLINE_MAX=15.0`, `REPROBE_MOTIVOS`, `REPROBE_FATOR=1.5`, `FASE1_ALVO_S=35.0`, `SECA_FILTRO_MAX_H=72`, `GUPY_SLUG_GUESS=False`, `SYN_FIT_2A=False` (v8.5), `SEARX_RETRY_S=(4.0,8.0)`, `LEARNED_MAX=6`, `FONTE_SEM_VAGA_MAX=3`.
 - Observabilidade: `run.rastro` (cada requisição: `t, ms, etapa, fonte, url, status, erro, como, achou, para`) e a seção "Rastro da busca" do relatório.
 
@@ -72,6 +72,13 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
 11. **v8.6**:
    - Bug: `UF_NAMES` só tinha GO, então toda vaga fora de Goiás era marcada como incompatível com o local (perfis de outras UFs ficavam com 0 compatíveis). Corrigido para as 27 UFs; 17 casos testados.
    - Criado o `teste_massa.py`. Na validação simulada, 99% das compatíveis vieram da Gupy, mas a causa foi o ambiente: o SearXNG desta máquina, só com Bing, devolve o mesmo top-5 genérico para qualquer consulta. O lote agora marca a busca como degradada (2+ consultas com o mesmo top-5) e tira esses perfis da taxa. Nos reais R6–R15, a busca web entregou de 0 a 6 compatíveis por execução de enfermagem. Só o teste em massa real diz se ela funciona em outras áreas e regiões.
+12. **v8.7** (teste em massa real v8.6: 25%):
+   - Jev: na fase 1 só vai ao Jev vaga com radical da área no título ou local ok (poupa 7.179/13.530 classificações, mantém 788/788 compatíveis); o que sobra do teto vai para um backlog que a fase 2 classifica primeiro.
+   - E4: resultado da busca sem cidade/UF nem área é ignorado (busca degradada do Bing; barra hapvida/grupogr/ambev); consultas marcadas `degradada`.
+   - Memória: `entradas` por UF, só páginas de lista; URL local da busca atual vence a aprendida.
+   - Extratores de lista: BNE, Trabalha Brasil e microdados `JobPosting`; até 3 páginas por lista.
+   - `teste_massa --analisar`: tabela de domínios genéricos entre perfis.
+   - A/B simulado: enfermagem Recife 23 → 50, psicologia Anápolis 3 → 18; tempo da fase 1 igual.
 
 ## 6. Ideias pendentes
 - Validar domínios do plano de IA (DNS barato) antes de sondar, ou tirar a IA da geração de domínios e usar só busca web.
@@ -98,4 +105,4 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
 ## 9. Arquivos
 - `descoberta.py`: motor. `gerar_relatorio.py`: relatório HTML. `plans.json`: perfis de fallback.
 - `searxng/settings.yml` e `docker-compose.searxng.yml`: SearXNG local.
-- `README.md`: seções v4 a v8.5. `relatórios\`: HTML dos relatórios 1 a 15.
+- `README.md`: seções v4 a v8.7. `relatórios\`: HTML dos relatórios 1 a 15. `massa\`: teste em massa v8.6 (resumo, relatório, runs.zip).

@@ -190,11 +190,16 @@ def resumir(p, rodada, path, seg, erro=None):
     cnt = {}
     for t in tops.values(): cnt[t] = cnt.get(t, 0) + 1
     iguais = sum(1 for t in tops.values() if cnt[t] > 1)
+    # fontes aceitas que entregaram vagas: o detector de dominio generico (analisar) cruza entre perfis
+    aceitas = sorted({c["key"] for c in r.get("candidatos") or [] if c.get("status") == "ACEITO" and "fonte aprendida" not in (c.get("origem") or [])})
+    aceitas_compat = sorted(k for k in aceitas if any(j.get("source") == k or k in (j.get("url") or "") for j in comp))
     return dict(base, erro=None, compat=f["relevantes_local_ok"], acerto=f["relevantes_local_ok"] >= CRITERIO,
                 compat_fase1=(f.get("fase1") or {}).get("relevantes_compativeis"), relevantes=f["relevantes"],
                 fim_s=m.get("fim_s"), fase2_fim_s=m.get("fase2_fim_s"), fontes_validas=f["aceitos_com_vagas"],
                 vagas_coletadas=f["vagas_coletadas"], compat_gupy=gupy, compat_outras=len(comp) - gupy, fontes_compat=fontes,
                 consultas=cons, consultas_ok=ok, consultas_mesmo_resultado=iguais,
+                consultas_degradadas=f.get("consultas_degradadas"), irrelevantes_busca=f.get("irrelevantes"),
+                nao_classificadas_teto=f.get("nao_classificadas_teto"), fontes_aceitas=aceitas, fontes_aceitas_compat=aceitas_compat, cidade=p["profile"].get("cidade"),
                 busca_ok=(cons == 0 or ok / cons >= 0.5) and iguais < 2,
                 usd=round((r.get("custo") or {}).get("usd", 0) + (r.get("planner") or {}).get("usd", 0), 6),
                 planner=(r.get("planner") or {}).get("modo"), simulado=D.get("simulado", False))
@@ -308,6 +313,16 @@ def analisar(args):
     degr = [x for x in r1 if not x.get("erro") and not x.get("busca_ok")]
     piores = sorted(validos, key=lambda x: x["compat"])[:15]
     usd = sum(x.get("usd") or 0 for x in ult.values())
+    # dominio generico: aceito pela busca web em perfis de 3+ areas e 3+ cidades e em >= 15% dos perfis (no v8.6: ambev.gupy.io,
+    # grupogr, hapvida em 117/120). Mostra em quantos desses perfis ele entregou compativeis (perto de 0 = ruido)
+    base_g = [x for x in r1 if not x.get("erro")]
+    dom = {}
+    for x in base_g:
+        for k_ in x.get("fontes_aceitas") or []: dom.setdefault(k_, []).append(x)
+    genericos = sorted(((k_, xs) for k_, xs in dom.items() if len(xs) >= max(3, 0.15 * len(base_g))
+                        and len({y["grupo"] for y in xs}) >= 3 and len({y.get("cidade") for y in xs}) >= 3), key=lambda kv: -len(kv[1]))
+    deg_c = sum(x.get("consultas_degradadas") or 0 for x in base_g)
+    tot_c = sum(x.get("consultas") or 0 for x in base_g)
 
     aviso = ("<p class=warn><b>SIMULADO</b>: Jev e planejador simulados (fit 0,8 se o titulo contem um dos cargos do perfil). "
              "Valida o lote, o tempo e as fontes; NAO mede a qualidade real da classificacao.</p>") if sim else ""
@@ -336,6 +351,12 @@ Custo total: US$ {usd:.4f}.</p>
 {''.join(f"<tr><td>{E(x['id'])}</td><td>{x['compat']}</td><td>{x.get('fim_s')}</td><td>{x.get('fontes_validas')}</td><td>{x.get('vagas_coletadas')}</td><td>{x.get('relevantes')}</td></tr>" for x in piores)}</table>
 <h3>Erros e buscas degradadas</h3><table><tr><th>perfil</th><th>motivo</th></tr>
 {''.join(f"<tr><td>{E(x['id'])}</td><td>{E(x.get('erro') or 'busca web: %s/%s consultas ok, %s com o mesmo top-5 de outra consulta' % (x.get('consultas_ok'), x.get('consultas'), x.get('consultas_mesmo_resultado')))}</td></tr>" for x in erros + degr)}</table>
+<p>Consultas web com metade ou mais dos resultados sem cidade/UF nem area (degradadas): {deg_c} de {tot_c}.
+Resultados descartados como irrelevantes: {sum(x.get('irrelevantes_busca') or 0 for x in base_g)}.
+Vagas que ficaram sem classificar pelo teto do Jev: {sum(x.get('nao_classificadas_teto') or 0 for x in base_g)}.</p>
+<h3>Dominios genericos (aceitos em perfis de 3+ areas e 3+ cidades, &ge; 15% dos perfis)</h3>
+<table><tr><th>dominio</th><th>perfis em que foi aceito</th><th>areas</th><th>cidades</th><th>perfis em que entregou compativeis</th></tr>
+{''.join(f"<tr><td>{E(k_)}</td><td>{len(xs)}</td><td>{len({y['grupo'] for y in xs})}</td><td>{len({y.get('cidade') for y in xs})}</td><td>{sum(1 for y in xs if k_ in (y.get('fontes_aceitas_compat') or []))}</td></tr>" for k_, xs in genericos) or '<tr><td colspan=5>nenhum</td></tr>'}</table>
 <h3>Todos os perfis (1a rodada)</h3><table><tr><th>perfil</th><th>acerto</th><th>compat.</th><th>fase 1 compat.</th><th>Gupy/outras</th><th>fase 1 s</th><th>total s</th><th>US$</th></tr>
 {''.join(f"<tr><td>{E(x['id'])}</td><td>{'sim' if x['acerto'] else ''}</td><td>{x['compat']}</td><td>{x.get('compat_fase1')}</td><td>{x.get('compat_gupy', '-')}/{x.get('compat_outras', '-')}</td><td>{x.get('fim_s')}</td><td>{x.get('fase2_fim_s')}</td><td>{x.get('usd')}</td></tr>" for x in sorted(r1, key=lambda y: y['id']))}</table>
 <p>IC 95% pelo metodo de Wilson. Regioes tem o mesmo peso por desenho (cidades intercaladas SE, NE, S, CO, N), entao a taxa geral nao e ponderada pelo mercado.</p>"""
@@ -348,7 +369,8 @@ Custo total: US$ {usd:.4f}.</p>
         with zipfile.ZipFile(os.path.join(args.dir, "runs.zip"), "w", zipfile.ZIP_DEFLATED) as z:
             for fn in sorted(os.listdir(rd)): z.write(os.path.join(rd, fn), fn)
     print(f"acerto {p:.0%} ({k}/{n}), IC95 {lo:.0%}-{hi:.0%} | mediana compat {statistics.median(comp) if comp else '-'} | "
-          f"fase1<=40s {sum(1 for t in fim if t <= 40)}/{len(fim)} | erros {len(erros)} | busca degradada {len(degr)} | {out}")
+          f"fase1<=40s {sum(1 for t in fim if t <= 40)}/{len(fim)} | erros {len(erros)} | busca degradada {len(degr)} | "
+          f"dominios genericos {len(genericos)} | consultas degradadas {deg_c}/{tot_c} | {out}")
 
 
 def main():

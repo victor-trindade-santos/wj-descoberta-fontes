@@ -221,3 +221,24 @@ python teste_massa.py --planner openai                 # real: ~140 execucoes, ~
 python teste_massa.py --analisar                       # massa/relatorio-massa.html + massa/runs.zip
 ```
 
+
+## Mudanças da v8.7 (o que o teste em massa v8.6 mostrou)
+
+Lote real v8.6: 25% de acerto (30/119). Cinco causas, medidas nos runs (`massa/runs.zip`):
+
+1. **Teto do Jev gasto com vagas sem valor** (`MAX_JOBS_E7=100` atingido em 116/120 perfis). Na fase 1, vaga sem radical da área no título (5 letras: `enfer`, `psico`) **e** fora do local não vai ao Jev. Nos runs v8.6 isso poupa 7.179 de 13.530 classificações e mantém as 788/788 compatíveis. A fila do Jev põe primeiro local ok e título da área; banco de talentos por último.
+2. **Vagas que ficaram fora do teto não voltavam** (Recife: 26 "ENFERMEIRO" da Gupy sem nota, perfil com 0). Agora levam `nao_classificada: teto`, vão para um backlog e a fase 2 as classifica primeiro (`fila_fase1`). Funil: `nao_classificadas_teto`.
+3. **Páginas genéricas aceitas em todo perfil** (hapvida, grupogr, ambev.gupy.io em 84–117 perfis, ~0 compatíveis). Causa: o Bing do SearXNG degrada a consulta; 46% dos resultados não citam cidade, UF nem área. O E4 ignora esses resultados (motivo "busca degradada"; não são sondados). Se outro resultado do mesmo site citar a cidade/área, ele volta. Vocabulário de recrutamento ("trabalhe conosco", "carreira") não conta como área ("trabalhista" e "carreta" casavam). Fontes aprendidas e do plano não passam pelo filtro. Nos runs v8.6: os três genéricos são barrados em todos os perfis; perdem-se 4 compatíveis (ambev, que o portal da Gupy já cobre). Cada consulta grava `irrelevantes` e `degradada` (≥ 50% irrelevantes); os resultados do SearXNG gravam `engines`.
+4. **Fonte aprendida entrava por vaga de outra cidade** (Anápolis usava uma vaga do BNE de Londrina-PR). A memória grava `entradas` por UF (`{"GO": url}` ou `"*"` para lista sem lugar), só página de **lista** (≥ 2 vagas); vaga avulsa não vira entrada. O campo antigo `entrada` é ignorado. Se a busca atual trouxe uma URL da cidade/UF e a aprendida não é local, vale a da busca (`entrada_trocada`).
+5. **Fora da Gupy a web quase não entregava** (8.991 vagas, 22 compatíveis). O extrator só lia JSON-LD de vaga avulsa. Novos extratores de **página de lista** (Termos de Uso conferidos pelo Victor): BNE (JSON no `value` do `<input>`), Trabalha Brasil (cartões `a.job-link`) e microdados schema.org `JobPosting` (Melhores Empregos). A coleta lê até `LIST_PAGES=3` páginas da lista (`?Page=N`, `?Pagina=N`, `/N/`) e descarta URLs de outra UF. Ao vivo: BNE psicólogo Anápolis 50 vagas locais, Trabalha Brasil 46.
+
+Teste A/B simulado (mesma hora, mesma rede; Jev simulado, não mede a classificação real):
+
+| Perfil | v8.6 | v8.7 |
+|---|---|---|
+| enfermagem júnior Recife | 23 compatíveis, fase 1 35,7 s | 50, 36,3 s |
+| psicologia pleno Anápolis | 3, 47,5 s | 18, 48,4 s |
+
+**`teste_massa.py`**: o resumo guarda `fontes_aceitas`, `consultas_degradadas`, `irrelevantes_busca` e `nao_classificadas_teto`. O relatório ganhou a tabela **domínios genéricos** (aceitos em perfis de 3+ áreas e 3+ cidades e em ≥ 15% dos perfis, com quantos entregaram compatíveis). Recalculado sobre o v8.6: hapvida 117 perfis (0 com compatíveis), grupogr 114 (0), ambev.gupy.io 84 (3).
+
+Pendente: Empregos.com.br (API interna) e Adzuna (403) sem extrator; links relativos do Melhores Empregos geram alguns 404.

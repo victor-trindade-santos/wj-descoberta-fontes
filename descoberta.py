@@ -210,6 +210,15 @@ def short(s, n):
 def tokens(s):
     return {t for t in re.findall(r"[a-z0-9]{4,}", norm(s))}
 
+AREA_STEM = 5  # radical: "enfermeiro" e "enfermagem" casam ("enfer"); no lote v8.6 o radical cobriu 782/788 compativeis contra 721 da palavra exata
+
+def area_stems(toks):
+    """Radicais das palavras da area (sem palavras genericas de cargo, nivel ou enchimento)."""
+    return {t[:AREA_STEM] for t in set(toks) - GENERIC_TERM - STOP_TERM - SLUG_NAME_STOP - LEVEL_WORDS}
+
+def area_hit(title, stems):
+    return bool({t[:AREA_STEM] for t in tokens(title)} & stems)
+
 RL_LOCK, RL_NEXT = threading.Lock(), {}
 
 def rate_wait(host, deadline, gap=1.0):
@@ -280,6 +289,7 @@ class Ctx:
         self.espera = {}  # fontes em espera (memoria negativa) para este conjunto de filtros: o E4 nao as sonda
         self.trace = []  # rastro: uma entrada por requisicao HTTP (onde foi, como respondeu e o que se achou na pagina)
         self.entradas = {}  # fontes aprendidas: chave -> URL de entrada que deu vagas da ultima vez
+        self.prof = None  # perfil do nicho (a coleta usa o local para escolher quais vagas de uma pagina grande seguem para o Jev)
 
     def tr(self, stage, url, status, t_req, nbytes=0, erro=None, para=None):
         p = urlparse(url)
@@ -486,6 +496,90 @@ def jobpostings(soup):
             except Exception: pass
     return out
 
+# ---- listas de vagas sem JSON-LD (v8.7): uma requisicao na pagina de lista rende ~15-20 vagas, em vez de 1 por pagina de vaga.
+# Leitura autorizada pelo robots.txt e pelos termos de uso (verificados pelo Victor em 10/12/2026): bne, trabalhabrasil, melhoresempregos.
+def _posting(title, company, city, region, url, desc="", remote=None):
+    o = {"@type": "JobPosting", "title": title, "hiringOrganization": {"name": company or ""}, "url": url, "description": desc or ""}
+    if city or region: o["jobLocation"] = {"address": {"addressLocality": city, "addressRegion": region, "addressCountry": "BR"}}
+    if remote: o["jobLocationType"] = "TELECOMMUTE"
+    return o
+
+def _md_item(el):
+    """Propriedades de um item de microdados (schema.org) sem invadir itens aninhados."""
+    out = {}
+    for p in el.find_all(attrs={"itemprop": True}):
+        if p.find_parent(attrs={"itemscope": True}) is not el: continue
+        name = p["itemprop"].split()[0]
+        val = _md_item(p) if p.has_attr("itemscope") else (p.get("content") or p.get("datetime") or clean(p.get_text(" ")))
+        out.setdefault(name, val)
+    return out
+
+def microdata_jobs(soup, page_url):
+    """JobPosting em microdados (itemtype schema.org/JobPosting), ex.: melhoresempregos.com. A URL vem de itemprop=url ou do 1o link do item."""
+    out = []
+    for el in soup.find_all(attrs={"itemtype": re.compile(r"schema\.org/JobPosting", re.I)}):
+        o = _md_item(el)
+        if not o.get("title"): continue
+        a = el.find("a", href=True)
+        o["url"] = urljoin(page_url, o["url"] if isinstance(o.get("url"), str) and o["url"] else (a["href"] if a else page_url))
+        o["@type"] = "JobPosting"
+        org = o.get("hiringOrganization")
+        if isinstance(org, dict) and isinstance(org.get("name"), str):
+            org["name"] = re.sub(r"\(\s*cadastre-se\s*\)", "", org["name"], flags=re.I).strip()
+        out.append(o)
+    return out
+
+def bne_jobs(soup, page_url):
+    """bne.com.br: a lista vem num <input hidden id=jobInfoLocal> com JSON (cargo, cidade, UF, empresa, descricao, URL)."""
+    out = []
+    for inp in soup.find_all("input", value=re.compile(r"^\s*\[\s*\{")):
+        try: data = json.loads(inp["value"])
+        except Exception: continue
+        for d in data if isinstance(data, list) else []:
+            if not isinstance(d, dict) or not (d.get("Function") or d.get("Titulo")): continue
+            title = d.get("Titulo") or (d.get("Function") or {}).get("Name") or ""
+            title = title[:1].upper() + title[1:]
+            company = "Empresa confidencial" if str(d.get("Confidential")).lower() == "true" else d.get("CompanyName")
+            desc = " ".join(str(d.get(k)) for k in ("GeneralDescription", "Attributions", "Requirements") if d.get(k))
+            url = d.get("Url") or (urljoin(page_url, d["PathUrlJob"]) if d.get("PathUrlJob") else page_url)
+            out.append(_posting(title, company, (d.get("City") or {}).get("Name"), d.get("StateAbbreviation"), url, desc,
+                                remote=str(d.get("Home_Office")).lower() == "true"))
+    return out
+
+def trabalhabrasil_jobs(soup, page_url):
+    """trabalhabrasil.com.br: cartoes a.job-link (titulo, empresa, 'Cidade/UF', modalidade); sem descricao na lista."""
+    out = []
+    for a in soup.select("a.job-link[href]"):
+        g = lambda c: clean(a.find(class_=c).get_text(" ")) if a.find(class_=c) else ""
+        card = a.find_parent("article") or a
+        h = lambda c: clean(card.find(class_=c).get_text(" ")) if card.find(class_=c) else ""
+        title = re.sub(r"^vaga de\s+", "", g("job-title"), flags=re.I)
+        if not title: continue
+        city, _, uf = g("job-location").partition("/")
+        wp = h("workplace")
+        out.append(_posting(title, g("job-company"), city.strip() or None, uf.strip() or None, urljoin(page_url, a["href"]),
+                            "; ".join(x for x in (wp, h("employment-type")) if x), remote=bool(re.search(r"remot|home", norm(wp)))))
+    return out
+
+LIST_EXTRACTORS = {"bne.com.br": bne_jobs, "trabalhabrasil.com.br": trabalhabrasil_jobs}
+
+def list_jobs(soup, page_url):
+    """Vagas de uma pagina de lista sem JSON-LD: extrator do site (se houver) e microdados schema.org."""
+    host = urlparse(page_url).netloc.lower().removeprefix("www.")
+    for h, fn in LIST_EXTRACTORS.items():
+        if host == h or host.endswith("." + h):
+            try:
+                out = fn(soup, page_url)
+                if out: return out
+            except Exception:
+                pass
+    try: return microdata_jobs(soup, page_url)
+    except Exception: return []
+
+def page_jobs(soup, page_url):
+    """JobPosting da pagina: JSON-LD; sem ele, a lista legivel do site (extrator proprio ou microdados)."""
+    return jobpostings(soup) or list_jobs(soup, page_url)
+
 def analyze(url, text):
     soup = BeautifulSoup(text, "lxml")
     feeds = []
@@ -498,7 +592,7 @@ def analyze(url, text):
         h = a["href"].strip()
         if h.startswith(("mailto:", "javascript:", "tel:", "#")): continue
         links.append((clean(a.get_text(" "))[:80], urljoin(url, h)))
-    return {"ld": jobpostings(soup), "ats": detect_ats(text), "feeds": feeds, "links": links, "soup": soup}
+    return {"ld": page_jobs(soup, url), "ats": detect_ats(text), "feeds": feeds, "links": links, "soup": soup}
 
 def mkjob(title, company, location, url, source, snippet, remote=None, uf=None, city=None, new=False):
     return {"title": short(clean(title), 200), "company": short(clean(company), 120), "location": short(clean(location), 120),
@@ -778,10 +872,37 @@ def known_sources(prof, path=None):
     return [k for k, _ in ok[:LEARNED_MAX]]
 
 def known_entries(prof, path=None):
-    """{chave: URL de entrada} das fontes aprendidas: a pagina que deu vagas da ultima vez (sem ela a sondagem recomeca pela home, que
-    muitas vezes nao tem JSON-LD, e a fonte boa parece vazia)."""
+    """{chave: URL de entrada} das fontes aprendidas: a pagina de LISTA que deu vagas da ultima vez (sem ela a sondagem recomeca pela home,
+    que muitas vezes nao tem vagas legiveis, e a fonte boa parece vazia). Lista de cidade/UF (bne .../enfermeiro-em-recife-pe) so vale
+    para a mesma UF; lista sem marca de lugar ('*') vale para todas. O campo antigo 'entrada' (podia ser uma vaga avulsa de outra cidade:
+    bne Londrina-PR usado em Anapolis-GO no lote v8.6) e ignorado."""
     ent = load_cache(path or FONTES_FILE).get(fontes_key(prof)) or {}
-    return {k: v["entrada"] for k, v in (ent.get("fontes") or {}).items() if v.get("entrada")}
+    uf, out = prof.get("uf"), {}
+    for k, v in (ent.get("fontes") or {}).items():
+        e = v.get("entradas") or {}
+        u = (e.get(uf) if uf else None) or e.get("*")
+        if u: out[k] = u
+    return out
+
+UF_SLUG = re.compile(r"-(" + "|".join(u.lower() for u in UF_STATE) + r")(?=/|$|\?|#)")
+
+def url_geo(url):
+    """A URL e de um lugar (UF no fim de um segmento: 'recife-pe', 'anapolis-go/')."""
+    return bool(UF_SLUG.search(urlparse(url).path.lower()))
+
+def url_local(url, prof):
+    """A URL cita a cidade ou a UF do perfil no caminho."""
+    path = norm(urlparse(url).path)
+    cid, uf = norm(prof.get("cidade") or ""), (prof.get("uf") or "").lower()
+    if cid and re.sub(r"\s+", "-", cid) in path: return True
+    return bool(uf and re.search(rf"-{uf}(?=/|$|\?|#)", path))
+
+def entrada_slot(url, prof):
+    """Onde gravar a URL de entrada: UF do perfil (lista daquele lugar), '*' (lista sem lugar) ou None (lista de outro lugar)."""
+    if not url: return None
+    if url_local(url, prof): return prof.get("uf") or "*"
+    return None if url_geo(url) else "*"
+
 def record_sources(prof, delivered, visited, path=None):
     """Grava as fontes que entregaram. delivered = {chave: {host, estrategia, ats, relevantes, compativeis, por_uf}};
     visited = chaves das fontes aprendidas sondadas nesta execucao (as que nao entregaram contam uma execucao seca; apos
@@ -796,8 +917,11 @@ def record_sources(prof, delivered, visited, path=None):
         old = fontes.get(k, {})
         por_uf = dict(old.get("por_uf") or {})
         for uf, n in (d.get("por_uf") or {}).items(): por_uf[uf] = max(n, por_uf.get(uf, 0))
+        entradas = dict(old.get("entradas") or {})
+        slot = entrada_slot(d.get("entrada"), prof)
+        if slot: entradas[slot] = d["entrada"]
         fontes[k] = {**{f: d[f] for f in ("host", "estrategia", "ats") if f in d}, "relevantes": max(d["relevantes"], old.get("relevantes", 0)),
-                     "entrada": d.get("entrada") or old.get("entrada"),
+                     "entradas": entradas,
                      "compativeis": max(d["compativeis"], old.get("compativeis", 0)), "por_uf": por_uf,
                      "vezes_entregou": old.get("vezes_entregou", 0) + 1, "sem_vaga_seguidas": 0,
                      "primeira_vez": old.get("primeira_vez", now_s), "atualizado": now_s}
@@ -1063,7 +1187,8 @@ def api_search(ctx, q, provider):
         if provider == "searxng" and not raw:
             eng = "; ".join(f"{a}: {b}" for a, b in (j.get("unresponsive_engines") or [])[:6])
             raise ConnError("0 resultados (motores do SearXNG sem resposta?)" + (f" motores com problema: {eng}" if eng else ""))
-        res = [{"url": x["url"], "title": clean(x.get("title", ""))[:120]} for x in raw if str(x.get("url", "")).startswith("http")]
+        res = [{"url": x["url"], "title": clean(x.get("title", ""))[:120], **({"engines": x["engines"]} if isinstance(x.get("engines"), list) else {})}
+               for x in raw if str(x.get("url", "")).startswith("http")]
     except Exception as e:
         msg = f"{type(e).__name__}: {str(e)[:240]}"
         ctx.ev("E3b", q, s, now(), False, f"{provider} falhou: {msg}")
@@ -1142,6 +1267,24 @@ def search_score(c):
     if LOW_VALUE.search(h): sc -= 4
     return sc
 
+IRRELEVANTE = "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)"
+# vocabulario de qualquer pagina de recrutamento: nao conta como palavra da area ('trabalhista' casava com 'Trabalhe conosco',
+# 'carreta' com 'carreira': hapvida e grupogr passavam em 14 perfis do v8.6)
+RECRUT_WORDS = re.compile(r"\b(trabalhe|trabalhar|trabalho|conosco|carreiras?|careers?|vagas?|empregos?|oportunidades?|jobs?|"
+                          r"recrutamento|selecao|curriculos?|talentos?|candidat\w*)\b")
+
+def result_relevant(rr, prof, stems):
+    """O resultado da busca cita a cidade, a UF ou uma palavra da area (radical) no titulo ou na URL. No lote v8.6 49% dos resultados
+    nao citavam nada disso (o Bing do SearXNG responde as vezes so as primeiras palavras: 'vagas enfermeiro Recife' -> paginas de SP);
+    os 801 sondados renderam 4 compativeis (ambev.gupy.io), contra 17 dos relevantes."""
+    if not prof: return True
+    title, u = norm(rr.get("title") or ""), urlparse(rr["url"])
+    txt = title + " " + norm((u.netloc + " " + u.path).replace("-", " ").replace("/", " ").replace(".", " ").replace("_", " "))
+    cid, uf = norm(prof.get("cidade") or ""), prof.get("uf")
+    if cid and cid in txt: return True
+    if uf and (uf_hit(uf, "", title) or url_local(rr["url"], prof)): return True
+    return area_hit(RECRUT_WORDS.sub(" ", txt), stems)
+
 def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, learned=()):
     """1a chamada (cands=None): candidatos do plano (dominio + palpites de slug Gupy). Chamadas seguintes: resultados da busca web.
     with_plan=True/False forca (ou impede) a inclusao dos empregadores do plano; padrao: so na 1a chamada.
@@ -1155,18 +1298,30 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
     cap = MAX_CANDIDATES if limit is None else min(MAX_CANDIDATES, taken + limit)
     order_plan, order_search, order_slug, order_learned = [], [], [], []
     ignored, dups = 0, 0
-    def add(url, origem, nome=None, search_url=None, query=None, guess=False):
+    pl_ = niche.get("plan") or {}
+    stems = area_stems(tokens(" ".join([(ctx.prof or {}).get("area", "")] + list(pl_.get("terms_pt") or []) + list(pl_.get("terms_en") or []))))
+    def add(url, origem, nome=None, search_url=None, query=None, guess=False, relevante=True):
         nonlocal dups, ignored
         key, host = canon(url)
         if not host or "." not in host: return
         if key in cands:
             c = cands[key]
             if origem not in c["origem"]: c["origem"].append(origem)
+            if c.get("motivo") == IRRELEVANTE and relevante:
+                c["status"], c["motivo"] = "PENDENTE", None  # outro resultado (ou o plano) cita a cidade/area: volta a disputar a sondagem
+                (order_plan if origem == "plano IA" else order_search).append(key)
+                if search_url: c["result_url"] = search_url
             if search_url and not c.get("result_url"): c["result_url"] = search_url
+            elif (search_url and c.get("entrada_aprendida") and ctx.prof and search_url != c.get("result_url")
+                  and url_local(search_url, ctx.prof) and not url_local(c["result_url"], ctx.prof)):
+                # a busca deste perfil trouxe a pagina do lugar certo: vence a entrada aprendida (lista sem lugar ou de outro perfil).
+                # Se a sondagem pela aprendida ja falhou, reprobar() sonda de novo pela URL nova.
+                c["entrada_trocada"], c["result_url"], c["entrada_aprendida"] = c["result_url"], search_url, False
             if search_url: c["queries"].append(query)
             dups += 1
             return
         reason = policy(key, host)
+        if not reason and not relevante: reason = IRRELEVANTE
         if not reason and key in ctx.espera and origem != "fonte aprendida": reason = "em_espera"
         c = {"key": key, "host": host, "origem": [origem], "nome": nome, "result_url": search_url, "queries": [query] if query else [],
              "status": "IGNORADO" if reason else "PENDENTE", "motivo": reason, "estrategia": None, "ats": None, "slug": None,
@@ -1192,7 +1347,7 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
     for sr in searches:
         for rr in sr["results"]:
             raw_domains.add(canon(rr["url"])[0])
-            add(rr["url"], "busca web", search_url=rr["url"], query=sr["query"])
+            add(rr["url"], "busca web", search_url=rr["url"], query=sr["query"], relevante=result_relevant(rr, ctx.prof, stems))
     # palpites de slug custam 1 GET cada e nao entram no teto; plano IA e busca web (por prioridade) se intercalam ate o teto
     keep = list(order_slug) + list(order_learned)
     pl, se = list(order_plan), sorted(order_search, key=lambda k: -search_score(cands[k]))
@@ -1374,7 +1529,7 @@ def _probe(ctx, c, dl, cnt, x):
             if urls:
                 r = http(ctx, urls[0], stage="E5", deadline=dl, counter=cnt)
                 if r.status == 200:
-                    ld = jobpostings(BeautifulSoup(r.text, "lxml"))
+                    ld = page_jobs(BeautifulSoup(r.text, "lxml"), r.url)
                     if r.tr is not None: r.tr.update(como="vaga de amostra do sitemap", achou={"jsonld_vagas": len(ld), "urls_de_vaga_no_sitemap": len(urls)})
                     if ld: return urls, [ld_job(o, r.url, "", urlparse(r.url).netloc) for o in ld]
         except Exception:
@@ -1422,9 +1577,10 @@ def _probe(ctx, c, dl, cnt, x):
                                 "amostra": [short(clean(o.get("title") or o.get("name") or ""), 70) for o in a["ld"][:4]] or [h.rsplit("/", 1)[-1][:60] for h in dls[:3]]}
         st["ld"] += [ld_job(o, resp.url, "", urlparse(resp.url).netloc) for o in a["ld"]]
         if a["ld"]:
-            x["listing_url"] = resp.url
-            x["job_links"] = [h for t, h in a["links"] if JOB_PATH.search(urlparse(h).path) and h != resp.url
-                              and urlparse(h).netloc.lower().removeprefix("www.") in hosts]
+            if len(a["ld"]) >= x.get("listing_n", 0):
+                x["listing_url"], x["listing_n"] = resp.url, len(a["ld"])
+                x["job_links"] = [h for t, h in a["links"] if JOB_PATH.search(urlparse(h).path) and h != resp.url
+                                  and urlparse(h).netloc.lower().removeprefix("www.") in hosts]
         st["ats"] += a["ats"]; st["feeds"] += a["feeds"]
         return a
     try:
@@ -1651,6 +1807,19 @@ def pandape_collect(ctx, slug, src, dl):
                           m.group(2) if m else None, m.group(1) if m else None, new=True))
     return jobs
 
+LIST_PAGES = 3  # fonte de lista (bne, trabalhabrasil...): paginas seguintes lidas na fase 1 (~2 s cada a 1 req/s); o resto fica para a fase 2
+
+def next_page(u, listing):
+    """Numero da pagina se `u` e uma pagina seguinte da lista `listing` ('?Page=2', '?pagina=3', '/2/'); senao 0."""
+    pu, pl = urlparse(u), urlparse(listing)
+    if pu.netloc.lower().removeprefix("www.") != pl.netloc.lower().removeprefix("www."): return 0
+    a, b = pu.path.rstrip("/"), pl.path.rstrip("/")
+    if a == b:
+        m = re.search(r"(?:^|&)(?:page|pagina|pag|p)=(\d+)", pu.query, re.I)
+        return int(m.group(1)) if m else 0
+    rest = a[len(b) + 1:] if a.startswith(b + "/") else ""
+    return int(rest) if rest.isdigit() else 0
+
 def collect(ctx, c, term_tokens, terms=()):
     s, dl = now(), ctx.at(COLLECT_BUDGET)
     x, jobs, status, detail, total = c.get("_x", {}), [], "OK", "", None
@@ -1721,13 +1890,22 @@ def collect(ctx, c, term_tokens, terms=()):
         elif est in ("JSON_LD", "SITEMAP_JSON_LD"):
             base_jobs = list(x.get("ld_jobs", []))
             for j in base_jobs: j["source"] = src
+            jobs += base_jobs  # as vagas ja lidas na sondagem ficam mesmo se a leitura das paginas seguintes falhar
             seen_urls = {j["url"] for j in base_jobs}
             pool = x.get("job_links", []) if est == "JSON_LD" else x.get("sitemap_urls", [])
             pool = [u for u in dict.fromkeys(pool) if u not in seen_urls and u != x.get("listing_url")]
-            pool.sort(key=lambda u: -len(tokens(urlparse(u).path) & term_tokens))
-            jobs += base_jobs
+            if ctx.prof and ctx.prof.get("uf") and not ("REMOTO" in ctx.prof["modo"] and "PRESENCIAL" not in ctx.prof["modo"]):
+                pool = [u for u in pool if not url_geo(u) or url_local(u, ctx.prof)]  # pagina/vaga de outra cidade nao vira compativel
+            lista = est == "JSON_LD" and (x.get("listing_n") or 0) >= 2 and x.get("listing_url")
+            if lista:
+                # fonte de lista: primeiro as paginas seguintes da mesma lista; depois so paginas com palavra do termo (lista generica
+                # 'vagas-em-go' ou de outra profissao fica fora)
+                nxt = sorted((u for u in pool if next_page(u, lista)), key=lambda u: next_page(u, lista))
+                pool = nxt + [u for u in pool if u not in nxt and tokens(urlparse(u).path) & term_tokens]
+            else:
+                pool.sort(key=lambda u: (not (ctx.prof and url_local(u, ctx.prof)), -len(tokens(urlparse(u).path) & term_tokens)))
             fetched = 0
-            batch = pool[: max(0, COLLECT_PAGES - (1 if est == "SITEMAP_JSON_LD" else 0))]
+            batch = pool[: max(0, LIST_PAGES if lista else COLLECT_PAGES - (1 if est == "SITEMAP_JSON_LD" else 0))]
             x["rest"] = pool[len(batch):]  # paginas de vaga nao lidas: a fase 2 continua daqui
             for i, u in enumerate(batch):
                 try:
@@ -1738,9 +1916,9 @@ def collect(ctx, c, term_tokens, terms=()):
                     x["rest"] = batch[i:] + x["rest"]; raise
                 fetched += 1
                 if r.status == 200:
-                    lds = [ld_job(o, r.url, src, host) for o in jobpostings(BeautifulSoup(r.text, "lxml"))]
+                    lds = [ld_job(o, r.url, src, host) for o in page_jobs(BeautifulSoup(r.text, "lxml"), r.url)]
                     jobs += lds
-                    tnote(r, "coleta: pagina de vaga", len(lds), [j["title"] for j in lds])
+                    tnote(r, "coleta: pagina seguinte da lista" if lista and next_page(u, lista) else "coleta: pagina de vaga", len(lds), [j["title"] for j in lds])
             detail += f"{fetched} paginas de vaga lidas"
             if not jobs: status = "VAZIO"
         elif est == "FEED":
@@ -1757,7 +1935,9 @@ def collect(ctx, c, term_tokens, terms=()):
     if status == "OK" and not jobs: status = "VAZIO"
     total = len(jobs)
     jobs = [j for j in jobs if j["title"]]
-    jobs.sort(key=lambda j: (not j.get("br"), -len(tokens(j["title"]) & term_tokens)))
+    # pagina grande (empresa inteira, portal): ficam primeiro as vagas do local do perfil e com palavras do termo no titulo
+    loc_ok = (lambda j: local_check(ctx.prof, j)[0] is True) if ctx.prof else (lambda j: False)
+    jobs.sort(key=lambda j: (not j.get("br"), not loc_ok(j), -len(tokens(j["title"]) & term_tokens)))
     jobs = jobs[:JOBS_PER_SOURCE]
     c["e6"] = {"status": status, "detalhe": detail or f"{total} vagas", "total_na_fonte": total, "vagas": len(jobs),
                "start_s": ctx.rel(s), "end_s": ctx.rel()}
@@ -1782,7 +1962,7 @@ def collect_more(ctx, c, budget=None):
         except Exception as e:
             x["rest"] = batch[i + 1:] + x["rest"]; status, detail = "FALHA", f"{type(e).__name__}: {str(e)[:80]}"; break
         if r.status == 200:
-            lds = [ld_job(o, r.url, c["key"], c["host"]) for o in jobpostings(BeautifulSoup(r.text, "lxml"))]
+            lds = [ld_job(o, r.url, c["key"], c["host"]) for o in page_jobs(BeautifulSoup(r.text, "lxml"), r.url)]
             jobs += lds
             tnote(r, "fase 2: pagina de vaga", len(lds), [j["title"] for j in lds])
     jobs = [j for j in jobs if j["title"]]
@@ -1974,8 +2154,13 @@ class E7Stream:
         self.seen, self.seen2, self.seen3, self.uniq, self.futs, self.sel = set(), set(), {}, [], [], 0
         self.duplicadas = 0
         self.dup_src = {}  # vagas repetidas por fonte (a 1a que chega fica com a vaga): fonte com repetidas nao e "seca"
-        self.cap, self.area_tokens = MAX_JOBS_E7, None  # fase 2: area_tokens = palavras da area; titulo sem nenhuma nao gasta Jev
+        self.cap, self.area_tokens = MAX_JOBS_E7, None  # fase 2: area_tokens = radicais da area; titulo sem nenhum nao gasta Jev
+        self.area_st = area_stems(tokens(prof["area"]))  # ate o plano chegar, so a area do perfil; depois set_area acrescenta os termos do plano
+        self.backlog = []  # vagas que ficaram sem classificacao porque o teto da fase 1 encheu: a fase 2 comeca por elas
         self.lock, self.pool = threading.Lock(), ThreadPoolExecutor(JEV_PAR)
+
+    def set_area(self, term_tokens):
+        with self.lock: self.area_st = self.area_st | area_stems(term_tokens)
 
     def set_synonyms(self, terms):
         """Sinonimos do plano (sem a palavra do nivel) que o Jev aceita como a MESMA area; libera a classificacao."""
@@ -2018,16 +2203,38 @@ class E7Stream:
                 if city and ck: self.seen3.setdefault(k3, []).append(ck)
                 fresh.append(j)
             self.uniq += fresh
-            fresh.sort(key=lambda j: (j.get("tipo") == "banco_de_talentos", not j["new_source"], j.get("local_ok") is False, j.get("rank", 0)))
+            for j in fresh: j["titulo_area"] = area_hit(j["title"], self.area_st)
+            # na fila do Jev, primeiro o que pode virar compativel (local ok e titulo da area), depois fonte nova
+            fresh.sort(key=lambda j: (j.get("tipo") == "banco_de_talentos", j.get("local_ok") is not True, not j["titulo_area"],
+                                      not j["new_source"], j.get("rank", 0)))
             for j in fresh:
-                if self.sel >= self.cap: break
                 why = pre_filtro(self.prof, j)
-                if not why and self.area_tokens is not None and not (tokens(j["title"]) & self.area_tokens):
+                if not why and self.area_tokens is not None and not area_hit(j["title"], self.area_tokens):
                     why = "fase 2: titulo sem palavra da area"
+                # fase 1: vaga sem a palavra da area e fora do local (ou local desconhecido) nao vira compativel e enchia o teto
+                # (pagina inteira de empresa grande: ambev.gupy.io, grupogr...); no lote v8.6 nenhuma compativel caia aqui
+                if not why and self.area_tokens is None and not j["titulo_area"] and j.get("local_ok") is not True:
+                    why = "fase 1: titulo sem palavra da area e local incompativel ou desconhecido"
                 if why:
                     j["pre_filtrada"] = why; continue
+                if self.sel >= self.cap:
+                    j["nao_classificada"] = "teto"; self.backlog.append(j); continue
                 self.sel += 1
                 self.futs.append(self.pool.submit(self._one, j))
+
+    def requeue(self):
+        """Fase 2: classifica primeiro as vagas que o teto da fase 1 deixou sem nota (local ok e titulo da area primeiro).
+        Devolve quantas entraram na fila do Jev."""
+        with self.lock:
+            bl = sorted(self.backlog, key=lambda j: (j.get("local_ok") is not True, not j.get("titulo_area"), j.get("rank", 0)))
+            self.backlog, n = [], 0
+            for j in bl:
+                if self.sel >= self.cap or (self.area_tokens is not None and not area_hit(j["title"], self.area_tokens)):
+                    self.backlog.append(j); continue
+                j.pop("nao_classificada", None); j["fila_fase1"] = True
+                self.sel += 1; n += 1
+                self.futs.append(self.pool.submit(self._one, j))
+            return n
 
     def _fit(self, desc, j):
         state = (f"{desc} Job posting: title: {j['title']}; company: {j['company']}; location: {j['location'] or 'n/a'}; "
@@ -2108,9 +2315,11 @@ def top_up(ctx, prof, stream, jev, cands, seen, term_tokens, meta=None):
     (ate FASE2_LOTES lotes por fonte). Devolve (resumo, vagas novas)."""
     meta = META_COMPATIVEIS if meta is None else meta
     s0, tok0, sel0, n0, c0 = now(), jev.tokens, stream.sel, len(stream.uniq), meta_count(stream.uniq)
-    stream.area_tokens = term_tokens - GENERIC_TERM - STOP_TERM - SLUG_NAME_STOP - LEVEL_WORDS
+    stream.area_tokens = area_stems(term_tokens)
     stream.cap = stream.sel + FASE2_JOBS
     st = {"executada": True, "meta": meta, "rodadas": 0, "paginas_gupy": 0, "lotes_fontes": 0, "parou_por": "sem_mais_paginas"}
+    st["fila_fase1"] = stream.requeue()  # vagas ja coletadas que o teto da fase 1 deixou sem nota: nao custam requisicao
+    if st["fila_fase1"]: stream.drain()
     batches, new_jobs = {}, []
     def rel(pred):
         return sum(1 for j in list(stream.uniq) if (j.get("fit") or 0) >= 0.7 and j.get("tipo") != "banco_de_talentos" and pred(j))
@@ -2210,6 +2419,7 @@ def flex_run(prof, stream, jev, uniq, familias):
 def run_niche(niche, label, jev, planner=None):
     ctx = Ctx()
     prof = niche["profile"]
+    ctx.prof = prof
     tok0 = jev.tokens
     # E0: lookup trivial da "ficha" (dict), sempre miss para nicho desconhecido
     s = now(); FICHAS = {}; _ = FICHAS.get((prof["area"], prof.get("uf"))); ctx.ev("E0", "lookup ficha (miss)", s, now(), True, "nicho desconhecido: sem ficha")
@@ -2301,6 +2511,7 @@ def run_niche(niche, label, jev, planner=None):
         pl_t, en_t = plan["terms_pt_prioritarios"], plan["terms_en"]
         wd_terms = gupy_terms(prof, [t for pair in zip_longest(en_t, pl_t) for t in pair if t])
         wait_pl.update(term_tokens=term_tokens, wd_terms=wd_terms)
+        stream.set_area(term_tokens)
     finally:
         plan_ready.set()
     def gupy_all():
@@ -2348,7 +2559,8 @@ def run_niche(niche, label, jev, planner=None):
     f4["dominios_brutos"] = len({canon(rr["url"])[0] for sr in searches for rr in sr["results"]}
                                 | {canon(e["domain_hint"])[0] for e in niche["plan"]["employers"]})
     f4["pos_filtro"] = sum(1 for c in cands.values() if c["status"] != "IGNORADO")
-    f4["ignorados_politica"] = sum(1 for c in cands.values() if c["status"] == "IGNORADO" and c["motivo"] != "em_espera")
+    f4["ignorados_politica"] = sum(1 for c in cands.values() if c["status"] == "IGNORADO" and c["motivo"] not in ("em_espera", IRRELEVANTE))
+    f4["irrelevantes"] = sum(1 for c in cands.values() if c["motivo"] == IRRELEVANTE)
     f4["em_espera"] = sum(1 for c in cands.values() if c["motivo"] == "em_espera")
     if planner: f4["duplicados"] -= sum(1 for k in k0 if not cands[k]["guess_gupy"])
     wait(pfuts)
@@ -2402,8 +2614,9 @@ def run_niche(niche, label, jev, planner=None):
             u = job_uf(j)
             if u: por_uf[u] = por_uf.get(u, 0) + 1
         x_ = c_.get("_x") or {}
-        entrada = None if c_["estrategia"] == "ATS_API" else (
-            (x_.get("listing_url") or c_.get("result_url") or rel_k[0].get("url")) if c_["estrategia"] == "JSON_LD" else c_.get("result_url"))
+        # entrada = pagina de LISTA (>= 2 vagas legiveis); vaga avulsa nao serve de entrada (rende 1 vaga e costuma ser de outra cidade)
+        entrada = (x_.get("listing_url") if (x_.get("listing_n") or 0) >= 2 else None) if c_["estrategia"] == "JSON_LD" else (
+            c_.get("result_url") if c_["estrategia"] == "FEED" else None)
         delivered[k] = {"host": c_["host"], "estrategia": c_["estrategia"], "ats": list((c_.get("_x") or {}).get("ats") or []) or None,
                         "entrada": entrada,
                         "relevantes": len(rel_k), "compativeis": sum(1 for j in rel_k if j.get("local_ok") is True), "por_uf": por_uf}
@@ -2457,6 +2670,12 @@ def run_niche(niche, label, jev, planner=None):
                 removidos.append(e["name"])
         removidos = prune_employers(prof, removidos)
     cost = (jev.tokens - tok0) * JEV_PRICE / 1e6
+    st_rel = area_stems(term_tokens)
+    for s_ in searches:
+        for rr in s_["results"]: rr["relevante"] = result_relevant(rr, prof, st_rel)
+        s_["irrelevantes"] = sum(1 for rr in s_["results"] if not rr["relevante"])
+        # consulta degradada: metade ou mais dos resultados nao cita cidade/UF nem area (motor respondeu a outra pergunta)
+        s_["degradada"] = len(s_["results"]) >= 4 and s_["irrelevantes"] >= len(s_["results"]) / 2
     run = {
         "id": f"{niche['id']}#{label}", "nicho": niche["id"], "run": label, "titulo": niche["titulo"], "profile": prof,
         "plan": niche["plan"], "plano_uso": {"reserva_usada": plan_uso["reserva_usada"], "teto_e3a": plan_uso["teto"], "gupy_consultas": gupy_budget["calls"],
@@ -2464,7 +2683,8 @@ def run_niche(niche, label, jev, planner=None):
                                              "cache": bool(planner and USE_CACHE), "sinonimos": plan_syn},
         "eventos": ctx.events, "rastro": ctx.trace,
         "consultas": [{"query": s_["query"], "status": s_["status"], "n_resultados": len(s_["results"]), "detalhe": s_["detail"],
-                       "tentativas": s_.get("tentativas", 1), "resultados": s_["results"]} for s_ in searches],
+                       "tentativas": s_.get("tentativas", 1), "irrelevantes": s_["irrelevantes"], "degradada": s_["degradada"],
+                       "resultados": s_["results"]} for s_ in searches],
         "candidatos": [{k: v for k, v in c.items() if k != "_x"} for c in cands.values()],
         "vagas": uniq,
         "funil": {"consultas": len(searches), "consultas_ok": sum(1 for s_ in searches if s_["ok"]),
@@ -2479,10 +2699,12 @@ def run_niche(niche, label, jev, planner=None):
                   "relevantes_incompativeis": sum(1 for j in rel if j["local_ok"] is False),
                   "relevantes_local_desconhecido": sum(1 for j in rel if j["local_ok"] is None),
                   "pre_filtradas": sum(1 for j in uniq if j.get("pre_filtrada")),
+                  "nao_classificadas_teto": sum(1 for j in uniq if j.get("nao_classificada") == "teto"),
                   "duplicadas_titulo_cidade": stream.duplicadas,
                   "rebaixadas_patamar": sum(1 for j in uniq if "fit_antes_patamar" in j),
                   "relevantes_fonte_nova": sum(1 for j in rel if j["new_source"]),
                   "duplicados": f4["duplicados"], "ignorados_politica": f4["ignorados_politica"],
+                  "irrelevantes": f4["irrelevantes"], "consultas_degradadas": sum(1 for s_ in searches if s_["degradada"]),
                   "fontes_aprendidas": {"usadas": len(learned_c), "chaves": [c_["key"] for c_ in learned_c],
                                         "com_vagas": sum(1 for c_ in learned_c if c_["fonte_valida"]),
                                         "relevantes": sum(delivered.get(c_["key"], {}).get("relevantes", 0) for c_ in learned_c),
