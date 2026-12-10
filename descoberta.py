@@ -98,7 +98,8 @@ LEARNED_MAX, FONTES_MAX, FONTE_SEM_VAGA_MAX = 6, 30, 3  # fontes aprendidas sond
 # (ate SECA_MAX_DIAS). Vale so para o mesmo conjunto de filtros (area, nivel, modo, UF, pais): em outro conjunto a fonte volta a ser sondada.
 # Rejeicao estrutural (robots, dominio inexistente, sem vaga legivel por maquina...) nao depende do filtro e vale para todos.
 SECA_BASE_H, SECA_MAX_DIAS = 24, 30
-SECA_ESTRUTURAL = ("robots", "dominio_inexistente", "sem_vagas_legiveis_por_maquina", "slug_gupy_inexistente", "captcha/403")
+SECA_ESTRUTURAL = ("dominio_inexistente", "slug_gupy_inexistente", "robots")  # certas mesmo com a sondagem lenta
+SECA_ESTRUTURAL_RAPIDA = ("sem_vagas_legiveis_por_maquina", "captcha/403")  # so contam se a sondagem terminou com folga (< 80% do prazo): lenta = inconclusiva
 # fase 2: depois da 1a entrega, se faltam vagas relevantes COMPATIVEIS para a meta, pagina as fontes que ja entregaram (mais paginas da Gupy,
 # mais paginas de vaga das fontes que estouraram o orcamento) e classifica so o que parece da area. Para por meta, tempo, custo ou falta de paginas.
 FASE2 = True
@@ -669,8 +670,10 @@ def seca_key(prof, estrutural=False):
 def fontes_em_espera(prof, path=None, agora=None):
     """{chave da fonte: ate quando} das fontes em espera para este conjunto de filtros (mais as rejeitadas estruturalmente)."""
     mem, agora, out = load_cache(path or FONTES_FILE), agora or datetime.datetime.now(), {}
+    produtivas = {k for kk, e in mem.items() if not kk.startswith("seca|") for k in (e.get("fontes") or {})}  # ja entregou vaga em alguma area
     for estrutural in (False, True):
         for k, v in ((mem.get(seca_key(prof, estrutural)) or {}).get("fontes") or {}).items():
+            if estrutural and k in produtivas: continue
             try: ate = datetime.datetime.fromisoformat(v["ate"])
             except Exception: continue
             if ate > agora and ate > out.get(k, datetime.datetime.min): out[k] = ate
@@ -2056,7 +2059,9 @@ def run_niche(niche, label, jev, planner=None):
         secas = {}
         for k, c_ in cands.items():
             if k in delivered: continue
-            if c_["status"] == "REJEITADO" and c_["motivo"] in SECA_ESTRUTURAL: secas[k] = ("estrutural", c_["motivo"])
+            if c_["status"] == "REJEITADO" and (c_["motivo"] in SECA_ESTRUTURAL or (
+                    c_["motivo"] in SECA_ESTRUTURAL_RAPIDA and c_.get("e5_end_s") is not None and c_["e5_end_s"] - c_["e5_start_s"] < 0.8 * PROBE_DEADLINE)):
+                secas[k] = ("estrutural", c_["motivo"])
             elif c_["status"] == "ACEITO" and seca(c_): secas[k] = ("filtro", "coleta vazia" if (c_.get("e6") or {}).get("status") == "VAZIO" else "sem vaga relevante")
         record_secas(prof, secas, delivered)
     por_termo = {}
