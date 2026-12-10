@@ -213,7 +213,7 @@ function renderCards(){
     return `<div class="rc ${i===S.run?'sel':''}" data-i="${i}">
       <h3>${esc(r.nicho)} <span class="tag t-mid">${esc(r.run)}</span> <span class="tag ${v.all?'t-ok':'t-bad'}" style="float:right">${v.passed}/4 crit\u00e9rios</span></h3>
       <div class="sub">${esc(r.titulo)}</div>
-      <div class="big">${f1(m.fim_s)} s<small>tempo total medido (${e2m(r)?'inclui E2':'sem E2'})</small></div>
+      <div class="big">${f1(m.fim_s)} s<small>1\u00aa entrega (fim da fase 1${f.fase1&&f.fase1.fechou_por?': '+esc(f.fase1.fechou_por):''}; ${e2m(r)?'inclui E2':'sem E2'})</small></div>
       <div class="kv">
         <div>at\u00e9 o 1\u00ba candidato</div><div>${fs(m.primeiro_candidato_s)}</div>
         <div>at\u00e9 a 1\u00aa fonte aceita</div><div>${fs(m.primeira_fonte_aceita_s)}</div>
@@ -222,6 +222,7 @@ function renderCards(){
         <div>vagas coletadas</div><div>${f.vagas_coletadas}</div>
         <div>relevantes (compat\u00edveis / n\u00e3o informado)</div><div>${f.relevantes} (${f.relevantes_local_ok} / ${f.relevantes_local_desconhecido})</div>
         ${f.fase1?`<div>fase 1 (1\u00aa entrega): compat\u00edveis em ${f1(f.fase1.fim_s)} s</div><div>${f.fase1.relevantes_compativeis}</div>
+        ${f.fase1.fim_trabalho_s!=null?`<div>trabalho da fase 1 em voo: compat\u00edveis ao terminar (${f1(f.fase1.fim_trabalho_s)} s)</div><div>${f.fase1.compativeis_fim_trabalho}</div>`:''}
         <div>fase 2 (completar at\u00e9 ${f.fase2.meta})</div><div>${f.fase2.executada?`${esc(f.fase2.parou_por)} \u00b7 ${f.fase2.rodadas} rod. \u00b7 +${f.fase2.vagas_novas} vagas \u00b7 +${f.fase2.compativeis_ganhas} compat. \u00b7 ${f1(f.fase2.duracao_s)} s \u00b7 ${usd(f.fase2.usd)}`:esc(f.fase2.parou_por)}</div>
         <div>fontes aprendidas (usadas / com vagas / relevantes)</div><div>${f.fontes_aprendidas.usadas} / ${f.fontes_aprendidas.com_vagas} / ${f.fontes_aprendidas.relevantes}</div>`:''}
         ${f.flex&&f.flex.executada?`<div>flexibiliza\u00e7\u00e3o (vagas por passo 0\u20134)</div><div>${f.flex.por_passo.join(' / ')} \u00b7 ${f1(f.flex.duracao_s)} s \u00b7 ${usd(f.flex.usd)}</div>`:''}

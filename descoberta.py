@@ -37,6 +37,9 @@ PROBE_PAR, PROBE_DEADLINE, PROBE_PAGE_BUDGET, PROBE_MAX_PAGES = 8, 10.0, 8, 5
 PROBE_LAT_K, PROBE_DEADLINE_MAX, PROBE_LAT_MIN_N = 5, 15.0, 3
 # fonte promissora (pagina com lista de vagas) que estourou o prazo: re-sondada 1 vez com o prazo x REPROBE_FATOR, se ainda couber ate FASE1_ALVO_S
 REPROBE_FATOR, FASE1_ALVO_S = 1.5, 35.0
+# fase 1 = 1a entrega ao usuario: fecha (fim_s + contagem) ao bater a meta de compativeis ou em FASE1_MAX_S, o que vier primeiro.
+# Nada e cancelado: sondagens, coletas e Jev em voo terminam depois e somam no total (e na decisao da fase 2)
+FASE1_MAX_S = 40.0
 EARLY_SITEMAP_WAIT = 3.0  # com desistencia antecipada, espera no maximo isto pelo sitemap antes de rejeitar
 PROBE_HOST_GAP, PROBE_BATCH = 0.4, 3   # sondagem: ate 2,5 req/s por host (so E5; coleta de API continua em 1 req/s) e 3 paginas em paralelo
 COLLECT_BUDGET, COLLECT_PAGES = 8.0, 8
@@ -2157,6 +2160,7 @@ class E7Stream:
         self.cap, self.area_tokens = MAX_JOBS_E7, None  # fase 2: area_tokens = radicais da area; titulo sem nenhum nao gasta Jev
         self.area_st = area_stems(tokens(prof["area"]))  # ate o plano chegar, so a area do perfil; depois set_area acrescenta os termos do plano
         self.backlog = []  # vagas que ficaram sem classificacao porque o teto da fase 1 encheu: a fase 2 comeca por elas
+        self.on_fit = None  # chamado com a vaga ao fim de cada classificacao (fecha a fase 1 quando a meta e batida)
         self.lock, self.pool = threading.Lock(), ThreadPoolExecutor(JEV_PAR)
 
     def set_area(self, term_tokens):
@@ -2267,6 +2271,9 @@ class E7Stream:
             j["fit"] = None; j["erro"] = str(e)[:100]
             ctx.ev("E7", short(j["title"], 50), s, now(), False, f"{type(e).__name__}: {str(e)[:80]}")
         j["e7_start_s"], j["e7_end_s"] = ctx.rel(s), ctx.rel()
+        if self.on_fit:
+            try: self.on_fit(j)
+            except Exception: pass
 
     def drain(self):
         """Espera todas as classificacoes pendentes (inclusive as que chegarem enquanto espera), sem encerrar o pool."""
@@ -2427,6 +2434,22 @@ def run_niche(niche, label, jev, planner=None):
     seen, tried = set(), {}
     top = ThreadPoolExecutor(5)
     stream = E7Stream(ctx, prof, jev)
+    corte, corte_lock = {}, threading.Lock()
+    def fechar_fase1(motivo):
+        """1a entrega: congela fim_s e a contagem da fase 1 (so a 1a chamada vale); o trabalho em voo continua."""
+        with corte_lock:
+            if corte: return
+            uq = list(stream.uniq)
+            corte.update({"fim_s": ctx.rel(), "fechou_por": motivo,
+                          "relevantes": sum(1 for j in uq if (j.get("fit") or 0) >= 0.7 and j.get("tipo") != "banco_de_talentos"),
+                          "relevantes_compativeis": meta_count(uq), "usd": round((jev.tokens - tok0) * JEV_PRICE / 1e6, 6)})
+    def fit_pronto(j):
+        if (j.get("fit") or 0) >= 0.7 and j.get("local_ok") is True and meta_count(stream.uniq) >= META_COMPATIVEIS:
+            fechar_fase1("meta")
+    stream.on_fit = fit_pronto
+    prazo_fase1 = threading.Timer(max(0.0, FASE1_MAX_S - ctx.rel()), fechar_fase1, ("prazo",))
+    prazo_fase1.daemon = True
+    prazo_fase1.start()
     def run_searches(queries):
         with ThreadPoolExecutor(3) as sp:
             return list(sp.map(lambda q: web_search(ctx, q, SEARCH_PROVIDER), queries))
@@ -2577,11 +2600,13 @@ def run_niche(niche, label, jev, planner=None):
         # fonte valida = aceita na sondagem E coletou >=1 vaga (E6); aceita sem vaga (limitacao/vazio/falha) nao conta
         c_["fonte_valida"] = bool(c_["status"] == "ACEITO" and c_["e6"] and c_["e6"]["vagas"] > 0)
     stream.drain()
-    t_fase1 = ctx.rel()
-    fase1 = {"fim_s": t_fase1, "relevantes": sum(1 for j in stream.uniq if (j.get("fit") or 0) >= 0.7 and j.get("tipo") != "banco_de_talentos"),
-             "relevantes_compativeis": meta_count(stream.uniq), "usd": round((jev.tokens - tok0) * JEV_PRICE / 1e6, 6)}
+    fechar_fase1("concluida")  # todo o trabalho da fase 1 acabou antes da meta e do prazo
+    prazo_fase1.cancel()
+    t_fase1 = corte["fim_s"]
+    fase1 = dict(corte, compativeis_fim_trabalho=meta_count(stream.uniq), fim_trabalho_s=ctx.rel())
     f2_jobs = []
-    if FASE2 and fase1["relevantes_compativeis"] < META_COMPATIVEIS:
+    # o trabalho em voo apos o fechamento da fase 1 tambem conta: a fase 2 so roda se, com ele, a meta ainda nao foi batida
+    if FASE2 and fase1["compativeis_fim_trabalho"] < META_COMPATIVEIS:
         try:
             fase2, f2_jobs = top_up(ctx, prof, stream, jev, cands, seen, term_tokens)
         except Exception as e:  # a fase 1 ja esta pronta: um erro na fase 2 nao pode perder o resultado

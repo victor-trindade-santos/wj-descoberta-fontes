@@ -242,3 +242,11 @@ Teste A/B simulado (mesma hora, mesma rede; Jev simulado, não mede a classifica
 **`teste_massa.py`**: o resumo guarda `fontes_aceitas`, `consultas_degradadas`, `irrelevantes_busca` e `nao_classificadas_teto`. O relatório ganhou a tabela **domínios genéricos** (aceitos em perfis de 3+ áreas e 3+ cidades e em ≥ 15% dos perfis, com quantos entregaram compatíveis). Recalculado sobre o v8.6: hapvida 117 perfis (0 com compatíveis), grupogr 114 (0), ambev.gupy.io 84 (3).
 
 Pendente: Empregos.com.br (API interna) e Adzuna (403) sem extrator; links relativos do Melhores Empregos geram alguns 404.
+
+## Mudanças da v8.8: fase 1 = 1ª entrega (meta ou 40 s)
+
+Rerun real v8.7 (10 perfis, `massa-v87/`): 7/10 bateram a meta, mas `fim_s` passou de 40 s em 4 runs (Recife 47,5; Anápolis 52,4; adm Florianópolis 41,4; Manaus 40,7), embora a 10ª compatível tenha chegado entre 13,9 e 37,0 s. O rabo era trabalho que continuava depois da meta (sondagens tardias, re-sondagens, coletas e Jev).
+
+`fim_s` passa a significar a **1ª entrega ao usuário**: a fase 1 fecha quando a meta de compatíveis é batida (`fechou_por: meta`, no fim da classificação que fez a 10ª), em `FASE1_MAX_S = 40` s (`prazo`) ou quando todo o trabalho acaba (`concluida`), o que vier primeiro. **Nada é cancelado**: o que está em voo termina, entra no total e conta na decisão da fase 2 (que só roda se, com esse trabalho, a meta ainda não foi batida). `funil.fase1` ganhou `fechou_por`, `compativeis_fim_trabalho` e `fim_trabalho_s`; o relatório mostra os dois números.
+
+Nos dados do rerun: os 7 acertos fechariam entre 13,9 e 37,0 s (Recife: 16,5 s com 10; as outras 47 chegam até ~47,5 s; total 57) e adm Florianópolis fecharia em 40 s com 2. Validado no `--sim` (Jev simulado) nos três caminhos: meta (`fim_s` = `e7_end_s` da 10ª, total preservado), prazo (contagem = compatíveis classificadas até o corte) e concluída.

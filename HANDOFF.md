@@ -1,13 +1,13 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: v8.7 (ver `git log`), branch `main`. Último teste real: rerun v8.7 com 10 perfis (`massa-v87/`): 7/10 com ≥ 10 compatíveis (v8.6: 1–2/10), mas `fim_s` > 40 s em 4 perfis. Análise e propostas na seção 5, item 13 (ainda não implementadas). Próximo passo: implementar 13.A–C, refazer os 10 perfis e depois rodar o lote inteiro.
+Briefing para retomar em um chat novo. Estado: v8.8 (ver `git log`), branch `main`. Último teste real: rerun v8.7 com 10 perfis (`massa-v87/`): 7/10 com ≥ 10 compatíveis (v8.6: 1–2/10), mas `fim_s` > 40 s em 4 perfis. Análise na seção 5, item 13. A v8.8 implementou a proposta 13.A (aprovada pelo Victor): `fim_s` = 1ª entrega (meta ou 40 s, sem cancelar nada). B, C e E seguem pendentes. Próximo passo: refazer os 10 perfis com a v8.8 e depois rodar o lote inteiro.
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
 Critérios de sucesso **por perfil**:
 - ≥ 3 fontes válidas
 - ≥ 10 vagas relevantes (fit do Jev ≥ 0,7) compatíveis com local e modo do perfil
-- ≤ 40 s (`fim_s` da fase 1)
+- ≤ 40 s (`fim_s` da fase 1 = 1ª entrega; v8.8: fecha na meta ou em 40 s, sem cancelar o trabalho em voo)
 - custo < US$ 0,02
 
 Perfis em `plans.json`: aeroespacial, agro, **enfermagem** (PLENO, presencial, Goiânia/GO). Enfermagem é o perfil crítico.
@@ -39,7 +39,7 @@ Ler um relatório: `m=re.search(r'const D\s*=\s*',html); D=json.JSONDecoder().ra
 - **E5** sonda cada candidato (robots, páginas, detecção de lista de vagas), numa fila por prioridade (`PrioPool`: busca web/aprendidas → plano IA → slugs Gupy) com prazo adaptativo à latência. **E6** coleta as vagas.
 - **E7** Jev classifica o fit (OpenAI). Depois: **fase 2** (mais fontes/páginas até a meta) e **flex** (v8: relaxa filtros em 5 passos, cortes 0,70/0,65/0,60/0,55/0,50, não conta no `fim_s`).
 - Memória: `cache_fontes.json` e `cache_areas.json` (gitignored). Fontes aprendidas guardam `entradas` por UF (v8.7; só página de lista). Esperas ("seca") dobram de 24 h até 30 dias (tipo "filtro": teto de 72 h).
-- Constantes: `PROBE_DEADLINE=10.0`, `PROBE_PAR=8`, `PROBE_PAGE_BUDGET=8`, `PROBE_MAX_PAGES=5`, `PROBE_LAT_K=5`, `PROBE_DEADLINE_MAX=15.0`, `REPROBE_MOTIVOS`, `REPROBE_FATOR=1.5`, `FASE1_ALVO_S=35.0`, `SECA_FILTRO_MAX_H=72`, `GUPY_SLUG_GUESS=False`, `SYN_FIT_2A=False` (v8.5), `SEARX_RETRY_S=(4.0,8.0)`, `LEARNED_MAX=6`, `FONTE_SEM_VAGA_MAX=3`.
+- Constantes: `PROBE_DEADLINE=10.0`, `PROBE_PAR=8`, `PROBE_PAGE_BUDGET=8`, `PROBE_MAX_PAGES=5`, `PROBE_LAT_K=5`, `PROBE_DEADLINE_MAX=15.0`, `REPROBE_MOTIVOS`, `REPROBE_FATOR=1.5`, `FASE1_ALVO_S=35.0`, `FASE1_MAX_S=40.0` (v8.8), `SECA_FILTRO_MAX_H=72`, `GUPY_SLUG_GUESS=False`, `SYN_FIT_2A=False` (v8.5), `SEARX_RETRY_S=(4.0,8.0)`, `LEARNED_MAX=6`, `FONTE_SEM_VAGA_MAX=3`.
 - Observabilidade: `run.rastro` (cada requisição: `t, ms, etapa, fonte, url, status, erro, como, achou, para`) e a seção "Rastro da busca" do relatório.
 
 ## 4. Histórico recente (compatíveis em Enfermagem)
@@ -87,8 +87,8 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
      - (b) Domínios do plano de IA e resultados de busca de posição 15–20 começam a ser sondados entre 25 e 31 s, com prazo de 12–15 s (vonk, neurovida, embraco, senior, saude.am.gov.br: todos com timeout).
      - (c) O Jev fica saturado (8 em voo) antes da meta: eng. elétrica 27 de 31,5 s; Manaus 19,8 de 37 s (br.trabajo.org ficou disponível em 25,7 s e só entrou no Jev em 35,8 s).
    - Simulação da fila do Jev (`e7_start/end` reais; disponibilidade = fim do E6/E3a; a FIFO reproduz o t10 real com até 2,5 s de folga). Com prioridade global (local ok + título da área primeiro), a meta chega antes: eng. elétrica 31,5 → 25,8; Manaus 37,0 → 31,8; nutrição Florianópolis 33,5 → 26,3; os outros ficam iguais. Com `JEV_PAR=16`: 23,3, 29,5 e 25,5 s, supondo a mesma latência da OpenAI (a medir).
-   - **Propostas** (não implementadas):
-     - A. Fechar a fase 1 (`t_fase1`, contagem da fase 1) quando `meta_count ≥ META` **ou** `ctx.rel() ≥ 40`. O que estiver em voo continua como complemento: entra no total e na fase 2, não no `fim_s`. Nos dados, os 7 acertos fecham em ≤ 37,0 s e adm fecha em 40 s; o total de compatíveis não muda, porque o mesmo trabalho termina depois.
+   - **Propostas** (A implementada na v8.8; as demais pendentes):
+     - A. **Feito (v8.8).** A fase 1 fecha (`fim_s` e contagem) quando `meta_count ≥ META` (no fim da classificação que fez a 10ª), em `FASE1_MAX_S = 40` s ou quando todo o trabalho acaba. Nada é cancelado: o que está em voo continua, soma no total e na decisão da fase 2. `funil.fase1.fechou_por` (`meta`/`prazo`/`concluida`), `compativeis_fim_trabalho` e `fim_trabalho_s`. `fim_s` passou a significar a **1ª entrega ao usuário**, não o fim do trabalho. Validado no `--sim` nos 3 caminhos.
      - B. Re-sondar assim que a sondagem é rejeitada (chamar a lógica do `reprobar()` no `probe_then_collect`), não só nos 3 pontos fixos. Os portais acima ficariam disponíveis por volta de 15 s em vez de 36–44 s.
      - C. Fila global por prioridade no `E7Stream`: trocar o `submit` por lote por uma `PriorityQueue` com 8 workers.
      - D. (opcional) Não iniciar sondagem nova depois de `FASE1_ALVO_S − prazo`. Com A, esse corte vira só economia.
@@ -123,4 +123,4 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
 ## 9. Arquivos
 - `descoberta.py`: motor. `gerar_relatorio.py`: relatório HTML. `plans.json`: perfis de fallback.
 - `searxng/settings.yml` e `docker-compose.searxng.yml`: SearXNG local.
-- `README.md`: seções v4 a v8.7. `relatórios\`: HTML dos relatórios 1 a 15. `massa\`: teste em massa v8.6 (resumo, relatório, runs.zip). `massa-v87\`: rerun v8.7 com 10 perfis (mesmo formato).
+- `README.md`: seções v4 a v8.8. `relatórios\`: HTML dos relatórios 1 a 15. `massa\`: teste em massa v8.6 (resumo, relatório, runs.zip). `massa-v87\`: rerun v8.7 com 10 perfis (mesmo formato).
