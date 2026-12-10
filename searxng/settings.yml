@@ -8,6 +8,18 @@ server:
   image_proxy: false
 search:
   safe_search: 0
+  # um motor que falha fica suspenso; o padrao (5 s ate 120 s) deixa a rajada de consultas sem nenhum motor
+  ban_time_on_fail: 2
+  max_ban_time_on_fail: 10
   formats:
     - html
     - json
+outgoing:
+  request_timeout: 8.0
+  max_request_timeout: 12.0
+engines:
+  # redundancia: DuckDuckGo costuma falhar (SSL de rede corporativa / bloqueio) e o Google CSE da timeout a frio
+  - name: bing
+    disabled: false
+  - name: yahoo
+    disabled: false

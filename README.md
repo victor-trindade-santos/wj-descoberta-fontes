@@ -162,3 +162,11 @@ Para nichos com pouca oferta (ex.: estágio remoto aeroespacial) as vagas que n�
 - **Relatório:** nova seção "Rastro da busca": 1) de onde vieram as vagas (por fonte: coletadas, únicas, relevantes, compatíveis); 2) consultas web (status, tentativas, domínios); 3) consultas à Gupy; 4) cada fonte sondada página a página; 5) o que não foi sondado e por quê. Relatórios antigos mostram só as seções 1 a 3.
 - **Fontes aprendidas guardam a URL de entrada** (`entrada` em `cache_fontes.json`: a página que deu vagas). Antes a sondagem recomeçava pela home, que muitas vezes não tem JSON-LD, e uma fonte boa (ex.: BNE) parecia vazia quando a busca web não respondia. Fontes gravadas por versões anteriores não têm `entrada` até serem reaprendidas num run em que a busca web funcione.
 - **SearXNG:** consulta que volta com 0 resultados é repetida uma vez (`SEARX_RETRY_S`) e o detalhe passa a listar os motores sem resposta.
+
+### v8.2: por que o SearXNG voltava 0/5 (diagnosticado ao vivo)
+
+- **Causa:** a instância só tinha 2 motores ativos. O DuckDuckGo falha com `SSL error: certificate validation has failed` dentro do container (rede corporativa) e o Google CSE dá timeout na 1ª consulta a frio. O SearXNG **suspende** o motor que falhou, então as consultas seguintes da rajada ficam sem nenhum motor e voltam com 0 resultados. O retry de 2 s era menor que a suspensão.
+- **`searxng/settings.yml`:** liga Bing (e Yahoo, que depende de o container confiar no certificado da rede), `request_timeout` 8 s e suspensão curta (`ban_time_on_fail` 2 s, máx. 10 s). Depois de editar: `docker compose -f docker-compose.searxng.yml restart`.
+- **`searx_warmup`:** antes do primeiro nicho o motor faz uma consulta de aquecimento (até 4 tentativas) e imprime os motores que responderam e os que falharam. Se não responder, avisa no console.
+- **Retry escalonado:** consulta com 0 resultados é repetida após 4 s e depois 8 s (`SEARX_RETRY_S`); `consultas[].tentativas` guarda quantas foram feitas.
+- Direto da máquina de teste só Bing e Yahoo respondem (DuckDuckGo 202, Brave 429, Startpage/Mojeek captcha, Qwant 403); o Yahoo foi o que devolveu BNE e Trabalha Brasil para enfermagem.

@@ -95,7 +95,7 @@ USE_FONTES = True
 FONTES_FILE = os.path.join(HERE, "cache_fontes.json")
 LEARNED_MAX, FONTES_MAX, FONTE_SEM_VAGA_MAX = 6, 30, 3  # fontes aprendidas sondadas por execucao; teto salvo por area; descarta apos N execucoes seguidas sem vaga
 TRACE_MAX = 900  # teto de requisicoes registradas no rastro por nicho
-SEARX_RETRY_S = 2.0  # espera antes de repetir uma consulta do SearXNG que voltou com 0 resultados
+SEARX_RETRY_S = (4.0, 8.0)  # esperas antes de repetir uma consulta do SearXNG que voltou com 0 resultados (motor suspenso apos falha)
 # memoria negativa: fonte sondada que nao deu vaga relevante fica em ESPERA (nao e sondada de novo) por SECA_BASE_H horas, dobrando a cada seca seguida
 # (ate SECA_MAX_DIAS). Vale so para o mesmo conjunto de filtros (area, nivel, modo, UF, pais): em outro conjunto a fonte volta a ser sondada.
 # Rejeicao estrutural (robots, dominio inexistente, sem vaga legivel por maquina...) nao depende do filtro e vale para todos.
@@ -934,12 +934,33 @@ def api_search(ctx, q, provider):
 def web_search(ctx, q, provider):
     if provider == "ddg": return ddg_query(ctx, q)
     r = api_search(ctx, q, provider)
-    if provider == "searxng" and r["status"] == "ERRO" and "0 resultados" in r["detail"]:
-        time.sleep(SEARX_RETRY_S)  # motores do SearXNG costumam falhar em rajada; uma nova tentativa curta resolve parte dos casos
-        r2 = api_search(ctx, q, provider)
-        r2["tentativas"] = 2
-        return r2
+    n = 1
+    for wait_s in SEARX_RETRY_S if provider == "searxng" else ():
+        if not (r["status"] == "ERRO" and "0 resultados" in r["detail"]): break
+        time.sleep(wait_s)  # o SearXNG suspende por alguns segundos o motor que falhou (timeout a frio); as consultas da rajada voltam vazias
+        r = api_search(ctx, q, provider)
+        n += 1
+    if n > 1: r["tentativas"] = n
     return r
+
+def searx_warmup(url):
+    """Aquece o SearXNG antes do run: a 1a consulta a frio da timeout num motor e a rajada seguinte volta vazia."""
+    last = "sem resposta"
+    for i in range(4):
+        try:
+            r = requests.get(url.rstrip("/") + "/search", params={"q": "vagas de emprego", "format": "json", "language": "pt-BR"}, timeout=30)
+            j = r.json()
+            engs = sorted({e for x in j.get("results", []) for e in x.get("engines", [])})
+            bad = "; ".join(f"{a}: {b}" for a, b in (j.get("unresponsive_engines") or []))
+            if j.get("results"):
+                print(f"   searxng ok: {len(j['results'])} resultados | motores: {', '.join(engs)}" + (f" | com problema: {bad}" if bad else ""), flush=True)
+                return True
+            last = bad or "0 resultados"
+        except Exception as e:
+            last = f"{type(e).__name__}: {str(e)[:100]}"
+        time.sleep(5)
+    print(f"   AVISO: SearXNG nao respondeu ao aquecimento ({last}). A busca web pode vir vazia.", flush=True)
+    return False
 
 def canon(url):
     p = urlparse(url if "//" in url else "https://" + url)
@@ -2317,6 +2338,7 @@ def main():
     elif provider != "ddg": SEARCH_KEY = read_key("BRAVE_API_KEY" if provider == "brave" else "TAVILY_API_KEY")
     SEARCH_PROVIDER = provider
     print(f"busca web: {provider} | planejador: {args.planner}", flush=True)
+    if provider == "searxng": searx_warmup(SEARCH_KEY)
     niches = {n["id"]: n for n in json.load(open(os.path.join(HERE, "plans.json"), encoding="utf-8"))["niches"]}
     if args.pais:
         for n in niches.values():
