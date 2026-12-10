@@ -1,6 +1,6 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: v8.7 (ver `git log`), branch `main`. Último teste real: teste em massa v8.6 (25% de acerto, 30/119; `massa/`). A v8.7 corrige as 5 causas achadas nele (README v8.7, seção 5 item 12) e foi testada só localmente (Jev simulado). Próximo passo: rerun real com `--so` em ~10 perfis e depois o lote inteiro.
+Briefing para retomar em um chat novo. Estado: v8.7 (ver `git log`), branch `main`. Último teste real: rerun v8.7 com 10 perfis (`massa-v87/`): 7/10 com ≥ 10 compatíveis (v8.6: 1–2/10), mas `fim_s` > 40 s em 4 perfis. Análise e propostas na seção 5, item 13 (ainda não implementadas). Próximo passo: implementar 13.A–C, refazer os 10 perfis e depois rodar o lote inteiro.
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
@@ -79,6 +79,24 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
    - Extratores de lista: BNE, Trabalha Brasil e microdados `JobPosting`; até 3 páginas por lista.
    - `teste_massa --analisar`: tabela de domínios genéricos entre perfis.
    - A/B simulado: enfermagem Recife 23 → 50, psicologia Anápolis 3 → 18; tempo da fase 1 igual.
+13. **Rerun real v8.7** (10 perfis + 2 repetições, commit b307a0f, `massa-v87/`; comparar com `massa/` = v8.6):
+   - 7/10 perfis com ≥ 10 compatíveis (v8.6: 1–2/10). O ganho veio do BNE, do Trabalha Brasil e do Melhores Empregos. "Compatível" é por UF (`local_check`); só na cidade, 5/10 (direito 11, enfermagem 33, Manaus 23, Fortaleza 23, Anápolis 18).
+   - `fim_s` > 40 s em 4 runs: enfermagem Recife 47,5; psicologia Anápolis r1 52,4; adm Florianópolis 41,4; fisio Manaus 40,7. Os 7 que acertaram chegaram à 10ª compatível (`e7_end_s`) entre 13,9 e 37,0 s.
+   - **O rabo não é só o Jev.** Última requisição E5/E6 vs último Jev: Recife 44,9/47,5; Anápolis r1 48,0/52,4; adm 41,4/33,5 (só E5/E6); Manaus 40,3/40,7. Causas medidas:
+     - (a) A re-sondagem só dispara no `reprobar()` depois de `wait(pfuts)`, isto é, quando **todas** as sondagens acabam. Exemplos: o melhoresempregos de Anápolis r1 gastou 10 s só no `robots.txt` (7,1 s no apex com 301 + 3,1 s), foi re-sondado só em 43,8 s, aceito em 1 s e trouxe 32 vagas; o trabalhabrasil de Recife estourou o prazo pela home em ~14 s e só foi re-sondado em 35,9 s, trazendo 50 vagas.
+     - (b) Domínios do plano de IA e resultados de busca de posição 15–20 começam a ser sondados entre 25 e 31 s, com prazo de 12–15 s (vonk, neurovida, embraco, senior, saude.am.gov.br: todos com timeout).
+     - (c) O Jev fica saturado (8 em voo) antes da meta: eng. elétrica 27 de 31,5 s; Manaus 19,8 de 37 s (br.trabajo.org ficou disponível em 25,7 s e só entrou no Jev em 35,8 s).
+   - Simulação da fila do Jev (`e7_start/end` reais; disponibilidade = fim do E6/E3a; a FIFO reproduz o t10 real com até 2,5 s de folga). Com prioridade global (local ok + título da área primeiro), a meta chega antes: eng. elétrica 31,5 → 25,8; Manaus 37,0 → 31,8; nutrição Florianópolis 33,5 → 26,3; os outros ficam iguais. Com `JEV_PAR=16`: 23,3, 29,5 e 25,5 s, supondo a mesma latência da OpenAI (a medir).
+   - **Propostas** (não implementadas):
+     - A. Fechar a fase 1 (`t_fase1`, contagem da fase 1) quando `meta_count ≥ META` **ou** `ctx.rel() ≥ 40`. O que estiver em voo continua como complemento: entra no total e na fase 2, não no `fim_s`. Nos dados, os 7 acertos fecham em ≤ 37,0 s e adm fecha em 40 s; o total de compatíveis não muda, porque o mesmo trabalho termina depois.
+     - B. Re-sondar assim que a sondagem é rejeitada (chamar a lógica do `reprobar()` no `probe_then_collect`), não só nos 3 pontos fixos. Os portais acima ficariam disponíveis por volta de 15 s em vez de 36–44 s.
+     - C. Fila global por prioridade no `E7Stream`: trocar o `submit` por lote por uma `PriorityQueue` com 8 workers.
+     - D. (opcional) Não iniciar sondagem nova depois de `FASE1_ALVO_S − prazo`. Com A, esse corte vira só economia.
+   - **3 perfis sem acerto: falta oferta local, não é bug.**
+     - adm pleno Florianópolis (2): a oferta local é de "Auxiliar administrativo" (21 no BNE, fit 0,57–0,69, borderline correto para pleno); a Gupy SC tem 7 vagas, 2 relevantes. Unimed tem 26 locais sem palavra da área (Analista Jurídico, Atendimento…), fora com razão.
+     - agronomia sênior SP (8; r2 = 7): 6 na cidade. Outras 8 relevantes são home office (BNE `Home_Office`, Trabalha Brasil "Home-Office"), corretamente fora num perfil PRESENCIAL; 24 são de outra UF. A Gupy SP tem 5 vagas.
+     - fisio estágio Joinville (7 = 4 na fase 1 + 3 na fase 2): 1 na cidade; a Gupy tem 0 em SC e 3 no Brasil. As 5 do BNE são "Fisioterapeuta" (duas dizem "aceitamos estagiários" ou "cursando os últimos períodos"). O banco de sinônimos gerou 6 consultas Gupy inúteis ("estagio fisioterapia musculos", "…cardiaca": 0 vagas, ~18 s).
+   - **Desperdício da fase 2** (vale para os 3): 53–56 das 60 classificações (`FASE2_JOBS`) foram para vagas de outra UF (adm: Gupy nacional p3–p8; agronomia: BNE seguindo links nacionais e fora da área, como "auxiliar de produção" e "assistente comercial ?HomeOffice=True"). Proposta E: na fase 2, local ok/desconhecido primeiro no Jev, e o BNE/Trabalha Brasil só segue página da mesma lista (`?Page=N`). Ganho incerto: talvez +1–2 em agronomia, sem garantia de bater 10.
 
 ## 6. Ideias pendentes
 - Validar domínios do plano de IA (DNS barato) antes de sondar, ou tirar a IA da geração de domínios e usar só busca web.
@@ -105,4 +123,4 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
 ## 9. Arquivos
 - `descoberta.py`: motor. `gerar_relatorio.py`: relatório HTML. `plans.json`: perfis de fallback.
 - `searxng/settings.yml` e `docker-compose.searxng.yml`: SearXNG local.
-- `README.md`: seções v4 a v8.7. `relatórios\`: HTML dos relatórios 1 a 15. `massa\`: teste em massa v8.6 (resumo, relatório, runs.zip).
+- `README.md`: seções v4 a v8.7. `relatórios\`: HTML dos relatórios 1 a 15. `massa\`: teste em massa v8.6 (resumo, relatório, runs.zip). `massa-v87\`: rerun v8.7 com 10 perfis (mesmo formato).
