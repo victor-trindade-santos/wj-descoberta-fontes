@@ -105,6 +105,13 @@ SECA_ESTRUTURAL_RAPIDA = ("sem_vagas_legiveis_por_maquina", "captcha/403")  # so
 FASE2 = True
 META_COMPATIVEIS, FASE2_S, FASE2_USD = 10, 45.0, 0.01
 FASE2_LOTES, FASE2_JOBS, FASE2_COLLECT_BUDGET, FASE2_PAR = 3, 60, 12.0, 4  # lotes por fonte; vagas extras no Jev; prazo de cada lote; lotes em paralelo
+# flexibilizacao (depois das fases 1 e 2): cada vaga ganha o MENOR passo em que entra; o passo 0 e o filtro original. Um passo so relaxa uma
+# variavel e mantem as demais do filtro original; a area so relaxa no ultimo. Corte de fit menor a cada passo.
+FLEX = True
+FLEX_PASSOS = ("filtro original", "modo de trabalho diferente", "senioridade acima", "outra localizacao", "area adjacente")
+FLEX_CORTE = (0.70, 0.65, 0.60, 0.55, 0.50)
+FLEX_JOBS, FLEX_USD, FLEX_S = 40, 0.004, 15.0  # vagas por consulta extra ao Jev; custo e tempo maximos da flexibilizacao
+NIVEL_ACIMA = {"ESTAGIO": "JUNIOR", "TRAINEE": "JUNIOR", "JUNIOR": "PLENO", "PLENO": "SENIOR"}
 # vaga que e cadastro de curriculo e nao oportunidade aberta (so o titulo conta; "Pagina de Carreiras" e nome de empresa no Gupy).
 # Titulo normalizado (sem acento/pontuacao): marca so se o titulo COMECA com o cadastro ("banco de talentos - X", "cadastro de curriculo");
 # "Analista de Banco de Talentos", "Talent Pool Manager", "Banco de Dados" e "Tecnico de Enfermagem - Cadastro Reserva" sao vagas reais.
@@ -1709,8 +1716,10 @@ class E7Stream:
         self.syn = out[:SYN_ENOUGH]
         self.syn_ready.set()
 
-    def pdesc_for(self, syn):
-        s = f"Candidate profile: area {self.prof['area']}; level {self.prof['nivel']}; work mode {self.prof['modo']}; location {self.prof['local']}."
+    def pdesc_for(self, syn, nivel=None, areas=None):
+        p = self.prof
+        area = p["area"] if not areas else f"{p['area']} or a closely related area ({'; '.join(areas)})"
+        s = f"Candidate profile: area {area}; level {nivel or p['nivel']}; work mode {p['modo']}; location {p['local']}."
         if syn:
             s += f" Equivalent job titles and specialties of the same professional area (they also fit): {'; '.join(syn)}."
         return s
@@ -1876,6 +1885,50 @@ def top_up(ctx, prof, stream, jev, cands, seen, term_tokens, meta=None):
                "usd": round((jev.tokens - tok0) * JEV_PRICE / 1e6, 6), "duracao_s": round(now() - s0, 2)})
     return st, new_jobs
 
+def flex_step(prof, j, fit_up=None, fit_area=None):
+    """Menor passo (0-4) em que a vaga entra na flexibilizacao, ou None. Cada passo relaxa UMA variavel e mantem as demais do filtro original:
+    0 original; 1 modo (perfil remoto aceita presencial/hibrido, na cidade do perfil se informada; remoto nunca entra no lugar do presencial);
+    2 senioridade um nivel acima; 3 outra localizacao (nao remoto); 4 area adjacente."""
+    if j.get("tipo") == "banco_de_talentos" or j.get("fit") is None: return None
+    fit, lok = j["fit"], j.get("local_ok")
+    want_remote = "REMOTO" in prof["modo"] and "PRESENCIAL" not in prof["modo"]
+    if lok is True and fit >= FLEX_CORTE[0]: return 0
+    if want_remote and j.get("remote") is False and fit >= FLEX_CORTE[1]:
+        ok, cm = local_check(dict(prof, modo="PRESENCIAL"), j)
+        if (not prof.get("uf") or ok is True) and (not prof.get("cidade") or cm is not False): return 1
+    if lok is True and fit_up is not None and fit_up >= FLEX_CORTE[2]: return 2
+    if not want_remote and lok is False and j.get("remote") is not True and fit >= FLEX_CORTE[3]: return 3
+    if lok is True and fit_area is not None and fit_area >= FLEX_CORTE[4]: return 4
+    return None
+
+def flex_run(prof, stream, jev, uniq, familias):
+    """Flexibilizacao: consulta extra ao Jev so para as vagas que podem entrar nos passos 2 (nivel acima) e 4 (area adjacente), depois grava
+    `passo` em cada vaga. Para por tempo (FLEX_S) ou custo (FLEX_USD). Devolve o resumo."""
+    s0, tok0 = now(), jev.tokens
+    up = NIVEL_ACIMA.get(prof.get("nivel"))
+    cand = sorted((j for j in uniq if j.get("fit") is not None and j.get("tipo") != "banco_de_talentos" and j.get("local_ok") is True
+                   and j["fit"] < FLEX_CORTE[0]), key=lambda j: -j["fit"])
+    tasks = []
+    if up: tasks += [(j, "fit_nivel_acima", stream.pdesc_for(stream.syn, nivel=up)) for j in cand if j["fit"] >= SYN_FIT_MIN][:FLEX_JOBS]
+    if familias: tasks += [(j, "fit_area_adjacente", stream.pdesc_for((), areas=familias[:5])) for j in cand][:FLEX_JOBS]
+    st = {"consultas": 0, "parou_por": "concluida"}
+    def one(t):
+        j, key, desc = t
+        if now() - s0 >= FLEX_S: st["parou_por"] = "tempo"; return
+        if (jev.tokens - tok0) * JEV_PRICE / 1e6 >= FLEX_USD: st["parou_por"] = "custo"; return
+        try: j[key] = stream._fit(desc, j); st["consultas"] += 1
+        except Exception: pass  # sem o fit extra a vaga so pode entrar pelos passos que nao dependem dele
+    if tasks:
+        with ThreadPoolExecutor(JEV_PAR) as ex: list(ex.map(one, tasks))
+    por_passo = [0] * len(FLEX_PASSOS)
+    for j in uniq:
+        p = flex_step(prof, j, j.get("fit_nivel_acima"), j.get("fit_area_adjacente"))
+        j["passo"], j["passo_rotulo"] = p, None if p is None else FLEX_PASSOS[p]
+        if p is not None: por_passo[p] += 1
+    st.update({"executada": True, "por_passo": por_passo, "total": sum(por_passo), "usd": round((jev.tokens - tok0) * JEV_PRICE / 1e6, 6),
+               "duracao_s": round(now() - s0, 2), "passos": list(FLEX_PASSOS), "cortes": list(FLEX_CORTE)})
+    return st
+
 def run_niche(niche, label, jev, planner=None):
     ctx = Ctx()
     prof = niche["profile"]
@@ -2033,6 +2086,11 @@ def run_niche(niche, label, jev, planner=None):
         j["fit_class"] = None if j.get("fit") is None else ("relevante" if j["fit"] >= 0.7 else ("borderline" if j["fit"] >= 0.5 else "descartada"))
         # banco de talentos nao e vaga aberta: fica separado (mantem o fit) e fora de relevantes/meta
         if j.get("tipo") == "banco_de_talentos" and j["fit_class"] is not None: j["fit_class"] = "banco_de_talentos"
+    if FLEX:
+        try: flex = flex_run(prof, stream, jev, uniq, plan.get("familias_adjacentes") or [])
+        except Exception as e: flex = {"executada": False, "parou_por": f"erro: {type(e).__name__}: {str(e)[:100]}"}
+    else:
+        flex = {"executada": False, "parou_por": "desligada"}
     bt = [j for j in uniq if j.get("tipo") == "banco_de_talentos"]
     learned_c = [c_ for c_ in cands.values() if "fonte aprendida" in c_["origem"]]
     delivered = {}
@@ -2114,7 +2172,7 @@ def run_niche(niche, label, jev, planner=None):
                                         "com_vagas": sum(1 for c_ in learned_c if c_["fonte_valida"]),
                                         "relevantes": sum(delivered.get(c_["key"], {}).get("relevantes", 0) for c_ in learned_c),
                                         "compativeis": sum(delivered.get(c_["key"], {}).get("compativeis", 0) for c_ in learned_c)},
-                  "fontes_gravadas": sorted(delivered), "fase1": fase1, "fase2": fase2},
+                  "fontes_gravadas": sorted(delivered), "fase1": fase1, "fase2": fase2, "flex": flex},
         "custo": {"tokens_in": jev.tokens - tok0, "usd": round(cost, 6), "e2_estimado_usd": 0.0005, "e2_usd": pinfo["usd"]},
         "planner": pinfo, "busca": SEARCH_PROVIDER,
         "marcos": {"primeiro_candidato_s": t_e4, "primeira_fonte_aceita_s": min((e["end_s"] for e in ev5), default=None),
@@ -2126,7 +2184,7 @@ def run_niche(niche, label, jev, planner=None):
 
 
 def main():
-    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_FONTES, FASE2, META_COMPATIVEIS
+    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_FONTES, FASE2, META_COMPATIVEIS, FLEX
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
@@ -2145,11 +2203,13 @@ def main():
     ap.add_argument("--sem-cache", action="store_true", help="nao le nem grava cache_areas.json (termos por area/nivel/pais) nem cache_fontes.json (fontes aprendidas)")
     ap.add_argument("--sem-fontes", action="store_true", help="nao le nem grava cache_fontes.json (memoria de fontes que ja entregaram vaga)")
     ap.add_argument("--sem-fase2", action="store_true", help="nao pagina mais fontes depois da 1a entrega (fase 2)")
+    ap.add_argument("--sem-flex", action="store_true", help="nao flexibiliza (modo, senioridade acima, localizacao, area adjacente) as vagas que nao batem no filtro original")
     ap.add_argument("--meta", type=int, default=META_COMPATIVEIS, help="relevantes compativeis que a fase 2 tenta alcancar (padrao 10)")
     args = ap.parse_args()
     if args.sem_cache: USE_CACHE = USE_FONTES = False
     if args.sem_fontes: USE_FONTES = False
     if args.sem_fase2: FASE2 = False
+    if args.sem_flex: FLEX = False
     META_COMPATIVEIS = args.meta
     if args.env_file: ENV_FILES.insert(0, args.env_file)
     provider = args.search
@@ -2191,6 +2251,8 @@ def main():
         if f2.get("executada"):
             print(f"   fase 2: parou por {f2['parou_por']} | {f2['rodadas']} rodadas | +{f2['vagas_novas']} vagas | compativeis {f['fase1']['relevantes_compativeis']} -> {f['relevantes_local_ok']} "
                   f"| {f2['duracao_s']} s | US$ {f2['usd']:.5f}", flush=True)
+        fx_ = f.get("flex") or {}
+        if fx_.get("executada"): print(f"   flexibilizacao: {fx_['total']} vagas por passo {dict(zip(range(len(fx_['por_passo'])), fx_['por_passo']))} | {fx_['consultas']} consultas | {fx_['duracao_s']} s | US$ {fx_['usd']:.5f}", flush=True)
         fa_ = f.get("fontes_aprendidas") or {}
         if fa_.get("usadas"): print(f"   fontes aprendidas: {fa_['usadas']} usadas, {fa_['com_vagas']} com vagas, {fa_['relevantes']} relevantes", flush=True)
         out = {"gerado_em": datetime.datetime.now().isoformat(timespec="seconds"), "user_agent": UA, "estimativas": EST,

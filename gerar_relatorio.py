@@ -179,7 +179,7 @@ function verdict(r){
     {n:'\u2265 3 fontes v\u00e1lidas (aceitas na sondagem e com \u2265 1 vaga coletada)',v:f.aceitos_com_vagas,ok:f.aceitos_com_vagas>=3,
      d:`${f.aceitos} aceitas na sondagem; ${f.aceitos-f.aceitos_com_vagas} sem vagas coletadas (limita\u00e7\u00e3o do coletor, vazio ou falha) n\u00e3o contam`},
     {n:'\u2265 10 vagas relevantes (fit \u2265 0,7) com local/modo compat\u00edvel',v:f.relevantes_local_ok,ok:f.relevantes_local_ok>=10,
-     d:`${f.relevantes} relevantes no conte\u00fado: ${f.relevantes_local_ok} compat\u00edveis, ${f.relevantes-f.relevantes_local_ok-f.relevantes_local_desconhecido} incompat\u00edveis (n\u00e3o contam), ${f.relevantes_local_desconhecido} com local/modo n\u00e3o informado (n\u00e3o contam; ${f.relevantes_local_ok+f.relevantes_local_desconhecido} se contarem); ${f.relevantes_fonte_nova} de fontes novas${f.fase1?`; fase 1 (1\u00aa entrega, ${f1(m.fim_s)} s): ${f.fase1.relevantes_compativeis} compat\u00edveis; fase 2 (${f.fase2.parou_por}): +${f.fase2.compativeis_ganhas||0}`:''}`},
+     d:`${f.relevantes} relevantes no conte\u00fado: ${f.relevantes_local_ok} compat\u00edveis, ${f.relevantes-f.relevantes_local_ok-f.relevantes_local_desconhecido} incompat\u00edveis (n\u00e3o contam), ${f.relevantes_local_desconhecido} com local/modo n\u00e3o informado (n\u00e3o contam; ${f.relevantes_local_ok+f.relevantes_local_desconhecido} se contarem); ${f.relevantes_fonte_nova} de fontes novas${f.fase1?`; fase 1 (1\u00aa entrega, ${f1(m.fim_s)} s): ${f.fase1.relevantes_compativeis} compat\u00edveis; fase 2 (${f.fase2.parou_por}): +${f.fase2.compativeis_ganhas||0}`:''}${f.flex&&f.flex.executada?`; com flexibiliza\u00e7\u00e3o (passos 0\u20134, cortes ${f.flex.cortes.join('/')}): ${f.flex.total} (${f.flex.por_passo.join(' / ')}) \u2014 n\u00e3o conta no crit\u00e9rio`:''}`},
     {n:med?'\u2264 40 s (tempo medido, inclui E2)':'\u2264 40 s (sem E2, tempo medido)',v:m.fim_s,ok:m.fim_s<=40,d:med?`E2 medido (${r.planner.modelo})`:`E2 n\u00e3o medido; cen\u00e1rio abaixo`,t:1},
     {n:med?'custo < US$ 0,02 (medido: Jev em E7 + planejador E2)':'custo < US$ 0,02 (medido: Jev em E7)',v:cust,ok:cust<0.02,d:med?`Jev ${usd(c.usd)} + E2 ${usd(c.e2_usd||0)}; n\u00e3o inclui a API de busca paga`:`n\u00e3o inclui E2 nem a API de busca paga (n\u00e3o medidos)`,c:1}
   ];
@@ -221,6 +221,7 @@ function renderCards(){
         ${f.fase1?`<div>fase 1 (1\u00aa entrega): compat\u00edveis em ${f1(f.fase1.fim_s)} s</div><div>${f.fase1.relevantes_compativeis}</div>
         <div>fase 2 (completar at\u00e9 ${f.fase2.meta})</div><div>${f.fase2.executada?`${esc(f.fase2.parou_por)} \u00b7 ${f.fase2.rodadas} rod. \u00b7 +${f.fase2.vagas_novas} vagas \u00b7 +${f.fase2.compativeis_ganhas} compat. \u00b7 ${f1(f.fase2.duracao_s)} s \u00b7 ${usd(f.fase2.usd)}`:esc(f.fase2.parou_por)}</div>
         <div>fontes aprendidas (usadas / com vagas / relevantes)</div><div>${f.fontes_aprendidas.usadas} / ${f.fontes_aprendidas.com_vagas} / ${f.fontes_aprendidas.relevantes}</div>`:''}
+        ${f.flex&&f.flex.executada?`<div>flexibiliza\u00e7\u00e3o (vagas por passo 0\u20134)</div><div>${f.flex.por_passo.join(' / ')} \u00b7 ${f1(f.flex.duracao_s)} s \u00b7 ${usd(f.flex.usd)}</div>`:''}
         <div>custo medido (Jev${e2m(r)?' + E2':''})</div><div>${usd(r.custo.usd+(e2m(r)?(r.custo.e2_usd||0):0))}</div>
       </div></div>`;}).join('');
   document.querySelectorAll('.rc').forEach(e=>e.onclick=()=>{S.run=+e.dataset.i;S.cf=S.ct=S.jc=S.jt=S.js='';renderAll();window.scrollTo({top:$('#tabs').offsetTop-10,behavior:'smooth'})});
@@ -328,18 +329,19 @@ function jobsTable(r,def){
   return `<div class="toolbar"><label>Classe <select id="jc"><option value="">todas</option><option value="relevante">relevante (\u2265 0,7)</option><option value="borderline">borderline (0,5\u20130,7)</option><option value="descartada">descartada (&lt; 0,5)</option><option value="banco_de_talentos">banco de talentos</option><option value="nc">n\u00e3o classificada</option></select></label>
     <label>Fonte <select id="js"><option value="">todas</option><option value="nova">fontes novas (E6)</option><option value="gupy-portal">gupy-portal (E3a)</option></select></label>
     <input type="text" id="jt" placeholder="buscar t\u00edtulo, empresa, local\u2026" value="${esc(S.jt)}" size="34"><span class="mut" id="jcnt"></span></div>
-    <div class="scroll"><table><thead><tr><th>T\u00edtulo</th><th>Empresa</th><th>Local</th><th>Fonte</th><th class="n">Fit</th><th>Classe</th><th>Local ok</th></tr></thead><tbody id="jb"></tbody></table></div>`;
+    <div class="scroll"><table><thead><tr><th>T\u00edtulo</th><th>Empresa</th><th>Local</th><th>Fonte</th><th class="n">Fit</th><th>Classe</th><th>Local ok</th><th>Passo</th></tr></thead><tbody id="jb"></tbody></table></div>`;
 }
 function fillJobs(r){
   const q=S.jt.toLowerCase();
   const rows=r.vagas.filter(j=>(!S.jc||(S.jc==='nc'?(j.fit==null&&j.tipo!=='banco_de_talentos'):(S.jc==='banco_de_talentos'?j.tipo==='banco_de_talentos':j.fit_class===S.jc)))&&(!S.js||(S.js==='nova'?j.new_source:j.source===S.js))&&(!q||(j.title+' '+j.company+' '+j.location+' '+j.snippet).toLowerCase().includes(q)));
-  rows.sort((a,b)=>(b.fit==null?-1:b.fit)-(a.fit==null?-1:a.fit));
+  rows.sort((a,b)=>((a.passo==null?9:a.passo)-(b.passo==null?9:b.passo))||((b.fit==null?-1:b.fit)-(a.fit==null?-1:a.fit)));
   $('#jb').innerHTML=rows.slice(0,300).map(j=>{
     const bt=j.tipo==='banco_de_talentos',cl=j.fit_class,cls=bt?'t-mid':(cl==='relevante'?'t-ok':(cl==='borderline'?'t-warn':'t-es'));
     const lo=j.local_ok===true?'<span class="tag t-ok">sim</span>':(j.local_ok===false?'<span class="tag t-bad">n\u00e3o</span>':'<span class="tag t-es">?</span>');
     return `<tr><td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a><br><span class="mut">${esc(j.snippet.slice(0,110))}</span></td><td>${esc(j.company)}</td><td>${esc(j.location)}</td><td>${esc(j.source)}</td>
       <td class="n">${j.fit==null?'\u2014':`<i class="fitbar" style="width:${Math.round(j.fit*50)}px;background:${j.fit>=0.7?'#2e9e55':(j.fit>=0.5?'#e08a1e':'#b8c2cc')}"></i>${f1(j.fit,2)}`}</td>
-      <td><span class="tag ${cls}">${bt?'banco de talentos':(cl||'n\u00e3o classificada')}</span></td><td>${lo}${j.city_match===true?' <span class="mut">(cidade)</span>':''}</td></tr>`}).join('')||'<tr><td colspan="7" class="mut">nenhuma vaga</td></tr>';
+      <td><span class="tag ${cls}">${bt?'banco de talentos':(cl||'n\u00e3o classificada')}</span></td><td>${lo}${j.city_match===true?' <span class="mut">(cidade)</span>':''}</td>
+      <td>${j.passo==null?'<span class="mut">\u2014</span>':`<span class="tag ${j.passo===0?'t-ok':'t-warn'}" title="${esc(j.passo_rotulo)}">${j.passo===0?'original':'+ '+esc(j.passo_rotulo)}</span>`}</td></tr>`}).join('')||'<tr><td colspan="8" class="mut">nenhuma vaga</td></tr>';
   $('#jcnt').textContent=rows.length+' vaga(s)'+(rows.length>300?' (mostrando 300)':'');
 }
 function evTable(r,st){

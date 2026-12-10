@@ -139,3 +139,19 @@ Diagnóstico (3 agentes + revisão): o teto era **oferta e cobertura** (aero: a 
 - Limite conhecido: a Gupy filtrada por estado esgota rápido (enfermagem GO: 21 vagas no total); nesse caso a fase 2 para por `sem_mais_paginas` e não amplia a busca para o Brasil todo.
 - **Fase 2 mais enxuta (após o relatório 11):** um lote sem vaga aproveitável (vazio, só de outra área ou repetida) encerra a paginação daquela fonte (`fase2.lotes_inuteis`); no relatório 11 a fase 2 gastou 19–32 s paginando bne.com.br e vagasflix.com sem ganhar nenhuma vaga. A ordem dos lotes prioriza quem já deu relevante compatível.
 - **Memória negativa (fontes em espera):** fonte sondada que não deu vaga relevante fica em espera e o E4 não a sonda de novo (`funil.em_espera`). Espera de 24 h, dobrando a cada seca seguida (até 30 dias), e só para o mesmo conjunto de filtros (área, nível, modo, UF, país): com outro filtro a fonte volta a ser sondada. Entrega relevante tira a fonte da espera. Rejeição estrutural (robots, domínio inexistente, slug Gupy inexistente, sem vaga legível por máquina, captcha/403) independe do filtro e vale para todos. Não contam como seca: timeout/erro de rede, Jev fora do ar e fonte cujas vagas foram repetidas em outra fonte (ex.: `empresa.gupy.io` x portal). Mesmo arquivo `cache_fontes.json` (chaves `seca|...`); `--sem-fontes` e `--sem-cache` desligam. Após o relatório 12: só `dominio_inexistente`, `slug_gupy_inexistente` e `robots` são estruturais sempre; `sem_vagas_legiveis_por_maquina` e `captcha/403` só contam se a sondagem terminou em menos de 80% do prazo (lenta = inconclusiva; o `bne.com.br` foi rejeitado assim por lentidão), e fonte que já entregou vaga em qualquer área nunca fica em espera estrutural.
+
+## Mudanças da v8 (flexibilização do filtro)
+
+Para nichos com pouca oferta (ex.: estágio remoto aeroespacial) as vagas que não batem no filtro original são classificadas em **passos**, do mais próximo do que o usuário pediu ao mais distante. Cada vaga recebe o **menor** passo em que entra (`vaga.passo`, `vaga.passo_rotulo`); cada passo relaxa **uma** variável e mantém as demais do filtro original; o corte de fit diminui a cada passo.
+
+| Passo | Relaxa | Regra | Corte de fit |
+|---|---|---|---|
+| 0 | nada (filtro original) | local/modo compatível | 0,70 |
+| 1 | modo de trabalho | perfil remoto aceita vaga não remota (na cidade do perfil, se informada; sem cidade, qualquer uma). Remoto nunca entra no lugar do presencial | 0,65 |
+| 2 | senioridade | um nível acima (`NIVEL_ACIMA`: estágio/trainee → júnior, júnior → pleno, pleno → sênior), demais variáveis do filtro original | 0,60 |
+| 3 | localização | perfil presencial aceita outra cidade/UF (não remota) | 0,55 |
+| 4 | área | só aqui: famílias adjacentes do plano do E2 (`familias_adjacentes`), local original | 0,50 |
+
+- Roda depois das fases 1 e 2, sobre as vagas já classificadas. Os passos 2 e 4 usam uma consulta extra ao Jev (`fit_nivel_acima`, `fit_area_adjacente`), limitada a `FLEX_JOBS`=40 vagas por consulta, `FLEX_S`=15 s e `FLEX_USD`=0,004. Resultado em `funil.flex` (`por_passo`, `total`, `consultas`, `usd`, `duracao_s`, `parou_por`).
+- O critério de aceite (≥ 10 relevantes compatíveis, fit ≥ 0,7) **não muda**: o veredito mostra a contagem com flexibilização à parte. No relatório, a tabela de vagas ganhou a coluna **Passo** e ordena do passo mais próximo ao mais distante.
+- Limites: o modo da vaga só é conhecido como remoto/não remoto (híbrido e presencial não se distinguem), então para perfil presencial o passo 1 não acrescenta nada. A busca ainda não coleta vagas pelas famílias adjacentes; o passo 4 só reclassifica o que as buscas da área do perfil já trouxeram. Não há `--meta` para a flexibilização: ela só rotula. `--sem-flex` desliga.
