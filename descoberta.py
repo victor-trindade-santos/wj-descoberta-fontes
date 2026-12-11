@@ -93,6 +93,9 @@ COUNTRY_CODES = {"brasil": "BR", "brazil": "BR", "portugal": "PT", "estados unid
                  "alemanha": "DE", "germany": "DE", "franca": "FR", "france": "FR", "italia": "IT", "italy": "IT"}
 USE_CACHE = True  # banco de sinonimos/termos por (area, nivel, pais); so e lido/gravado com o planejador openai (--sem-cache desliga)
 CACHE_FILE = os.path.join(HERE, "cache_areas.json")
+# termos curados por area/nivel (versionado; HANDOFF 6.6-7, curar_termos.py): vem antes do banco e do planejador (--sem-curados desliga)
+USE_CURADOS = True
+CURADOS_FILE = os.path.join(HERE, "termos_curados.json")
 # o banco de sinonimos de (area, nivel, pais) cresce a cada execucao (o E2 gera de SYN_MIN ate as vagas restantes) ate SYN_ENOUGH; completo, o E2 deixa de gerar termos
 SYN_ENOUGH, SYN_MIN = 10, 2   # teto do banco; minimo pedido ao E2 (o modelo pode gerar ate as vagas restantes do banco)
 SYN_WAIT_S = 10.0  # a 2a classificacao do Jev (com sinonimos) espera ate isto pelos sinonimos do plano
@@ -770,20 +773,37 @@ def validate_terms(raw, limit=MAX_TERMS):
         if len(out) >= limit: break
     return out
 
-def normalize_plan(plan, cached=()):
-    """Valida os termos do plano. Ordem final: termos do cache da area, prioritarios do modelo, demais termos (ate 8);
-    os 4 primeiros viram terms_pt_prioritarios (rodam ja) e o resto terms_pt_reserva (so se faltarem vagas).
+def normalize_plan(plan, cached=(), curated=()):
+    """Valida os termos do plano. Ordem final: termos curados (termos_curados.json), termos do cache da area, prioritarios do modelo,
+    demais termos (ate MAX_TERMS); os 4 primeiros viram terms_pt_prioritarios (rodam ja) e o resto terms_pt_reserva (so se faltarem vagas).
     Aceita plano sem terms_pt_prioritarios (plans.json antigo): os prioritarios sao os 4 primeiros."""
     plan = dict(plan)
     terms = validate_terms(plan.get("terms_pt"))
     prio = validate_terms(plan.get("terms_pt_prioritarios"), PRIORITY_TERMS) or terms[:PRIORITY_TERMS]
-    cached = validate_terms(cached, 2)
-    allt = validate_terms(cached + prio + terms)
+    cached, curated = validate_terms(cached, 2), validate_terms(curated)
+    allt = validate_terms(curated + cached + prio + terms)
     plan["terms_pt"] = allt
     plan["terms_pt_prioritarios"] = allt[:PRIORITY_TERMS]
     plan["terms_pt_reserva"] = allt[PRIORITY_TERMS:]
     plan["terms_cache"] = [t for t in cached if t in allt]
+    plan["terms_curados"] = [t for t in curated if t in allt]
     return plan
+
+_curados = {}
+
+def curated_terms(prof, path=None):
+    """Termos curados da area do perfil (os do nivel e depois os de '*'), validados. So Brasil (vocabulario tirado da Gupy e dos
+    agregadores brasileiros). Arquivo ausente = nenhum; arquivo invalido = aviso e nenhum."""
+    if not USE_CURADOS or not is_br(prof): return []
+    p = path or CURADOS_FILE
+    if p not in _curados:
+        try: _curados[p] = {norm(a): v for a, v in (json.load(open(p, encoding="utf-8")).get("areas") or {}).items()}
+        except FileNotFoundError: _curados[p] = {}
+        except Exception as e:
+            print(f"   aviso: {os.path.basename(p)} ignorado ({type(e).__name__}: {str(e)[:80]})", flush=True)
+            _curados[p] = {}
+    ent = _curados[p].get(norm(prof.get("area", ""))) or {}
+    return validate_terms(list(ent.get(prof.get("nivel") or "", [])) + list(ent.get("*", [])))
 
 def is_talent_pool(title):
     """True se o TITULO da vaga e essencialmente um banco de talentos / cadastro de curriculo (nao e vaga aberta)."""
@@ -2523,8 +2543,10 @@ def run_niche(niche, label, jev, planner=None):
         if USE_ESPERAS: ctx.espera = esperas_detalhe(prof)
         ctx.entradas = known_entries(prof)
     gupy_budget = {"calls": 0}
+    curados = curated_terms(prof)
     def gupy_first():
-        return e3a(ctx, prof, [], seen, tried, info=plan_uso, on_jobs=stream.add, budget=gupy_budget)
+        # os curados nao dependem do E2: rodam na Gupy junto com a area enquanto o planejador espera a OpenAI
+        return e3a(ctx, prof, curados[:PRIORITY_TERMS], seen, tried, info=plan_uso, on_jobs=stream.add, budget=gupy_budget)
     # com o planejador real, a Gupy (pela area do perfil) e a busca web basica ja rodam enquanto o E2 espera a OpenAI
     fa0 = top.submit(gupy_first) if planner else None
     fs0 = top.submit(run_searches, baseline_queries(prof)) if planner else None
@@ -2543,12 +2565,13 @@ def run_niche(niche, label, jev, planner=None):
                 if USE_CACHE and (novos or gerou or not cached_base(prof)): add_synonyms(prof, novos, base=plan)
             nplan, cached = merge_known(plan, known, novos)
             plan_syn.update({"banco": len(known), "gerou_termos": gerou, "novos": len(novos), "agente_chamado": not base})
-            niche = dict(niche, plan=normalize_plan(nplan, cached))
+            niche = dict(niche, plan=normalize_plan(nplan, cached, curados))
             pinfo.update({"modo": "banco_sinonimos" if base else "openai", "modelo": planner.model, "e2_medido": True, "usd": u["usd"]})
             ctx.ev("E2", f"planejador {planner.model}" if not base else "banco de sinonimos (agente nao chamado)", s, now(), True,
                    (f"{u['tokens_in']} tok entrada, {u['tokens_out']} tok saida, US$ {u['usd']:.5f}; servidor {u['servidor_ms']} ms, "
                     f"{u['tentativas']} tentativa(s); " if not base else "sem chamada ao agente, US$ 0; ")
-                   + f"{len(niche['plan']['terms_pt'])} termos ({len(niche['plan']['terms_pt_prioritarios'])} prioritarios), "
+                   + f"{len(niche['plan']['terms_pt'])} termos ({len(niche['plan']['terms_pt_prioritarios'])} prioritarios, "
+                   f"{len(niche['plan']['terms_curados'])} curados), "
                    f"{len(plan.get('employers', []))} empregadores, {len(plan.get('web_queries', []))} consultas; "
                    + (f"banco de sinonimos: {len(known)} conhecidos, {'gerou ' + str(len(novos)) + ' novos' if gerou else 'completo'}"
                       if USE_CACHE else "banco de sinonimos desligado"))
@@ -2586,7 +2609,7 @@ def run_niche(niche, label, jev, planner=None):
             all_keep += k0
             niche = fp.result()
         pending = [("E1", "corpus atual + avisos: nao medido aqui")]
-        if "terms_cache" not in niche["plan"]: niche = dict(niche, plan=normalize_plan(niche["plan"]))  # plano de plans.json
+        if "terms_cache" not in niche["plan"]: niche = dict(niche, plan=normalize_plan(niche["plan"], curated=curados))  # plano de plans.json
         stream.set_synonyms(niche["plan"]["terms_pt"])
         if not pinfo["e2_medido"]:
             pending.append(("E2", "planejador por IA: nao medido; plano escrito em plans.json"))
@@ -2812,7 +2835,7 @@ def run_niche(niche, label, jev, planner=None):
 
 
 def main():
-    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX
+    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_CURADOS, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
@@ -2829,6 +2852,7 @@ def main():
     ap.add_argument("--pais", default=None, help="pais do perfil (padrao: o de plans.json, senao Brasil); fora do Brasil o prompt do E2 e em ingles")
     ap.add_argument("--pais-codigo", default=None, help="codigo ISO do pais (ex.: BR, US); padrao deduzido do nome")
     ap.add_argument("--sem-cache", action="store_true", help="nao le nem grava cache_areas.json (termos por area/nivel/pais) nem cache_fontes.json (fontes aprendidas)")
+    ap.add_argument("--sem-curados", action="store_true", help="nao usa termos_curados.json (termos de busca curados por area/nivel)")
     ap.add_argument("--sem-fontes", action="store_true", help="nao le nem grava cache_fontes.json (memoria de fontes que ja entregaram vaga)")
     ap.add_argument("--sem-esperas", action="store_true", help="nao le nem grava as esperas (memoria negativa); as fontes aprendidas continuam valendo (para testes repetidos)")
     ap.add_argument("--sem-fase2", action="store_true", help="nao pagina mais fontes depois da 1a entrega (fase 2)")
@@ -2836,6 +2860,7 @@ def main():
     ap.add_argument("--meta", type=int, default=META_COMPATIVEIS, help="relevantes compativeis que a fase 2 tenta alcancar (padrao 10)")
     args = ap.parse_args()
     if args.sem_cache: USE_CACHE = USE_FONTES = False
+    if args.sem_curados: USE_CURADOS = False
     if args.sem_fontes: USE_FONTES = False
     if args.sem_esperas: USE_ESPERAS = False
     if args.sem_fase2: FASE2 = False

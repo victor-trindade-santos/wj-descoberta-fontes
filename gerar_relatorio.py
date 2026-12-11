@@ -318,8 +318,8 @@ function fillCands(r,opts){
 }
 function planTerms(r){
   const p=r.plan||{},u=r.plano_uso||{},pt=u.gupy_por_termo||{};
-  const prio=p.terms_pt_prioritarios||(p.terms_pt||[]).slice(0,4), res=p.terms_pt_reserva||(p.terms_pt||[]).slice(prio.length), ca=p.terms_cache||[];
-  const tag=(t,k)=>`<span class="tag ${k}" style="margin:0 4px 4px 0">${esc(t)}${ca.includes(t)?' (cache)':''}</span>`;
+  const prio=p.terms_pt_prioritarios||(p.terms_pt||[]).slice(0,4), res=p.terms_pt_reserva||(p.terms_pt||[]).slice(prio.length), ca=p.terms_cache||[], cu=p.terms_curados||[];
+  const tag=(t,k)=>`<span class="tag ${k}" style="margin:0 4px 4px 0">${esc(t)}${cu.includes(t)?' (curado)':ca.includes(t)?' (cache)':''}</span>`;
   const rows=Object.entries(pt).map(([t,x])=>`<tr><td>${esc(t)}</td><td class="n">${x.vagas}</td><td class="n">${x.relevantes}</td></tr>`).join('');
   return `<p style="margin:6px 0"><b>Termos priorit\u00e1rios</b> (rodam j\u00e1): ${prio.map(t=>tag(t,'t-ok')).join('')||'\u2014'}</p>
     <p style="margin:6px 0"><b>Termos de reserva</b> (s\u00f3 se faltarem vagas): ${res.map(t=>tag(t,'t-es')).join('')||'\u2014'} <span class="mut">${u.reserva_usada?'reserva usada neste run':'reserva n\u00e3o usada'}${u.gupy_consultas!=null?` \u00b7 ${u.gupy_consultas} consultas \u00e0 Gupy`:''}${u.teto_e3a?` \u00b7 <b>teto da E3a atingido (${u.teto_e3a==='tempo'?'tempo':'consultas'})</b>`:''}${u.gupy_podadas?` \u00b7 ${u.gupy_podadas} termo(s) n\u00e3o consultado(s): cont\u00eam todas as palavras de uma consulta j\u00e1 lida por inteiro (a Gupy exige todas as palavras, ent\u00e3o n\u00e3o trariam nada novo)`:''}${u.gupy_cabecas&&u.gupy_cabecas.length?` \u00b7 cabe\u00e7a(s) consultada(s) no lugar das especialidades: ${u.gupy_cabecas.map(esc).join(', ')}`:''}</span></p>

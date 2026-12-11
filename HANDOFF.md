@@ -1,6 +1,6 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: **v8.10** (ver `git log`), branch `main`. Último teste real: **massa v8.9** (`massa-v88/`, 268 perfis de 67 áreas + 45 repetições, 11/12): acerto 35% bruto, **43% (38/89) sem os runs afetados pela manutenção do BNE/Trabalha Brasil**; resultado e ressalvas na seção 6.7. **Próximos passos: seção 6.6, item 7 (revisão dos termos em `termos/revisao.md` e formato do arquivo curado); itens 5–6 feitos.** Decisão do Victor: não rerodar a massa; seguir os itens 5–12 e fazer o teste final (item 13) no fim. B, C e E (seção 5, item 13) entram no item 6.6-12.
+Briefing para retomar em um chat novo. Estado: **v8.10** (ver `git log`), branch `main`. Último teste real: **massa v8.9** (`massa-v88/`, 268 perfis de 67 áreas + 45 repetições, 11/12): acerto 35% bruto, **43% (38/89) sem os runs afetados pela manutenção do BNE/Trabalha Brasil**; resultado e ressalvas na seção 6.7. **Próximos passos: seção 6.6, item 8 (fontes); itens 5–7 feitos (falta o Victor aprovar `termos_curados.json`).** Decisão do Victor: não rerodar a massa; seguir os itens 5–12 e fazer o teste final (item 13) no fim. B, C e E (seção 5, item 13) entram no item 6.6-12.
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
@@ -159,12 +159,12 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 4. ~~Massa~~ (feita: v8.9, `massa-v88/`, 10–11/12; resultado na seção 6.7). Rodou com `--sem-esperas --teto-total 1.5` (313 runs, 0 erros, US$ 0,69). A taxa não é comparável com a v8.6 (esta rodou com esperas).
    - v8.10 (após o lote v8.8): BNE/Trabalha Brasil em manutenção de madrugada viraram fonte seca; agora é `fora_do_ar` (transitório), o lote bloqueia a suspensão do Windows, checa os dois sites antes de cada perfil (`sentinela`; `--analisar` exclui os afetados) e `limpar_cache_fontes.py` limpa/restaura a memória (ver README).
 
-**Termos (com os dados da v8.9, `massa-v88/runs.zip`)** ← **começar no item 7**
+**Termos (com os dados da v8.9, `massa-v88/runs.zip`)** (feitos)
 5. ~~Script~~ (feito: `minerar_termos.py` → `termos/candidatos.json`; README "Termos de busca a partir dos dados"). 8.733 relevantes, 1.211 candidatos, 387 com suporte, 203 termos-núcleo em 65 áreas (sem núcleo: Eng. Aeroespacial, Professor de Sociologia). Os termos atuais renderam pouco: 0–7 de 10–39 consultados por área trouxeram relevantes da Gupy.
 6. ~~Validador~~ (feito: `validar_termos.py` → `termos/validacao_gupy.json`, 11/12). 233 ok, 141 raros (< 20), 13 só nos agregadores, 0 descartados. A Gupy casa por **radical** (auditor = auditoria; "agronomo" pega "AGRONOMICA"), então termos com o mesmo radical são redundantes lá (marcados `≡` na revisão). Hipótese da oferta baixa confirmada para os professores de Artes/Espanhol/Filosofia/Português/História/Geografia/Biologia (11–23 no Brasil) e para trabalho rural; em limpeza, só "servente" era fraco.
-7. Victor revisa `termos/revisao.md` (gerada com `validar_termos.py --revisao`; ruído conhecido: "engenheiro civil" em Construção Civil, "gerente substituto vendas" em Varejo, "financeiro" em Economia, termos curtos como "artes"/"civil"/"suporte"); gravar no banco de sinônimos (área, nível, país). **Em aberto:** o banco (`cache_areas.json`) é gitignored e vive na máquina do Victor; os termos revisados precisam de um arquivo versionado (ex.: `termos_curados.json`) que o motor leia/mescle no banco. Decidir o formato com o Victor antes de implementar.
+7. ~~Formato e motor~~ (feito; decisões do Victor: JSON área → nível, curados primeiro e o planejador completa, proposta de cortes feita por mim). `termos_curados.json` (139 termos em 65 áreas; 64 cortados com o motivo em `_cortados`), gerado por `curar_termos.py`; o motor lê em `curated_terms`, põe antes do banco e do planejador e roda os 4 primeiros na Gupy antes do E2; `--sem-curados` desliga. Validado em `--sim` (varejo Recife, eng. civil estágio POA). **Pendente:** o Victor aprovar/editar `termos_curados.json` (ver `termos/revisao.md`). Sem núcleo: Eng. Aeroespacial e Professor de Sociologia (o planejador continua sozinho nelas). Os 6 `so_fora` (trabalhador/produtor agropecuário, tratador de animais, gerente de lanchonete, coletor de dados...) ficam para os agregadores (item 8).
 
-**Fontes**
+**Fontes** ← **começar aqui**
 
 8. Agregadores: montar a URL da lista com cargo + cidade + nível do perfil (não só a 1ª URL da busca).
 9. Leitor do portal Solides por cidade; **implementar** leitores Solides/InHire (não existem; hoje são aceitos com 0 vagas — corrigir a aceitação) e investigar o do Lever (existe e deu 0).
