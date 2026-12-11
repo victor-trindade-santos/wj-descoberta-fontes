@@ -1,6 +1,6 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: **v8.10** (ver `git log`), branch `main`. Último teste real: **massa v8.9** (`massa-v88/`, 268 perfis de 67 áreas + 45 repetições, 11/12): acerto 35% bruto, **43% (38/89) sem os runs afetados pela manutenção do BNE/Trabalha Brasil**; resultado e ressalvas na seção 6.7. **Próximos passos: seção 6.6, começar pelo item 5 (termos).** Decisão do Victor: não rerodar a massa; seguir os itens 5–12 e fazer o teste final (item 13) no fim. B, C e E (seção 5, item 13) entram no item 6.6-12.
+Briefing para retomar em um chat novo. Estado: **v8.10** (ver `git log`), branch `main`. Último teste real: **massa v8.9** (`massa-v88/`, 268 perfis de 67 áreas + 45 repetições, 11/12): acerto 35% bruto, **43% (38/89) sem os runs afetados pela manutenção do BNE/Trabalha Brasil**; resultado e ressalvas na seção 6.7. **Próximos passos: seção 6.6, item 7 (revisão dos termos em `termos/revisao.md` e formato do arquivo curado); itens 5–6 feitos.** Decisão do Victor: não rerodar a massa; seguir os itens 5–12 e fazer o teste final (item 13) no fim. B, C e E (seção 5, item 13) entram no item 6.6-12.
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
@@ -159,10 +159,10 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 4. ~~Massa~~ (feita: v8.9, `massa-v88/`, 10–11/12; resultado na seção 6.7). Rodou com `--sem-esperas --teto-total 1.5` (313 runs, 0 erros, US$ 0,69). A taxa não é comparável com a v8.6 (esta rodou com esperas).
    - v8.10 (após o lote v8.8): BNE/Trabalha Brasil em manutenção de madrugada viraram fonte seca; agora é `fora_do_ar` (transitório), o lote bloqueia a suspensão do Windows, checa os dois sites antes de cada perfil (`sentinela`; `--analisar` exclui os afetados) e `limpar_cache_fontes.py` limpa/restaura a memória (ver README).
 
-**Termos (com os dados da v8.9, `massa-v88/runs.zip`)** ← **começar aqui**
-5. Script: títulos relevantes (fit ≥ 0,7) por área/nível → termos normalizados (sem empresa, cidade, nível, códigos). Títulos da Gupy e do Melhores Empregos valem em todos os runs; o vocabulário do BNE/Trabalha Brasil só existe nos runs não afetados (manhã + 31 da madrugada que não sondaram os dois; usar a marcação retroativa do `--analisar`). Áreas sem nível: agrupar por área só.
-6. Validador: contagem de cada termo na Gupy numa amostra de UFs (`portal.gupy.io/api/job-search/jobs?jobName=…&state=…`; ≤ 1 req/s; com `limit=100` o total da API vem truncado em 100, usar `limit=10` para ler o total); descartar os que dão 0.
-7. Victor revisa; gravar no banco de sinônimos (área, nível, país). **Em aberto:** o banco (`cache_areas.json`) é gitignored e vive na máquina do Victor; os termos revisados precisam de um arquivo versionado (ex.: `termos_curados.json`) que o motor leia/mescle no banco. Decidir o formato com o Victor antes de implementar.
+**Termos (com os dados da v8.9, `massa-v88/runs.zip`)** ← **começar no item 7**
+5. ~~Script~~ (feito: `minerar_termos.py` → `termos/candidatos.json`; README "Termos de busca a partir dos dados"). 8.733 relevantes, 1.211 candidatos, 387 com suporte, 203 termos-núcleo em 65 áreas (sem núcleo: Eng. Aeroespacial, Professor de Sociologia). Os termos atuais renderam pouco: 0–7 de 10–39 consultados por área trouxeram relevantes da Gupy.
+6. ~~Validador~~ (feito: `validar_termos.py` → `termos/validacao_gupy.json`, 11/12). 233 ok, 141 raros (< 20), 13 só nos agregadores, 0 descartados. A Gupy casa por **radical** (auditor = auditoria; "agronomo" pega "AGRONOMICA"), então termos com o mesmo radical são redundantes lá (marcados `≡` na revisão). Hipótese da oferta baixa confirmada para os professores de Artes/Espanhol/Filosofia/Português/História/Geografia/Biologia (11–23 no Brasil) e para trabalho rural; em limpeza, só "servente" era fraco.
+7. Victor revisa `termos/revisao.md` (gerada com `validar_termos.py --revisao`; ruído conhecido: "engenheiro civil" em Construção Civil, "gerente substituto vendas" em Varejo, "financeiro" em Economia, termos curtos como "artes"/"civil"/"suporte"); gravar no banco de sinônimos (área, nível, país). **Em aberto:** o banco (`cache_areas.json`) é gitignored e vive na máquina do Victor; os termos revisados precisam de um arquivo versionado (ex.: `termos_curados.json`) que o motor leia/mescle no banco. Decidir o formato com o Victor antes de implementar.
 
 **Fontes**
 
@@ -197,7 +197,7 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 - Efeito colateral (bug antigo, corrigido na v8.10): a página de manutenção virou `sem_vagas_legiveis_por_maquina` → contou como seca → após `FONTE_SEM_VAGA_MAX = 3` o `record_sources` **apagou** BNE/TB aprendidos em ~15 áreas. Memória restaurada na máquina do Victor com `limpar_cache_fontes.py --restaurar-de`.
 - **PC suspenso** de 01:33 a 07:49: 2 runs (Professor de Espanhol Rondonópolis 5.935 s, Ji-Paraná 16.572 s); uma requisição ao SearXNG "durou" 16.537 s. No Windows o timeout do subprocesso não conta o tempo suspenso. v8.10 bloqueia a suspensão durante o lote.
 - v8.10 (commit 07a20eb): `fora_do_ar` = falha transitória (só na home/entrada ou redirect para a home; não conta seca, não apaga fonte, host ignorado no resto do run; revisado contra falsos positivos como "Técnico em Manutenção"); `sentinela` por perfil; `--analisar` mostra o acerto sem os afetados, com inferência retroativa para lotes antigos.
-- Hipótese a confirmar no item 6 (contagem Gupy): oferta nacional baixa (< 20 vagas) em servente, trabalhador rural, lanchonete e Professor de Artes/Português/Espanhol/Filosofia/Sociologia: parte dos 0/4 pode ser falta de oferta publicada, não defeito do motor.
+- Hipótese conferida no item 6 (contagem Gupy, 11/12): **confirmada** para Professor de Artes/Português/Espanhol/Filosofia (11–23 vagas no Brasil; Sociologia sem termo-núcleo) e trabalho rural. Em limpeza, só "servente" é fraco ("auxiliar de serviços gerais" tem 552). Em lanchonete, "atendente de lanchonete" tem 11, mas cozinha/restaurante tem oferta. Parte dos 0/4 de professor é falta de oferta publicada.
 
 ## 7. Ideias pendentes
 - Validar domínios do plano de IA (DNS barato) antes de sondar, ou tirar a IA da geração de domínios e usar só busca web.
