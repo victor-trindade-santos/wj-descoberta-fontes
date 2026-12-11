@@ -1,6 +1,6 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: v8.8 (ver `git log`), branch `main`. Último teste real: rerun v8.7 com 10 perfis (`massa-v87/`): 7/10 com ≥ 10 compatíveis (v8.6: 1–2/10), mas `fim_s` > 40 s em 4 perfis. Análise na seção 5, item 13. A v8.8 implementou a proposta 13.A (aprovada pelo Victor): `fim_s` = 1ª entrega (meta ou 40 s, sem cancelar nada). B, C e E seguem pendentes. Próximo passo: refazer os 10 perfis com a v8.8 e depois rodar o lote inteiro.
+Briefing para retomar em um chat novo. Estado: v8.8 (ver `git log`), branch `main`. Último teste real: rerun v8.7 com 10 perfis (`massa-v87/`): 7/10 com ≥ 10 compatíveis (v8.6: 1–2/10), mas `fim_s` > 40 s em 4 perfis. Análise na seção 5, item 13. A v8.8 implementou a proposta 13.A (aprovada pelo Victor): `fim_s` = 1ª entrega (meta ou 40 s, sem cancelar nada). **Próximos passos: seção 6** (análises de 10/12, catálogo de ~56 áreas, plano em sequência; começar pelo item 6.6-2). B, C e E (seção 5, item 13) entram no item 6.6-12.
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
@@ -103,7 +103,79 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
      - fisio estágio Joinville (7 = 4 na fase 1 + 3 na fase 2): 1 na cidade; a Gupy tem 0 em SC e 3 no Brasil. As 5 do BNE são "Fisioterapeuta" (duas dizem "aceitamos estagiários" ou "cursando os últimos períodos"). O banco de sinônimos gerou 6 consultas Gupy inúteis ("estagio fisioterapia musculos", "…cardiaca": 0 vagas, ~18 s).
    - **Desperdício da fase 2** (vale para os 3): 53–56 das 60 classificações (`FASE2_JOBS`) foram para vagas de outra UF (adm: Gupy nacional p3–p8; agronomia: BNE seguindo links nacionais e fora da área, como "auxiliar de produção" e "assistente comercial ?HomeOffice=True"). Proposta E: na fase 2, local ok/desconhecido primeiro no Jev, e o BNE/Trabalha Brasil só segue página da mesma lista (`?Page=N`). Ganho incerto: talvez +1–2 em agronomia, sem garantia de bater 10.
 
-## 6. Ideias pendentes
+## 6. Análises de 10/12 e plano aprovado (próximos passos)
+Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao vivo e Novo CAGED. Scripts ad hoc (não versionados); refazer extraindo `runs.zip` para `%TEMP%`.
+
+### 6.1 Termos de busca (Gupy, filtro na UF do perfil, v8.6)
+| | usados | úteis (≥ 1 relevante nova) | 0 vagas na UF | só repetidas | novas sem relevante |
+|---|---|---|---|---|---|
+| nome da área (automático, `gupy_terms(prof, [])[0]`) | 140 | 97 (69%) | 40 (29%) | — | 3 |
+| termos do planejador (com os encurtamentos da escada E3a) | 693 de 900 gerados | 224 (32%) | 214 (31%) | 115 (17%) | 140 (20%) |
+- Só 59/140 perfis tiveram ≥ 1 termo do planejador útil. Das vagas novas trazidas por esses termos, 55% foram relevantes.
+- "Errado" não é medível direto (0 na UF pode ser falta de oferta); o caso adm Florianópolis (seção 5, item 13) foi o único com contraprova.
+
+### 6.2 Entrada nos agregadores (BNE, Trabalha Brasil, Empregos.com.br, Melhores Empregos)
+- **Não é a IA que escolhe**: `add()` (~linha 1316) usa a 1ª URL do host que aparece na busca (ou a entrada aprendida). Não há checagem de cargo/nível na URL.
+- Lista correta (local + área + nível compatível): v8.6 58–70% de 158 (a faixa depende de exigir todas as palavras da área ou uma); 22% sem o local. v8.7: 81% de 32, que geraram 247 das 248 compatíveis desses hosts; as 3 com nível conflitante são as de adm ("auxiliar-administrativo" para pleno).
+
+### 6.3 De onde vêm as compatíveis e o que o motor de fato leu
+| origem das compatíveis (fase 1 + 2) | v8.6 (960) | v8.7 (317) |
+|---|---|---|
+| Gupy portal | 93% | 18% |
+| BNE/TB/Empregos/ME | 3% | 78% |
+| Gupy de empresa | 2% | 1% |
+| outros sites | 2% | 3% |
+- Por run: 43–55 domínios na busca, ~18 sondados (teto 20), 6–7 aceitos.
+- Dos 5.414 "outros sites" candidatos na v8.6, **só ~10% tiveram as vagas lidas** (v8.7: 7%). O resto é desconhecido: em espera 32%, generalista bloqueado 16%, sem vagas legíveis 13%, timeout 10%, adiado pelo teto 10%. Não dá para afirmar que esses sites não têm vagas; só uma auditoria com gabarito (navegador real + contagem manual, ~10 por categoria) mede a ineficácia.
+- O motor não usa navegador (nada no projeto executa JS). "sem vagas legíveis" = sem ATS/JSON-LD/sitemap/feed.
+- Por sistema (v8.6): Gupy de empresa 506 aceitas, 13.706 vagas, 23 compatíveis; Workday 27/881/0 relevantes; Pandapé 44/676/4; **Solides 28, InHire 14 e Lever 8 aceitas com 0 vagas** (leitor provavelmente quebrado).
+- Achado: `vagas.solides.com.br/vagas/todas/<cidade>-<uf>` é um portal público de todas as empresas, com as vagas embutidas no HTML (formato Next.js, escapado); hoje o motor ignora como "busca degradada".
+- **Empresas sugeridas pelo planejador (v8.6): 707 → 77 aceitas → 693 vagas → 0 relevantes.** 134 tinham domínio inexistente (inventado), 265 timeout.
+- Empresas que usam Gupy já aparecem na busca da Gupy; procurá-las em outro ATS não rende (cada empresa usa 1 ATS).
+
+### 6.4 Catálogo de áreas (aprovado pelo Victor): 30 atuais + 26 novas ≈ 56
+- Base: Gupy ao vivo (vagas no Brasil por termo; mediana das 30 atuais = 320) e Novo CAGED nov/2025–out/2026 (ranking top 50 por admissões, tabulação de terceiros: https://ganhaquanto.com/rankings/profissoes-que-mais-contratam/; total oficial 26,56 mi admissões no período, sumário executivo do MTE de out/2026). Com as 20 novas abaixo, o catálogo cobre 82% das admissões do top 50 (~50% do total, piso).
+- **Novas (20, Gupy):** Professor (só Fund. II/Médio por disciplina e Idiomas; o perfil precisa da disciplina), Varejo (operador de caixa, atendente de loja, repositor, açougueiro), Medicina, Serviços gerais/Limpeza, Qualidade, Recepção/Secretariado, Segurança do Trabalho, Gestão de Projetos, Produção industrial (auxiliar/operador de produção, operador de máquinas, embalador), Compras, Auditoria, Veterinária, Economia, Biomedicina, Portaria/Vigilância, Educação Física, Química, Garçom/Bar, Segurança da Informação, Fonoaudiologia.
+- **Novas (6, CAGED):** Construção civil (servente, pedreiro; 1,15 mi), Lanchonete/alimentação (0,45 mi), Trabalho agropecuário (0,38 mi), Manutenção predial/zeladoria (0,22 mi), Frentista (0,22 mi), Soldagem/metalurgia (0,12 mi).
+- **Professor:** infantil/Fund. I entram em Pedagogia; ensino superior vira termo adjacente da própria área ("professor de psicologia"); educação física entra em Educação Física.
+- **Termos novos em áreas existentes:** Logística (estoquista, almoxarife, operador de empilhadeira, auxiliar de logística), Vendas (consultor de vendas, promotor), Manutenção (técnico de manutenção).
+- Níveis válidos por área (ex.: servente e frentista sem "sênior"). Áreas atuais com volume baixo na Gupy (eng. mecânica 13, UX 16, eng. elétrica 19) podem ser termo errado; a validação dirá.
+
+### 6.5 Decisões do Victor
+- Termos: lista por área e nível gerada **dos dados** (títulos relevantes do Jev, normalizados) + termos úteis atuais + CBO só nas lacunas; validação pela contagem na Gupy por UF (não por outro agente de IA); revisão humana rápida.
+- Empresas: cadastro curado por área × UF com ATS + identificador, **excluindo empresas da Gupy** (já cobertas pelo portal). Guardar todas; na busca chamar só as N com vaga comprovada da área no local (evidência do rastreio noturno) + 1–2 de exploração. **Desligar a sugestão de empresas do planejador quando houver lista curada para a área.**
+- A massa de descoberta roda de madrugada, na máquina do Victor (com chave OpenAI).
+- Em aberto: índice próprio de vagas (rastreio noturno + confirmação na busca) muda a arquitetura; decidir depois.
+
+### 6.6 Plano em sequência
+**Antes da madrugada**
+1. ~~Registrar análises e plano no HANDOFF~~ (feito, esta seção).
+2. Catálogo de 56 áreas em `teste_massa.py` (`AREAS`: grupo, área, cargos, operacional, remoto; níveis válidos por área; professor com disciplina). `python teste_massa.py --gerar-perfis`.
+3. Desligar empresas do planejador quando a área tiver lista curada (no-op até a lista existir).
+4. Massa com `--sem-esperas` (sem isso 32% dos sites ficam fora e a descoberta enviesa). Estimativa: ~224 perfis × ~55 s ≈ 3,5 h, ~US$ 0,70 (teto padrão US$ 1,0 por lote; conferir `--teto-total`).
+
+**Termos (com os dados da madrugada)**
+5. Script: títulos relevantes (fit ≥ 0,7) por área/nível → termos normalizados (sem empresa, cidade, nível, códigos).
+6. Validador: contagem de cada termo na Gupy numa amostra de UFs (`portal.gupy.io/api/job-search/jobs?jobName=…&state=…`); descartar os que dão 0.
+7. Victor revisa; gravar no banco de sinônimos (área, nível, país).
+
+**Fontes**
+
+8. Agregadores: montar a URL da lista com cargo + cidade + nível do perfil (não só a 1ª URL da busca).
+9. Leitor do portal Solides por cidade; consertar leitores Solides/InHire/Lever (0 vagas).
+10. Ranking de fontes por área a partir de `candidatos` dos runs (host, status, vagas, compatíveis).
+11. Cadastro de empresas fora da Gupy (busca reversa `site:jobs.lever.co`, `site:boards.greenhouse.io`, `site:pandape.infojobs.com.br`, `myworkdayjobs.com Brazil`; empresas das vagas dos agregadores + `detect_ats`; memória de fontes), rastreio noturno; na busca, só as N com evidência. Prioridade: Solides portal > Pandapé > Greenhouse/Lever só para TI; Workday rende pouco.
+
+**Tempo**
+
+12. Propostas B, C e E (seção 5, item 13).
+
+**Validação e decisões**
+
+13. Rodar a massa de novo e comparar com v8.6/v8.7 (meta ≥ 10 compatíveis em ≤ 40 s).
+14. Decidir: índice próprio, auditoria com navegador (Playwright) dos "sem vagas legíveis"/timeout, política dos generalistas.
+
+## 7. Ideias pendentes
 - Validar domínios do plano de IA (DNS barato) antes de sondar, ou tirar a IA da geração de domínios e usar só busca web.
 - O limite de 20 candidatos sondados (`MAX_CANDIDATES`) pode adiar `.gov.br` úteis quando a busca traz muito ruído (`nfe.fazenda.gov.br`, `receitafederal`…); visto no teste local com planner `file`.
 - Gupy no Brasil inteiro só ajuda o flex (vagas fora do local). Mais vagas locais têm de vir de outras fontes (portais regionais, concursos/seletivos, ATS de hospitais).
@@ -111,7 +183,7 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
 - Coleta por famílias adjacentes (flex passo 4 não traz vagas novas); Workday por empresa (Adzuna/Jooble descartados: pagos); blocklist de termos genéricos.
 - LinkedIn, Indeed, Glassdoor e Catho estão fora por política/ToS (ignorados por `ignorado por politica`). Não tentar contornar.
 
-## 7. Restrições do ambiente
+## 8. Restrições do ambiente
 - Rede corporativa: usar `requests` com `truststore.inject_into_ssl()`; **nunca `curl.exe`**. `PYTHONIOENCODING=utf-8`.
 - Dentro do SearXNG (Docker), DuckDuckGo e Yahoo falham por SSL da CA corporativa nesta máquina; na máquina do Victor os motores são bing, duckduckgo e yahoo (Google CSE leva `too many requests`). Latência ~1,5–2,5 s por requisição em ambas.
 - Nesta máquina não há chave OpenAI. Para testar, simule `d.Jev.ask` (fit 0,8 se "enfermeir" estiver no texto, senão 0,1). Esses números NÃO equivalem aos do Jev real.
@@ -119,13 +191,13 @@ Correções já feitas: v8.1 (rastro, `entrada`, retry), v8.2 (SearXNG com Bing/
 - Matar processos só por PID. Não fazer push nos repos de backend/frontend sem aprovação. Não ler o `.env` do backend.
 - Rodar `py_compile` depois de cada edição.
 
-## 8. Como trabalhar com o Victor
+## 9. Como trabalhar com o Victor
 - Português do Brasil, respostas de até ~100 palavras, tabelas pequenas são bem-vindas.
 - Verifique antes de afirmar: ele já foi prejudicado por hipóteses não verificadas. Mostre o dado (relatório, rastro, teste reproduzido).
 - Ele faz o commit do relatório; faça `git pull` e leia o `relatorio-descoberta{N}.html` (a seção "Rastro da busca" e a tabela de esperas).
 - Não relaxe o critério de aceite (fit ≥ 0,7); o flex só complementa.
 
-## 9. Arquivos
+## 10. Arquivos
 - `descoberta.py`: motor. `gerar_relatorio.py`: relatório HTML. `plans.json`: perfis de fallback.
 - `searxng/settings.yml` e `docker-compose.searxng.yml`: SearXNG local.
 - `README.md`: seções v4 a v8.8. `relatórios\`: HTML dos relatórios 1 a 15. `massa\`: teste em massa v8.6 (resumo, relatório, runs.zip). `massa-v87\`: rerun v8.7 com 10 perfis (mesmo formato).
