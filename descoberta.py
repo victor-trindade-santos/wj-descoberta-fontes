@@ -118,6 +118,10 @@ USE_ESPERAS = True  # --sem-esperas: nao le nem grava a memoria negativa (mantem
 SECA_ESTRUTURAL = ("dominio_inexistente", "slug_gupy_inexistente", "robots")  # certas mesmo com a sondagem lenta
 SECA_ESTRUTURAL_RAPIDA = ("sem_vagas_legiveis_por_maquina", "captcha/403")  # so contam se a sondagem terminou com folga (< 80% do prazo): lenta = inconclusiva
 REPROBE_MOTIVOS = ("sem_vagas_legiveis_por_maquina", "timeout", "erro_conexao")  # rejeicoes que uma URL melhor (resultado da busca) pode reverter
+# v8.10: rejeicoes transitorias nao contam seca/espera nem descontam das fontes aprendidas. "fora_do_ar" = site em manutencao (titulo
+# "Em Manutencao", HTTP 503, robots/lista redirecionados para uma home de manutencao; BNE e Trabalha Brasil na madrugada de 10-11/12).
+# Fica fora do REPROBE_MOTIVOS: a manutencao nao volta em segundos e o host fica marcado no run (a re-sondagem cairia no mesmo atalho).
+MOTIVOS_TRANSITORIOS = ("timeout", "erro_conexao", "erro_interno", "fora_do_ar")
 # fase 2: depois da 1a entrega, se faltam vagas relevantes COMPATIVEIS para a meta, pagina as fontes que ja entregaram (mais paginas da Gupy,
 # mais paginas de vaga das fontes que estouraram o orcamento) e classifica so o que parece da area. Para por meta, tempo, custo ou falta de paginas.
 FASE2 = True
@@ -198,6 +202,7 @@ class BudgetExhausted(Exception): pass
 class Skipped(Exception): pass
 class Gone(Exception): pass
 class JevBudget(Exception): pass
+class ForaDoAr(Exception): pass
 
 # ---------------------------------------------------------------- utilidades
 def norm(s):
@@ -281,6 +286,38 @@ def probe_prio(c):
 
 DNS_PAT = re.compile(r"getaddrinfo|Name or service not known|NameResolutionError|No address associated|nodename nor servname", re.I)
 CHALLENGE = re.compile(r"just a moment|attention required|captcha|cf-chl|access denied|unusual traffic", re.I)
+# pagina de "fora do ar" (sobre o texto normalizado: minusculo e sem acento). Frase forte em qualquer ponto do titulo; "em manutencao" como
+# trecho inteiro do titulo (entre " | ", " - ", ":"); "manutencao"/"fora do ar" so como o titulo inteiro. Nao casam: "Manutencao Predial" e
+# "Tecnico em Manutencao" (areas de vaga) nem "Manutencao - Dicio" (dicionario), vistos no lote v8.8. "site/sistema/portal/pagina em manutencao"
+# e "... indisponivel" so no inicio do titulo ou de um trecho ("Tecnico de Sistema em Manutencao" e cargo)
+FORA_FRASE = re.compile(r"\b(estamos|esta|estara|encontra-se|encontra se) (em|sob) manutencao|em manutencao programada|under maintenance"
+                        r"|maintenance mode|down for maintenance|temporariamente (fora do ar|indisponivel)|service (temporarily )?unavailable"
+                        r"|(^|[|:·\-–—] ?)(o |a |nosso |nossa )?(site|sistema|portal|pagina|servico) ((em|sob) manutencao|indisponivel)"
+                        r"|em breve voltaremos|voltaremos em breve|we'?ll be back|we will be back")
+FORA_TRECHO = re.compile(r"em manutencao( programada)?")
+FORA_TITULO = re.compile(r"(site |sistema |portal )?(em )?(manutencao( programada)?|maintenance|fora do ar)")
+
+def titulo_fora_do_ar(t):
+    t = norm(t).strip(" .!…")
+    if not t: return False
+    if FORA_FRASE.search(t) or FORA_TITULO.fullmatch(t): return True
+    return any(FORA_TRECHO.fullmatch(p.strip(" .!…")) for p in re.split(r"\s+[|\-–—:·]\s+|\s*\|\s*", t))
+
+def html_fora_do_ar(text):
+    """A pagina HTML e um aviso de manutencao (pelo <title> ou, sem titulo, pelo 1o <h1>)."""
+    head = (text or "")[:200_000]
+    m = re.search(r"<title[^>]*>(.*?)</title>", head, re.I | re.S) or re.search(r"<h1[^>]*>(.*?)</h1>", head, re.I | re.S)
+    return bool(m and titulo_fora_do_ar(clean(m.group(1))))
+
+def pagina_fora_do_ar(status, text):
+    """HTTP 503 (sem desafio anti-robo) ou pagina de manutencao. Usado na sondagem e na sentinela do teste em massa."""
+    return (status == 503 and not CHALLENGE.search((text or "")[:4000])) or html_fora_do_ar(text)
+
+def marcar_fora(ctx, url, porque):
+    """Marca o host como fora do ar neste run (as proximas sondagens dele nem fazem requisicao) e devolve a excecao a lancar."""
+    h = urlparse(url).netloc.lower().split(":")[0].removeprefix("www.")
+    with ctx.lock: ctx.fora.setdefault(h, porque)
+    return ForaDoAr(f"{h} fora do ar: {porque}")
 
 
 class Ctx:
@@ -296,6 +333,7 @@ class Ctx:
         self.trace = []  # rastro: uma entrada por requisicao HTTP (onde foi, como respondeu e o que se achou na pagina)
         self.entradas = {}  # fontes aprendidas: chave -> URL de entrada que deu vagas da ultima vez
         self.prof = None  # perfil do nicho (a coleta usa o local para escolher quais vagas de uma pagina grande seguem para o Jev)
+        self.fora = {}  # hosts (sem www) em manutencao neste run -> evidencia; a sondagem nao gasta mais requisicoes com eles
 
     def tr(self, stage, url, status, t_req, nbytes=0, erro=None, para=None):
         p = urlparse(url)
@@ -375,6 +413,8 @@ class Ctx:
             r = http(self, loc, stage=stage, deadline=deadline, robots=False)
         if r.status in (401, 403, 429):
             raise Blocked(f"robots.txt HTTP {r.status}")
+        if pagina_fora_do_ar(r.status, r.text):
+            raise marcar_fora(self, r.url or key, f"robots.txt HTTP {r.status}" + (" (pagina de manutencao)" if r.status != 503 else ""))
         if r.status >= 500:
             raise RobotsUnavailable(f"robots.txt HTTP {r.status}")
         pf = urlparse(r.url or "")
@@ -398,6 +438,8 @@ def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None
     hdrs.update(headers or {})
     for _ in range(max_hops + 1):
         host = urlparse(url).netloc.lower()
+        if stage == "E5" and ctx.fora and host.split(":")[0].removeprefix("www.") in ctx.fora:
+            raise ForaDoAr(f"{host} fora do ar neste run (sem nova requisicao)")
         if robots and not ctx.robots_ok(url, deadline, stage):
             raise RobotsDisallow(url)
         if counter: counter.hit()
@@ -1477,6 +1519,7 @@ def probe(ctx, c):
     except DnsError as e: res = ("REJEITADO", "dominio_inexistente", None, "dns: dominio nao resolve")
     except Gone as e: res = ("REJEITADO", "dominio_inexistente", None, str(e))
     except RobotsUnavailable as e: res = ("ADIADO", "robots inacessivel", None, str(e))
+    except ForaDoAr as e: res = ("REJEITADO", "fora_do_ar", None, str(e)[:150])
     except DeadlineExceeded: res = ("REJEITADO", "timeout", None, f"prazo de {prazo:.1f} s")
     except ConnError as e: res = ("REJEITADO", "erro_conexao", None, str(e)[:100])
     except Exception as e: res = ("REJEITADO", "erro_interno", None, f"{type(e).__name__}: {str(e)[:100]}")
@@ -1520,6 +1563,8 @@ def _probe(ctx, c, dl, cnt, x):
     for h in tried_hosts:
         try:
             http_probe = http(ctx, f"https://{h}/", stage="E5", deadline=dl, counter=cnt) if not first else None
+            if http_probe is not None and http_probe.status == 503 and pagina_fora_do_ar(503, http_probe.text):
+                raise marcar_fora(ctx, http_probe.url, "HTTP 503 na home")
             home, base = http_probe, f"https://{h}"
             if home is not None and home.tr is not None: home.tr["como"] = "home do site"
             break
@@ -1550,6 +1595,8 @@ def _probe(ctx, c, dl, cnt, x):
         try:
             r = http(ctx, u, stage="E5", deadline=dl, counter=cnt)
             if r.tr is not None and u in why: r.tr["como"] = why[u]
+            if r.status == 503 and (first_page or u == base_home) and pagina_fora_do_ar(503, r.text):
+                raise marcar_fora(ctx, r.url, f"HTTP 503 em {u}")
             return r
         except RobotsDisallow:
             with st_lock: st["robots"] += 1
@@ -1570,7 +1617,7 @@ def _probe(ctx, c, dl, cnt, x):
         for l in dls: why.setdefault(l, "link de vaga individual (amostra)")
         for l in rls: why.setdefault(l, "link de carreiras/vagas")
         return [l for l in dls + rls if l not in seen]
-    def take(resp, u):
+    def take(resp, u, entrada=False):
         a = analyze(resp.url, resp.text)
         st["pages"] += 1
         x["pages"] = x.get("pages", 0) + 1
@@ -1582,6 +1629,12 @@ def _probe(ctx, c, dl, cnt, x):
             resp.tr["achou"] = {"titulo": titulo, "jsonld_vagas": len(a["ld"]), "ats": a["ats"][0][0] if a["ats"] else None,
                                 "feeds": len(a["feeds"]), "links_de_vaga": len(dls), "links": len(a["links"]),
                                 "amostra": [short(clean(o.get("title") or o.get("name") or ""), 70) for o in a["ld"][:4]] or [h.rsplit("/", 1)[-1][:60] for h in dls[:3]]}
+        # aviso de manutencao so vale na home / pagina de entrada ou no que foi redirecionado para a home (subpagina de carreiras
+        # "em manutencao" de uma empresa e permanente: segue o fluxo antigo); quem decide e fora_check(), depois do lote inteiro
+        if (entrada or urlparse(resp.url).path in ("", "/")) and not (a["ld"] or a["ats"] or dls) and "fora" not in st:
+            h1 = a["soup"].find("h1") if not titulo else None
+            aviso = titulo or (clean(h1.get_text(" "))[:80] if h1 else "")
+            if titulo_fora_do_ar(aviso): st["fora"] = (resp.url, f"pagina '{aviso}' em {resp.url}")
         st["ld"] += [ld_job(o, resp.url, "", urlparse(resp.url).netloc) for o in a["ld"]]
         if a["ld"]:
             if len(a["ld"]) >= x.get("listing_n", 0):
@@ -1590,6 +1643,8 @@ def _probe(ctx, c, dl, cnt, x):
                                   and urlparse(h).netloc.lower().removeprefix("www.") in hosts]
         st["ats"] += a["ats"]; st["feeds"] += a["feeds"]
         return a
+    def fora_check():
+        if "fora" in st and not hit(): raise marcar_fora(ctx, *st["fora"])
     try:
         pages_done = 0
         if first:
@@ -1604,13 +1659,14 @@ def _probe(ctx, c, dl, cnt, x):
                 resp = f.result()
                 pages_done += 1
                 if resp is None or not (200 <= resp.status < 300): continue
-                a = take(resp, resp.url)
+                a = take(resp, resp.url, entrada=True)
                 hosts.add(urlparse(resp.url).netloc.lower().removeprefix("www."))
                 if direct and not hit() and not has_job_list_signal(a, resp.url, resp.text):
                     x["early"] = True  # pagina de vagas estatica e sem lista: so o sitemap ainda pode render
                     start_sitemap()
                 elif st["pages"] <= 2:
                     queue += follow(a, resp.url)
+            fora_check()
             if direct and not st["pages"] and not x.get("early"):
                 queue.append(base_home); seen.add(base_home)  # a URL direta falhou: tenta so a home
         elif home is not None:
@@ -1619,9 +1675,10 @@ def _probe(ctx, c, dl, cnt, x):
                 raise Gone(f"http {home.status} na home")
             pages_done = 1
             if 200 <= home.status < 300:
-                a = take(home, base)
+                a = take(home, base, entrada=True)
                 hosts.add(urlparse(home.url).netloc.lower().removeprefix("www."))
                 queue = follow(a, home.url)
+                fora_check()
         if not hit(): start_sitemap()
         guess_added = False
         while pages_done < PROBE_MAX_PAGES and not hit() and not x.get("early"):
@@ -1636,15 +1693,16 @@ def _probe(ctx, c, dl, cnt, x):
                     seen.add(u); batch.append(u)
             if not batch: continue
             sig = static_listing = False
-            for resp in [f.result() for f in [ex.submit(grab, u) for u in batch]]:
+            for u, resp in zip(batch, [f.result() for f in [ex.submit(grab, u) for u in batch]]):
                 pages_done += 1
                 if resp is None or not (200 <= resp.status < 300): continue
-                a = take(resp, resp.url)
+                a = take(resp, resp.url, entrada=u == base_home)
                 hosts.add(urlparse(resp.url).netloc.lower().removeprefix("www."))
                 if has_job_list_signal(a, resp.url, resp.text): sig = True
                 elif JOB_PATH.search(urlparse(resp.url).path): static_listing = True
                 if st["pages"] <= 2:
                     queue += follow(a, resp.url)
+            fora_check()
             if static_listing and not sig and not hit():
                 x["early"] = True
         if st["ats"]:
@@ -2654,7 +2712,7 @@ def run_niche(niche, label, jev, planner=None):
     # so conta "seca" quando a fonte foi sondada, coletada sem falha e, se trouxe vagas, alguma foi classificada pelo Jev (sem relevante).
     # Falha transitoria, Jev fora do ar, pre-filtro e dedupe contra outra fonte (ex.: slug.gupy.io x portal) nao sao seca da fonte.
     def seca(c_):
-        if c_["status"] != "ACEITO" and not (c_["status"] == "REJEITADO" and c_["motivo"] not in ("timeout", "erro_conexao", "erro_interno")): return False
+        if c_["status"] != "ACEITO" and not (c_["status"] == "REJEITADO" and c_["motivo"] not in MOTIVOS_TRANSITORIOS): return False
         if c_["status"] == "REJEITADO": return True
         e6 = c_.get("e6") or {}
         if e6.get("status") == "VAZIO": return True
@@ -2712,7 +2770,7 @@ def run_niche(niche, label, jev, planner=None):
         "plan": niche["plan"], "plano_uso": {"reserva_usada": plan_uso["reserva_usada"], "teto_e3a": plan_uso["teto"], "gupy_consultas": gupy_budget["calls"],
                                              "gupy_por_termo": por_termo, "gupy_cabecas": plan_uso.get("cabecas", []), "gupy_podadas": plan_uso.get("podadas", 0),
                                              "cache": bool(planner and USE_CACHE), "sinonimos": plan_syn},
-        "eventos": ctx.events, "rastro": ctx.trace,
+        "eventos": ctx.events, "rastro": ctx.trace, "fora_do_ar": dict(ctx.fora),
         "consultas": [{"query": s_["query"], "status": s_["status"], "n_resultados": len(s_["results"]), "detalhe": s_["detail"],
                        "tentativas": s_.get("tentativas", 1), "irrelevantes": s_["irrelevantes"], "degradada": s_["degradada"],
                        "resultados": s_["results"]} for s_ in searches],

@@ -244,6 +244,14 @@ Teste A/B simulado (mesma hora, mesma rede; Jev simulado, não mede a classifica
 
 Pendente: Empregos.com.br (API interna) e Adzuna (403) sem extrator; links relativos do Melhores Empregos geram alguns 404.
 
+## Mudanças da v8.10: site em manutenção não é fonte seca
+
+Na madrugada do lote v8.8 o BNE (200, título "Em Manutenção" em toda URL, inclusive robots.txt) e o Trabalha Brasil (robots.txt, listas e sitemap redirecionados para a home "Manutenção") estavam fora do ar; o motor leu `sem_vagas_legiveis_por_maquina`, contou execução seca e apagou as fontes aprendidas em ~15 áreas.
+
+- **Motivo novo `fora_do_ar`** (relatório: "fora do ar (manutenção)"): robots.txt, home ou página de entrada com HTTP 503, ou página cujo `<title>` (ou `<h1>`, sem título) é de manutenção ("Em Manutenção", "Manutenção", "Site em manutenção", "Maintenance", "Service Unavailable", "Voltaremos em breve"...; "Técnico em Manutenção" não casa). É falha transitória (`MOTIVOS_TRANSITORIOS`, como timeout): não conta seca, espera nem `sem_vaga_seguidas`. O host fica marcado no run (`fora_do_ar`) e as outras sondagens dele não fazem requisição. Não re-sonda (manutenção não volta em segundos).
+- **`teste_massa.py`**: bloqueia a suspensão do Windows durante o lote (`SetThreadExecutionState`; a tela pode apagar). Antes de cada perfil checa a home do BNE e do Trabalha Brasil (no máx. 1 vez a cada 5 min) e grava `sentinela` no resumo; o `--analisar` mostra a taxa de acerto sem os runs com agregador fora do ar (lotes antigos: inferido dos runs). v8.8: 178 dos 268 runs r1 afetados; 35% → 43% (38/89) sem eles.
+- **`limpar_cache_fontes.py --hosts bne.com.br,trabalhabrasil.com.br [--arquivo ...] [--dry-run] [--restaurar-de massa-v88/runs.zip]`**: zera `sem_vaga_seguidas` e remove as esperas dos hosts (backup `.bak-AAAAmmdd-HHMMSS` antes de gravar). Fonte apagada pelo motor não volta pelo cache; `--restaurar-de` a recria a partir dos runs em que ela entregou vaga relevante (só onde não existe mais).
+
 ## Mudanças da v8.8: fase 1 = 1ª entrega (meta ou 40 s)
 
 Rerun real v8.7 (10 perfis, `massa-v87/`): 7/10 bateram a meta, mas `fim_s` passou de 40 s em 4 runs (Recife 47,5; Anápolis 52,4; adm Florianópolis 41,4; Manaus 40,7), embora a 10ª compatível tenha chegado entre 13,9 e 37,0 s. O rabo era trabalho que continuava depois da meta (sondagens tardias, re-sondagens, coletas e Jev).

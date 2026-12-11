@@ -260,6 +260,37 @@ def resumir(p, rodada, path, seg, erro=None):
 
 
 # ---------------------------------------------------------------- lote
+# v8.10: sentinelas dos agregadores que entraram em manutencao na madrugada do lote v8.8 (BNE e Trabalha Brasil); no maximo 1 GET por host
+# a cada SENTINELA_TTL_S, com o mesmo detector da sondagem (descoberta.pagina_fora_do_ar)
+SENTINELAS = {"bne.com.br": "https://www.bne.com.br/", "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/"}
+SENTINELA_TTL_S = 300
+
+
+def sentinela(d, cache):
+    """{host: 'ok'|'fora'|'erro'}; cache = {host: (instante, resultado)} reaproveitado por SENTINELA_TTL_S."""
+    import requests
+    out = {}
+    for h, url in SENTINELAS.items():
+        t, v = cache.get(h, (None, None))
+        if t is None or time.time() - t >= SENTINELA_TTL_S:
+            try:
+                r = requests.get(url, headers={"User-Agent": d.UA}, timeout=8)
+                v = "fora" if d.pagina_fora_do_ar(r.status_code, r.text) else "ok"
+            except Exception:
+                v = "erro"
+            cache[h] = (time.time(), v)
+        out[h] = v
+    return out
+
+
+def manter_acordado(ligar):
+    """Windows: impede a suspensao do sistema enquanto o lote roda (a tela ainda pode apagar). Sem efeito fora do Windows; nao exige admin."""
+    if os.name != "nt": return False
+    import ctypes
+    ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+    return bool(ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | (ES_SYSTEM_REQUIRED if ligar else 0)))
+
+
 def trava_lote(pasta, perfis, padrao=None):
     """Amarra a pasta ao conjunto de perfis: grava <pasta>/lote.json na 1a vez e aborta se a pasta ja tem resumo de outro lote
     (sem lote.json, caso de massa/ e massa-v87/, ou com outra impressao digital): a retomada pularia ids ja feitos e somaria o custo antigo.
@@ -310,10 +341,19 @@ def lote(args):
     try: url = d.read_key("SEARXNG_URL")
     except SystemExit: url = "http://localhost:8888"
     d.searx_warmup(url)
-    t0, durs = time.time(), []
+    if manter_acordado(True): print("suspensao do Windows bloqueada durante o lote (a tela pode apagar)", flush=True)
+    try:
+        _lote_fila(args, d, fila, resumo, gasto)
+    finally:
+        manter_acordado(False)
+
+
+def _lote_fila(args, d, fila, resumo, gasto):
+    t0, durs, sent_cache = time.time(), [], {}
     for i, (p, rod) in enumerate(fila):
         if gasto >= args.teto_total:
             print(f"PARADO: teto total US$ {args.teto_total} atingido"); break
+        sen = sentinela(d, sent_cache)
         cmd = [sys.executable, os.path.abspath(__file__), "--um", p["id"], "--rodada", str(rod), "--dir", args.dir,
                "--planner", args.planner, "--planner-model", args.planner_model, "--teto-jev", str(args.teto_jev)]
         if args.sim: cmd.append("--sim")
@@ -331,11 +371,14 @@ def lote(args):
             log.close()
         seg = time.time() - s; durs.append(seg)
         x = resumir(p, rod, arquivo_run(args.dir, p["id"], rod), seg, erro)
+        x["sentinela"] = sen
         gasto += x.get("usd") or 0
         with open(resumo, "a", encoding="utf-8") as fo: fo.write(json.dumps(x, ensure_ascii=False) + "\n")
         eta = statistics.mean(durs) * (len(fila) - i - 1) / 60
+        fora = [h for h, v in sen.items() if v == "fora"]
         print(f"[{i + 1}/{len(fila)}] {p['id']} r{rod}: {'ERRO ' + x['erro'] if x.get('erro') else str(x['compat']) + ' compativeis'}"
               f"{' ACERTO' if x['acerto'] else ''}{'' if x.get('erro') or x.get('busca_ok') else ' BUSCA WEB DEGRADADA'}"
+              f"{' FORA DO AR: ' + ', '.join(fora) if fora else ''}"
               f" | fase1 {x.get('fim_s')} s | {seg:.0f} s | US$ {gasto:.4f} | faltam ~{eta:.0f} min", flush=True)
         time.sleep(args.pausa)
     print(f"fim do lote em {(time.time() - t0) / 60:.1f} min; gere o relatorio com --analisar", flush=True)
@@ -356,6 +399,47 @@ def pct(xs, q):
     return xs[lo] + (xs[min(lo + 1, len(xs) - 1)] - xs[lo]) * (k - lo)
 
 
+def sentinela_retro(D, d):
+    """Lotes sem sentinela (antes da v8.10): infere do run se BNE/Trabalha Brasil estavam fora do ar. Evidencia: host marcado pela sondagem
+    (run.fora_do_ar, v8.10+), pagina com titulo de manutencao no rastro, ou robots.txt redirecionado para a home (Trabalha Brasil na madrugada
+    do lote v8.8; nenhum caso fora da janela de manutencao). 'ok' = o host respondeu com uma pagina normal; 'sem_dados' = nao foi sondado."""
+    run = D["runs"][0]
+    out = {h: "fora" if h in (run.get("fora_do_ar") or {}) else "sem_dados" for h in SENTINELAS}
+    for e in run.get("rastro") or []:
+        h = next((s for s in SENTINELAS if (e.get("fonte") or "").endswith(s)), None)
+        if not h or out[h] == "fora": continue
+        a = e.get("achou") if isinstance(e.get("achou"), dict) else {}
+        p = (e.get("para") or "").split("://", 1)[-1].removeprefix("www.").rstrip("/")
+        if (a.get("titulo") and d.titulo_fora_do_ar(a["titulo"])) or ((e.get("url") or "").endswith("/robots.txt") and p == h):
+            out[h] = "fora"
+        elif a.get("titulo") and e.get("status") == 200:
+            out[h] = "ok"
+    return out
+
+
+def carregar_sentinelas(pasta, xs):
+    """Preenche x['sentinela'] (inferida do run) nas linhas sem o campo; devolve quantas foram inferidas."""
+    import zipfile
+    import descoberta as d
+    falta = [x for x in xs if not x.get("sentinela")]
+    if not falta: return 0
+    rd, zp = os.path.join(pasta, "runs"), os.path.join(pasta, "runs.zip")
+    z = zipfile.ZipFile(zp) if os.path.exists(zp) else None
+    nomes = set(z.namelist()) if z else set()
+    n = 0
+    for x in falta:
+        fn = f"{x['id']}-r{x['rodada']}.json"
+        try:
+            if os.path.exists(os.path.join(rd, fn)): D = json.load(open(os.path.join(rd, fn), encoding="utf-8"))
+            elif fn in nomes: D = json.loads(z.read(fn))
+            else: continue
+            x["sentinela"], x["sentinela_inferida"] = sentinela_retro(D, d), True
+            n += 1
+        except Exception:
+            continue
+    return n
+
+
 def analisar(args):
     if not os.path.exists(os.path.join(args.dir, "resumo.jsonl")):
         sys.exit(f"sem {os.path.join(args.dir, 'resumo.jsonl')}: rode o lote antes ou indique a pasta (ex.: --dir massa para o lote v8.6)")
@@ -365,6 +449,15 @@ def analisar(args):
     r1 = [x for (i, r), x in ult.items() if r == 1]
     r2 = {i: x for (i, r), x in ult.items() if r == 2}
     validos = [x for x in r1 if not x.get("erro") and x.get("busca_ok")]
+    # v8.10: runs com BNE/Trabalha Brasil fora do ar (sentinela do lote ou inferida do rastro): taxa a parte, como a exclusao da busca degradada
+    inferidas = carregar_sentinelas(args.dir, list(ult.values()))
+    fora_ar = lambda x: any(v == "fora" for v in (x.get("sentinela") or {}).values())
+    afetados = [x for x in r1 if fora_ar(x)]
+    validos_ar = [x for x in validos if not fora_ar(x)]
+    k_ar = sum(1 for x in validos_ar if x["acerto"])
+    p_ar, lo_ar, hi_ar = wilson(k_ar, len(validos_ar))
+    por_host = {h: sum(1 for x in r1 if (x.get("sentinela") or {}).get(h) == "fora") for h in SENTINELAS}
+    sem_sent = sum(1 for x in r1 if not x.get("sentinela"))
     sim = any(x.get("simulado") for x in r1)
     E = html.escape
 
@@ -421,6 +514,9 @@ td,th{{border:1px solid #ccc;padding:4px 8px;font-size:13px;text-align:left}}th{
 Perfis na 1a rodada: {len(r1)}; validos para a taxa: {n} (excluidos: {len(erros)} com erro, {len(degr)} com busca web degradada: &lt; 50% das consultas ok ou 2+ consultas com o mesmo top-5).
 Custo total: US$ {usd:.4f}.</p>
 <p class=big>Taxa de acerto: <b>{p:.0%}</b> ({k}/{n}), IC 95% de {lo:.0%} a {hi:.0%}</p>
+<p>Sem os runs com agregador fora do ar (BNE/Trabalha Brasil em manutencao, pela sentinela do lote{f" ou inferido do rastro em {inferidas} runs sem sentinela" if inferidas else ""}):
+<b>{p_ar:.0%}</b> ({k_ar}/{len(validos_ar)}), IC 95% de {lo_ar:.0%} a {hi_ar:.0%}. Runs afetados na 1a rodada: {len(afetados)} de {len(r1)}
+({', '.join(f'{h}: {c}' for h, c in por_host.items())}){f"; {sem_sent} sem sentinela nem run para inferir" if sem_sent else ""}.</p>
 <table><tr><th>Medida</th><th>Valor</th></tr>
 <tr><td>Compativeis por perfil (mediana; p25-p75)</td><td>{statistics.median(comp) if comp else '-'} ({pct(comp, .25)} - {pct(comp, .75)})</td></tr>
 <tr><td>Perfis com 0 compativeis</td><td>{sum(1 for c in comp if c == 0)} de {n}</td></tr>
@@ -456,6 +552,8 @@ Vagas que ficaram sem classificar pelo teto do Jev: {sum(x.get('nao_classificada
             for fn in sorted(os.listdir(rd)): z.write(os.path.join(rd, fn), fn)
     print(f"acerto {p:.0%} ({k}/{n}), IC95 {lo:.0%}-{hi:.0%} | mediana compat {statistics.median(comp) if comp else '-'} | "
           f"fase1<=40s {sum(1 for t in fim if t <= 40)}/{len(fim)} | erros {len(erros)} | busca degradada {len(degr)} | "
+          f"agregador fora do ar {len(afetados)} ({', '.join(f'{h} {c}' for h, c in por_host.items())}; inferidos {inferidas}), "
+          f"acerto sem eles {p_ar:.0%} ({k_ar}/{len(validos_ar)}) | "
           f"dominios genericos {len(genericos)} | consultas degradadas {deg_c}/{tot_c} | {out}")
 
 
