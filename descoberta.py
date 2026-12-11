@@ -81,6 +81,9 @@ BR_CIDADES = {"sao paulo", "rio de janeiro", "belo horizonte", "brasilia", "curi
 # titulos de formacao/cargo de OUTRO patamar (tecnico, auxiliar) nao servem a um perfil de nivel superior: o fit e limitado a borderline
 TIER_LOW = {"tecnico", "tecnica", "auxiliar"}
 TIER_CAP = 0.69
+# areas em que auxiliar/tecnico e o proprio cargo-alvo (nomes normalizados por norm()); perfis sem nivel tambem ficam fora do teto
+TIER_OK_AREAS = {"producao industrial", "trabalho agropecuario", "manutencao predial e zeladoria", "seguranca do trabalho",
+                 "qualidade", "quimica", "logistica", "mecanico de manutencao", "cozinha"}
 # E2: termos de busca do plano (validados em codigo) e pais do perfil
 MAX_TERMS, PRIORITY_TERMS, TERM_MAX_WORDS, E3A_MAX_RESERVE = 10, 4, 3, 4
 DEFAULT_COUNTRY = ("Brasil", "BR")
@@ -677,6 +680,7 @@ def pre_filtro(prof, j):
 
 def abaixo_do_patamar(prof, j):
     """Titulo de patamar tecnico/auxiliar para um perfil que nao e tecnico (ex.: 'Tecnico de Enfermagem' para enfermeiro)."""
+    if not prof.get("nivel") or norm(prof.get("area")) in TIER_OK_AREAS: return False
     words = lambda s: set(re.findall(r"[a-z0-9]+", norm(s)))
     return bool(words(j["title"]) & TIER_LOW) and not (words(prof["area"]) & TIER_LOW)
 
@@ -2090,13 +2094,13 @@ def plan_user(prof, known=()):
     pais, code = profile_country(prof)
     known = [t for t in known if t]
     if is_br(prof):
-        s = (f"Perfil: area {prof['area']}; nivel {prof['nivel']}; modo de trabalho {prof['modo']}; "
+        s = (f"Perfil: area {prof['area']}; nivel {prof.get('nivel') or 'nao se aplica (sem senioridade; nao escreva nivel nos termos)'}; modo de trabalho {prof['modo']}; "
              f"local {prof['local']}; UF {prof.get('uf') or 'n/a'}; pais {pais}.")
         if known:
             s += (f" Termos JA CONHECIDOS (NAO repita nem use variacoes deles; gere termos NOVOS, de outras especialidades; no maximo {max(SYN_ENOUGH - len(known), 1)}): "
                   + "; ".join(known) + ".")
         return s
-    s = (f"Profile: area {prof['area']}; level {prof['nivel']}; work mode {prof['modo']}; location {prof['local']}; "
+    s = (f"Profile: area {prof['area']}; level {prof.get('nivel') or 'not applicable (no seniority level; do not write a level in the terms)'}; work mode {prof['modo']}; location {prof['local']}; "
          f"country {pais}{' (' + code + ')' if code else ''}.")
     if known:
         s += (f" ALREADY KNOWN terms (do NOT repeat them or use variations of them; generate NEW terms from other specialties; at most {max(SYN_ENOUGH - len(known), 1)}): "
@@ -2178,7 +2182,9 @@ class E7Stream:
     def pdesc_for(self, syn, nivel=None, areas=None):
         p = self.prof
         area = p["area"] if not areas else f"{p['area']} or a closely related area ({'; '.join(areas)})"
-        s = f"Candidate profile: area {area}; level {nivel or p['nivel']}; work mode {p['modo']}; location {p['local']}."
+        # perfil sem nivel (nao qualificados, professor): o Jev nao deve penalizar titulo junior/senior
+        lvl = nivel or p.get("nivel") or "not applicable (no seniority requirement; any seniority is acceptable)"
+        s = f"Candidate profile: area {area}; level {lvl}; work mode {p['modo']}; location {p['local']}."
         if syn:
             s += f" Equivalent job titles and specialties of the same professional area (they also fit): {'; '.join(syn)}."
         return s

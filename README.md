@@ -203,22 +203,23 @@ Medido em todos os relatórios (enfermagem, agronomia, aeroespacial):
 **Bug corrigido**: `UF_NAMES` só tinha GO. Para qualquer outra UF, "Porto Alegre, Rio Grande do Sul" era comparado com "rs" e a vaga virava incompatível com o local, o que zerava as compatíveis de todo perfil fora de Goiás. Os relatórios R1–R15 não mostraram o bug porque só tinham perfis de GO ou remotos. Agora valem as 27 UFs (nome e sigla). "Mato Grosso" não casa com "Mato Grosso do Sul". "Pará" no título é ignorado (confunde com "para"). A sigla no título só conta depois de `-`, `/`, `(` ou `,`. No teste simulado, Administração em Fortaleza foi de 0 para 20 compatíveis, Direito em Campinas de 1 para 26 e Engenharia Civil em Porto Alegre de 0 para 5.
 
 **Teste em massa** (`teste_massa.py`, perfis em `perfis_massa.json`):
-- 120 perfis: 30 áreas (saúde, TI, engenharia, negócios, educação, operacional) × 4 combinações de nível e cidade. São 30 cidades das 5 regiões (capitais e interior), com o mesmo peso por região, mais 7 perfis remotos. Os 3 perfis antigos (enfermagem e agro em Goiânia, aeroespacial remoto) fazem parte do lote. 20 perfis rodam 2 vezes; a 2ª execução já usa a memória de fontes da 1ª.
-- Critério de acerto: ≥ 10 compatíveis ao fim da fase 2. Com 120 perfis, o IC 95% da taxa tem margem de cerca de ±9 pontos. É o suficiente para provar "acerto ≥ 70%" com poder de 80% se a taxa real for 80%.
-- Cada perfil roda num subprocesso (timeout de 360 s). O resumo vai para `massa/resumo.jsonl`, então o lote retoma de onde parou; perfis com erro rodam de novo. Há teto de gasto total (`--teto-total`, padrão US$ 1).
-- `--analisar` gera `massa/relatorio-massa.html` com:
+- 268 perfis: 67 áreas (saúde, TI, engenharia, negócios, educação, operacional; as 37 novas da seção 6.4 do HANDOFF, com professor por disciplina, vêm depois das 30 originais, cujos 120 perfis não mudaram) × 4 combinações de nível e cidade. Áreas em `NIVEIS` só usam os níveis válidos (ex.: servente sem sênior); varejo, serviços gerais, portaria, garçom, lanchonete, frentista e os 12 professores não têm nível (`nivel` vazio, id sem o nível, "SEM_NIVEL" no relatório; o motor diz ao planejador e ao Jev que não há exigência de senioridade). São 30 cidades das 5 regiões (capitais e interior), com o mesmo peso por região, mais 12 perfis remotos. Os 3 perfis antigos (enfermagem e agro em Goiânia, aeroespacial remoto) fazem parte do lote. 45 perfis rodam 2 vezes; a 2ª execução já usa a memória de fontes da 1ª.
+- Critério de acerto: ≥ 10 compatíveis ao fim da fase 2. Com 268 perfis, o IC 95% da taxa tem margem de cerca de ±6 pontos (±9 só nos 120 das áreas originais) e "acerto ≥ 70%" fica provado com poder de ~98% se a taxa real for 80%.
+- Cada perfil roda num subprocesso (timeout de 360 s). O resumo vai para `massa-v88/resumo.jsonl` (padrão `LOTE_PADRAO`; `massa/` é o lote v8.6 e `massa-v87/` o rerun v8.7), então o lote retoma de onde parou; perfis com erro rodam de novo. Há teto de gasto total (`--teto-total`, padrão US$ 1).
+- Trava da pasta: o lote grava `<dir>/lote.json` (sha256 dos perfis, nº de perfis, data, commit). Se a pasta já tem `resumo.jsonl` sem `lote.json` (pastas antigas) ou de outro conjunto de perfis, o lote aborta e sugere uma pasta nova em vez de misturar resultados e somar o custo antigo ao teto.
+- `--analisar` gera `massa-v88/relatorio-massa.html` (outra pasta com `--dir`) com:
   - taxa de acerto e IC de Wilson, no geral e por grupo, nível, região, capital/interior e modo;
   - tempos;
   - quanto das compatíveis veio da Gupy;
   - concordância nas repetições;
   - piores perfis.
-  O mesmo comando gera `massa/runs.zip` com os runs completos.
+  O mesmo comando gera `runs.zip` na pasta com os runs completos.
 - `--sim` (só para validar o lote): Jev e planejador simulados, caches isolados em `massa-sim/`. Não mede a qualidade da classificação.
 - **Busca degradada**: o perfil sai da taxa de acerto quando menos de 50% das consultas dão certo ou quando 2 ou mais consultas diferentes devolvem o mesmo top-5. O segundo caso foi visto aqui: o SearXNG local, só com Bing, devolveu vagas.com.br/SP, Indeed e Catho para "vagas cozinheiro Palmas" e "vagas assistente administrativo Fortaleza". Nos relatórios reais R6–R15 isso não aconteceu nenhuma vez. Por isso o "99% das compatíveis vieram da Gupy" da validação simulada não vale para a busca web. Nos reais, a web entregou de 0 a 6 compatíveis por execução de enfermagem (4 de 9 no R15, 6 de 11 no R11).
 
 ```powershell
-python teste_massa.py --planner openai                 # real: ~140 execucoes, ~2-2,5 h, ~US$ 0,60
-python teste_massa.py --analisar                       # massa/relatorio-massa.html + massa/runs.zip
+python teste_massa.py --planner openai                 # real, em massa-v88/: 313 execucoes (268 + 45 repeticoes)
+python teste_massa.py --analisar                       # massa-v88/relatorio-massa.html + massa-v88/runs.zip (--dir massa: v8.6)
 ```
 
 

@@ -1,22 +1,24 @@
-"""Teste em massa do motor de descoberta: ~120 perfis estratificados (area x nivel x regiao x modo) + 20 repeticoes.
+"""Teste em massa do motor de descoberta: 268 perfis estratificados (67 areas x nivel x regiao x modo) + 45 repeticoes.
 
 Criterio de acerto por perfil: >= 10 vagas relevantes compativeis com o local (funil.relevantes_local_ok) ao fim da fase 2.
-Tamanho da amostra: 120 perfis bastam para estimar a taxa de acerto com margem de ~+-9 pontos (IC 95%) e para provar
-"acerto >= 70%" com poder de 80% se a taxa real for 80%. Cada perfil roda num subprocesso (falha/trava nao derruba o lote)
-e o resumo vai para massa/resumo.jsonl, entao o lote pode ser interrompido e retomado.
+Tamanho da amostra: 268 perfis estimam a taxa de acerto com margem de ~+-6 pontos (IC 95%) e provam "acerto >= 70%" com
+poder de ~98% se a taxa real for 80% (os 120 primeiros, as 30 areas originais, sozinhos: ~+-9 pontos e poder de 80%). Cada perfil roda num subprocesso (falha/trava nao derruba o lote)
+e o resumo vai para massa-v88/resumo.jsonl (LOTE_PADRAO), entao o lote pode ser interrompido e retomado. A pasta guarda em lote.json
+a impressao digital dos perfis: com outro conjunto de perfis (ou pasta antiga sem lote.json, como massa/ e massa-v87/) o lote nao roda.
 
 Uso:
   python teste_massa.py --gerar-perfis                        # (re)escreve perfis_massa.json (deterministico)
-  python teste_massa.py --planner openai                      # lote real (Jev real; ~US$ 0,003 por perfil; ~2,5 h)
-  python teste_massa.py --sim --limite 8                      # validacao local: Jev e planejador simulados, caches isolados
-  python teste_massa.py --analisar                            # gera massa/relatorio-massa.html a partir do resumo
+  python teste_massa.py --planner openai                      # lote real em massa-v88/ (Jev real; ~US$ 0,003 por perfil)
+  python teste_massa.py --sim --limite 8                      # validacao local em massa-sim/: Jev e planejador simulados, caches isolados
+  python teste_massa.py --analisar                            # gera massa-v88/relatorio-massa.html a partir do resumo (--dir massa para o v8.6)
 """
-import argparse, datetime, html, json, math, os, re, statistics, subprocess, sys, time, unicodedata
+import argparse, datetime, hashlib, html, json, math, os, re, statistics, subprocess, sys, time, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PERFIS_FILE = os.path.join(HERE, "perfis_massa.json")
+LOTE_PADRAO = "massa-v88"  # pasta padrao do lote real (massa/ = lote v8.6, massa-v87/ = v8.7); o simulado usa massa-sim/
 CRITERIO = 10
-REPETIR_A_CADA = 6  # 1 em cada 6 perfis roda 2x (20 repeticoes em 120)
+REPETIR_A_CADA = 6  # 1 em cada 6 perfis roda 2x (45 repeticoes em 268; 20 nos 120 primeiros)
 
 # (grupo, area, cargos (titulos reais de vaga; plano de reserva e Jev simulado), operacional, remoto_possivel)
 AREAS = [
@@ -39,18 +41,70 @@ AREAS = [
     ("negocios", "Contabilidade", ["contador", "analista contabil", "assistente contabil"], False, False),
     ("negocios", "Recursos Humanos", ["analista de rh", "recursos humanos", "departamento pessoal"], False, True),
     ("negocios", "Marketing Digital", ["analista de marketing", "marketing digital"], False, True),
-    ("negocios", "Vendas", ["vendedor", "consultor de vendas", "representante comercial"], True, False),
+    ("negocios", "Vendas", ["vendedor", "consultor de vendas", "representante comercial", "promotor de vendas"], True, False),
     ("negocios", "Administração", ["assistente administrativo", "auxiliar administrativo", "analista administrativo"], False, False),
     ("negocios", "Finanças", ["analista financeiro", "assistente financeiro"], False, False),
-    ("negocios", "Logística", ["analista de logistica", "assistente de logistica"], False, False),
+    ("negocios", "Logística", ["analista de logistica", "assistente de logistica", "auxiliar de logistica", "estoquista", "almoxarife",
+                               "operador de empilhadeira"], False, False),
     ("negocios", "Direito", ["advogado"], False, False),
     ("educacao", "Pedagogia", ["professor", "pedagogo"], False, False),
     ("operacional", "Eletricista", ["eletricista"], True, False),
-    ("operacional", "Mecânico de Manutenção", ["mecanico", "mecanico de manutencao"], True, False),
+    ("operacional", "Mecânico de Manutenção", ["mecanico", "mecanico de manutencao", "tecnico de manutencao"], True, False),
     ("operacional", "Motorista", ["motorista"], True, False),
     ("operacional", "Cozinha", ["cozinheiro", "auxiliar de cozinha"], True, False),
     ("operacional", "Atendimento ao Cliente", ["atendente", "operador de telemarketing", "atendimento ao cliente"], True, True),
+    # areas novas (HANDOFF 6.4) entram no fim: os 120 primeiros perfis (ids, nivel, cidade, modo, repetir) nao mudam
+    ("operacional", "Varejo", ["operador de caixa", "atendente de loja", "repositor", "acougueiro"], True, False),
+    ("saude", "Medicina", ["medico", "medico plantonista", "medico clinico geral"], False, False),
+    ("operacional", "Serviços Gerais e Limpeza", ["auxiliar de servicos gerais", "auxiliar de limpeza", "faxineiro"], True, False),
+    ("engenharia", "Qualidade", ["analista de qualidade", "inspetor de qualidade", "tecnico de qualidade"], False, False),
+    ("negocios", "Recepção e Secretariado", ["recepcionista", "secretaria", "secretaria executiva"], True, False),
+    ("engenharia", "Segurança do Trabalho", ["tecnico de seguranca do trabalho", "engenheiro de seguranca do trabalho"], False, False),
+    ("negocios", "Gestão de Projetos", ["analista de projetos", "gerente de projetos", "coordenador de projetos"], False, True),
+    ("operacional", "Produção Industrial", ["auxiliar de producao", "operador de producao", "operador de maquinas", "embalador"], True, False),
+    ("negocios", "Compras", ["comprador", "analista de compras", "assistente de compras"], False, False),
+    ("negocios", "Auditoria", ["auditor", "auditor interno", "analista de auditoria"], False, False),
+    ("saude", "Veterinária", ["medico veterinario", "veterinario"], False, False),
+    ("negocios", "Economia", ["economista", "analista economico"], False, True),
+    ("saude", "Biomedicina", ["biomedico"], False, False),
+    ("operacional", "Portaria e Vigilância", ["porteiro", "controlador de acesso", "vigilante"], True, False),
+    ("saude", "Educação Física", ["professor de educacao fisica", "profissional de educacao fisica", "personal trainer"], False, False),
+    ("engenharia", "Química", ["quimico", "tecnico em quimica", "analista quimico"], False, False),
+    ("operacional", "Garçom e Bar", ["garcom", "barman", "atendente de bar"], True, False),
+    ("ti", "Segurança da Informação", ["analista de seguranca da informacao", "analista de ciberseguranca"], False, True),
+    ("saude", "Fonoaudiologia", ["fonoaudiologo"], False, False),
+    # professor do Fund. II/Medio: uma area por disciplina (infantil/Fund. I ficam em Pedagogia)
+    ("educacao", "Professor de Matemática", ["professor de matematica"], False, False),
+    ("educacao", "Professor de Português", ["professor de portugues"], False, False),
+    ("educacao", "Professor de Inglês", ["professor de ingles"], False, True),
+    ("educacao", "Professor de Espanhol", ["professor de espanhol"], False, True),
+    ("educacao", "Professor de História", ["professor de historia"], False, False),
+    ("educacao", "Professor de Geografia", ["professor de geografia"], False, False),
+    ("educacao", "Professor de Física", ["professor de fisica"], False, False),
+    ("educacao", "Professor de Química", ["professor de quimica"], False, False),
+    ("educacao", "Professor de Biologia", ["professor de biologia"], False, False),
+    ("educacao", "Professor de Filosofia", ["professor de filosofia"], False, False),
+    ("educacao", "Professor de Sociologia", ["professor de sociologia"], False, False),
+    ("educacao", "Professor de Artes", ["professor de artes"], False, False),
+    # Novo CAGED (top admissoes)
+    ("operacional", "Construção Civil", ["servente de obras", "pedreiro", "ajudante de obras"], True, False),
+    ("operacional", "Lanchonete e Alimentação", ["atendente de lanchonete", "atendente de restaurante", "chapeiro"], True, False),
+    ("operacional", "Trabalho Agropecuário", ["trabalhador rural", "auxiliar agricola", "tratorista", "operador de maquinas agricolas"], True, False),
+    ("operacional", "Manutenção Predial e Zeladoria", ["oficial de manutencao", "auxiliar de manutencao predial", "zelador"], True, False),
+    ("operacional", "Frentista", ["frentista"], True, False),
+    ("operacional", "Soldagem e Metalurgia", ["soldador", "caldeireiro", "serralheiro"], True, False),
 ]
+_SEM = [""]  # sem senioridade (nao qualificados e professor): o perfil nao tem nivel e o id fica sem a parte do nivel
+# niveis validos por area; sem entrada = padrao (operacional: JUNIOR/PLENO/SENIOR/JUNIOR; demais: ESTAGIO/JUNIOR/PLENO/SENIOR)
+NIVEIS = {"Varejo": _SEM, "Serviços Gerais e Limpeza": _SEM, "Portaria e Vigilância": _SEM,
+          "Garçom e Bar": _SEM, "Lanchonete e Alimentação": _SEM, "Frentista": _SEM,
+          "Recepção e Secretariado": ["JUNIOR", "PLENO"], "Produção Industrial": ["JUNIOR", "PLENO"],
+          "Construção Civil": ["JUNIOR", "PLENO"], "Trabalho Agropecuário": ["JUNIOR", "PLENO"],
+          "Manutenção Predial e Zeladoria": ["JUNIOR", "PLENO", "SENIOR"], "Soldagem e Metalurgia": ["JUNIOR", "PLENO", "SENIOR"],
+          "Medicina": ["JUNIOR", "PLENO", "SENIOR"], "Biomedicina": ["JUNIOR", "PLENO", "SENIOR"],
+          "Fonoaudiologia": ["JUNIOR", "PLENO", "SENIOR"], "Segurança da Informação": ["JUNIOR", "PLENO", "SENIOR"],
+          "Educação Física": ["ESTAGIO", "JUNIOR", "PLENO"],  # ha estagio de licenciatura; "professor senior" = 0 na Gupy
+          **{a[1]: _SEM for a in AREAS if a[1].startswith("Professor de ")}}
 # 30 cidades intercaladas por regiao (SE, NE, S, CO, N): perfis seguidos da mesma area caem em regioes diferentes
 CIDADES = [
     ("São Paulo", "SP", "SE", "capital"), ("Recife", "PE", "NE", "capital"), ("Curitiba", "PR", "S", "capital"),
@@ -80,9 +134,9 @@ def slug(s):
 def gerar_perfis():
     out = []
     for a, (grupo, area, cargos, oper, remoto) in enumerate(AREAS):
-        niveis = ["JUNIOR", "PLENO", "SENIOR", "JUNIOR"] if oper else ["ESTAGIO", "JUNIOR", "PLENO", "SENIOR"]
+        niveis = NIVEIS.get(area) or (["JUNIOR", "PLENO", "SENIOR", "JUNIOR"] if oper else ["ESTAGIO", "JUNIOR", "PLENO", "SENIOR"])
         for r in range(4):
-            nivel, (cid, uf, reg, porte) = niveis[(a + r) % 4], CIDADES[(a * 4 + r) % len(CIDADES)]
+            nivel, (cid, uf, reg, porte) = niveis[(a + r) % len(niveis)], CIDADES[(a * 4 + r) % len(CIDADES)]
             modo = "PRESENCIAL_OU_HIBRIDO" if grupo in ("ti", "negocios") else "PRESENCIAL"
             fixo = FIXOS.get(area)
             if remoto and r == 3 and not (fixo and fixo[1] is None): cid, modo = None, "REMOTO"
@@ -92,7 +146,7 @@ def gerar_perfis():
                 else: cid = None
             if cid is None: uf, reg, porte, local = None, "remoto", "remoto", "Brasil"
             else: local = f"{cid}, {uf}"
-            pid = f"{slug(area)}-{nivel.lower()}-{slug(cid or 'remoto')}"
+            pid = "-".join(x for x in (slug(area), nivel.lower(), slug(cid or "remoto")) if x)
             out.append({"id": pid, "grupo": grupo, "regiao": reg, "porte": porte, "cargos": cargos,
                         "repetir": len(out) % REPETIR_A_CADA == 0,
                         "profile": {"area": area, "nivel": nivel, "modo": modo, "local": local, "uf": uf, "cidade": cid,
@@ -206,8 +260,38 @@ def resumir(p, rodada, path, seg, erro=None):
 
 
 # ---------------------------------------------------------------- lote
+def trava_lote(pasta, perfis, padrao=None):
+    """Amarra a pasta ao conjunto de perfis: grava <pasta>/lote.json na 1a vez e aborta se a pasta ja tem resumo de outro lote
+    (sem lote.json, caso de massa/ e massa-v87/, ou com outra impressao digital): a retomada pularia ids ja feitos e somaria o custo antigo.
+    `padrao` = pasta padrao do modo (real ou simulado), a 1a sugestao de pasta nova."""
+    sha = hashlib.sha256(json.dumps(perfis, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()[:12]
+    lj, resumo = os.path.join(pasta, "lote.json"), os.path.join(pasta, "resumo.jsonl")
+    atual = json.load(open(lj, encoding="utf-8")) if os.path.exists(lj) else None
+    if atual is not None and atual.get("perfis_sha") == sha: return atual
+    def livre(d_):
+        try: return json.load(open(os.path.join(d_, "lote.json"), encoding="utf-8")).get("perfis_sha") == sha
+        except FileNotFoundError: return not os.path.exists(os.path.join(d_, "resumo.jsonl"))
+    if atual is not None or os.path.exists(resumo):
+        padrao = padrao or os.path.join(HERE, LOTE_PADRAO)
+        nova = next((d_ for d_ in (padrao, f"{padrao}-{sha[:6]}", f"{pasta}-{sha[:6]}")
+                     if os.path.abspath(d_) != os.path.abspath(pasta) and livre(d_)), pasta + "-novo")
+        motivo = (f"foi criada para outro conjunto de perfis (perfis_sha {atual.get('perfis_sha')}, {atual.get('n_perfis')} perfis; o atual e {sha}, "
+                  f"{len(perfis)} perfis)" if atual is not None else "ja tem resumo.jsonl de um lote antigo e nao tem lote.json")
+        sys.exit(f"ABORTADO: a pasta {pasta} {motivo}. Rodar nela misturaria os resultados, pularia ids ja feitos e somaria o custo "
+                 f"antigo ao teto. Use uma pasta nova, por exemplo: --dir {nova}")
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True, text=True, timeout=10).stdout.strip() or None
+    except Exception:
+        commit = None
+    atual = {"perfis_sha": sha, "n_perfis": len(perfis), "criado_em": datetime.datetime.now().isoformat(timespec="seconds"), "commit": commit}
+    os.makedirs(pasta, exist_ok=True)
+    json.dump(atual, open(lj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return atual
+
+
 def lote(args):
     perfis = carregar_perfis()
+    trava_lote(args.dir, perfis, os.path.join(HERE, "massa-sim" if args.sim else LOTE_PADRAO))
     os.makedirs(os.path.join(args.dir, "runs"), exist_ok=True)
     resumo = os.path.join(args.dir, "resumo.jsonl")
     feitos = set()
@@ -273,6 +357,8 @@ def pct(xs, q):
 
 
 def analisar(args):
+    if not os.path.exists(os.path.join(args.dir, "resumo.jsonl")):
+        sys.exit(f"sem {os.path.join(args.dir, 'resumo.jsonl')}: rode o lote antes ou indique a pasta (ex.: --dir massa para o lote v8.6)")
     rows = [json.loads(ln) for ln in open(os.path.join(args.dir, "resumo.jsonl"), encoding="utf-8") if ln.strip()]
     ult = {}
     for x in rows: ult[(x["id"], x["rodada"])] = x  # retomada: vale a ultima linha de cada (perfil, rodada)
@@ -291,7 +377,7 @@ def analisar(args):
 
     def tabela(chave, titulo):
         grupos = {}
-        for x in validos: grupos.setdefault(x[chave], []).append(x)
+        for x in validos: grupos.setdefault((x[chave] or "SEM_NIVEL") if chave == "nivel" else x[chave], []).append(x)
         corpo = "".join(linha_taxa(g, xs) for g, xs in sorted(grupos.items(), key=lambda kv: -sum(y["acerto"] for y in kv[1]) / len(kv[1])))
         return (f"<h3>Por {titulo}</h3><table><tr><th>{titulo}</th><th>n</th><th>acertos</th><th>taxa</th><th>IC 95%</th>"
                 f"<th>mediana compat.</th><th>com 0</th></tr>{corpo}</table>")
@@ -380,7 +466,7 @@ def main():
     ap.add_argument("--sim", action="store_true", help="Jev e planejador simulados, caches isolados em <dir> (validacao local)")
     ap.add_argument("--planner", choices=["file", "openai"], default="openai")
     ap.add_argument("--planner-model", default="gpt-4.1-mini")
-    ap.add_argument("--dir", default=None, help="pasta de saida (padrao massa/ ou massa-sim/)")
+    ap.add_argument("--dir", default=None, help=f"pasta de saida (padrao {LOTE_PADRAO}/ ou massa-sim/; lote.json trava a pasta ao conjunto de perfis)")
     ap.add_argument("--limite", type=int, default=0, help="roda so as N primeiras execucoes da fila")
     ap.add_argument("--so", default=None, help="so estes ids de perfil (separados por virgula)")
     ap.add_argument("--sem-repeticao", action="store_true", help="nao roda a 2a rodada dos perfis marcados para repetir")
@@ -393,7 +479,7 @@ def main():
     ap.add_argument("--um", default=None, help=argparse.SUPPRESS)
     ap.add_argument("--rodada", type=int, default=1, help=argparse.SUPPRESS)
     args = ap.parse_args()
-    args.dir = os.path.abspath(args.dir or os.path.join(HERE, "massa-sim" if args.sim else "massa"))
+    args.dir = os.path.abspath(args.dir or os.path.join(HERE, "massa-sim" if args.sim else LOTE_PADRAO))
     if args.gerar_perfis:
         ps = gerar_perfis(); print(f"{len(ps)} perfis ({sum(p['repetir'] for p in ps)} com repeticao) em {PERFIS_FILE}"); return
     if args.analisar: return analisar(args)
