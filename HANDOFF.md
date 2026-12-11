@@ -1,6 +1,6 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: v8.8 (ver `git log`), branch `main`. Último teste real: rerun v8.7 com 10 perfis (`massa-v87/`): 7/10 com ≥ 10 compatíveis (v8.6: 1–2/10), mas `fim_s` > 40 s em 4 perfis. Análise na seção 5, item 13. A v8.8 implementou a proposta 13.A (aprovada pelo Victor): `fim_s` = 1ª entrega (meta ou 40 s, sem cancelar nada). **Próximos passos: seção 6** (análises de 10/12, catálogo de ~56 áreas, plano em sequência; começar pelo item 6.6-2). B, C e E (seção 5, item 13) entram no item 6.6-12.
+Briefing para retomar em um chat novo. Estado: **v8.10** (ver `git log`), branch `main`. Último teste real: **massa v8.9** (`massa-v88/`, 268 perfis de 67 áreas + 45 repetições, 11/12): acerto 35% bruto, **43% (38/89) sem os runs afetados pela manutenção do BNE/Trabalha Brasil**; resultado e ressalvas na seção 6.7. **Próximos passos: seção 6.6, começar pelo item 5 (termos).** Decisão do Victor: não rerodar a massa; seguir os itens 5–12 e fazer o teste final (item 13) no fim. B, C e E (seção 5, item 13) entram no item 6.6-12.
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
@@ -23,12 +23,15 @@ python gerar_relatorio.py                                     # gera o HTML do r
 ```
 Flags úteis: `--sem-fontes` (ignora toda a memória), `--sem-esperas` (ignora só as esperas), `--sem-cache`, `--sem-flex`, `--planner file` (usa `plans.json`), `--planner-model`.
 
-Teste em massa (120 perfis estratificados + 20 repetições; critério: ≥ 10 compatíveis ao fim da fase 2):
+Teste em massa (268 perfis de 67 áreas + 45 repetições = 313 runs; critério: ≥ 10 compatíveis ao fim da fase 2):
 ```powershell
-python teste_massa.py --planner openai                 # ~2-2,5 h, ~US$ 0,60; retoma se interrompido
-python teste_massa.py --analisar                       # massa/relatorio-massa.html + massa/runs.zip (commitar os dois e massa/resumo.jsonl)
+python teste_massa.py --planner openai --sem-esperas --teto-total 1.5   # ~4-5 h, ~US$ 0,70; retoma se interrompido
+python teste_massa.py --analisar                       # <pasta>/relatorio-massa.html + runs.zip (commitar os dois, resumo.jsonl e lote.json)
 ```
-`--sim` valida o lote sem Jev nem OpenAI (caches isolados em `massa-sim/`); `--so id1,id2` roda só alguns perfis.
+- A pasta padrão é `LOTE_PADRAO` em `teste_massa.py` (hoje `massa-v88`, que já tem a v8.9). **Para o teste final, troque `LOTE_PADRAO` (ex.: `massa-v810`) ou passe `--dir`.** `lote.json` trava a retomada se o conjunto de perfis mudou ou se a pasta é de lote antigo.
+- O lote não roda `--analisar` sozinho; é sempre um 2º comando. O lote bloqueia a suspensão do Windows e checa BNE/Trabalha Brasil antes de cada perfil (`sentinela`).
+- Antes do teste final na máquina do Victor, se a memória de fontes tiver sido afetada por manutenção: `python limpar_cache_fontes.py --hosts bne.com.br,trabalhabrasil.com.br --restaurar-de massa-v88/runs.zip` (backup automático; já rodado em 11/12).
+`--sim` valida o lote sem Jev nem OpenAI (caches isolados em `massa-sim/`; essa pasta tem resumo antigo sem `lote.json`, então apague-a ou use `--dir`); `--so id1,id2` roda só alguns perfis.
 Os relatórios commitados ficam em `relatórios\relatorio-descoberta{N}.html`. O usuário (Victor) roda em outra máquina, faz commit do HTML e pede para você avaliar.
 Ler um relatório: `m=re.search(r'const D\s*=\s*',html); D=json.JSONDecoder().raw_decode(html,m.end())[0]`; `D['runs'][i]` tem `candidatos, consultas, rastro, funil, marcos, plano_uso, vagas`.
 
@@ -113,6 +116,7 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 | termos do planejador (com os encurtamentos da escada E3a) | 693 de 900 gerados | 224 (32%) | 214 (31%) | 115 (17%) | 140 (20%) |
 - Só 59/140 perfis tiveram ≥ 1 termo do planejador útil. Das vagas novas trazidas por esses termos, 55% foram relevantes.
 - "Errado" não é medível direto (0 na UF pode ser falta de oferta); o caso adm Florianópolis (seção 5, item 13) foi o único com contraprova.
+- **Recontagem de 10/12 (agente, critério explícito: termo consultado no E3a com filtro de UF; útil = ≥ 1 vaga nova com `fit_class=relevante`) diverge desta tabela:** nome da área útil 82/140 (59%); planejador ~470 termos consultados (os "693" parecem ser os não podados: 900 − 210), ~72 úteis; relevantes entre as novas 28% (não 55%); perfis com ≥ 1 termo útil 60–63. A conclusão (termos do planejador rendem pouco) fica mais forte.
 
 ### 6.2 Entrada nos agregadores (BNE, Trabalha Brasil, Empregos.com.br, Melhores Empregos)
 - **Não é a IA que escolhe**: `add()` (~linha 1316) usa a 1ª URL do host que aparece na busca (ou a entrada aprendida). Não há checagem de cargo/nível na URL.
@@ -128,7 +132,7 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 - Por run: 43–55 domínios na busca, ~18 sondados (teto 20), 6–7 aceitos.
 - Dos 5.414 "outros sites" candidatos na v8.6, **só ~10% tiveram as vagas lidas** (v8.7: 7%). O resto é desconhecido: em espera 32%, generalista bloqueado 16%, sem vagas legíveis 13%, timeout 10%, adiado pelo teto 10%. Não dá para afirmar que esses sites não têm vagas; só uma auditoria com gabarito (navegador real + contagem manual, ~10 por categoria) mede a ineficácia.
 - O motor não usa navegador (nada no projeto executa JS). "sem vagas legíveis" = sem ATS/JSON-LD/sitemap/feed.
-- Por sistema (v8.6): Gupy de empresa 506 aceitas, 13.706 vagas, 23 compatíveis; Workday 27/881/0 relevantes; Pandapé 44/676/4; **Solides 28, InHire 14 e Lever 8 aceitas com 0 vagas** (leitor provavelmente quebrado).
+- Por sistema (v8.6): Gupy de empresa 506 aceitas, 13.706 vagas, 23 compatíveis; Workday 27/881/0 relevantes; Pandapé 44/676/4; **Solides 28, InHire 14 e Lever 8 aceitas com 0 vagas.** Verificado no código (10/12): Solides e InHire **não têm leitor** (`detect_ats` os reconhece, mas não estão em `ATS_SUPPORTED`) e ainda assim são aceitos; o Lever tem leitor (`api.lever.co/v0/postings/{slug}`), esse sim pode estar quebrado.
 - Achado: `vagas.solides.com.br/vagas/todas/<cidade>-<uf>` é um portal público de todas as empresas, com as vagas embutidas no HTML (formato Next.js, escapado); hoje o motor ignora como "busca degradada".
 - **Empresas sugeridas pelo planejador (v8.6): 707 → 77 aceitas → 693 vagas → 0 relevantes.** 134 tinham domínio inexistente (inventado), 265 timeout.
 - Empresas que usam Gupy já aparecem na busca da Gupy; procurá-las em outro ATS não rende (cada empresa usa 1 ATS).
@@ -150,22 +154,22 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 ### 6.6 Plano em sequência
 **Antes da madrugada**
 1. ~~Registrar análises e plano no HANDOFF~~ (feito, esta seção).
-2. ~~Catálogo~~ (feito, 10/12, sem commit até revisão): 67 áreas (30 atuais + 37 novas **no fim** de `AREAS`, para os 120 perfis atuais ficarem iguais e comparáveis com v8.6/v8.7). Professor = 12 áreas, uma por disciplina (sem campo novo). `NIVEIS` por área; áreas sem qualificação (Varejo, Serviços Gerais, Portaria, Garçom, Lanchonete, Frentista) e Professor têm `nivel` vazio = sem senioridade (motor trata nos prompts do planejador e do Jev; flex "nível acima" pulado). 268 perfis + 45 repetições = 313 runs. `TIER_OK_AREAS`: o teto de auxiliar/técnico (0,69) não vale para perfis sem nível nem para áreas em que esse é o cargo-alvo (Produção, Agropecuário, Manutenção Predial, Seg. do Trabalho, Qualidade, Química, Logística, Mecânico, Cozinha); Cozinha/Logística/Mecânico mudam em relação à v8.6/v8.7. Gupy nacional baixa (< 20): servente, trabalhador rural, lanchonete, Professor de Artes/Português/Espanhol/Filosofia/Sociologia.
+2. ~~Catálogo~~ (feito, commit 256b7ae): 67 áreas (30 atuais + 37 novas **no fim** de `AREAS`, para os 120 perfis atuais ficarem iguais e comparáveis com v8.6/v8.7). Professor = 12 áreas, uma por disciplina (sem campo novo). `NIVEIS` por área; áreas sem qualificação (Varejo, Serviços Gerais, Portaria, Garçom, Lanchonete, Frentista) e Professor têm `nivel` vazio = sem senioridade (motor trata nos prompts do planejador e do Jev; flex "nível acima" pulado). 268 perfis + 45 repetições = 313 runs. `TIER_OK_AREAS`: o teto de auxiliar/técnico (0,69) não vale para perfis sem nível nem para áreas em que esse é o cargo-alvo (Produção, Agropecuário, Manutenção Predial, Seg. do Trabalho, Qualidade, Química, Logística, Mecânico, Cozinha); Cozinha/Logística/Mecânico mudam em relação à v8.6/v8.7. Gupy nacional baixa (< 20): servente, trabalhador rural, lanchonete, Professor de Artes/Português/Espanhol/Filosofia/Sociologia.
 3. Movido para junto do item 11 (decisão do Victor): sem lista curada, não muda nada.
-4. Massa com `--sem-esperas` (sem isso 32% dos sites ficam fora e a descoberta enviesa): `python teste_massa.py --planner openai --sem-esperas --teto-total 1.5`. Pasta padrão agora é `massa-v88` (`LOTE_PADRAO`); `lote.json` trava a retomada se o conjunto de perfis mudou ou se a pasta é antiga (`massa/`, `massa-v87/`). Estimativa (média v8.7 50 s + 5 s de pausa; US$ 0,0027–0,003/run): ~4,8 h, ~US$ 0,85–0,95. Objetivo: coletar dados para os itens 5–7 e 10 e ter a 1ª medida das 37 áreas novas; a taxa de acerto não é comparável com a v8.6 (esta rodou com esperas).
+4. ~~Massa~~ (feita: v8.9, `massa-v88/`, 10–11/12; resultado na seção 6.7). Rodou com `--sem-esperas --teto-total 1.5` (313 runs, 0 erros, US$ 0,69). A taxa não é comparável com a v8.6 (esta rodou com esperas).
    - v8.10 (após o lote v8.8): BNE/Trabalha Brasil em manutenção de madrugada viraram fonte seca; agora é `fora_do_ar` (transitório), o lote bloqueia a suspensão do Windows, checa os dois sites antes de cada perfil (`sentinela`; `--analisar` exclui os afetados) e `limpar_cache_fontes.py` limpa/restaura a memória (ver README).
 
-**Termos (com os dados da madrugada)**
-5. Script: títulos relevantes (fit ≥ 0,7) por área/nível → termos normalizados (sem empresa, cidade, nível, códigos).
-6. Validador: contagem de cada termo na Gupy numa amostra de UFs (`portal.gupy.io/api/job-search/jobs?jobName=…&state=…`); descartar os que dão 0.
-7. Victor revisa; gravar no banco de sinônimos (área, nível, país).
+**Termos (com os dados da v8.9, `massa-v88/runs.zip`)** ← **começar aqui**
+5. Script: títulos relevantes (fit ≥ 0,7) por área/nível → termos normalizados (sem empresa, cidade, nível, códigos). Títulos da Gupy e do Melhores Empregos valem em todos os runs; o vocabulário do BNE/Trabalha Brasil só existe nos runs não afetados (manhã + 31 da madrugada que não sondaram os dois; usar a marcação retroativa do `--analisar`). Áreas sem nível: agrupar por área só.
+6. Validador: contagem de cada termo na Gupy numa amostra de UFs (`portal.gupy.io/api/job-search/jobs?jobName=…&state=…`; ≤ 1 req/s; com `limit=100` o total da API vem truncado em 100, usar `limit=10` para ler o total); descartar os que dão 0.
+7. Victor revisa; gravar no banco de sinônimos (área, nível, país). **Em aberto:** o banco (`cache_areas.json`) é gitignored e vive na máquina do Victor; os termos revisados precisam de um arquivo versionado (ex.: `termos_curados.json`) que o motor leia/mescle no banco. Decidir o formato com o Victor antes de implementar.
 
 **Fontes**
 
 8. Agregadores: montar a URL da lista com cargo + cidade + nível do perfil (não só a 1ª URL da busca).
-9. Leitor do portal Solides por cidade; consertar leitores Solides/InHire/Lever (0 vagas).
-10. Ranking de fontes por área a partir de `candidatos` dos runs (host, status, vagas, compatíveis).
-11. Cadastro de empresas fora da Gupy (busca reversa `site:jobs.lever.co`, `site:boards.greenhouse.io`, `site:pandape.infojobs.com.br`, `myworkdayjobs.com Brazil`; empresas das vagas dos agregadores + `detect_ats`; memória de fontes), rastreio noturno; na busca, só as N com evidência. Prioridade: Solides portal > Pandapé > Greenhouse/Lever só para TI; Workday rende pouco.
+9. Leitor do portal Solides por cidade; **implementar** leitores Solides/InHire (não existem; hoje são aceitos com 0 vagas — corrigir a aceitação) e investigar o do Lever (existe e deu 0).
+10. Ranking de fontes por área a partir de `candidatos` dos runs (host, status, vagas, compatíveis). Na v8.9, usar só os runs não afetados pela manutenção para BNE/Trabalha Brasil (senão eles aparecem subestimados).
+11. Cadastro de empresas fora da Gupy (busca reversa `site:jobs.lever.co`, `site:boards.greenhouse.io`, `site:pandape.infojobs.com.br`, `myworkdayjobs.com Brazil`; empresas das vagas dos agregadores + `detect_ats`; memória de fontes), rastreio noturno; na busca, só as N com evidência. Prioridade: Solides portal > Pandapé > Greenhouse/Lever só para TI; Workday rende pouco (sem dado forte: 27 aceitas na v8.6). **Inclui o antigo item 3** (desligar empresas do planejador quando a área tiver lista curada).
 
 **Tempo**
 
@@ -173,8 +177,27 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 
 **Validação e decisões**
 
-13. Rodar a massa de novo e comparar com v8.6/v8.7 (meta ≥ 10 compatíveis em ≤ 40 s).
+13. Rodar a massa de novo (pasta nova; ver seção 2) e comparar (meta ≥ 10 compatíveis em ≤ 40 s). Bases válidas: v8.6 (`massa/`) para os 120 perfis antigos (ela rodou com esperas; a nova roda sem); v8.9 (`massa-v88/`) só nos 89 runs não afetados e nos pares r1/r2 da manhã. Excluir runs marcados pela `sentinela`.
 14. Decidir: índice próprio, auditoria com navegador (Playwright) dos "sem vagas legíveis"/timeout, política dos generalistas.
+
+### 6.7 Resultado da massa v8.9 (`massa-v88/`, commit 256b7ae, rodada 10/12 22:58 → 11/12 09:08)
+| | resultado |
+|---|---|
+| runs / erros / custo | 313 / 0 / US$ 0,69 (US$ 0,0022/run) |
+| acerto (r1) | 93/268 = 35% bruto; **38/89 = 43% sem os afetados** (IC 95% 33–53%) |
+| 120 perfis antigos vs v8.6 | acerto 30 → 41 (ganhou 12, perdeu 1); compatíveis 788 → 1.182; `fim_s` mediano 33,5 → 25,3 s |
+| `fim_s` | mediana 26 s; > 40 s em 9 runs: 7 entre 40,0 e 40,1 s (corte de 40 s) e 2 por PC suspenso (abaixo) |
+| por grupo (bruto) | operacional 64%, educação 21%, engenharia 17%, TI 15%, saúde 34%, negócios 33% |
+| por nível (bruto) | sem nível 38%, estágio 6%, júnior 57%, pleno 30%, sênior 24% |
+| 4/4 | Técnico de Enfermagem, Vendas, Motorista, Varejo, Serviços Gerais, Recepção, Frentista |
+| 0/4 (19 áreas) | Eng. Aeroespacial, Eng. Produção, Eng. Elétrica, Eng. Mecânica, UX/UI, Suporte de TI, Economia, Biomedicina, Educação Física, Finanças, Auditoria, RH, Administração, Professor de Sociologia/Espanhol/Filosofia/Biologia/Inglês/Português |
+| origem das compatíveis (r1) | Gupy 1.776; outras 1.059 (melhoresempregos, BNE, trabalhabrasil, empregos.com.br…) |
+| repetibilidade | 45 pares r1/r2: mesmo acerto em 31 (69%) |
+- **Manutenção do BNE e do Trabalha Brasil** de ~22:58 a ~03:11: BNE devolvia 200 com título "Em Manutenção" para toda URL (inclusive `robots.txt`); TB redirecionava (302) para a home "Manutenção". 0/170 e 0/103 aceitos na madrugada; 89/92 e 65/76 de manhã. 179 dos 209 runs da madrugada afetados (sondaram BNE ou TB). Pareado (mesmo perfil, r1 madrugada × r2 manhã, 35 pares): acerto 11 → 23, compatíveis 361 → 628, nenhuma perda. Explica as "regressões" vs v8.7 (fisio Manaus 25 → 0, nutrição Fortaleza 41 → 2, eng. elétrica BH 17 → 0, agronomia r1 8 → 0); planejador, fase 1/2 e código v8.8/v8.9 descartados como causa.
+- Efeito colateral (bug antigo, corrigido na v8.10): a página de manutenção virou `sem_vagas_legiveis_por_maquina` → contou como seca → após `FONTE_SEM_VAGA_MAX = 3` o `record_sources` **apagou** BNE/TB aprendidos em ~15 áreas. Memória restaurada na máquina do Victor com `limpar_cache_fontes.py --restaurar-de`.
+- **PC suspenso** de 01:33 a 07:49: 2 runs (Professor de Espanhol Rondonópolis 5.935 s, Ji-Paraná 16.572 s); uma requisição ao SearXNG "durou" 16.537 s. No Windows o timeout do subprocesso não conta o tempo suspenso. v8.10 bloqueia a suspensão durante o lote.
+- v8.10 (commit 07a20eb): `fora_do_ar` = falha transitória (só na home/entrada ou redirect para a home; não conta seca, não apaga fonte, host ignorado no resto do run; revisado contra falsos positivos como "Técnico em Manutenção"); `sentinela` por perfil; `--analisar` mostra o acerto sem os afetados, com inferência retroativa para lotes antigos.
+- Hipótese a confirmar no item 6 (contagem Gupy): oferta nacional baixa (< 20 vagas) em servente, trabalhador rural, lanchonete e Professor de Artes/Português/Espanhol/Filosofia/Sociologia: parte dos 0/4 pode ser falta de oferta publicada, não defeito do motor.
 
 ## 7. Ideias pendentes
 - Validar domínios do plano de IA (DNS barato) antes de sondar, ou tirar a IA da geração de domínios e usar só busca web.
@@ -201,4 +224,4 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 ## 10. Arquivos
 - `descoberta.py`: motor. `gerar_relatorio.py`: relatório HTML. `plans.json`: perfis de fallback.
 - `searxng/settings.yml` e `docker-compose.searxng.yml`: SearXNG local.
-- `README.md`: seções v4 a v8.8. `relatórios\`: HTML dos relatórios 1 a 15. `massa\`: teste em massa v8.6 (resumo, relatório, runs.zip). `massa-v87\`: rerun v8.7 com 10 perfis (mesmo formato).
+- `README.md`: seções v4 a v8.10. `relatórios\`: HTML dos relatórios 1 a 15. `massa\`: teste em massa v8.6 (resumo, relatório, runs.zip). `massa-v87\`: rerun v8.7 com 10 perfis (mesmo formato). `massa-v88\`: massa v8.9 (268 perfis; + `lote.json`). `perfis_massa.json`: perfis gerados por `teste_massa.py --gerar-perfis` (catálogo `AREAS`/`NIVEIS`). `limpar_cache_fontes.py`: limpa/restaura a memória de fontes de hosts específicos.
