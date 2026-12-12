@@ -183,6 +183,7 @@ def rodar_um(args):
     p = next(x for x in carregar_perfis() if x["id"] == args.um)
     d.USE_ESPERAS = not args.sem_esperas
     d.USE_CURADOS = not args.sem_curados
+    d.USE_LISTAS = not args.sem_listas
     d.JEV_BUDGET_USD = args.teto_jev
     d.META_COMPATIVEIS = CRITERIO
     if args.env_file: d.ENV_FILES.insert(0, args.env_file)
@@ -360,6 +361,7 @@ def _lote_fila(args, d, fila, resumo, gasto):
         if args.sim: cmd.append("--sim")
         if args.sem_esperas: cmd.append("--sem-esperas")
         if args.sem_curados: cmd.append("--sem-curados")
+        if args.sem_listas: cmd.append("--sem-listas")
         if args.env_file: cmd += ["--env-file", args.env_file]
         log = open(os.path.join(args.dir, "runs", f"{p['id']}-r{rod}.log"), "w", encoding="utf-8")
         s, erro = time.time(), None
@@ -572,6 +574,7 @@ def main():
     ap.add_argument("--sem-repeticao", action="store_true", help="nao roda a 2a rodada dos perfis marcados para repetir")
     ap.add_argument("--sem-esperas", action="store_true")
     ap.add_argument("--sem-curados", action="store_true", help="nao usa termos_curados.json (para comparar com o lote anterior)")
+    ap.add_argument("--sem-listas", action="store_true", help="nao monta a URL de lista dos agregadores (listas_agregadores.json)")
     ap.add_argument("--timeout", type=int, default=360, help="segundos por perfil antes de matar o subprocesso")
     ap.add_argument("--pausa", type=float, default=5, help="segundos entre perfis (alivia os motores do SearXNG)")
     ap.add_argument("--teto-jev", type=float, default=0.05, help="teto do Jev por perfil (US$)")

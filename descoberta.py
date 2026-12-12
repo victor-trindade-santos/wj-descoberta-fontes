@@ -96,6 +96,9 @@ CACHE_FILE = os.path.join(HERE, "cache_areas.json")
 # termos curados por area/nivel (versionado; HANDOFF 6.6-7, curar_termos.py): vem antes do banco e do planejador (--sem-curados desliga)
 USE_CURADOS = True
 CURADOS_FILE = os.path.join(HERE, "termos_curados.json")
+# URL de lista dos agregadores montada com o termo da area + lugar do perfil (HANDOFF 6.6-8, minerar_listas.py; --sem-listas desliga)
+USE_LISTAS = True
+LISTAS_FILE = os.path.join(HERE, "listas_agregadores.json")
 # o banco de sinonimos de (area, nivel, pais) cresce a cada execucao (o E2 gera de SYN_MIN ate as vagas restantes) ate SYN_ENOUGH; completo, o E2 deixa de gerar termos
 SYN_ENOUGH, SYN_MIN = 10, 2   # teto do banco; minimo pedido ao E2 (o modelo pode gerar ate as vagas restantes do banco)
 SYN_WAIT_S = 10.0  # a 2a classificacao do Jev (com sinonimos) espera ate isto pelos sinonimos do plano
@@ -120,11 +123,12 @@ SECA_FILTRO_MAX_H = 72  # espera por filtro (fonte sem vaga relevante HOJE) tem 
 USE_ESPERAS = True  # --sem-esperas: nao le nem grava a memoria negativa (mantem as fontes aprendidas)
 SECA_ESTRUTURAL = ("dominio_inexistente", "slug_gupy_inexistente", "robots")  # certas mesmo com a sondagem lenta
 SECA_ESTRUTURAL_RAPIDA = ("sem_vagas_legiveis_por_maquina", "captcha/403")  # so contam se a sondagem terminou com folga (< 80% do prazo): lenta = inconclusiva
-REPROBE_MOTIVOS = ("sem_vagas_legiveis_por_maquina", "timeout", "erro_conexao")  # rejeicoes que uma URL melhor (resultado da busca) pode reverter
+REPROBE_MOTIVOS = ("sem_vagas_legiveis_por_maquina", "timeout", "erro_conexao", "lista_montada_vazia")  # rejeicoes que uma URL melhor (resultado da busca) pode reverter
 # v8.10: rejeicoes transitorias nao contam seca/espera nem descontam das fontes aprendidas. "fora_do_ar" = site em manutencao (titulo
 # "Em Manutencao", HTTP 503, robots/lista redirecionados para uma home de manutencao; BNE e Trabalha Brasil na madrugada de 10-11/12).
 # Fica fora do REPROBE_MOTIVOS: a manutencao nao volta em segundos e o host fica marcado no run (a re-sondagem cairia no mesmo atalho).
-MOTIVOS_TRANSITORIOS = ("timeout", "erro_conexao", "erro_interno", "fora_do_ar")
+# "lista_montada_vazia" (HANDOFF 6.6-8): a URL montada redirecionou ou abriu sem vagas legiveis; e falha da URL, nao do site.
+MOTIVOS_TRANSITORIOS = ("timeout", "erro_conexao", "erro_interno", "fora_do_ar", "lista_montada_vazia")
 # fase 2: depois da 1a entrega, se faltam vagas relevantes COMPATIVEIS para a meta, pagina as fontes que ja entregaram (mais paginas da Gupy,
 # mais paginas de vaga das fontes que estouraram o orcamento) e classifica so o que parece da area. Para por meta, tempo, custo ou falta de paginas.
 FASE2 = True
@@ -282,9 +286,11 @@ class PrioPool:
         with self.cv:
             self.stop = True; self.cv.notify_all()
 
+FORA_DO_TETO = ("fonte aprendida", "lista montada")  # origens sondadas fora do teto de candidatos (MAX_CANDIDATES) em todas as chamadas do E4
+
 def probe_prio(c):
-    """0 = fonte aprendida ou resultado da busca web; 1 = dominio do plano de IA; 2 = slug Gupy chutado."""
-    if "fonte aprendida" in c["origem"] or "busca web" in c["origem"]: return 0
+    """0 = lista montada, fonte aprendida ou resultado da busca web; 1 = dominio do plano de IA; 2 = slug Gupy chutado."""
+    if {"lista montada", "fonte aprendida", "busca web"} & set(c["origem"]): return 0
     return 2 if c.get("guess_gupy") else 1
 
 DNS_PAT = re.compile(r"getaddrinfo|Name or service not known|NameResolutionError|No address associated|nodename nor servname", re.I)
@@ -805,6 +811,39 @@ def curated_terms(prof, path=None):
     ent = _curados[p].get(norm(prof.get("area", ""))) or {}
     return validate_terms(list(ent.get(prof.get("nivel") or "", [])) + list(ent.get("*", [])))
 
+_listas = {}
+# formato da lista de cada agregador (o termo vem de listas_agregadores.json): BNE e Trabalha Brasil por cidade; Melhores Empregos por UF
+AGG_URL = {"bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-{t}-em-{cid}-{uf}",
+           "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-{cid}-{uf}/{t}",
+           "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-{t}-em-{uf}/"}
+
+def _modos(modo):
+    """Modos do perfil como conjunto: aceita texto ("PRESENCIAL_OU_HIBRIDO", "REMOTO") ou lista."""
+    partes = [modo] if isinstance(modo, str) else list(modo or [])
+    return {m for p in partes for m in re.split(r"_OU_|[^A-Z]+", str(p).upper()) if m}
+
+def agg_entries(prof, path=None):
+    """{host: URL de lista do lugar do perfil} nos agregadores de leitura autorizada, com o termo da area (estagio usa o termo de
+    'ESTAGIO'; sem ele o host fica de fora). So Brasil, com cidade e UF, e nao so remoto. Arquivo ausente/invalido = nenhum."""
+    if not USE_LISTAS or not is_br(prof): return {}
+    cid, uf = (prof.get("cidade") or "").strip(), (prof.get("uf") or "").strip().lower()
+    if not cid or not uf or _modos(prof.get("modo")) == {"REMOTO"}: return {}
+    p = path or LISTAS_FILE
+    if p not in _listas:
+        try: _listas[p] = {norm(a): v for a, v in (json.load(open(p, encoding="utf-8")).get("areas") or {}).items()}
+        except FileNotFoundError: _listas[p] = {}
+        except Exception as e:
+            print(f"   aviso: {os.path.basename(p)} ignorado ({type(e).__name__}: {str(e)[:80]})", flush=True)
+            _listas[p] = {}
+    # apostrofo some sem hifen (Santa Barbara d'Oeste -> santa-barbara-doeste: o BNE redireciona "d-oeste" para a home)
+    cid_s = slug_cidade(cid)
+    out = {}
+    for h, termos in (_listas[p].get(norm(prof.get("area", ""))) or {}).items():
+        t = termos.get("ESTAGIO") if prof.get("nivel") == "ESTAGIO" else termos.get("*")
+        if h in AGG_URL and t and re.fullmatch(r"[a-z0-9-]+", t):
+            out[h] = AGG_URL[h].format(t=t, cid=cid_s, uf=uf)
+    return out
+
 def is_talent_pool(title):
     """True se o TITULO da vaga e essencialmente um banco de talentos / cadastro de curriculo (nao e vaga aberta)."""
     raw = re.sub(r"\s+", " ", norm(title)).strip()
@@ -959,11 +998,21 @@ def url_geo(url):
     """A URL e de um lugar (UF no fim de um segmento: 'recife-pe', 'anapolis-go/')."""
     return bool(UF_SLUG.search(urlparse(url).path.lower()))
 
+def slug_cidade(cid, apostrofo=""):
+    """Cidade como slug de URL, sem acento; o apostrofo vira `apostrofo` (padrao: some, "d'Oeste" -> "doeste")."""
+    return re.sub(r"[^a-z0-9]+", "-", norm(re.sub(r"['\u2019\u2018`\u00b4]", apostrofo, cid))).strip("-")
+
+def url_cidade(url, prof):
+    """A URL cita a cidade do perfil no caminho (com ou sem o apostrofo: "santa-barbara-doeste" e "santa-barbara-d-oeste")."""
+    cid = (prof.get("cidade") or "").strip()
+    path = norm(urlparse(url).path)
+    return bool(cid) and any(s and s in path for s in {slug_cidade(cid), slug_cidade(cid, " ")})
+
 def url_local(url, prof):
     """A URL cita a cidade ou a UF do perfil no caminho."""
     path = norm(urlparse(url).path)
-    cid, uf = norm(prof.get("cidade") or ""), (prof.get("uf") or "").lower()
-    if cid and re.sub(r"\s+", "-", cid) in path: return True
+    uf = (prof.get("uf") or "").lower()
+    if url_cidade(url, prof): return True
     return bool(uf and re.search(rf"-{uf}(?=/|$|\?|#)", path))
 
 def entrada_slot(url, prof):
@@ -1354,12 +1403,14 @@ def result_relevant(rr, prof, stems):
     if uf and (uf_hit(uf, "", title) or url_local(rr["url"], prof)): return True
     return area_hit(RECRUT_WORDS.sub(" ", txt), stems)
 
-def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, learned=()):
+def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, learned=(), montadas=None):
     """1a chamada (cands=None): candidatos do plano (dominio + palpites de slug Gupy). Chamadas seguintes: resultados da busca web.
     with_plan=True/False forca (ou impede) a inclusao dos empregadores do plano; padrao: so na 1a chamada.
     limit (chamada antecipada, antes de o E2 terminar): sonda so os `limit` melhores candidatos e devolve o resto ao pool (nao os marca
     ADIADO), para que a chamada seguinte os considere junto com o plano.
-    learned (1a chamada): fontes que ja entregaram vaga relevante para a area (memoria de fontes); sondadas primeiro e fora do teto."""
+    learned (1a chamada): fontes que ja entregaram vaga relevante para a area (memoria de fontes); sondadas primeiro e fora do teto.
+    montadas (1a chamada): {host: URL de lista do agregador montada para a area e o lugar do perfil} (agg_entries); fora do teto,
+    sem a espera de filtro (a estrutural vale), e vencem a entrada aprendida e a URL da busca."""
     s = now()
     first = cands is None
     cands = {} if first else cands
@@ -1381,17 +1432,22 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
                 (order_plan if origem == "plano IA" else order_search).append(key)
                 if search_url: c["result_url"] = search_url
             if search_url and not c.get("result_url"): c["result_url"] = search_url
-            elif (search_url and c.get("entrada_aprendida") and ctx.prof and search_url != c.get("result_url")
+            elif (search_url and c.get("entrada_aprendida") and ctx.prof and search_url != c.get("result_url") and "reprobada2" not in c
                   and url_local(search_url, ctx.prof) and not url_local(c["result_url"], ctx.prof)):
                 # a busca deste perfil trouxe a pagina do lugar certo: vence a entrada aprendida (lista sem lugar ou de outro perfil).
                 # Se a sondagem pela aprendida ja falhou, reprobar() sonda de novo pela URL nova.
                 c["entrada_trocada"], c["result_url"], c["entrada_aprendida"] = c["result_url"], search_url, False
+            elif (search_url and origem == "busca web" and c.get("entrada_montada") and ctx.prof and search_url != c.get("result_url")
+                  and url_local(search_url, ctx.prof)
+                  and (not c.get("url_busca") or (url_cidade(search_url, ctx.prof) and not url_cidade(c["url_busca"], ctx.prof)))):
+                # lista montada: guarda a 1a URL local da busca (a da cidade vence a so da UF); se a montada for rejeitada, reprobar() sonda por ela
+                c["url_busca"] = search_url
             if search_url: c["queries"].append(query)
             dups += 1
             return
         reason = policy(key, host)
         if not reason and not relevante: reason = IRRELEVANTE
-        if not reason and key in ctx.espera and origem != "fonte aprendida": reason = "em_espera"
+        if not reason and key in ctx.espera and origem not in ("fonte aprendida", "lista montada"): reason = "em_espera"
         c = {"key": key, "host": host, "origem": [origem], "nome": nome, "result_url": search_url, "queries": [query] if query else [],
              "status": "IGNORADO" if reason else "PENDENTE", "motivo": reason, "estrategia": None, "ats": None, "slug": None,
              "e6": None, "guess_gupy": guess}
@@ -1400,13 +1456,21 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
             c["espera"] = {"tipo": d["tipo"], "motivo": d["motivo"], "falhas": d["falhas"], "ultima": d["ultima"], "ate": d["ate"].isoformat(timespec="minutes")}
         cands[key] = c
         if reason: ignored += 1
-        else: (order_slug if origem == "slug Gupy" else order_learned if origem == "fonte aprendida"
+        else: (order_slug if origem == "slug Gupy" else order_learned if origem in ("fonte aprendida", "lista montada")
                else order_plan if origem == "plano IA" else order_search).append(key)
     raw_domains = set()
     if first:
+        for url in (montadas or {}).values():
+            # espera estrutural (robots, captcha/403...) vale tambem para a lista montada; a de filtro nao
+            if (ctx.espera.get(canon(url)[0]) or {}).get("tipo") == "estrutural": continue
+            add(url, "lista montada", search_url=url)
+            if canon(url)[0] in cands: cands[canon(url)[0]]["entrada_montada"] = True
         for key in learned:
             add(key, "fonte aprendida", search_url=ctx.entradas.get(key))
-            if ctx.entradas.get(key) and key in cands: cands[key]["entrada_aprendida"] = True
+            if ctx.entradas.get(key) and key in cands:
+                if not cands[key].get("entrada_montada"): cands[key]["entrada_aprendida"] = True
+                # com lista montada, a entrada aprendida fica como ultimo fallback (depois da url_busca), sem exigir que cite o lugar
+                elif ctx.entradas[key] != cands[key]["result_url"]: cands[key]["url_aprendida"] = ctx.entradas[key]
     if use_plan:
         for e in niche["plan"]["employers"]:
             for slug in (gupy_slugs(e["name"]) if GUPY_SLUG_GUESS else []):
@@ -1667,7 +1731,22 @@ def _probe(ctx, c, dl, cnt, x):
         if "fora" in st and not hit(): raise marcar_fora(ctx, *st["fora"])
     try:
         pages_done = 0
-        if first:
+        if first and c.get("entrada_montada"):
+            # lista montada: so a propria pagina, sem seguir redirect nem ir a home/sitemap. Redirect ou pagina sem vagas legiveis =
+            # rejeicao da URL montada (reprobar() cai para a url_busca, se houver)
+            why[first] = "URL de lista montada (termo da area + lugar do perfil)"
+            seen.add(first)
+            r = http(ctx, first, stage="E5", deadline=dl, counter=cnt, follow=False)
+            if r.tr is not None: r.tr["como"] = why[first]
+            pages_done = 1
+            if 300 <= r.status < 400:
+                return ("REJEITADO", "lista_montada_vazia", None, f"lista montada redirecionou (HTTP {r.status}) para {r.tr.get('para') if r.tr else '?'}")
+            if r.status == 503 and pagina_fora_do_ar(503, r.text): raise marcar_fora(ctx, r.url, f"HTTP 503 em {first}")
+            if not (200 <= r.status < 300): return ("REJEITADO", "lista_montada_vazia", None, f"lista montada deu HTTP {r.status}")
+            take(r, r.url, entrada=True)
+            fora_check()
+            if not hit(): return ("REJEITADO", "lista_montada_vazia", None, "lista montada sem vagas legiveis")
+        elif first:
             # URL do resultado ja parece pagina de vagas: vai direto nela; senao busca ela e a home em paralelo
             direct = bool(JOB_PATH.search(urlparse(first).path))
             urls0 = [first] if direct else [first, base_home]
@@ -2544,6 +2623,7 @@ def run_niche(niche, label, jev, planner=None):
         ctx.entradas = known_entries(prof)
     gupy_budget = {"calls": 0}
     curados = curated_terms(prof)
+    listas = agg_entries(prof)
     def gupy_first():
         # os curados nao dependem do E2: rodam na Gupy junto com a area enquanto o planejador espera a OpenAI
         return e3a(ctx, prof, curados[:PRIORITY_TERMS], seen, tried, info=plan_uso, on_jobs=stream.add, budget=gupy_budget)
@@ -2593,18 +2673,73 @@ def run_niche(niche, label, jev, planner=None):
         stream.add(jobs)
         return jobs
     def probe_then_collect(k):
+        montada, rep = cands[k].get("entrada_montada"), cands[k].get("reprobada")
         c = probe(ctx, cands[k])
+        if rep: rep["concluida"] = True  # enquanto a re-sondagem roda o status ainda e o REJEITADO anterior
         if c["status"] == "ACEITO":
             e6_futs.append(e6_pool.submit(collect_stream, c))
+        elif c["status"] == "REJEITADO" and (montada or (rep and c.get("url_aprendida"))):
+            # lista montada rejeitada: cai ja para a url_busca (ou a aprendida), sem esperar a proxima chamada do E4;
+            # se a re-sondagem (url_busca ou promissora) tambem falhou, tenta a 2a e ultima
+            reprobar([k])
         return c
     pp = PrioPool(PROBE_PAR)
     def sondar(keys): return [pp.submit(probe_prio(cands[k]), probe_then_collect, k) for k in keys]
+    rfuts, rlock, busca_fim = [], threading.Lock(), threading.Event()
+    def reprobar(keys=None):
+        # fonte rejeitada (sem vaga legivel/timeout) que ganhou depois uma URL de resultado da busca: sondada de novo por ela.
+        # Lista montada rejeitada: pela url_busca; sem ela, pela entrada aprendida (so depois de todas as buscas: a url_busca vem antes).
+        # Fonte promissora (pagina com lista de vagas) que estourou o prazo: sondada de novo com prazo maior, se ainda couber na fase 1.
+        with rlock:
+            for k in (keys or list(cands)):
+                c_ = cands[k]
+                if c_["status"] != "REJEITADO" or "reprobada2" in c_: continue
+                if "reprobada" in c_:
+                    # 2a e ultima re-sondagem (so lista montada), se ainda couber na fase 1:
+                    # - a url_busca tambem falhou -> a entrada aprendida, se for outra URL;
+                    # - a montada promissora falhou de novo com prazo maior -> a url_busca ou, sem ela, a aprendida (depois das buscas)
+                    r_, nova, por2 = c_["reprobada"], None, None
+                    usadas = (c_.get("result_url"), c_.get("entrada_trocada"))
+                    if r_.get("concluida") and c_["motivo"] in REPROBE_MOTIVOS:
+                        if r_.get("por") == "url_da_busca" and c_.get("url_aprendida") not in (None,) + usadas:
+                            por2, nova = "entrada_aprendida", c_["url_aprendida"]
+                        elif r_.get("por") == "promissora" and c_.get("entrada_montada"):
+                            if c_.get("url_busca") not in (None,) + usadas: por2, nova = "url_da_busca", c_["url_busca"]
+                            elif c_.get("url_aprendida") not in (None,) + usadas and busca_fim.is_set():
+                                por2, nova = "entrada_aprendida", c_["url_aprendida"]
+                    if por2 and ctx.rel() + (c_.get("prazo_e5") or PROBE_DEADLINE) <= FASE1_ALVO_S:
+                        c_["reprobada2"] = {"motivo": c_["motivo"], "paginas": c_.get("paginas_lidas"), "prazo": c_.get("prazo_e5"),
+                                            "url": c_["result_url"], "antes": r_.get("por"), "por": por2}
+                        if c_.get("entrada_montada"): c_["entrada_trocada"], c_["entrada_montada"] = c_["result_url"], False
+                        c_["result_url"], c_["entrada_aprendida"] = nova, por2 == "entrada_aprendida"
+                        c_.pop("prazo_fator", None)  # URL nova: prazo normal
+                        rfuts.append(pp.submit(-1, probe_then_collect, k))
+                    continue
+                prazo2 = (c_.get("prazo_e5") or PROBE_DEADLINE) * REPROBE_FATOR
+                cabe = ctx.rel() + prazo2 <= FASE1_ALVO_S
+                por = None
+                if c_.get("entrada_montada") and c_["motivo"] in REPROBE_MOTIVOS and not (c_["motivo"] == "timeout" and c_.get("promissora") and cabe):
+                    # a montada fica em entrada_trocada. Montada promissora que estourou o prazo nao troca se a re-sondagem pela
+                    # propria lista (prazo maior, abaixo) couber na fase 1
+                    if c_.get("url_busca"): por, nova = "url_da_busca", c_["url_busca"]
+                    elif c_.get("url_aprendida") and busca_fim.is_set(): por, nova = "entrada_aprendida", c_["url_aprendida"]
+                    if por:
+                        c_["entrada_trocada"], c_["result_url"], c_["entrada_montada"] = c_["result_url"], nova, False
+                        c_["entrada_aprendida"] = por == "entrada_aprendida"
+                nova_url = (c_["motivo"] in REPROBE_MOTIVOS and "url_inicial" in c_ and c_.get("result_url") and c_["url_inicial"] != c_["result_url"])
+                promissora = c_["motivo"] == "timeout" and c_.get("promissora") and cabe
+                if nova_url or promissora:
+                    c_["reprobada"] = {"motivo": c_["motivo"], "paginas": c_.get("paginas_lidas"), "prazo": c_.get("prazo_e5"),
+                                       "por": (por or "url_da_busca") if nova_url else "promissora"}
+                    if not nova_url: c_["prazo_fator"] = REPROBE_FATOR
+                    # fallback da lista montada passa a frente da fila (a montada ja ocupou a vez dela na prioridade 0)
+                    rfuts.append(pp.submit(-1 if por else 0, probe_then_collect, k))
     pfuts, all_keep, searches = [], [], []
     try:
         if planner:
             res0 = fs0.result()
             searches += res0
-            cands, k0, f4 = e4(ctx, {"plan": {"employers": []}}, res0, limit=EARLY_CANDS, learned=learned)
+            cands, k0, f4 = e4(ctx, {"plan": {"employers": []}}, res0, limit=EARLY_CANDS, learned=learned, montadas=listas)
             pfuts += sondar(k0)
             all_keep += k0
             niche = fp.result()
@@ -2632,37 +2767,24 @@ def run_niche(niche, label, jev, planner=None):
     fa, fsearch = top.submit(gupy_all), top.submit(run_searches, niche["plan"]["web_queries"])
     # o plano dispara a sondagem dos empregadores de imediato; os resultados das buscas web entram como candidatos extras quando chegam
     if planner:
-        taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"])
+        taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"] and cands[k]["origem"][0] not in FORA_DO_TETO)
         _, k1, f4b = e4(ctx, niche, res0, cands, taken=taken, with_plan=True)
         pfuts += sondar(k1)
         all_keep += k1
         f4 = {k: f4[k] + f4b[k] for k in f4}
     else:
-        cands, keep, f4 = e4(ctx, niche, [], learned=learned)
+        cands, keep, f4 = e4(ctx, niche, [], learned=learned, montadas=listas)
         pfuts += sondar(keep)
         all_keep += keep
-    rfuts = []
-    def reprobar():
-        # fonte rejeitada (sem vaga legivel/timeout) que ganhou depois uma URL de resultado da busca: sondada de novo por ela.
-        # Fonte promissora (pagina com lista de vagas) que estourou o prazo: sondada de novo com prazo maior, se ainda couber na fase 1.
-        for k, c_ in cands.items():
-            if c_["status"] != "REJEITADO" or "reprobada" in c_: continue
-            nova_url = (c_["motivo"] in REPROBE_MOTIVOS and "url_inicial" in c_ and c_.get("result_url") and c_["url_inicial"] != c_["result_url"])
-            prazo2 = (c_.get("prazo_e5") or PROBE_DEADLINE) * REPROBE_FATOR
-            promissora = c_["motivo"] == "timeout" and c_.get("promissora") and ctx.rel() + prazo2 <= FASE1_ALVO_S
-            if nova_url or promissora:
-                c_["reprobada"] = {"motivo": c_["motivo"], "paginas": c_.get("paginas_lidas"), "prazo": c_.get("prazo_e5"),
-                                   "por": "url_da_busca" if nova_url else "promissora"}
-                if not nova_url: c_["prazo_fator"] = REPROBE_FATOR
-                rfuts.append(pp.submit(0, probe_then_collect, k))
     reprobar()
     t_e4 = ctx.rel()
     res = fsearch.result()
     searches += res
-    taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"])
+    taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"] and cands[k]["origem"][0] not in FORA_DO_TETO)
     _, k2, f4b = e4(ctx, niche, res, cands, taken=taken)
     pfuts += sondar(k2)
     all_keep += k2
+    busca_fim.set()
     reprobar()
     f4 = {k: f4[k] + f4b[k] for k in f4}
     # a chamada antecipada do E4 e a seguinte veem parte dos mesmos resultados: recalcula os totais sem contar duas vezes
@@ -2676,7 +2798,10 @@ def run_niche(niche, label, jev, planner=None):
     wait(pfuts)
     for pf in pfuts: pf.result()
     reprobar()  # sondagens que so terminaram agora
-    wait(rfuts)
+    n = -1
+    while n != len(rfuts):  # a 2a re-sondagem (aprendida) e enfileirada de dentro de uma re-sondagem
+        n = len(rfuts)
+        wait(rfuts[:n])
     for pf in rfuts: pf.result()
     wait(e6_futs)
     for f in e6_futs: e6_jobs += f.result()
@@ -2729,6 +2854,7 @@ def run_niche(niche, label, jev, planner=None):
         # entrada = pagina de LISTA (>= 2 vagas legiveis); vaga avulsa nao serve de entrada (rende 1 vaga e costuma ser de outra cidade)
         entrada = (x_.get("listing_url") if (x_.get("listing_n") or 0) >= 2 else None) if c_["estrategia"] == "JSON_LD" else (
             c_.get("result_url") if c_["estrategia"] == "FEED" else None)
+        if c_.get("entrada_montada"): entrada = None  # a lista montada e refeita a cada run (listas_agregadores.json): nao vira entrada aprendida
         delivered[k] = {"host": c_["host"], "estrategia": c_["estrategia"], "ats": list((c_.get("_x") or {}).get("ats") or []) or None,
                         "entrada": entrada,
                         "relevantes": len(rel_k), "compativeis": sum(1 for j in rel_k if j.get("local_ok") is True), "por_uf": por_uf}
@@ -2793,7 +2919,7 @@ def run_niche(niche, label, jev, planner=None):
         "plan": niche["plan"], "plano_uso": {"reserva_usada": plan_uso["reserva_usada"], "teto_e3a": plan_uso["teto"], "gupy_consultas": gupy_budget["calls"],
                                              "gupy_por_termo": por_termo, "gupy_cabecas": plan_uso.get("cabecas", []), "gupy_podadas": plan_uso.get("podadas", 0),
                                              "cache": bool(planner and USE_CACHE), "sinonimos": plan_syn},
-        "eventos": ctx.events, "rastro": ctx.trace, "fora_do_ar": dict(ctx.fora),
+        "eventos": ctx.events, "rastro": ctx.trace, "fora_do_ar": dict(ctx.fora), "listas_montadas": {h: u for h, u in listas.items() if "lista montada" in (cands.get(canon(u)[0]) or {}).get("origem", [])},
         "consultas": [{"query": s_["query"], "status": s_["status"], "n_resultados": len(s_["results"]), "detalhe": s_["detail"],
                        "tentativas": s_.get("tentativas", 1), "irrelevantes": s_["irrelevantes"], "degradada": s_["degradada"],
                        "resultados": s_["results"]} for s_ in searches],
@@ -2835,7 +2961,7 @@ def run_niche(niche, label, jev, planner=None):
 
 
 def main():
-    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_CURADOS, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX
+    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_CURADOS, USE_LISTAS, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
@@ -2853,6 +2979,7 @@ def main():
     ap.add_argument("--pais-codigo", default=None, help="codigo ISO do pais (ex.: BR, US); padrao deduzido do nome")
     ap.add_argument("--sem-cache", action="store_true", help="nao le nem grava cache_areas.json (termos por area/nivel/pais) nem cache_fontes.json (fontes aprendidas)")
     ap.add_argument("--sem-curados", action="store_true", help="nao usa termos_curados.json (termos de busca curados por area/nivel)")
+    ap.add_argument("--sem-listas", action="store_true", help="nao monta a URL de lista dos agregadores (listas_agregadores.json)")
     ap.add_argument("--sem-fontes", action="store_true", help="nao le nem grava cache_fontes.json (memoria de fontes que ja entregaram vaga)")
     ap.add_argument("--sem-esperas", action="store_true", help="nao le nem grava as esperas (memoria negativa); as fontes aprendidas continuam valendo (para testes repetidos)")
     ap.add_argument("--sem-fase2", action="store_true", help="nao pagina mais fontes depois da 1a entrega (fase 2)")
@@ -2861,6 +2988,7 @@ def main():
     args = ap.parse_args()
     if args.sem_cache: USE_CACHE = USE_FONTES = False
     if args.sem_curados: USE_CURADOS = False
+    if args.sem_listas: USE_LISTAS = False
     if args.sem_fontes: USE_FONTES = False
     if args.sem_esperas: USE_ESPERAS = False
     if args.sem_fase2: FASE2 = False
