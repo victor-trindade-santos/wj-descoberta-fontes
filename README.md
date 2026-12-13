@@ -306,7 +306,27 @@ No lote v8.9, 57 runs tinham fonte aceita sem vagas: Solides (35 aceitas com 0 v
 - **Lever** (`lever_collect`): paginado com `&limit=100&skip=` (até 5 páginas; antes, o JSON da CI&T, com 1,5 MB, vinha truncado). O remoto vem de `workplaceType` e o Brasil de `country` (a CI&T tem 79 vagas: 57 no Brasil, 52 remotas). Se uma página posterior estourar o prazo ou mudar de formato, as vagas das páginas já lidas ficam: a coleta dá TIMEOUT ou FORMATO_MUDOU (com o alerta) e mantém as parciais.
 - **Lista do portal no minerador:** `vagas.solides.com.br` ganhou termo em 44 áreas (`*`) e em 15 áreas de estágio. Duas áreas ficaram sem termo: Produção Industrial (o portal responde 308 para o slug canônico) e Recepção e Secretariado (timeout). Rode `minerar_listas.py --so ...` de novo mais tarde.
 - **Corpo cortado pelo prazo não é mudança de formato:** quando `http()` corta a resposta (por prazo ou tamanho, `Resp.cortada`), o leitor trata como TIMEOUT e não grava `ats_formato_mudou`. O portal Solides é lento (3 a 6 s por página), então a coleta pode ficar parcial.
-- **Filtro por local no InHire/Lever** (`collect`): com perfil que tem UF e não é só remoto, as vagas com `local_check` False (outra UF ou remota) saem antes do corte de `JOBS_PER_SOURCE`. A contagem fica em `e6.descartadas_local` e aparece no relatório. Sem o filtro, a Riachuelo (`riachuelo.inhire.app`, 737 vagas, só 5 em Campina Grande) entrava com 50 vagas de outras cidades e consumia 49 das 100 classificações do teto geral do Jev (`MAX_JOBS_E7`). Melhores Empregos caía de 35 para 6 classificadas e Trabalha Brasil de 27 para 0 (Vendas júnior CG: 93 → 41/44). Desde o item 6.6-10 o filtro vale também para a **Gupy por empresa** (`*.gupy.io`, `FILTRO_LOCAL_ATS`): a `ambev.gupy.io` tinha 369 vagas e só 25 no Paraná (344 descartadas para Vendas Londrina). Vaga da Gupy sem local fica. Os outros ATS (Greenhouse, Workday, Pandapé...) não mudaram.
+- **Filtro por local nos ATS por empresa (InHire, Lever, Gupy, Pandapé, Greenhouse, Workday, Ashby)** (`collect`): com perfil que tem UF e não é só remoto, as vagas com `local_check` False (outra UF ou remota) saem antes do corte de `JOBS_PER_SOURCE`. A contagem fica em `e6.descartadas_local` e aparece no relatório. Sem o filtro, a Riachuelo (`riachuelo.inhire.app`, 737 vagas, só 5 em Campina Grande) entrava com 50 vagas de outras cidades e consumia 49 das 100 classificações do teto geral do Jev (`MAX_JOBS_E7`). Melhores Empregos caía de 35 para 6 classificadas e Trabalha Brasil de 27 para 0 (Vendas júnior CG: 93 → 41/44). Desde o item 6.6-10 o filtro vale também para a **Gupy por empresa** (`*.gupy.io`, `FILTRO_LOCAL_ATS`): a `ambev.gupy.io` tinha 369 vagas e só 25 no Paraná (344 descartadas para Vendas Londrina). Vaga da Gupy sem local fica. Desde o item 6.6-11 (Fase A, parte 1) o filtro vale para **todos os ATS com leitor por empresa**: `FILTRO_LOCAL_ATS = ("inhire","lever","gupy","pandape","greenhouse","workday","ashby")`.
+  - **Não perde compatível, mas tira vagas da flexibilização:** o compatível exige `local_ok` True, e o `local_ok` sai do mesmo `local_check` (`JobStream.add`). Então o corte só tira do Jev vagas que nunca virariam compatíveis. Em troca, o passo 3 da flexibilização (outra localização) deixa de receber as vagas de outro local desses ATS. É a mesma troca já aceita para InHire, Lever e Gupy.
+  - **Local desconhecido fica** (rodada 2, `local_desconhecido`, só no corte): quando o local não diz cidade nem UF, a vaga vai ao Jev. Vale para:
+    - só país: "Brasil", "Brazil", "Todo Brasil", "Remote - Brazil";
+    - `N locais|locations|localidades` (Workday);
+    - só "Pessoa com deficiência" (card PCD da Pandapé sem cidade).
+
+    Vaga com `uf` estruturada nunca é desconhecida. O `local_check` não mudou: essas vagas só viram compatíveis se o título trouxer a UF, então a contagem de compatíveis fica igual.
+  - **O que vale:** perfil presencial ou híbrido com UF é filtrado; perfil só remoto ou sem UF, não. Vaga sem local fica (`local_check` None).
+  - **Onde cada leitor põe o local:**
+    - Greenhouse: `location.name`, ex.: "São Paulo, Brazil", "Salvador, Bahia, Brazil".
+    - Lever: `categories.location` ("São Paulo", "Remoto") e `country`.
+    - Ashby: `location` ("São Paulo").
+    - Workday: `locationsText` ("Sao Paulo, Brazil"). "2 Locais" e nome de planta ("LOUVEIRA PLANT") ficam como estão. "N Locais" fica para o Jev (local desconhecido, acima) e só vira compatível com a UF no título. Esvaziar o campo trocaria esse acerto por `None`.
+    - InHire/Gupy: `uf` próprio.
+    - Pandapé: o 1º detalhe do card no formato "Cidade - UF".
+  - **Correção da Pandapé:** o card de vaga PCD traz "Pessoa com deficiência" antes da cidade, e esse texto virava o local. "Todo Brasil" e o PCD sem cidade continuam como local e vão ao Jev (local desconhecido); o título com UF ("Psicólogo Osasco-SP") ainda decide.
+- **Domínio `pandape.com.br`** (item 6.6-11, A3): `ATS_PATTERNS` aceita `{slug}.pandape.com.br`, além de `{slug}.pandape.infojobs.com.br`, e `pandape.com.br` entrou em `ATS_HOSTS_LEITOR`.
+  - A fonte aprendida com essa chave (ex.: `hapvidandi.pandape.com.br`, `nsgroup.pandape.com.br`) vai direto ao leitor, sem sondagem, e fica protegida do `evitar` do ranking, tanto no motor (`_ranking_protegido`) quanto no gerador (`ranquear_fontes.protegidos`).
+  - Conferido ao vivo (1 requisição, `massa-sim\item11\pandape_com_br_ao_vivo.json`): `hapvidandi.pandape.com.br` responde 301 para `hapvidandi.pandape.infojobs.com.br/`, com os mesmos 20 cards. O leitor continua usando o host infojobs.
+  - `SLUG_STOP` barra `www` e, desde a rodada 2, os subdomínios institucionais `blog`, `ajuda`, `suporte`, `www2` e `site` (`help`, `app` e `api` já estavam). Assim `blog.pandape.com.br` não vira fonte. Testes: `massa-sim\item11\teste_faseA.py` e `massa-sim\item11\qa\teste_qa.py`.
 
 ### Como reagir ao alerta `ats_formato_mudou`
 
@@ -336,7 +356,7 @@ No lote v8.9 (313 runs), 280 hosts foram sondados 3 vezes ou mais sem dar **nenh
   - `prioridade` (por área, decisão 1C): host com ≥ 1 run com compatível, compatíveis/aparições ≥ 1,0 e leitor ATS com slug (`ats`, `slug`, `entrada` = `ats_entrada`). Guarda `ultima_compat` e `vence`. Hoje: **17 entradas em 16 áreas**.
   - **Protegidos** (nunca entram em `evitar`), comparados por sufixo de host (`h == x` ou `h` termina em `.x`):
     - `PROTEGIDOS_HOSTS` de `descoberta.py`, a mesma tupla no motor e no gerador: `bne.com.br`, `trabalhabrasil.com.br`, `melhoresempregos.com`, `empregos.com.br` e `solides.com.br`. Assim `candidato.`, `vagas.` e `empresa.empregos.com.br` ficam de fora.
-    - Os hosts de `AGG_URL` e de `ATS_HOSTS_LEITOR`, que inclui `*.gupy.io`.
+    - Os hosts de `AGG_URL` e de `ATS_HOSTS_LEITOR`, que inclui `*.gupy.io` e, desde o item 6.6-11, `*.pandape.com.br`.
     - Os ATS com leitor (Solides, InHire, Lever) em qualquer linha.
 
     Hoje são 83 chaves vistas nos runs, 72 delas sondadas. O motor filtra de novo ao carregar (`_ranking_protegido`).

@@ -47,7 +47,8 @@ JEV_URL, JEV_MODEL, JEV_PRICE = "https://api.typesafe.ai/v1/systemone", "jev-1.1
 JEV_BUDGET_USD = 0.05
 MAX_JOBS_E7, JEV_PAR = 100, 8
 JOBS_PER_SOURCE = 50
-FILTRO_LOCAL_ATS = ("inhire", "lever", "gupy")  # coleta por empresa: vaga de outro local sai antes do JOBS_PER_SOURCE (collect)
+# coleta por empresa: vaga de outro local sai antes do JOBS_PER_SOURCE (collect); pandape/greenhouse/workday/ashby no item 6.6-11
+FILTRO_LOCAL_ATS = ("inhire", "lever", "gupy", "pandape", "greenhouse", "workday", "ashby")
 UF_STATE = {"AC": "Acre", "AL": "Alagoas", "AP": "Amapá", "AM": "Amazonas", "BA": "Bahia", "CE": "Ceará", "DF": "Distrito Federal",
             "ES": "Espírito Santo", "GO": "Goiás", "MA": "Maranhão", "MT": "Mato Grosso", "MS": "Mato Grosso do Sul",
             "MG": "Minas Gerais", "PA": "Pará", "PB": "Paraíba", "PR": "Paraná", "PE": "Pernambuco", "PI": "Piauí",
@@ -191,7 +192,7 @@ ATS_PATTERNS = [
     ("ashby", r"(?:jobs\.ashbyhq\.com/|api\.ashbyhq\.com/posting-api/job-board/)([a-z0-9_.%-]+)"),
     ("gupy", r"\b([a-z0-9-]+)\.gupy\.io"),
     ("workable", r"(?:apply\.workable\.com/|\b)([a-z0-9_-]+)(?:\.workable\.com)?(?=/|\b)"),
-    ("pandape", r"\b([a-z0-9-]+)\.pandape\.infojobs\.com\.br"),
+    ("pandape", r"\b([a-z0-9-]+)\.pandape\.(?:infojobs\.)?com\.br"),  # {slug}.pandape.com.br = 301 para {slug}.pandape.infojobs.com.br
     ("solides", r"\b([a-z0-9-]+)\.(?:vagas\.solides\.com\.br|solides\.jobs)"),
     ("kenoby", r"\b([a-z0-9-]+)\.kenoby\.com"),
     ("inhire", r"\b([a-z0-9-]+)\.inhire\.app"),
@@ -203,14 +204,15 @@ ATS_PATTERNS = [
 ATS_PATTERNS[4] = ("workable", r"(?:apply\.workable\.com/([a-z0-9_-]+)|\b([a-z0-9-]+)\.workable\.com)")
 SLUG_STOP = {"www", "portal", "api", "static", "assets", "attachments", "embed", "widget", "cdn", "app", "jobs", "careers",
              "js", "img", "images", "boards", "job-boards", "apply", "v1", "help", "support", "company", "login", "career",
-             "solides", "files"}  # solides.vagas.solides.com.br = link institucional do portal; files.inhire.app = anexos
+             "solides", "files",  # solides.vagas.solides.com.br = link institucional do portal; files.inhire.app = anexos
+             "blog", "ajuda", "suporte", "www2", "site"}  # subdominios institucionais (blog.pandape.com.br), HANDOFF 6.6-11
 ATS_COMPILED = [(n, re.compile(p, re.I)) for n, p in ATS_PATTERNS]
 JOB_PATH = re.compile(r"/(vaga|vagas|job|jobs|career|careers|carreira|carreiras|oportunidade|oportunidades|position|positions|opening|openings|trabalhe)", re.I)
 CAREER_HINT = re.compile(r"carreira|trabalhe|vagas|careers|jobs", re.I)
 GUESS_PATHS = ["/carreiras", "/trabalhe-conosco", "/vagas"]
 MULTITENANT = ("lever.co", "greenhouse.io", "ashbyhq.com", "workable.com", "smartrecruiters.com", "recruitee.com")
 GUPY_SUB = re.compile(r"^https://(?!portal\.)[a-z0-9-]+\.gupy\.io$")
-ATS_HOSTS_LEITOR = MULTITENANT + ("gupy.io", "pandape.infojobs.com.br", "myworkdayjobs.com", "inhire.app")
+ATS_HOSTS_LEITOR = MULTITENANT + ("gupy.io", "pandape.infojobs.com.br", "pandape.com.br", "myworkdayjobs.com", "inhire.app")
 ATS_ENTRADA = {"inhire": "https://{}.inhire.app/", "lever": "https://jobs.lever.co/{}", "greenhouse": "https://boards.greenhouse.io/{}",
                "ashby": "https://jobs.ashbyhq.com/{}", "gupy": "https://{}.gupy.io/", "pandape": "https://{}.pandape.infojobs.com.br/"}
 
@@ -805,6 +807,19 @@ def local_check(profile, job):
         profile.get("cidade") and norm(profile["cidade"]) in loc)
     return bool(hit), city_match
 
+# corte pre-Jev dos ATS por empresa (collect, FILTRO_LOCAL_ATS): local sem cidade/UF = desconhecido, a vaga fica e o Jev decide
+# (HANDOFF 6.6-11, rodada 2). So o corte usa isto; o local_ok (contagem de compativeis) continua no local_check.
+_LOCAL_SO_PAIS = re.compile(r"^(?:(?:remote|remoto|home ?office|hibrido|hybrid)\s*[-,/|:]?\s*)?(?:todo\s+(?:o\s+)?)?(?:brasil|brazil)"
+                            r"(?:\s*[-,/|:(]?\s*(?:remote|remoto|home ?office|hibrido|hybrid)\)?)?$")
+_LOCAL_N_LOCAIS = re.compile(r"^\d+\s+(?:locais|locations|localidades)$")
+_LOCAL_SO_PCD = re.compile(r"^(?:vaga\s+(?:exclusiva\s+)?(?:para\s+)?)?(?:pessoas?\s+com\s+deficiencia|pcd)(?:\s*\(?pcd\)?)?$")
+
+def local_desconhecido(job):
+    """Local que nao diz a cidade/UF: so pais ("Brasil", "Todo Brasil", "Remote - Brazil"), "2 Locais" (Workday) ou so
+    "Pessoa com deficiência" (card PCD da Pandape sem cidade). Vaga com UF estruturada (job["uf"]) nunca e desconhecida."""
+    if job.get("uf"): return False
+    loc = re.sub(r"\s+", " ", norm(job.get("location") or "")).strip(" -,/|")
+    return bool(loc) and bool(_LOCAL_SO_PAIS.match(loc) or _LOCAL_N_LOCAIS.match(loc) or _LOCAL_SO_PCD.match(loc))
 def uf_hit(uf, loc, title):
     """O estado aparece na localidade (nome ou sigla) ou no titulo (nome, ou sigla depois de '-', '/', '(' ou ',').
     'Mato Grosso' nao casa com 'Mato Grosso do Sul'; 'Pará' no titulo e ignorado (confunde com a preposicao 'para')."""
@@ -982,8 +997,8 @@ def _ranking_vale(e, agora):
     except Exception: return False
 
 def _ranking_protegido(key):
-    """Agregador protegido (PROTEGIDOS_HOSTS, AGG_URL) ou host de leitor ATS (inclui *.gupy.io): nunca e ignorado pelo ranking, mesmo
-    com arquivo antigo. Compara por sufixo de host."""
+    """Agregador protegido (PROTEGIDOS_HOSTS, AGG_URL) ou host de leitor ATS (inclui *.gupy.io, *.pandape.infojobs.com.br e
+    *.pandape.com.br): nunca e ignorado pelo ranking, mesmo com arquivo antigo. Compara por sufixo de host."""
     h = key.split("/")[0]
     return any(h == x or h.endswith("." + x) for x in PROTEGIDOS_HOSTS + tuple(AGG_URL) + ATS_HOSTS_LEITOR)
 
@@ -2244,7 +2259,8 @@ def workday_collect(ctx, slug, src, dl, terms, term_tokens):
     return jobs, total, note
 
 def pandape_collect(ctx, slug, src, dl):
-    """Pagina de carreiras publica da Pandape ({slug}.pandape.infojobs.com.br): HTML renderizado no servidor, robots.txt libera /."""
+    """Pagina de carreiras publica da Pandape ({slug}.pandape.infojobs.com.br): HTML renderizado no servidor, robots.txt libera /.
+    O host {slug}.pandape.com.br redireciona (301) para este, com os mesmos cards (conferido ao vivo no item 6.6-11)."""
     base = f"https://{slug}.pandape.infojobs.com.br"
     r = http(ctx, base + "/", stage="E6", deadline=dl)
     if r.status != 200: raise ConnError(f"pandape HTTP {r.status} (slug invalido?)")
@@ -2252,12 +2268,13 @@ def pandape_collect(ctx, slug, src, dl):
     for a in BeautifulSoup(r.text, "lxml").select("a.card-vacancy[href]"):
         h = a.find(["h3", "h2"])
         title = (h.get("title") or h.get_text()) if h else ""
-        det = [clean(d.get_text(" ")) for d in a.select(".vacancy-detail .align-middle")]
-        loc = det[0] if det else ""
+        det = [x for x in (clean(d.get_text(" ")) for d in a.select(".vacancy-detail .align-middle")) if x]
+        # o local e o 1o detalhe "Cidade - UF"; vaga PCD traz "Pessoa com deficiência" antes dele
+        loc = next((x for x in det if re.match(r"^(.*?)\s*[-/,]\s*([A-Z]{2})$", x)), det[0] if det else "")
         nd = norm(" ".join(det))
         remote = True if "remot" in nd or "home office" in nd else (False if re.search(r"presencial|hibrid", nd) else None)
         m = re.match(r"^(.*?)\s*[-/,]\s*([A-Z]{2})$", loc)
-        jobs.append(mkjob(title, slug, loc, urljoin(r.url, a["href"]), src, " | ".join(det[1:]), remote,
+        jobs.append(mkjob(title, slug, loc, urljoin(r.url, a["href"]), src, " | ".join(x for x in det if x != loc), remote,
                           m.group(2) if m else None, m.group(1) if m else None, new=True))
     return jobs
 
@@ -2487,10 +2504,12 @@ def collect(ctx, c, term_tokens, terms=()):
     if est == "ATS_API" and (x.get("ats") or ("",))[0] in FILTRO_LOCAL_ATS and ctx.prof and ctx.prof.get("uf") \
             and not ("REMOTO" in ctx.prof["modo"] and "PRESENCIAL" not in ctx.prof["modo"]):
         # ATS de empresa grande (riachuelo.inhire.app: 737 vagas no Brasil todo; ambev.gupy.io: 49) com perfil presencial: vaga de
-        # outro lugar nao vira compativel e so gastaria o teto do Jev (HANDOFF 6.6-9, rodada 2; Gupy por empresa no 6.6-10).
-        # Vaga sem local fica (local_check None).
+        # outro lugar nao vira compativel e so gastaria o teto do Jev (HANDOFF 6.6-9, rodada 2; Gupy por empresa no 6.6-10; Pandape,
+        # Greenhouse, Workday e Ashby no 6.6-11). Vaga sem local fica (local_check None), e tambem a de local desconhecido (so pais,
+        # "2 Locais", so "Pessoa com deficiência": local_desconhecido). O corte nao tira compativel (o local_ok vem do mesmo
+        # local_check), mas a flexibilizacao (passo 3, outra localizacao) deixa de receber as vagas de outro local desses ATS.
         n0 = len(jobs)
-        jobs = [j for j in jobs if local_check(ctx.prof, j)[0] is not False]
+        jobs = [j for j in jobs if local_desconhecido(j) or local_check(ctx.prof, j)[0] is not False]
         fora_local = n0 - len(jobs)
         if fora_local:
             detail = f"{detail + '; ' if detail else ''}{fora_local} vagas de outro local descartadas"

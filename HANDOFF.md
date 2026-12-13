@@ -1,6 +1,6 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: **v8.10** (ver `git log`), branch `main`. Último teste real: **massa v8.9** (`massa-v88/`, 268 perfis de 67 áreas + 45 repetições, 11/12): acerto 35% bruto, **43% (38/89) sem os runs afetados pela manutenção do BNE/Trabalha Brasil**; resultado e ressalvas na seção 6.7. **Próximos passos: seção 6.6, item 11 (cadastro de empresas fora da Gupy); itens 5–10 feitos (`termos_curados.json` aprovado pelo Victor em 12/12; ranking de fontes em `ranking_fontes.json`).** Decisão do Victor: não rerodar a massa; seguir os itens 5–12 e fazer o teste final (item 13) no fim. B, C e E (seção 5, item 13) entram no item 6.6-12.
+Briefing para retomar em um chat novo. Estado: **v8.10** (ver `git log`), branch `main`. Último teste real: **massa v8.9** (`massa-v88/`, 268 perfis de 67 áreas + 45 repetições, 11/12): acerto 35% bruto, **43% (38/89) sem os runs afetados pela manutenção do BNE/Trabalha Brasil**; resultado e ressalvas na seção 6.7. **Próximos passos: seção 6.6, item 11 (cadastro de empresas fora da Gupy; Fase A parte 1 feita, aguardando decisões P-019); itens 5–10 feitos (`termos_curados.json` aprovado pelo Victor em 12/12; ranking de fontes em `ranking_fontes.json`).** Decisão do Victor: não rerodar a massa; seguir os itens 5–12 e fazer o teste final (item 13) no fim. B, C e E (seção 5, item 13) entram no item 6.6-12.
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
@@ -194,6 +194,23 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 ← **começar aqui**
 
 11. Cadastro de empresas fora da Gupy (busca reversa `site:jobs.lever.co`, `site:boards.greenhouse.io`, `site:pandape.infojobs.com.br`, `myworkdayjobs.com Brazil`; empresas das vagas dos agregadores + `detect_ats`; memória de fontes), rastreio noturno; na busca, só as N com evidência. Prioridade: Solides portal > Pandapé > Greenhouse/Lever só para TI; Workday rende pouco (sem dado forte: 27 aceitas na v8.6). **Inclui o antigo item 3** (desligar empresas do planejador quando a área tiver lista curada).
+   - **Fase A parte 1 feita, aguardando decisões P-019** (plano do planejador, seção 2; desligar as empresas do planejador = A1 e o cadastro da Fase B não foram implementados).
+     - **A2:** o filtro de local antes do Jev (item 9) vale para todos os ATS com leitor por empresa: `FILTRO_LOCAL_ATS = ("inhire","lever","gupy","pandape","greenhouse","workday","ashby")`. Mesma regra: perfil presencial ou híbrido com UF; vaga sem local fica; perfil só remoto não é filtrado; corte antes de `JOBS_PER_SOURCE`; contagem em `e6.descartadas_local`. Não perde compatível, porque o compatível exige o `local_ok` do mesmo `local_check`. Em troca, a flexibilização (passo 3, outra localização) deixa de receber as vagas de outro local desses ATS, a mesma troca já aceita para inhire/lever/gupy (decisão do orquestrador, rodada 2).
+       - Correção na Pandapé: o card PCD trazia "Pessoa com deficiência" como local. Agora vale o 1º detalhe "Cidade - UF".
+       - Workday "N Locais" e Pandapé "Todo Brasil" ficam como local: decide a UF no título.
+       - **Rodada 2:**
+         - **Local desconhecido no corte** (`local_desconhecido`): só país ("Brasil", "Todo Brasil", "Remote - Brazil"), `N locais|locations|localidades` e só "Pessoa com deficiência" ficam para o Jev. O `local_check` e a contagem de compatíveis não mudaram.
+         - **`SLUG_STOP`:** ganhou `blog`, `ajuda`, `suporte`, `www2` e `site`, então `blog.pandape.com.br` não vira fonte.
+         - **README:** a seção do filtro foi renomeada para os 7 ATS.
+         - **`teste_qa.py`:** 4 checagens do testador foram ajustadas à decisão (Greenhouse "Brazil"/"Remote - Brazil", Pandapé "Todo Brasil" remota, Ashby "Brazil" com isRemote: agora ficam).
+     - **A3:** `{slug}.pandape.com.br` em `ATS_PATTERNS` e `pandape.com.br` em `ATS_HOSTS_LEITOR`. A fonte aprendida vai direto ao leitor e fica protegida do `evitar` no motor e no gerador. Ao vivo: 301 para `{slug}.pandape.infojobs.com.br`, com os mesmos 20 cards, e o leitor segue no host infojobs.
+     - **Testes:** `massa-sim\item11\teste_faseA.py`: 105 checagens (rodada 2). No `161c424` falham 14 das 50 primeiras, e o teste para em `local_desconhecido`, que não existe lá. `massa-sim\item11\qa\teste_qa.py` também passa.
+     - **A/B por replay** (`massa-sim\item11\faseA`: v88 r1, Jev simulado, E5/E6 ao vivo, memória semeada com as fontes aprendidas do r1; 19 perfis = 14 do planejador + 5 que exercitam o filtro; × 2):
+       - compatíveis 2.201 → 2.292 (+4,1%); sem BNE/TB/ME: 760 → 779 (+2,5%);
+       - vagas de ATS no Jev: 407 → 221; de outro local: 151 → 6;
+       - `e6.descartadas_local`: 2.863 → 4.294 (Greenhouse 324, Pandapé 232, Workday 66 novos);
+       - mediana `fim_s`: 5,6 → 5,6 s.
+       - As diferenças de InHire/Lever (que já eram filtrados) são da coleta ao vivo (Riachuelo e CI&T com timeout num dos modos).
 
 **Tempo**
 
