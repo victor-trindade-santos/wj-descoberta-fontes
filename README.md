@@ -306,7 +306,7 @@ No lote v8.9, 57 runs tinham fonte aceita sem vagas: Solides (35 aceitas com 0 v
 - **Lever** (`lever_collect`): paginado com `&limit=100&skip=` (até 5 páginas; antes, o JSON da CI&T, com 1,5 MB, vinha truncado). O remoto vem de `workplaceType` e o Brasil de `country` (a CI&T tem 79 vagas: 57 no Brasil, 52 remotas). Se uma página posterior estourar o prazo ou mudar de formato, as vagas das páginas já lidas ficam: a coleta dá TIMEOUT ou FORMATO_MUDOU (com o alerta) e mantém as parciais.
 - **Lista do portal no minerador:** `vagas.solides.com.br` ganhou termo em 44 áreas (`*`) e em 15 áreas de estágio. Duas áreas ficaram sem termo: Produção Industrial (o portal responde 308 para o slug canônico) e Recepção e Secretariado (timeout). Rode `minerar_listas.py --so ...` de novo mais tarde.
 - **Corpo cortado pelo prazo não é mudança de formato:** quando `http()` corta a resposta (por prazo ou tamanho, `Resp.cortada`), o leitor trata como TIMEOUT e não grava `ats_formato_mudou`. O portal Solides é lento (3 a 6 s por página), então a coleta pode ficar parcial.
-- **Filtro por local no InHire/Lever** (`collect`): com perfil que tem UF e não é só remoto, as vagas com `local_check` False (outra UF ou remota) saem antes do corte de `JOBS_PER_SOURCE`. A contagem fica em `e6.descartadas_local` e aparece no relatório. Sem o filtro, a Riachuelo (`riachuelo.inhire.app`, 737 vagas, só 5 em Campina Grande) entrava com 50 vagas de outras cidades e consumia 49 das 100 classificações do teto geral do Jev (`MAX_JOBS_E7`). Melhores Empregos caía de 35 para 6 classificadas e Trabalha Brasil de 27 para 0 (Vendas júnior CG: 93 → 41/44). Os outros ATS (Gupy por empresa etc.) não mudaram.
+- **Filtro por local no InHire/Lever** (`collect`): com perfil que tem UF e não é só remoto, as vagas com `local_check` False (outra UF ou remota) saem antes do corte de `JOBS_PER_SOURCE`. A contagem fica em `e6.descartadas_local` e aparece no relatório. Sem o filtro, a Riachuelo (`riachuelo.inhire.app`, 737 vagas, só 5 em Campina Grande) entrava com 50 vagas de outras cidades e consumia 49 das 100 classificações do teto geral do Jev (`MAX_JOBS_E7`). Melhores Empregos caía de 35 para 6 classificadas e Trabalha Brasil de 27 para 0 (Vendas júnior CG: 93 → 41/44). Desde o item 6.6-10 o filtro vale também para a **Gupy por empresa** (`*.gupy.io`, `FILTRO_LOCAL_ATS`): a `ambev.gupy.io` tinha 369 vagas e só 25 no Paraná (344 descartadas para Vendas Londrina). Vaga da Gupy sem local fica. Os outros ATS (Greenhouse, Workday, Pandapé...) não mudaram.
 
 ### Como reagir ao alerta `ats_formato_mudou`
 
@@ -326,6 +326,66 @@ O que fazer:
 2. Se só mudou o nome de um campo ou do envelope, ajuste o leitor (`inhire_collect`, `lever_collect` ou `solides_data`/`solides_jobs`) e rode `massa-sim\item9\teste_parse.py`, com uma amostra nova em `massa-sim\item9\amostras`. A pasta `massa-sim/` não é versionada: o teste existe só na máquina de quem o rodou.
 3. Se o endpoint sumiu, passou a pedir login ou o robots passou a proibir, tire o ATS de `ATS_SUPPORTED` (InHire/Lever) ou o host de `AGG_URL` e rode `minerar_listas.py --so ...` (Solides). As páginas passam a dar `ats_sem_leitor`, e não aceito sem vagas.
 4. Se o status for 5xx/429 isolado num único run, é instabilidade: o alerta não pune o host e some no run seguinte.
+
+## Ranking de fontes (HANDOFF 6.6-10)
+
+No lote v8.9 (313 runs), 280 hosts foram sondados 3 vezes ou mais sem dar **nenhuma** vaga relevante: 2.430 sondagens (7,8 por run) gastas em lixo genérico (jooble, senac, sites de notícia...). Do outro lado, algumas fontes de ATS deram compatível numa área e não apareciam sempre na busca. O ranking guarda as duas coisas num arquivo versionado, com validade.
+
+- **`ranking_fontes.json`** (versionado), gerado por `ranquear_fontes.py`:
+  - `evitar` (global, decisão 2A): host com ≥ 3 sondagens (E5 iniciado), somadas em todas as áreas, e 0 relevantes. Guarda `sondagens`, `ultima_sondagem` e `vence`. Hoje: **280 hosts**.
+  - `prioridade` (por área, decisão 1C): host com ≥ 1 run com compatível, compatíveis/aparições ≥ 1,0 e leitor ATS com slug (`ats`, `slug`, `entrada` = `ats_entrada`). Guarda `ultima_compat` e `vence`. Hoje: **17 entradas em 16 áreas**.
+  - **Protegidos** (nunca entram em `evitar`), comparados por sufixo de host (`h == x` ou `h` termina em `.x`):
+    - `PROTEGIDOS_HOSTS` de `descoberta.py`, a mesma tupla no motor e no gerador: `bne.com.br`, `trabalhabrasil.com.br`, `melhoresempregos.com`, `empregos.com.br` e `solides.com.br`. Assim `candidato.`, `vagas.` e `empresa.empregos.com.br` ficam de fora.
+    - Os hosts de `AGG_URL` e de `ATS_HOSTS_LEITOR`, que inclui `*.gupy.io`.
+    - Os ATS com leitor (Solides, InHire, Lever) em qualquer linha.
+
+    Hoje são 83 chaves vistas nos runs, 72 delas sondadas. O motor filtra de novo ao carregar (`_ranking_protegido`).
+  - Ficam de fora as linhas de BNE/Trabalha Brasil dos runs afetados pela manutenção (sentinela da v8.10).
+  - `_agregados`: os totais brutos usados no merge (ver abaixo). O motor não usa esse bloco.
+- **Validade (decisão 3C):** 30 dias a partir da última sondagem (`evitar`) ou da última entrega (`prioridade`).
+  - Entrada vencida é ignorada pelo motor (vira `ranking_vencidas` no funil), e o host volta a ser sondado normalmente. `vence` ilegível conta como vencido.
+  - Arquivo ausente = sem ranking. JSON inválido, ou válido com formato errado (`evitar`, `prioridade` ou uma área que não seja objeto), gera 1 aviso e o motor segue sem ranking: o run não aborta.
+- **Gerar / regenerar:** `python ranquear_fontes.py --lotes massa-v88[,outra-massa] [--avaliar] [--areas] [--dry]`.
+  - Por padrão faz **merge** com o `ranking_fontes.json` atual (`--anterior`; `--sem-anterior` recalcula do zero).
+  - O bloco `_agregados` guarda os totais brutos, inclusive abaixo do corte:
+    - por chave: aparições, sondagens, relevantes, compatíveis, áreas, motivos e última;
+    - por área × chave: aparições, runs com compatível, compatíveis, ATS/slug e última;
+    - a lista de runs já contados, por `(pasta, criado_em, id, rodada)`. O `criado_em` vem do `lote.json` (`None` se não houver) e não muda quando o lote é retomado. Assim, um lote recriado na mesma pasta ou uma pasta de mesmo nome em outro lugar soma, e a retomada não duplica. `_meta.lotes` usa a mesma chave `(pasta, criado_em)`.
+  - Só os runs novos somam. Um lote retomado soma só os runs novos, e os cortes valem só na saída. Por isso, o merge de A depois B dá o mesmo resultado que recalcular A+B do zero.
+  - Sondagem nova sem relevante soma e renova `vence`; 1 relevante tira o host de `evitar`.
+  - Candidato só IGNORADO pelo ranking não conta nem renova: o `vence` antigo fica e a entrada expira. É a janela de exploração.
+  - Entrada já vencida não é gravada, mas a evidência fica em `_agregados`.
+  - Um anterior sem `_agregados` (formato da rodada 1) ou com runs sem `criado_em` (formato da rodada 3) gera erro: rode com `--sem-anterior` e todos os lotes.
+  - `--avaliar` imprime o *leave-one-out* (o run avaliado sai da conta). No v8.9:
+    - `evitar` pula 2.112 de 4.788 sondagens (44,1%) e perde 10 de 1.550 compatíveis (0,6%);
+    - a `prioridade` dá +62 compatíveis em 313 runs (+0,20/run), com 29 sementes.
+  - `--areas` imprime o top-5 por área. Opções: `--min-sondagens 3`, `--validade-dias 30`, `--sementes-max 2`.
+  - O `teste_massa.py` grava `ranking_sha` (sha1 do arquivo) e as flags no `lote.json`, para saber com qual ranking cada massa rodou. Se o lote for retomado com flags ou `ranking_sha` diferentes, ele acrescenta `{em, flags, ranking_sha}` à lista `retomadas`; o registro original fica.
+  - O JSON de cada run (`teste_massa.py` e `descoberta.py`) grava o bloco `ranking` com as flags efetivas (`sem_ranking`, `com_prioridade_area`, `sem_prioridade_area`) e o `ranking_sha` do arquivo em uso (`None` se não existir). Assim, num lote retomado com outra flag, dá para saber com qual configuração cada run rodou.
+- **Motor** (`ranking_evitar`, `ranking_sementes`, `e4(sementes=)`):
+  - **Evitar:** no E4, um candidato de "plano IA" ou "busca web" cujo host está em `evitar` fica IGNORADO com motivo `ranking_evitar` (relatório: "ignorado pelo ranking (0 relevantes em N sondagens; vence dd/mm)"). Fonte aprendida, lista montada e semente nunca são ignoradas.
+  - **O tempo economizado vira velocidade (decisão 4A):** o host evitado **ocupa a posição dele no teto** de 20 candidatos (`ranking.ocupou_teto`), sem ser sondado. Assim, um ADIADO não é promovido para o lugar dele: o run fica mais curto, não mais largo. Se o evitado aparece primeiro num resultado irrelevante e depois num relevante, a URL passa a ser a do relevante, para ele disputar a posição pela pontuação certa.
+  - **Sementes (prioridade por área) — DESLIGADAS por padrão** (`USE_PRIORIDADE_AREA = False`; **`--com-prioridade-area`** liga): até `RANKING_SEMENTES_MAX` = 2 por run, na ordem compatíveis/aparição. Entram como candidato de origem "ranking area" (relatório: "semente do ranking"), pela URL do ATS (`entrada`), com prioridade 0 na fila e fora do teto, como a fonte aprendida. Semente que já é fonte aprendida ou lista montada não entra de novo.
+  - **Funil:** `ignorados_ranking`, `sementes_ranking`, `sementes_ranking_entregaram`, `ranking_vencidas` (no relatório: linhas "Ignorados pelo ranking" e "Sementes do ranking (entregaram)", e o texto do E4).
+  - **`--sem-ranking`** (em `descoberta.py` e `teste_massa.py`) desliga tudo (massa de controle). **`--com-prioridade-area`** liga as sementes; `--sem-prioridade-area` (o padrão) força desligar e vence se as duas vierem juntas. O `lote.json` grava as flags.
+- **A/B (replay da busca do `massa-v88` r1, Jev e planejador simulados, E3a/E5/E6 ao vivo; 10 perfis; `massa-sim\item10\ab2`).** Todos os modos com o filtro de local na Gupy por empresa, menos a "base" (= motor antes do item 10):
+
+  | Modo | Sondados | Sondados no teto | Compatíveis fase 1 | Compatíveis total | Mediana `fim_s` |
+  |---|---|---|---|---|---|
+  | base (sem ranking, sem filtro Gupy) | 102 | 64 | 100 | 639 | 5,22 |
+  | sem ranking (`--sem-ranking`) | 98 | 60 | 100 | 638 | 5,51 |
+  | **só evitar (padrão)** | 69 (−30%) | 38 (−37%) | 100 | 634 (−0,6%) | 4,70 |
+  | só sementes (teste) | 98 | 59 | 100 | 575 (−10%) | 4,81 |
+  | ranking completo (`--com-prioridade-area`) | 79 | 37 | 100 | 597 (−6,4%) | 4,75 |
+
+  Com o arquivo vencido (todas as datas em 2026-01-01), o funil fica igual ao `--sem-ranking` (`ignorados_ranking` = 0, `sementes_ranking` = 0, `ranking_vencidas` = 284). O A/B é *in-sample* (o ranking foi treinado nesses perfis): vale como teste funcional.
+  - **A/B final (rodada 3, `massa-sim\item10\ab3`, ranking com 280 hosts):** padrão contra `--sem-ranking`, mesmos 10 perfis.
+    - Compatíveis: **636 → 636 (0,0%)**; na fase 1, 100 → 100.
+    - Sondados: 96 → 70 (−27%); no teto: 58 → 39 (−33%).
+    - Mediana `fim_s`: 4,83 → 4,79 s. Como a E5 roda ao vivo, há ruído de cerca de ±1 s por run.
+    - 0 protegidos ignorados.
+    - Por perfil (sem → padrão): Vendas Londrina 89 → 92 e Garçom Campinas 80 → 77.
+  - **Por que as sementes ficaram desligadas:** o critério era o ranking completo ficar a no máximo −1% do sem ranking, e ficou a −6,4%. Mesmo com o filtro, a empresa entra com até 50 vagas **do estado** (o filtro é por UF), quase todas de outro cargo, e elas ocupam as 100 classificações do Jev (`MAX_JOBS_E7`) antes dos agregadores. Garçom Campinas: `cocobambu.gupy.io` deixa 48 vagas de SP, nenhuma em Campinas (49 descartadas), só 3 a 7 compatíveis, e o total cai de 79 para 56 (Melhores Empregos 36 → 26 compatíveis; 26 vagas sem classificação). Vendas Londrina (o teto do Jev já estava cheio, com 106 a 133 vagas sem classificação): `ambev.gupy.io` deixa 25 vagas do PR, 22 classificadas e 6 compatíveis, e o total cai de 90 para 75. Sem filtro (rodada 1) era 89 → 49. Para religar com ganho seria preciso limitar as vagas da semente que vão ao Jev ou dar a vez aos agregadores no teto.
 
 ## Mudanças da v8.8: fase 1 = 1ª entrega (meta ou 40 s)
 

@@ -184,6 +184,8 @@ def rodar_um(args):
     d.USE_ESPERAS = not args.sem_esperas
     d.USE_CURADOS = not args.sem_curados
     d.USE_LISTAS = not args.sem_listas
+    d.USE_RANKING = not args.sem_ranking
+    d.USE_PRIORIDADE_AREA = args.com_prioridade_area and not args.sem_prioridade_area
     d.JEV_BUDGET_USD = args.teto_jev
     d.META_COMPATIVEIS = CRITERIO
     if args.env_file: d.ENV_FILES.insert(0, args.env_file)
@@ -215,7 +217,7 @@ def rodar_um(args):
     jev = d.Jev()
     run = d.run_niche(niche, f"rodada {args.rodada}", jev, planner)
     out = {"gerado_em": datetime.datetime.now().isoformat(timespec="seconds"), "user_agent": d.UA, "estimativas": d.EST,
-           "busca": "searxng", "simulado": bool(args.sim),
+           "busca": "searxng", "simulado": bool(args.sim), "ranking": d.ranking_flags(),
            "jev": {"modelo": "simulado" if args.sim else d.JEV_MODEL, "tokens_in": jev.tokens,
                    "usd": 0.0 if args.sim else round(jev.cost(), 6), "teto_usd": d.JEV_BUDGET_USD},
            "runs": [run]}
@@ -259,6 +261,7 @@ def resumir(p, rodada, path, seg, erro=None):
                 consultas=cons, consultas_ok=ok, consultas_mesmo_resultado=iguais,
                 consultas_degradadas=f.get("consultas_degradadas"), irrelevantes_busca=f.get("irrelevantes"),
                 nao_classificadas_teto=f.get("nao_classificadas_teto"), fontes_aceitas=aceitas, fontes_aceitas_compat=aceitas_compat, cidade=p["profile"].get("cidade"),
+                ignorados_ranking=f.get("ignorados_ranking"), sementes_ranking=f.get("sementes_ranking"),
                 busca_ok=(cons == 0 or ok / cons >= 0.5) and iguais < 2,
                 usd=round((r.get("custo") or {}).get("usd", 0) + (r.get("planner") or {}).get("usd", 0), 6),
                 planner=(r.get("planner") or {}).get("modo"), simulado=D.get("simulado", False), alertas_formato=alertas)
@@ -296,14 +299,29 @@ def manter_acordado(ligar):
     return bool(ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | (ES_SYSTEM_REQUIRED if ligar else 0)))
 
 
-def trava_lote(pasta, perfis, padrao=None):
+def trava_lote(pasta, perfis, padrao=None, flags=None):
     """Amarra a pasta ao conjunto de perfis: grava <pasta>/lote.json na 1a vez e aborta se a pasta ja tem resumo de outro lote
     (sem lote.json, caso de massa/ e massa-v87/, ou com outra impressao digital): a retomada pularia ids ja feitos e somaria o custo antigo.
-    `padrao` = pasta padrao do modo (real ou simulado), a 1a sugestao de pasta nova."""
+    `padrao` = pasta padrao do modo (real ou simulado), a 1a sugestao de pasta nova. `flags` = {flag: bool} gravado no lote.json para
+    auditoria, junto com o sha1 do ranking_fontes.json em uso (HANDOFF 6.6-10); retomada com flags ou ranking_sha diferentes acrescenta
+    {em, flags, ranking_sha} a "retomadas" (o registro original fica)."""
     sha = hashlib.sha256(json.dumps(perfis, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()[:12]
     lj, resumo = os.path.join(pasta, "lote.json"), os.path.join(pasta, "resumo.jsonl")
     atual = json.load(open(lj, encoding="utf-8")) if os.path.exists(lj) else None
-    if atual is not None and atual.get("perfis_sha") == sha: return atual
+    try:
+        with open(os.path.join(HERE, "ranking_fontes.json"), "rb") as fh: rk_sha = hashlib.sha1(fh.read()).hexdigest()
+    except FileNotFoundError:
+        rk_sha = None
+    if atual is not None and atual.get("perfis_sha") == sha:
+        # retomada com flags ou ranking diferentes do estado em vigor (o original ou a ultima retomada): historico em "retomadas",
+        # sem apagar o original
+        vigor = (atual.get("retomadas") or [atual])[-1]
+        if flags is not None and (vigor.get("flags") != flags or vigor.get("ranking_sha") != rk_sha):
+            atual.setdefault("retomadas", []).append({"em": datetime.datetime.now().isoformat(timespec="seconds"), "flags": flags,
+                                                      "ranking_sha": rk_sha})
+            json.dump(atual, open(lj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print(f"   aviso: lote retomado com flags/ranking diferentes do registrado; historico em {lj} (retomadas)", flush=True)
+        return atual
     def livre(d_):
         try: return json.load(open(os.path.join(d_, "lote.json"), encoding="utf-8")).get("perfis_sha") == sha
         except FileNotFoundError: return not os.path.exists(os.path.join(d_, "resumo.jsonl"))
@@ -319,7 +337,9 @@ def trava_lote(pasta, perfis, padrao=None):
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True, text=True, timeout=10).stdout.strip() or None
     except Exception:
         commit = None
-    atual = {"perfis_sha": sha, "n_perfis": len(perfis), "criado_em": datetime.datetime.now().isoformat(timespec="seconds"), "commit": commit}
+    atual = {"perfis_sha": sha, "n_perfis": len(perfis), "criado_em": datetime.datetime.now().isoformat(timespec="seconds"), "commit": commit,
+             "ranking_sha": rk_sha}
+    if flags is not None: atual["flags"] = flags
     os.makedirs(pasta, exist_ok=True)
     json.dump(atual, open(lj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return atual
@@ -327,7 +347,9 @@ def trava_lote(pasta, perfis, padrao=None):
 
 def lote(args):
     perfis = carregar_perfis()
-    trava_lote(args.dir, perfis, os.path.join(HERE, "massa-sim" if args.sim else LOTE_PADRAO))
+    trava_lote(args.dir, perfis, os.path.join(HERE, "massa-sim" if args.sim else LOTE_PADRAO),
+               flags={k: bool(getattr(args, k)) for k in ("sim", "sem_esperas", "sem_curados", "sem_listas", "sem_ranking", "sem_prioridade_area",
+                                                            "com_prioridade_area", "sem_repeticao")})
     os.makedirs(os.path.join(args.dir, "runs"), exist_ok=True)
     resumo = os.path.join(args.dir, "resumo.jsonl")
     feitos = set()
@@ -365,6 +387,9 @@ def _lote_fila(args, d, fila, resumo, gasto):
         if args.sem_esperas: cmd.append("--sem-esperas")
         if args.sem_curados: cmd.append("--sem-curados")
         if args.sem_listas: cmd.append("--sem-listas")
+        if args.sem_ranking: cmd.append("--sem-ranking")
+        if args.sem_prioridade_area: cmd.append("--sem-prioridade-area")
+        if args.com_prioridade_area: cmd.append("--com-prioridade-area")
         if args.env_file: cmd += ["--env-file", args.env_file]
         log = open(os.path.join(args.dir, "runs", f"{p['id']}-r{rod}.log"), "w", encoding="utf-8")
         s, erro = time.time(), None
@@ -584,6 +609,9 @@ def main():
     ap.add_argument("--sem-esperas", action="store_true")
     ap.add_argument("--sem-curados", action="store_true", help="nao usa termos_curados.json (para comparar com o lote anterior)")
     ap.add_argument("--sem-listas", action="store_true", help="nao monta a URL de lista dos agregadores (listas_agregadores.json)")
+    ap.add_argument("--sem-ranking", action="store_true", help="nao usa ranking_fontes.json (nem a lista evitar nem as sementes por area)")
+    ap.add_argument("--sem-prioridade-area", action="store_true", help="usa so a lista evitar do ranking_fontes.json, sem as sementes por area (padrao)")
+    ap.add_argument("--com-prioridade-area", action="store_true", help="liga as sementes por area do ranking_fontes.json (desligadas por padrao)")
     ap.add_argument("--timeout", type=int, default=360, help="segundos por perfil antes de matar o subprocesso")
     ap.add_argument("--pausa", type=float, default=5, help="segundos entre perfis (alivia os motores do SearXNG)")
     ap.add_argument("--teto-jev", type=float, default=0.05, help="teto do Jev por perfil (US$)")

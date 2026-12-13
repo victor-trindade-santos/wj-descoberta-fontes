@@ -47,6 +47,7 @@ JEV_URL, JEV_MODEL, JEV_PRICE = "https://api.typesafe.ai/v1/systemone", "jev-1.1
 JEV_BUDGET_USD = 0.05
 MAX_JOBS_E7, JEV_PAR = 100, 8
 JOBS_PER_SOURCE = 50
+FILTRO_LOCAL_ATS = ("inhire", "lever", "gupy")  # coleta por empresa: vaga de outro local sai antes do JOBS_PER_SOURCE (collect)
 UF_STATE = {"AC": "Acre", "AL": "Alagoas", "AP": "Amapá", "AM": "Amazonas", "BA": "Bahia", "CE": "Ceará", "DF": "Distrito Federal",
             "ES": "Espírito Santo", "GO": "Goiás", "MA": "Maranhão", "MT": "Mato Grosso", "MS": "Mato Grosso do Sul",
             "MG": "Minas Gerais", "PA": "Pará", "PB": "Paraíba", "PR": "Paraná", "PE": "Pernambuco", "PI": "Piauí",
@@ -99,6 +100,14 @@ CURADOS_FILE = os.path.join(HERE, "termos_curados.json")
 # URL de lista dos agregadores montada com o termo da area + lugar do perfil (HANDOFF 6.6-8, minerar_listas.py; --sem-listas desliga)
 USE_LISTAS = True
 LISTAS_FILE = os.path.join(HERE, "listas_agregadores.json")
+# ranking de fontes por area (HANDOFF 6.6-10, ranquear_fontes.py; versionado): lista "evitar" (0 relevantes em >= 3 sondagens) e
+# sementes por area (origem "ranking area"); cada entrada vence em 30 dias. --sem-ranking desliga os dois. As sementes ficam DESLIGADAS por
+# padrao (A/B da rodada 2: total de compativeis -6%, porque as vagas da empresa disputam o teto do Jev); --com-prioridade-area liga
+RANKING_FILE = os.path.join(HERE, "ranking_fontes.json")
+USE_RANKING = True
+USE_PRIORIDADE_AREA = False
+RANKING_SEMENTES_MAX = 2
+RANKING_EVITAR = "ranking_evitar"
 # o banco de sinonimos de (area, nivel, pais) cresce a cada execucao (o E2 gera de SYN_MIN ate as vagas restantes) ate SYN_ENOUGH; completo, o E2 deixa de gerar termos
 SYN_ENOUGH, SYN_MIN = 10, 2   # teto do banco; minimo pedido ao E2 (o modelo pode gerar ate as vagas restantes do banco)
 SYN_WAIT_S = 10.0  # a 2a classificacao do Jev (com sinonimos) espera ate isto pelos sinonimos do plano
@@ -306,11 +315,11 @@ class PrioPool:
         with self.cv:
             self.stop = True; self.cv.notify_all()
 
-FORA_DO_TETO = ("fonte aprendida", "lista montada")  # origens sondadas fora do teto de candidatos (MAX_CANDIDATES) em todas as chamadas do E4
+FORA_DO_TETO = ("fonte aprendida", "lista montada", "ranking area")  # origens sondadas fora do teto de candidatos (MAX_CANDIDATES) em todas as chamadas do E4
 
 def probe_prio(c):
-    """0 = lista montada, fonte aprendida ou resultado da busca web; 1 = dominio do plano de IA; 2 = slug Gupy chutado."""
-    if {"lista montada", "fonte aprendida", "busca web"} & set(c["origem"]): return 0
+    """0 = lista montada, fonte aprendida, semente do ranking ou resultado da busca web; 1 = dominio do plano de IA; 2 = slug Gupy chutado."""
+    if {"lista montada", "fonte aprendida", "ranking area", "busca web"} & set(c["origem"]): return 0
     return 2 if c.get("guess_gupy") else 1
 
 DNS_PAT = re.compile(r"getaddrinfo|Name or service not known|NameResolutionError|No address associated|nodename nor servname", re.I)
@@ -359,6 +368,7 @@ class Ctx:
         self.gupy_queries = {}  # consultas ja feitas ao portal da Gupy: total da API e proxima pagina (a fase 2 continua de onde parou)
         self.gupy_lidas = []  # (nacional, estagio, palavras) das consultas da Gupy lidas por inteiro: termos que contem essas palavras sao podados
         self.espera = {}  # fontes em espera (memoria negativa) para este conjunto de filtros: o E4 nao as sonda
+        self.evitar = {}  # ranking_fontes.json: fontes com 0 relevantes em >= 3 sondagens (entradas validas); o E4 as ignora (ranking_evitar)
         self.trace = []  # rastro: uma entrada por requisicao HTTP (onde foi, como respondeu e o que se achou na pagina)
         self.entradas = {}  # fontes aprendidas: chave -> URL de entrada que deu vagas da ultima vez
         self.prof = None  # perfil do nicho (a coleta usa o local para escolher quais vagas de uma pagina grande seguem para o Jev)
@@ -910,6 +920,9 @@ AGG_URL = {"bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-{t}-em-{c
            "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-{t}-em-{uf}/",
            "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/{t}/{cid}-{uf}"}
 AGG_URL_REMOTO = {"vagas.solides.com.br": "https://vagas.solides.com.br/vagas/{t}/remoto"}
+# agregadores de leitura autorizada (por sufixo de host, com subdominios): nunca entram na lista "evitar" do ranking (motor e
+# ranquear_fontes.py usam esta tupla)
+PROTEGIDOS_HOSTS = ("bne.com.br", "trabalhabrasil.com.br", "melhoresempregos.com", "empregos.com.br", "solides.com.br")
 
 def _modos(modo):
     """Modos do perfil como conjunto: aceita texto ("PRESENCIAL_OU_HIBRIDO", "REMOTO") ou lista."""
@@ -942,6 +955,71 @@ def agg_entries(prof, path=None):
             else:
                 out[h] = AGG_URL[h].format(t=t, cid=cid_s, uf=uf)
     return out
+
+_ranking = {}
+
+def ranking_carregar(path=None):
+    """ranking_fontes.json (ranquear_fontes.py), lido uma vez por processo. Arquivo ausente ou invalido = {} (motor como sem ranking)."""
+    p = path or RANKING_FILE
+    if p not in _ranking:
+        try:
+            _ranking[p] = json.load(open(p, encoding="utf-8"))
+            if not isinstance(_ranking[p], dict): raise ValueError("raiz nao e objeto")
+            # JSON valido com formato errado: o arquivo inteiro e ignorado (motor como --sem-ranking), sem abortar o run
+            if not isinstance(_ranking[p].get("evitar", {}), dict): raise ValueError("'evitar' nao e objeto")
+            if not isinstance(_ranking[p].get("prioridade", {}), dict): raise ValueError("'prioridade' nao e objeto")
+            if any(not isinstance(v, dict) for v in _ranking[p].get("prioridade", {}).values()):
+                raise ValueError("area de 'prioridade' nao e objeto")
+        except FileNotFoundError: _ranking[p] = {}
+        except Exception as e:
+            print(f"   aviso: {os.path.basename(p)} ignorado ({type(e).__name__}: {str(e)[:80]})", flush=True)
+            _ranking[p] = {}
+    return _ranking[p]
+
+def _ranking_vale(e, agora):
+    """Entrada vale enquanto agora < vence (hora local sem fuso, como esperas_detalhe); sem 'vence' legivel = vencida."""
+    try: return agora < datetime.datetime.fromisoformat(e["vence"])
+    except Exception: return False
+
+def _ranking_protegido(key):
+    """Agregador protegido (PROTEGIDOS_HOSTS, AGG_URL) ou host de leitor ATS (inclui *.gupy.io): nunca e ignorado pelo ranking, mesmo
+    com arquivo antigo. Compara por sufixo de host."""
+    h = key.split("/")[0]
+    return any(h == x or h.endswith("." + x) for x in PROTEGIDOS_HOSTS + tuple(AGG_URL) + ATS_HOSTS_LEITOR)
+
+def ranking_evitar(agora=None, path=None):
+    """{chave: entrada} da lista "evitar" com entrada valida (as vencidas sao descartadas)."""
+    agora = agora or datetime.datetime.now()
+    return {k: e for k, e in (ranking_carregar(path).get("evitar") or {}).items()
+            if isinstance(e, dict) and _ranking_vale(e, agora) and not _ranking_protegido(k)}
+
+def _ranking_area(prof, path=None):
+    return next((ks for a, ks in (ranking_carregar(path).get("prioridade") or {}).items() if norm(a) == norm(prof.get("area", ""))), None) or {}
+
+def ranking_sementes(prof, agora=None, path=None):
+    """{chave: URL de entrada do ATS} das fontes de prioridade validas da area do perfil, por compativeis/aparicao decrescente, no maximo
+    RANKING_SEMENTES_MAX."""
+    agora = agora or datetime.datetime.now()
+    ok = [(k, e) for k, e in _ranking_area(prof, path).items() if isinstance(e, dict) and e.get("entrada") and _ranking_vale(e, agora)]
+    ok.sort(key=lambda kv: (-(kv[1].get("compat") or 0) / max(1, kv[1].get("aparicoes") or 1), -(kv[1].get("compat") or 0), kv[0]))
+    return {k: e["entrada"] for k, e in ok[:RANKING_SEMENTES_MAX]}
+
+def ranking_vencidas(prof, agora=None, path=None, prioridade=True):
+    """Entradas descartadas por vencidas: da lista "evitar" e (prioridade=True) da area do perfil."""
+    agora = agora or datetime.datetime.now()
+    n = sum(1 for e in (ranking_carregar(path).get("evitar") or {}).values() if not _ranking_vale(e if isinstance(e, dict) else {}, agora))
+    if prioridade: n += sum(1 for e in _ranking_area(prof, path).values() if not _ranking_vale(e if isinstance(e, dict) else {}, agora))
+    return n
+
+def ranking_flags(path=None):
+    """Flags efetivas do ranking e sha1 do arquivo em uso, gravadas no JSON de cada run (rastreio de lote retomado com outra flag)."""
+    import hashlib
+    try:
+        with open(path or RANKING_FILE, "rb") as fh: sha = hashlib.sha1(fh.read()).hexdigest()
+    except OSError:
+        sha = None
+    return {"sem_ranking": not USE_RANKING, "com_prioridade_area": bool(USE_PRIORIDADE_AREA),
+            "sem_prioridade_area": not USE_PRIORIDADE_AREA, "ranking_sha": sha}
 
 def is_talent_pool(title):
     """True se o TITULO da vaga e essencialmente um banco de talentos / cadastro de curriculo (nao e vaga aberta)."""
@@ -1507,25 +1585,28 @@ def result_relevant(rr, prof, stems):
     if uf and (uf_hit(uf, "", title) or url_local(rr["url"], prof)): return True
     return area_hit(RECRUT_WORDS.sub(" ", txt), stems)
 
-def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, learned=(), montadas=None):
+def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, learned=(), montadas=None, sementes=None):
     """1a chamada (cands=None): candidatos do plano (dominio + palpites de slug Gupy). Chamadas seguintes: resultados da busca web.
     with_plan=True/False forca (ou impede) a inclusao dos empregadores do plano; padrao: so na 1a chamada.
     limit (chamada antecipada, antes de o E2 terminar): sonda so os `limit` melhores candidatos e devolve o resto ao pool (nao os marca
     ADIADO), para que a chamada seguinte os considere junto com o plano.
     learned (1a chamada): fontes que ja entregaram vaga relevante para a area (memoria de fontes); sondadas primeiro e fora do teto.
     montadas (1a chamada): {host: URL de lista do agregador montada para a area e o lugar do perfil} (agg_entries); fora do teto,
-    sem a espera de filtro (a estrutural vale), e vencem a entrada aprendida e a URL da busca."""
+    sem a espera de filtro (a estrutural vale), e vencem a entrada aprendida e a URL da busca.
+    sementes (1a chamada): {chave: URL do ATS} do ranking por area (ranking_sementes), origem "ranking area", como a fonte aprendida:
+    fora do teto, prioridade 0; a espera vale. Toda chamada: chave em ctx.evitar (ranking) fica IGNORADO ranking_evitar, salvo as origens
+    fonte aprendida, lista montada e ranking area."""
     s = now()
     first = cands is None
     cands = {} if first else cands
     use_plan = first if with_plan is None else with_plan
     cap = MAX_CANDIDATES if limit is None else min(MAX_CANDIDATES, taken + limit)
     order_plan, order_search, order_slug, order_learned = [], [], [], []
-    ignored, dups = 0, 0
+    ignored, dups, ign_rank = 0, 0, 0
     pl_ = niche.get("plan") or {}
     stems = area_stems(tokens(" ".join([(ctx.prof or {}).get("area", "")] + list(pl_.get("terms_pt") or []) + list(pl_.get("terms_en") or []))))
     def add(url, origem, nome=None, search_url=None, query=None, guess=False, relevante=True):
-        nonlocal dups, ignored
+        nonlocal dups, ignored, ign_rank
         key, host = canon(url)
         if not host or "." not in host: return
         if key in cands:
@@ -1547,9 +1628,17 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
                 # lista montada: guarda a 1a URL local da busca (a da cidade vence a so da UF); se a montada for rejeitada, reprobar() sonda por ela
                 c["url_busca"] = search_url
             if search_url: c["queries"].append(query)
+            if (c.get("motivo") == RANKING_EVITAR and relevante and origem in ("plano IA", "busca web")
+                    and not c["ranking"].get("na_fila") and c["status"] == "IGNORADO"):
+                # 1o resultado relevante de fonte da lista evitar: entra na fila so para ocupar a vaga do teto (4A), sem ser sondada.
+                # A URL passa a ser a do resultado relevante (como no ramo IRRELEVANTE), para o search_score coloque o evitado na posicao dele
+                c["ranking"]["na_fila"] = True
+                if search_url: c["result_url"] = search_url
+                (order_plan if origem == "plano IA" else order_search).append(key)
             dups += 1
             return
         reason = policy(key, host)
+        if not reason and key in ctx.evitar and origem not in ("fonte aprendida", "lista montada", "ranking area"): reason = RANKING_EVITAR
         if not reason and not relevante: reason = IRRELEVANTE
         if not reason and key in ctx.espera and origem not in ("fonte aprendida", "lista montada"): reason = "em_espera"
         c = {"key": key, "host": host, "origem": [origem], "nome": nome, "result_url": search_url, "queries": [query] if query else [],
@@ -1558,9 +1647,17 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
         if reason == "em_espera":
             d = ctx.espera[key]
             c["espera"] = {"tipo": d["tipo"], "motivo": d["motivo"], "falhas": d["falhas"], "ultima": d["ultima"], "ate": d["ate"].isoformat(timespec="minutes")}
+        elif reason == RANKING_EVITAR:
+            c["ranking"] = {"sondagens": ctx.evitar[key].get("sondagens"), "vence": ctx.evitar[key].get("vence")}
+            ign_rank += 1
+            if relevante and origem in ("plano IA", "busca web"):
+                # decisao 4A: a fonte evitada ocupa a vaga dela no teto (nao e sondada), para o tempo poupado virar velocidade e nao
+                # sondar um ADIADO no lugar
+                c["ranking"]["na_fila"] = True
+                (order_plan if origem == "plano IA" else order_search).append(key)
         cands[key] = c
         if reason: ignored += 1
-        else: (order_slug if origem == "slug Gupy" else order_learned if origem in ("fonte aprendida", "lista montada")
+        else: (order_slug if origem == "slug Gupy" else order_learned if origem in ("fonte aprendida", "lista montada", "ranking area")
                else order_plan if origem == "plano IA" else order_search).append(key)
     raw_domains = set()
     if first:
@@ -1575,6 +1672,10 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
                 if not cands[key].get("entrada_montada"): cands[key]["entrada_aprendida"] = True
                 # com lista montada, a entrada aprendida fica como ultimo fallback (depois da url_busca), sem exigir que cite o lugar
                 elif ctx.entradas[key] != cands[key]["result_url"]: cands[key]["url_aprendida"] = ctx.entradas[key]
+        for key, url in (sementes or {}).items():
+            # semente do ranking por area: entra como a fonte aprendida (URL do leitor ATS); a memoria e a lista montada ja vieram antes
+            add(key, "ranking area", search_url=url)
+            if key in cands and cands[key]["origem"][0] == "ranking area": cands[key]["entrada_aprendida"] = True
     if use_plan:
         for e in niche["plan"]["employers"]:
             for slug in (gupy_slugs(e["name"]) if GUPY_SLUG_GUESS else []):
@@ -1589,21 +1690,26 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
     keep = list(order_slug) + list(order_learned)
     pl, se = list(order_plan), sorted(order_search, key=lambda k: -search_score(cands[k]))
     n = 0
+    n_rk = sum(1 for k in order_plan + order_search if cands[k]["motivo"] == RANKING_EVITAR)  # fora de "apos politica"
     while taken + n < cap and (pl or se):
         for lst in (pl, se):
             if lst and taken + n < cap:
-                keep.append(lst.pop(0)); n += 1
+                k = lst.pop(0); n += 1
+                if cands[k]["motivo"] == RANKING_EVITAR: cands[k]["ranking"]["ocupou_teto"] = True  # vaga do teto sem sondagem (4A)
+                else: keep.append(k)
     for k in pl + se:
         if limit is None:
-            cands[k]["status"], cands[k]["motivo"] = "ADIADO", f"limite de {MAX_CANDIDATES} candidatos sondados por nicho"
+            if cands[k]["motivo"] != RANKING_EVITAR:
+                cands[k]["status"], cands[k]["motivo"] = "ADIADO", f"limite de {MAX_CANDIDATES} candidatos sondados por nicho"
         else:
             del cands[k]
     for pos, k in enumerate(keep): cands[k]["posicao"] = len([x for x in cands.values() if x.get("posicao")]) + 1
     ctx.ev("E4", ("filtro e dedup (busca web basica, antes do plano)" if limit is not None else "filtro e dedup (plano)") if first
            else "filtro e dedup (plano + busca basica)" if use_plan else "filtro e dedup (busca web)", s, now(), True,
-           f"{len(raw_domains)} dominios brutos, {len(order_plan) + len(order_search) + len(order_slug) + len(order_learned)} apos politica, {len(keep)} a sondar, {dups} duplicados")
-    return cands, keep, {"dominios_brutos": len(raw_domains), "pos_filtro": len(order_plan) + len(order_search) + len(order_slug) + len(order_learned),
-                         "duplicados": dups, "ignorados_politica": ignored}
+           f"{len(raw_domains)} dominios brutos, {len(order_plan) + len(order_search) + len(order_slug) + len(order_learned) - n_rk} apos politica, {len(keep)} a sondar, {dups} duplicados"
+           + (f", {n_rk} da lista evitar do ranking na fila (ocupam o teto sem sondar)" if n_rk else ""))
+    return cands, keep, {"dominios_brutos": len(raw_domains), "pos_filtro": len(order_plan) + len(order_search) + len(order_slug) + len(order_learned) - n_rk,
+                         "duplicados": dups, "ignorados_politica": ignored, "ignorados_ranking": ign_rank}
 
 # ---------------------------------------------------------------- E5
 def rank_links(links, host_set):
@@ -2378,10 +2484,11 @@ def collect(ctx, c, term_tokens, terms=()):
     total = len(jobs)
     jobs = [j for j in jobs if j["title"]]
     fora_local = 0
-    if est == "ATS_API" and (x.get("ats") or ("",))[0] in ("inhire", "lever") and ctx.prof and ctx.prof.get("uf") \
+    if est == "ATS_API" and (x.get("ats") or ("",))[0] in FILTRO_LOCAL_ATS and ctx.prof and ctx.prof.get("uf") \
             and not ("REMOTO" in ctx.prof["modo"] and "PRESENCIAL" not in ctx.prof["modo"]):
-        # ATS de empresa grande (riachuelo.inhire.app: 737 vagas no Brasil todo) com perfil presencial: vaga de outro lugar nao vira
-        # compativel e so gastaria o teto do Jev (HANDOFF 6.6-9, rodada 2). So InHire/Lever; os outros ATS ficam como estavam.
+        # ATS de empresa grande (riachuelo.inhire.app: 737 vagas no Brasil todo; ambev.gupy.io: 49) com perfil presencial: vaga de
+        # outro lugar nao vira compativel e so gastaria o teto do Jev (HANDOFF 6.6-9, rodada 2; Gupy por empresa no 6.6-10).
+        # Vaga sem local fica (local_check None).
         n0 = len(jobs)
         jobs = [j for j in jobs if local_check(ctx.prof, j)[0] is not False]
         fora_local = n0 - len(jobs)
@@ -2917,6 +3024,14 @@ def run_niche(niche, label, jev, planner=None):
     gupy_budget = {"calls": 0}
     curados = curated_terms(prof)
     listas = agg_entries(prof)
+    # ranking por area (HANDOFF 6.6-10): a memoria de fontes e a lista montada vencem a semente (nao semeia o que ja vem delas)
+    ctx.evitar = ranking_evitar() if USE_RANKING else {}
+    sementes = ({k: u for k, u in ranking_sementes(prof).items() if k not in learned and k not in {canon(x)[0] for x in listas.values()}}
+                if USE_RANKING and USE_PRIORIDADE_AREA else {})
+    rk_vencidas = ranking_vencidas(prof, prioridade=USE_PRIORIDADE_AREA) if USE_RANKING else 0
+    def teto_ranking():
+        # fontes da lista evitar que ocuparam vaga do teto sem sondagem (decisao 4A)
+        return sum(1 for c_ in cands.values() if (c_.get("ranking") or {}).get("ocupou_teto"))
     def gupy_first():
         # os curados nao dependem do E2: rodam na Gupy junto com a area enquanto o planejador espera a OpenAI
         return e3a(ctx, prof, curados[:PRIORITY_TERMS], seen, tried, info=plan_uso, on_jobs=stream.add, budget=gupy_budget)
@@ -3032,7 +3147,7 @@ def run_niche(niche, label, jev, planner=None):
         if planner:
             res0 = fs0.result()
             searches += res0
-            cands, k0, f4 = e4(ctx, {"plan": {"employers": []}}, res0, limit=EARLY_CANDS, learned=learned, montadas=listas)
+            cands, k0, f4 = e4(ctx, {"plan": {"employers": []}}, res0, limit=EARLY_CANDS, learned=learned, montadas=listas, sementes=sementes)
             pfuts += sondar(k0)
             all_keep += k0
             niche = fp.result()
@@ -3060,20 +3175,20 @@ def run_niche(niche, label, jev, planner=None):
     fa, fsearch = top.submit(gupy_all), top.submit(run_searches, niche["plan"]["web_queries"])
     # o plano dispara a sondagem dos empregadores de imediato; os resultados das buscas web entram como candidatos extras quando chegam
     if planner:
-        taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"] and cands[k]["origem"][0] not in FORA_DO_TETO)
+        taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"] and cands[k]["origem"][0] not in FORA_DO_TETO) + teto_ranking()
         _, k1, f4b = e4(ctx, niche, res0, cands, taken=taken, with_plan=True)
         pfuts += sondar(k1)
         all_keep += k1
         f4 = {k: f4[k] + f4b[k] for k in f4}
     else:
-        cands, keep, f4 = e4(ctx, niche, [], learned=learned, montadas=listas)
+        cands, keep, f4 = e4(ctx, niche, [], learned=learned, montadas=listas, sementes=sementes)
         pfuts += sondar(keep)
         all_keep += keep
     reprobar()
     t_e4 = ctx.rel()
     res = fsearch.result()
     searches += res
-    taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"] and cands[k]["origem"][0] not in FORA_DO_TETO)
+    taken = sum(1 for k in all_keep if not cands[k]["guess_gupy"] and cands[k]["origem"][0] not in FORA_DO_TETO) + teto_ranking()
     _, k2, f4b = e4(ctx, niche, res, cands, taken=taken)
     pfuts += sondar(k2)
     all_keep += k2
@@ -3084,7 +3199,8 @@ def run_niche(niche, label, jev, planner=None):
     f4["dominios_brutos"] = len({canon(rr["url"])[0] for sr in searches for rr in sr["results"]}
                                 | {canon(e["domain_hint"])[0] for e in niche["plan"]["employers"]})
     f4["pos_filtro"] = sum(1 for c in cands.values() if c["status"] != "IGNORADO")
-    f4["ignorados_politica"] = sum(1 for c in cands.values() if c["status"] == "IGNORADO" and c["motivo"] not in ("em_espera", IRRELEVANTE))
+    f4["ignorados_politica"] = sum(1 for c in cands.values() if c["status"] == "IGNORADO" and c["motivo"] not in ("em_espera", IRRELEVANTE, RANKING_EVITAR))
+    f4["ignorados_ranking"] = sum(1 for c in cands.values() if c["motivo"] == RANKING_EVITAR)
     f4["irrelevantes"] = sum(1 for c in cands.values() if c["motivo"] == IRRELEVANTE)
     f4["em_espera"] = sum(1 for c in cands.values() if c["motivo"] == "em_espera")
     if planner: f4["duplicados"] -= sum(1 for k in k0 if not cands[k]["guess_gupy"])
@@ -3238,6 +3354,8 @@ def run_niche(niche, label, jev, planner=None):
                   "rebaixadas_patamar": sum(1 for j in uniq if "fit_antes_patamar" in j),
                   "relevantes_fonte_nova": sum(1 for j in rel if j["new_source"]),
                   "duplicados": f4["duplicados"], "ignorados_politica": f4["ignorados_politica"],
+                  "ignorados_ranking": f4["ignorados_ranking"], "sementes_ranking": len(sementes),
+                  "sementes_ranking_entregaram": sum(1 for k in sementes if k in delivered), "ranking_vencidas": rk_vencidas,
                   "irrelevantes": f4["irrelevantes"], "consultas_degradadas": sum(1 for s_ in searches if s_["degradada"]),
                   "fontes_aprendidas": {"usadas": len(learned_c), "chaves": [c_["key"] for c_ in learned_c],
                                         "com_vagas": sum(1 for c_ in learned_c if c_["fonte_valida"]),
@@ -3257,7 +3375,7 @@ def run_niche(niche, label, jev, planner=None):
 
 
 def main():
-    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_CURADOS, USE_LISTAS, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX
+    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_CURADOS, USE_LISTAS, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX, USE_RANKING, USE_PRIORIDADE_AREA
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
@@ -3280,6 +3398,9 @@ def main():
     ap.add_argument("--sem-esperas", action="store_true", help="nao le nem grava as esperas (memoria negativa); as fontes aprendidas continuam valendo (para testes repetidos)")
     ap.add_argument("--sem-fase2", action="store_true", help="nao pagina mais fontes depois da 1a entrega (fase 2)")
     ap.add_argument("--sem-flex", action="store_true", help="nao flexibiliza (modo, senioridade acima, localizacao, area adjacente) as vagas que nao batem no filtro original")
+    ap.add_argument("--sem-ranking", action="store_true", help="nao usa ranking_fontes.json (nem a lista evitar nem as sementes por area)")
+    ap.add_argument("--sem-prioridade-area", action="store_true", help="usa so a lista evitar do ranking_fontes.json, sem as sementes por area (padrao)")
+    ap.add_argument("--com-prioridade-area", action="store_true", help="liga as sementes por area do ranking_fontes.json (desligadas por padrao)")
     ap.add_argument("--meta", type=int, default=META_COMPATIVEIS, help="relevantes compativeis que a fase 2 tenta alcancar (padrao 10)")
     args = ap.parse_args()
     if args.sem_cache: USE_CACHE = USE_FONTES = False
@@ -3289,6 +3410,9 @@ def main():
     if args.sem_esperas: USE_ESPERAS = False
     if args.sem_fase2: FASE2 = False
     if args.sem_flex: FLEX = False
+    if args.sem_ranking: USE_RANKING = False
+    if args.com_prioridade_area: USE_PRIORIDADE_AREA = True
+    if args.sem_prioridade_area: USE_PRIORIDADE_AREA = False
     META_COMPATIVEIS = args.meta
     if args.env_file: ENV_FILES.insert(0, args.env_file)
     provider = args.search
@@ -3336,7 +3460,7 @@ def main():
         fa_ = f.get("fontes_aprendidas") or {}
         if fa_.get("usadas"): print(f"   fontes aprendidas: {fa_['usadas']} usadas, {fa_['com_vagas']} com vagas, {fa_['relevantes']} relevantes", flush=True)
         out = {"gerado_em": datetime.datetime.now().isoformat(timespec="seconds"), "user_agent": UA, "estimativas": EST,
-               "busca": provider,
+               "busca": provider, "ranking": ranking_flags(),
                "jev": {"modelo": JEV_MODEL, "tokens_in": jev.tokens, "usd": round(jev.cost(), 6), "teto_usd": JEV_BUDGET_USD},
                "runs": runs}
         json.dump(out, open(os.path.join(HERE, args.out), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
