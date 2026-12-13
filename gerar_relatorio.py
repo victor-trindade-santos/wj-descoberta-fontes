@@ -171,7 +171,9 @@ const median = a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=b.
 const evs = (run,st)=>run.eventos.filter(e=>e.stage===st&&e.start_s!=null);
 function span(run,st){const e=evs(run,st);if(!e.length)return null;const a=Math.min(...e.map(x=>x.start_s)),b=Math.max(...e.map(x=>x.end_s));return {a,b,d:b-a,n:e.length,med:median(e.map(x=>x.end_s-x.start_s))}}
 const rlabel = r=>r.nicho+' ('+r.run+')';
-const motLabel = m=>({fora_do_ar:'fora do ar (manuten\u00e7\u00e3o)',lista_montada_vazia:'lista montada vazia ou redirecionada'}[m]||m||'');
+const motLabel = m=>({fora_do_ar:'fora do ar (manuten\u00e7\u00e3o)',lista_montada_vazia:'lista montada vazia ou redirecionada',ats_sem_leitor:'ATS sem leitor no prot\u00f3tipo',slug_ats_inexistente:'empresa inexistente no ATS',ats_sem_vagas_abertas:'empresa sem vagas abertas no ATS agora',ats_formato_mudou:'ALERTA: formato do ATS/portal mudou'}[m]||m||'');
+const alertasFmt = r=>r.alertas_formato||[];
+const alertaFmtHtml = r=>alertasFmt(r).length?`<div class="banner" style="margin:6px 0"><b>ALERTA ats_formato_mudou</b> (o endere\u00e7o ou o formato de um leitor mudou; veja o README, "Como reagir ao alerta ats_formato_mudou"): <ul style="margin:4px 0 0 18px">${alertasFmt(r).map(a=>`<li><b>${esc(a.ats)}</b> em ${esc(a.fonte||'')}: ${esc(a.porque)} &mdash; HTTP ${esc(a.status==null?'?':a.status)}, chaves [${esc((a.chaves||[]).join(', '))}], <span class="mut">${esc(a.url)}</span></li>`).join('')}</ul></div>`:'';
 const tagStatus = s=>({ACEITO:'t-ok',REJEITADO:'t-bad',ADIADO:'t-warn',IGNORADO:'t-es'}[s]||'t-es');
 function vagasFonteNova(r){return r.vagas.filter(j=>j.new_source)}
 
@@ -206,13 +208,15 @@ function renderTop(){
   if(nm2) h+=`<div class="banner" style="background:#e8f0fb;border-color:#b6cdee;color:#1b3a63">E1 ${m2?'':'e E2 '}<b>n\u00e3o ${m2?'foi medido':'foram medidos'}</b>${m2?'':' (o plano de IA veio de plans.json, escrito manualmente; use <code>--planner openai</code> para medir o E2)'}. ${nm2} de ${RUNS.length} execu\u00e7\u00f5es sem E2 medido; estimativas aparecem separadas e nunca entram no tempo medido.</div>`;
   else h+=`<div class="banner" style="background:#e8f0fb;border-color:#b6cdee;color:#1b3a63">E2 (planejador por IA) <b>medido</b> com ${esc(RUNS[0].planner.modelo)} em todas as execu\u00e7\u00f5es; E1 (resposta imediata do corpus) n\u00e3o \u00e9 medido neste prot\u00f3tipo.</div>`;
   if(falhou.length) h+=`<div class="banner"><b>Aten\u00e7\u00e3o:</b> o planejador falhou em ${falhou.length} execu\u00e7\u00e3o(\u00f5es) (${esc(falhou[0].planner.erro)}); nelas foi usado o plano de plans.json.</div>`;
+  const fmt={};RUNS.forEach(r=>alertasFmt(r).forEach(a=>{fmt[a.ats]=(fmt[a.ats]||0)+1}));
+  if(Object.keys(fmt).length) h+=`<div class="banner"><b>ALERTA ats_formato_mudou:</b> ${Object.entries(fmt).map(([k,v])=>esc(k)+' '+v).join(', ')} (o endere\u00e7o ou o formato de um leitor mudou; detalhes no topo de cada execu\u00e7\u00e3o afetada).</div>`;
   $('#banners').innerHTML=h;
 }
 function renderCards(){
   $('#cards').innerHTML = RUNS.map((r,i)=>{
     const m=r.marcos,f=r.funil,v=verdict(r);
     return `<div class="rc ${i===S.run?'sel':''}" data-i="${i}">
-      <h3>${esc(r.nicho)} <span class="tag t-mid">${esc(r.run)}</span> <span class="tag ${v.all?'t-ok':'t-bad'}" style="float:right">${v.passed}/4 crit\u00e9rios</span></h3>
+      <h3>${esc(r.nicho)} <span class="tag t-mid">${esc(r.run)}</span>${alertasFmt(r).length?' <span class="tag t-bad" title="ats_formato_mudou">alerta de formato</span>':''} <span class="tag ${v.all?'t-ok':'t-bad'}" style="float:right">${v.passed}/4 crit\u00e9rios</span></h3>
       <div class="sub">${esc(r.titulo)}</div>
       <div class="big">${f1(m.fim_s)} s<small>1\u00aa entrega (fim da fase 1${f.fase1&&f.fase1.fechou_por?': '+esc(f.fase1.fechou_por):''}; ${e2m(r)?'inclui E2':'sem E2'})</small></div>
       <div class="kv">
@@ -235,7 +239,7 @@ function renderTabs(){
   $('#tabs').innerHTML=RUNS.map((r,i)=>`<div class="tab ${i===S.run?'sel':''}" data-i="${i}">${esc(r.nicho)} \u00b7 ${esc(r.run)}</div>`).join('');
   document.querySelectorAll('.tab').forEach(e=>e.onclick=()=>{S.run=+e.dataset.i;S.cf=S.ct=S.jc=S.jt=S.js='';renderAll()});
   const r=cur(),p=r.profile;
-  $('#runTitle').innerHTML=`<b>${esc(r.titulo)}</b> &mdash; perfil: ${esc(p.area)}, ${esc(p.nivel)}, ${esc(p.modo)}, ${esc(p.local)} \u00b7 ${r.requisicoes.total} requisi\u00e7\u00f5es (${Object.entries(r.requisicoes.por_etapa).map(([k,v])=>k+': '+v).join(', ')})`;
+  $('#runTitle').innerHTML=`<b>${esc(r.titulo)}</b> &mdash; perfil: ${esc(p.area)}, ${esc(p.nivel)}, ${esc(p.modo)}, ${esc(p.local)} \u00b7 ${r.requisicoes.total} requisi\u00e7\u00f5es (${Object.entries(r.requisicoes.por_etapa).map(([k,v])=>k+': '+v).join(', ')})${alertaFmtHtml(r)}`;
 }
 
 /* ---------- Gantt ---------- */
@@ -313,7 +317,7 @@ function fillCands(r,opts){
       <td><span class="tag ${tagStatus(c.status)}">${esc(c.status)}</span>${c.status==='ACEITO'&&c.fonte_valida===false?' <span class="tag t-warn" title="aceita na sondagem, mas nenhuma vaga coletada: n\u00e3o conta como fonte v\u00e1lida">sem vagas</span>':''}${c.desistencia_antecipada?' <span class="tag t-es" title="p\u00e1gina de vagas est\u00e1tica sem lista: a sondagem desistiu antes de explorar mais">desist\u00eancia antecipada</span>':''}</td><td>${esc(motLabel(c.motivo))}</td><td>${esc(c.estrategia||'')}</td>
       <td>${c.ats?esc(c.ats+' / '+c.slug):''}</td><td class="n">${d!=null?f1(d):''}</td>
       <td>${e6?`<span class="tag ${e6.status==='OK'?'t-ok':(e6.status==='VAZIO'?'t-warn':'t-bad')}" title="${esc(e6.detalhe)}">${esc(e6.status)}</span>`:''}</td>
-      <td class="n">${e6?e6.vagas+(e6.total_na_fonte>e6.vagas?' / '+e6.total_na_fonte:''):''}</td><td class="mut">${esc(c.detalhe||'')}${e6&&e6.status!=='OK'?'<br>E6: '+esc(e6.detalhe):''}</td></tr>`}).join('')||'<tr><td colspan="11" class="mut">nenhum candidato</td></tr>';
+      <td class="n">${e6?e6.vagas+(e6.total_na_fonte>e6.vagas?' / '+e6.total_na_fonte:''):''}</td><td class="mut">${esc(c.detalhe||'')}${e6&&e6.status!=='OK'?'<br>E6: '+esc(e6.detalhe):''}${e6&&e6.status==='OK'&&e6.descartadas_local?'<br>E6: '+e6.descartadas_local+' vagas de outro local descartadas':''}</td></tr>`}).join('')||'<tr><td colspan="11" class="mut">nenhum candidato</td></tr>';
   $('#cc').textContent=rows.length+' linha(s)';
 }
 function planTerms(r){
@@ -538,7 +542,7 @@ function renderFindings(){
     if(c.motivo==='sem_vagas_legiveis_por_maquina')(sem[c.key]=sem[c.key]||[]).push(r.id);
     if(c.motivo==='timeout')(tmo[c.key]=tmo[c.key]||[]).push(r.id);
     if(c.e6&&c.e6.status==='LIMITACAO'){lim.push(`${esc(c.key)} (${esc(c.ats||'')}, ${esc(r.id)})`);limAts.push(esc(c.ats||'?'));}
-    if(c.e6&&['TIMEOUT','FALHA','VAZIO'].includes(c.e6.status))e6t.push(`${esc(c.key)} [${c.e6.status}] (${esc(r.id)})`);
+    if(c.e6&&['TIMEOUT','FALHA','VAZIO','FORMATO_MUDOU'].includes(c.e6.status))e6t.push(`${esc(c.key)} [${c.e6.status}] (${esc(r.id)})`);
   }));
   const nsem=Object.keys(sem).length,ntm=Object.keys(tmo).length;
   F.push(['warn','Extra\u00e7\u00e3o que falhou',`<ul><li><b>${nsem}</b> dom\u00ednio(s) sem ATS/JSON-LD/sitemap/feed leg\u00edvel por m\u00e1quina: ${Object.keys(sem).map(esc).join(', ')||'\u2014'}. Sites corporativos com vagas em JavaScript ou ATS n\u00e3o detectado ficam sem fonte.</li>

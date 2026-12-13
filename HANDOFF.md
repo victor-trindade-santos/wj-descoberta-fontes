@@ -168,9 +168,29 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 
 8. ~~Agregadores~~ (feito: `minerar_listas.py` → `listas_agregadores.json`, cache versionado em `termos/listas_cache.json`; motor em `agg_entries`; README "Listas dos agregadores"). Um termo por área e host (`"*"`) e um de estágio (`"ESTAGIO"`); a URL vai com a cidade/UF do perfil (só Brasil, não só remoto) e vence a aprendida e a da busca; lê só a própria lista (redirect ou página sem vagas = `lista_montada_vazia`, que não pune o host nem vira entrada aprendida) e, se for rejeitada, re-sonda na hora pela URL da busca desse host (a da cidade antes da só da UF) ou, sem ela, pela entrada aprendida; se a da busca (ou a re-sondagem da promissora) também falhar, tenta a seguinte uma última vez (no máximo 2 re-sondagens por host) (promissora com timeout re-sonda a própria lista se couber na fase 1). Fora do teto em todas as chamadas do E4; a espera estrutural vale para ela. O minerador respeita o robots.txt, para o host no 1º 429 e não cacheia erro nem redirect fora da home. Cobertura (67 áreas): BNE 63 com `"*"`/0 com `"ESTAGIO"`, Trabalha Brasil 64/0, Melhores Empregos 55/7 (minerador sem erros em 12/12). Nível fora: a URL não aceita (BNE `enfermeiro-junior` → home; Melhores Empregos `enfermeiro-pleno` → 0) e o Victor decidiu um cargo por área. Melhores Empregos por UF. Lista "Home Office" do BNE para remoto ficou fora. `--sem-listas` desliga.
 
+9. ~~Leitores Solides/InHire/Lever~~ (feito: README "Leitores Solides/InHire/Lever"). O portal Solides (`solides_jobs`, `initialData` do HTML) virou lista de agregador por cidade, com fallback para a UF e, para perfil só remoto, a lista de remotas (decisão 2A). Ficou com 44 áreas `"*"`/15 `"ESTAGIO"`; Produção Industrial e Recepção ficaram sem termo (308/timeout). O InHire usa o JSON público `api.inhire.app/job-posts/public/pages` + `X-Tenant` (decisão 1A) e o Lever é paginado (`limit=100`). A Solides por empresa e os ATS sem leitor viram `ats_sem_leitor`, e não são mais aceitos com 0 vagas. A lista vence o link de ATS em `_probe` (anti-sequestro). A observabilidade é o `ats_formato_mudou` (`run.alertas_formato`, banner no relatório, contagem no `teste_massa`). Corpo cortado pelo prazo = timeout, sem alerta. Replay de 9 perfis do v88 (SearXNG fora do ar):
+   - E6 LIMITACAO de Solides/InHire/Lever: 9 → 0 (+ Lever da CI&T com FALHA → OK);
+   - sequestros: 0;
+   - rodada 2 (correções do testador e do revisor):
+     - fonte aprendida InHire/Lever vai direto ao leitor (`ats_entrada`);
+     - parada estrita no 1º 403/429 (`pre_send`);
+     - tenant InHire inexistente REJEITADO na sondagem (`slug_ats_inexistente`);
+     - filtro por local no InHire/Lever;
+     - Lever mantém as páginas já lidas;
+     - slug curto (`cat`) em `slug_parece_host`;
+   - antes → rodada 1 → rodada 2:
+     - mediana de fim_s: 6,69 → 6,88 → 4,38 s;
+     - mediana de compat: 33 → 41 → 52 (dev remoto 33 → 52 → 52, seg. info remoto 11 → 16 → 16, soldagem Palmas 9 → 10 → 10);
+   - Vendas júnior Campina Grande: 93 → 41 → 84 (87 no 2º run, com a Riachuelo aprendida). Na rodada 1, a Riachuelo (737 vagas, 5 locais) consumia 49 das 100 classificações do teto geral do Jev (`MAX_JOBS_E7`), e não do da fase 2, que nem rodou. Agora entram só as 5 locais (732 descartadas por local);
+   - 2º run seguido com clavis/riachuelo/ciandt aprendidas: as três foram aceitas pelo leitor (E5 de 0 a 4 s), sem espera estrutural;
+   - ao vivo (SearXNG): Vendas júnior CG 90 compatíveis; enfermagem pleno Goiânia 79, portal Solides OK;
+   - rodada 3 (ressalvas leves):
+     - a lista de hosts do leitor virou `ATS_HOSTS_LEITOR`; `ATS_HOSTS` (+4 na E4) voltou a ser a de `52ca311`;
+     - InHire com 0 vagas publicadas = REJEITADO `ats_sem_vagas_abertas` (temporário: só a espera do perfil, tipo filtro, sem `seca|*`);
+     - fonte ATS_API de cache antigo sem `entradas` e com chave de domínio próprio (`riachuelo.com.br`) usa `ats_entrada(ats)` (replay CG: ACEITO pelo leitor em 4,3 s, 87 compatíveis).
+
 ← **começar aqui**
 
-9. Leitor do portal Solides por cidade; **implementar** leitores Solides/InHire (não existem; hoje são aceitos com 0 vagas — corrigir a aceitação) e investigar o do Lever (existe e deu 0).
 10. Ranking de fontes por área a partir de `candidatos` dos runs (host, status, vagas, compatíveis). Na v8.9, usar só os runs não afetados pela manutenção para BNE/Trabalha Brasil (senão eles aparecem subestimados).
 11. Cadastro de empresas fora da Gupy (busca reversa `site:jobs.lever.co`, `site:boards.greenhouse.io`, `site:pandape.infojobs.com.br`, `myworkdayjobs.com Brazil`; empresas das vagas dos agregadores + `detect_ats`; memória de fontes), rastreio noturno; na busca, só as N com evidência. Prioridade: Solides portal > Pandapé > Greenhouse/Lever só para TI; Workday rende pouco (sem dado forte: 27 aceitas na v8.6). **Inclui o antigo item 3** (desligar empresas do planejador quando a área tiver lista curada).
 

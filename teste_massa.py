@@ -249,6 +249,9 @@ def resumir(p, rodada, path, seg, erro=None):
     # fontes aceitas que entregaram vagas: o detector de dominio generico (analisar) cruza entre perfis
     aceitas = sorted({c["key"] for c in r.get("candidatos") or [] if c.get("status") == "ACEITO" and "fonte aprendida" not in (c.get("origem") or [])})
     aceitas_compat = sorted(k for k in aceitas if any(j.get("source") == k or k in (j.get("url") or "") for j in comp))
+    # HANDOFF 6.6-9: alertas de mudanca de formato dos leitores (InHire, initialData da Solides, Lever) por ATS
+    alertas = {}
+    for a in r.get("alertas_formato") or []: alertas[a.get("ats") or "?"] = alertas.get(a.get("ats") or "?", 0) + 1
     return dict(base, erro=None, compat=f["relevantes_local_ok"], acerto=f["relevantes_local_ok"] >= CRITERIO,
                 compat_fase1=(f.get("fase1") or {}).get("relevantes_compativeis"), relevantes=f["relevantes"],
                 fim_s=m.get("fim_s"), fase2_fim_s=m.get("fase2_fim_s"), fontes_validas=f["aceitos_com_vagas"],
@@ -258,7 +261,7 @@ def resumir(p, rodada, path, seg, erro=None):
                 nao_classificadas_teto=f.get("nao_classificadas_teto"), fontes_aceitas=aceitas, fontes_aceitas_compat=aceitas_compat, cidade=p["profile"].get("cidade"),
                 busca_ok=(cons == 0 or ok / cons >= 0.5) and iguais < 2,
                 usd=round((r.get("custo") or {}).get("usd", 0) + (r.get("planner") or {}).get("usd", 0), 6),
-                planner=(r.get("planner") or {}).get("modo"), simulado=D.get("simulado", False))
+                planner=(r.get("planner") or {}).get("modo"), simulado=D.get("simulado", False), alertas_formato=alertas)
 
 
 # ---------------------------------------------------------------- lote
@@ -383,6 +386,7 @@ def _lote_fila(args, d, fila, resumo, gasto):
         print(f"[{i + 1}/{len(fila)}] {p['id']} r{rod}: {'ERRO ' + x['erro'] if x.get('erro') else str(x['compat']) + ' compativeis'}"
               f"{' ACERTO' if x['acerto'] else ''}{'' if x.get('erro') or x.get('busca_ok') else ' BUSCA WEB DEGRADADA'}"
               f"{' FORA DO AR: ' + ', '.join(fora) if fora else ''}"
+              f"{' ALERTA DE FORMATO: ' + ', '.join(f'{k} {v}' for k, v in x['alertas_formato'].items()) if x.get('alertas_formato') else ''}"
               f" | fase1 {x.get('fim_s')} s | {seg:.0f} s | US$ {gasto:.4f} | faltam ~{eta:.0f} min", flush=True)
         time.sleep(args.pausa)
     print(f"fim do lote em {(time.time() - t0) / 60:.1f} min; gere o relatorio com --analisar", flush=True)
@@ -506,6 +510,10 @@ def analisar(args):
                         and len({y["grupo"] for y in xs}) >= 3 and len({y.get("cidade") for y in xs}) >= 3), key=lambda kv: -len(kv[1]))
     deg_c = sum(x.get("consultas_degradadas") or 0 for x in base_g)
     tot_c = sum(x.get("consultas") or 0 for x in base_g)
+    fmt = {}  # alertas ats_formato_mudou por ATS (runs da 1a rodada)
+    for x in r1:
+        for k_, v in (x.get("alertas_formato") or {}).items(): fmt[k_] = fmt.get(k_, 0) + v
+    fmt_txt = ", ".join(f"{k_} {v}" for k_, v in sorted(fmt.items())) or "nenhum"
 
     aviso = ("<p class=warn><b>SIMULADO</b>: Jev e planejador simulados (fit 0,8 se o titulo contem um dos cargos do perfil). "
              "Valida o lote, o tempo e as fontes; NAO mede a qualidade real da classificacao.</p>") if sim else ""
@@ -514,6 +522,7 @@ def analisar(args):
 td,th{{border:1px solid #ccc;padding:4px 8px;font-size:13px;text-align:left}}th{{background:#f3f3f3}}.warn{{background:#fff3cd;padding:8px}}
 .big{{font-size:22px}}</style>
 <h1>Teste em massa do motor de descoberta</h1>{aviso}
+{f'<p class=warn><b>Alertas de formato (ats_formato_mudou)</b>: {E(fmt_txt)}. O endereco ou o formato de um leitor mudou: veja o README, "Como reagir ao alerta ats_formato_mudou".</p>' if fmt else ''}
 <p>Gerado em {datetime.datetime.now():%d/%m/%Y %H:%M}. Criterio de acerto: <b>&ge; {CRITERIO} vagas relevantes compativeis com o local ao fim da fase 2</b>.
 Perfis na 1a rodada: {len(r1)}; validos para a taxa: {n} (excluidos: {len(erros)} com erro, {len(degr)} com busca web degradada: &lt; 50% das consultas ok ou 2+ consultas com o mesmo top-5).
 Custo total: US$ {usd:.4f}.</p>
@@ -558,7 +567,7 @@ Vagas que ficaram sem classificar pelo teto do Jev: {sum(x.get('nao_classificada
           f"fase1<=40s {sum(1 for t in fim if t <= 40)}/{len(fim)} | erros {len(erros)} | busca degradada {len(degr)} | "
           f"agregador fora do ar {len(afetados)} ({', '.join(f'{h} {c}' for h, c in por_host.items())}; inferidos {inferidas}), "
           f"acerto sem eles {p_ar:.0%} ({k_ar}/{len(validos_ar)}) | "
-          f"dominios genericos {len(genericos)} | consultas degradadas {deg_c}/{tot_c} | {out}")
+          f"dominios genericos {len(genericos)} | consultas degradadas {deg_c}/{tot_c} | alertas de formato: {fmt_txt} | {out}")
 
 
 def main():

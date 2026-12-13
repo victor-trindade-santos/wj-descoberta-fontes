@@ -1,4 +1,4 @@
-"""HANDOFF 6.6-8: URL de lista dos agregadores (BNE, Trabalha Brasil, Melhores Empregos) por area e nivel.
+"""HANDOFF 6.6-8: URL de lista dos agregadores (BNE, Trabalha Brasil, Melhores Empregos, portal Solides) por area e nivel.
 
 No lote v8.9 a entrada nesses hosts era a 1a URL que a busca web trouxe (ou a aprendida): as vezes a lista de outra cidade
 (Lanchonete no Rio entrou por /vagas-em-santarem-pa/) ou a home. Com o termo certo de cada host o motor monta a lista do lugar do
@@ -7,6 +7,8 @@ perfil (descoberta.agg_entries). Cada host aceita um formato:
                                                                          ("tecnico-de-enfermagem"); cargo fora do catalogo -> 302 p/ a home
   Trabalha Brasil     /vagas-de-emprego-em-{cidade}-{uf}/{termo}        busca tolerante (com ou sem preposicao)
   Melhores Empregos   /vagas-de-{termo}-em-{uf}/                        sem preposicao rende mais; estagio = "estagio-{curso}"
+  Portal Solides      /vagas/{termo}/{cidade}-{uf}                      (HANDOFF 6.6-9) busca tolerante; o motor cai para /{UF} com a
+                                                                         cidade vazia e usa /vagas/{termo}/remoto no perfil so remoto
 
 Candidatos por area: cargos do lote (teste_massa.AREAS), titulos que o Jev julgou relevantes (fit >= 0,7) no BNE no lote
 (massa-v88/runs.zip, so runs com o BNE no ar) e termos curados (termos_curados.json). Cada um e testado ao vivo em Sao Paulo/SP e
@@ -47,7 +49,7 @@ PAUSA = 1.1
 MIN_CASAM = 2  # vagas com o termo no titulo para o termo valer
 BOM_CASAM = 5  # com isso o termo mais preferido vence um generico que casa mais ("professor", "repositor" em Varejo)
 PREP = {"de", "da", "do", "das", "dos", "em", "e", "para", "na", "no"}
-HOSTS = ("bne.com.br", "trabalhabrasil.com.br", "melhoresempregos.com")
+HOSTS = ("bne.com.br", "trabalhabrasil.com.br", "melhoresempregos.com", "vagas.solides.com.br")
 
 
 def slug(s, prep=True):
@@ -58,6 +60,7 @@ def slug(s, prep=True):
 def url_de(host, termo, cidade=CIDADE, uf=UF):
     if host == "bne.com.br": return f"https://www.bne.com.br/vagas-de-emprego-para-{termo}-em-{cidade}-{uf}"
     if host == "trabalhabrasil.com.br": return f"https://www.trabalhabrasil.com.br/vagas-de-emprego-em-{cidade}-{uf}/{termo}"
+    if host == "vagas.solides.com.br": return f"https://vagas.solides.com.br/vagas/{termo}/{cidade}-{uf}"
     return f"https://www.melhoresempregos.com/vagas-de-{termo}-em-{uf}/"
 
 
@@ -132,7 +135,11 @@ class Leitor:
                 continue
             if host in self.parado: break
             if r.status_code == 200 and not d.html_fora_do_ar(r.text):
-                out = [j["title"] for j in d.list_jobs(BeautifulSoup(r.text, "lxml"), url)]
+                try: out = [j["title"] for j in d.list_jobs(BeautifulSoup(r.text, "lxml"), url)]
+                except d.FormatoMudou as e:
+                    # o formato do portal mudou (initialData da Solides): erro, nao "lista vazia"; nao insiste neste termo
+                    print(f"   {host}: ALERTA ats_formato_mudou em {url} ({e})", flush=True)
+                    break
             elif r.status_code in (404, 410) and not d.html_fora_do_ar(r.text):
                 out = None
             elif 300 <= r.status_code < 400:
@@ -196,9 +203,11 @@ def candidatos(area, cargos, bne_tit, curados):
     base = [s for s in dict.fromkeys([slug(c, prep=False) for c in cargos] + [slug(t, prep=False) for t in cur + tit]) if aceitavel(area, s)][:6]
     curso_p, curso = slug(area), slug(area, prep=False)
     return {("bne.com.br", "*"): base_bne, ("trabalhabrasil.com.br", "*"): base, ("melhoresempregos.com", "*"): base,
+            ("vagas.solides.com.br", "*"): base,
             ("bne.com.br", "ESTAGIO"): [f"estagiario-de-{curso_p}", f"estagio-de-{curso_p}"],
             ("trabalhabrasil.com.br", "ESTAGIO"): [f"estagio-{curso}", f"estagiario-{curso}"],
-            ("melhoresempregos.com", "ESTAGIO"): [f"estagio-{curso}", f"estagiario-{curso}"]}
+            ("melhoresempregos.com", "ESTAGIO"): [f"estagio-{curso}", f"estagiario-{curso}"],
+            ("vagas.solides.com.br", "ESTAGIO"): [f"estagio-{curso}", f"estagiario-{curso}"]}
 
 
 def pontuar(leitor, host, nivel, termo):

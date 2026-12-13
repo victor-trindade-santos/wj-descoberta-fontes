@@ -121,14 +121,17 @@ SEARX_RETRY_S = (4.0, 8.0)  # esperas antes de repetir uma consulta do SearXNG q
 SECA_BASE_H, SECA_MAX_DIAS = 24, 30
 SECA_FILTRO_MAX_H = 72  # espera por filtro (fonte sem vaga relevante HOJE) tem teto curto: vagas mudam todo dia; a estrutural vai ate SECA_MAX_DIAS
 USE_ESPERAS = True  # --sem-esperas: nao le nem grava a memoria negativa (mantem as fontes aprendidas)
-SECA_ESTRUTURAL = ("dominio_inexistente", "slug_gupy_inexistente", "robots")  # certas mesmo com a sondagem lenta
-SECA_ESTRUTURAL_RAPIDA = ("sem_vagas_legiveis_por_maquina", "captcha/403")  # so contam se a sondagem terminou com folga (< 80% do prazo): lenta = inconclusiva
+SECA_ESTRUTURAL = ("dominio_inexistente", "slug_gupy_inexistente", "slug_ats_inexistente", "robots")  # certas mesmo com a sondagem lenta
+# "ats_sem_leitor" (HANDOFF 6.6-9): o site so aponta para um ATS sem leitor no prototipo (Solides por empresa, Kenoby...) = sem vaga legivel
+SECA_ESTRUTURAL_RAPIDA = ("sem_vagas_legiveis_por_maquina", "captcha/403", "ats_sem_leitor")  # so contam se a sondagem terminou com folga (< 80% do prazo): lenta = inconclusiva
 REPROBE_MOTIVOS = ("sem_vagas_legiveis_por_maquina", "timeout", "erro_conexao", "lista_montada_vazia")  # rejeicoes que uma URL melhor (resultado da busca) pode reverter
 # v8.10: rejeicoes transitorias nao contam seca/espera nem descontam das fontes aprendidas. "fora_do_ar" = site em manutencao (titulo
 # "Em Manutencao", HTTP 503, robots/lista redirecionados para uma home de manutencao; BNE e Trabalha Brasil na madrugada de 10-11/12).
 # Fica fora do REPROBE_MOTIVOS: a manutencao nao volta em segundos e o host fica marcado no run (a re-sondagem cairia no mesmo atalho).
 # "lista_montada_vazia" (HANDOFF 6.6-8): a URL montada redirecionou ou abriu sem vagas legiveis; e falha da URL, nao do site.
-MOTIVOS_TRANSITORIOS = ("timeout", "erro_conexao", "erro_interno", "fora_do_ar", "lista_montada_vazia")
+# "ats_formato_mudou" (HANDOFF 6.6-9): a resposta de um leitor (InHire, initialData da Solides, Lever) veio num formato inesperado; e alerta
+# para o mantenedor (run["alertas_formato"]), nao defeito do site
+MOTIVOS_TRANSITORIOS = ("timeout", "erro_conexao", "erro_interno", "fora_do_ar", "lista_montada_vazia", "ats_formato_mudou")
 # fase 2: depois da 1a entrega, se faltam vagas relevantes COMPATIVEIS para a meta, pagina as fontes que ja entregaram (mais paginas da Gupy,
 # mais paginas de vaga das fontes que estouraram o orcamento) e classifica so o que parece da area. Para por meta, tempo, custo ou falta de paginas.
 FASE2 = True
@@ -172,7 +175,7 @@ BLOCK_POLICY = [
     ("site de concursos publicos (vagas de concurso, fora do escopo)",
      ["concurso", "folhadirigida.com.br"]),
 ]
-ATS_SUPPORTED = ("greenhouse", "lever", "ashby", "gupy", "workday", "pandape")
+ATS_SUPPORTED = ("greenhouse", "lever", "ashby", "gupy", "workday", "pandape", "inhire")
 ATS_PATTERNS = [
     ("greenhouse", r"(?:boards-api\.greenhouse\.io/v1/boards/|(?:job-)?boards(?:\.eu)?\.greenhouse\.io/(?:embed/job_board(?:/js)?\?for=)?)([a-z0-9_-]+)"),
     ("lever", r"(?:jobs(?:\.eu)?\.lever\.co/|api\.lever\.co/v0/postings/)([a-z0-9_-]+)"),
@@ -190,13 +193,22 @@ ATS_PATTERNS = [
 # workable usa dois formatos; padrao propriio abaixo para evitar falso positivo do generico acima
 ATS_PATTERNS[4] = ("workable", r"(?:apply\.workable\.com/([a-z0-9_-]+)|\b([a-z0-9-]+)\.workable\.com)")
 SLUG_STOP = {"www", "portal", "api", "static", "assets", "attachments", "embed", "widget", "cdn", "app", "jobs", "careers",
-             "js", "img", "images", "boards", "job-boards", "apply", "v1", "help", "support", "company", "login", "career"}
+             "js", "img", "images", "boards", "job-boards", "apply", "v1", "help", "support", "company", "login", "career",
+             "solides", "files"}  # solides.vagas.solides.com.br = link institucional do portal; files.inhire.app = anexos
 ATS_COMPILED = [(n, re.compile(p, re.I)) for n, p in ATS_PATTERNS]
 JOB_PATH = re.compile(r"/(vaga|vagas|job|jobs|career|careers|carreira|carreiras|oportunidade|oportunidades|position|positions|opening|openings|trabalhe)", re.I)
 CAREER_HINT = re.compile(r"carreira|trabalhe|vagas|careers|jobs", re.I)
 GUESS_PATHS = ["/carreiras", "/trabalhe-conosco", "/vagas"]
 MULTITENANT = ("lever.co", "greenhouse.io", "ashbyhq.com", "workable.com", "smartrecruiters.com", "recruitee.com")
 GUPY_SUB = re.compile(r"^https://(?!portal\.)[a-z0-9-]+\.gupy\.io$")
+ATS_HOSTS_LEITOR = MULTITENANT + ("gupy.io", "pandape.infojobs.com.br", "myworkdayjobs.com", "inhire.app")
+ATS_ENTRADA = {"inhire": "https://{}.inhire.app/", "lever": "https://jobs.lever.co/{}", "greenhouse": "https://boards.greenhouse.io/{}",
+               "ashby": "https://jobs.ashbyhq.com/{}", "gupy": "https://{}.gupy.io/", "pandape": "https://{}.pandape.infojobs.com.br/"}
+
+def ats_entrada(ats):
+    """URL de entrada de uma fonte ATS_API (ats = (nome, slug)): a fonte aprendida volta direto ao leitor no run seguinte, sem
+    passar pela home (SPA do InHire = sem vagas legiveis; JSON da CI&T = timeout). Workday (slug composto) fica sem."""
+    return ATS_ENTRADA[ats[0]].format(ats[1]) if ats and ats[0] in ATS_ENTRADA and ats[1] else None
 
 # ---------------------------------------------------------------- erros
 class Blocked(Exception): pass
@@ -210,6 +222,13 @@ class Skipped(Exception): pass
 class Gone(Exception): pass
 class JevBudget(Exception): pass
 class ForaDoAr(Exception): pass
+
+class FormatoMudou(Exception):
+    """A resposta de um leitor de ATS/portal veio num formato inesperado (status, JSON, chave ou campos): o endereco ou o formato mudou."""
+    def __init__(self, ats, url, porque, status=None, chaves=None):
+        super().__init__(f"{ats}: {porque}")
+        self.info = {"ats": ats, "url": url[:300], "status": status, "porque": porque[:200],
+                     "chaves": [str(k)[:40] for k in list(chaves or [])[:15]]}
 
 # ---------------------------------------------------------------- utilidades
 def norm(s):
@@ -254,6 +273,7 @@ class Resp:
     def __init__(self, status, url, text, headers):
         self.status, self.url, self.text, self.headers = status, url, text, headers
         self.tr = None  # entrada do rastro desta requisicao (o chamador a enriquece com o que achou na pagina)
+        self.cortada = False  # corpo cortado pelo prazo ou pelo teto de bytes (incompleto)
 
 class Counter:
     def __init__(self, cap): self.n, self.cap, self.lock = 0, cap, threading.Lock()
@@ -343,6 +363,19 @@ class Ctx:
         self.entradas = {}  # fontes aprendidas: chave -> URL de entrada que deu vagas da ultima vez
         self.prof = None  # perfil do nicho (a coleta usa o local para escolher quais vagas de uma pagina grande seguem para o Jev)
         self.fora = {}  # hosts (sem www) em manutencao neste run -> evidencia; a sondagem nao gasta mais requisicoes com eles
+        self.alertas_formato = []  # ats_formato_mudou: {ats, url, status, chaves, porque, fonte} (run["alertas_formato"]; alerta no relatorio)
+        self.parados = {}  # host de API -> motivo: no 1o 403/429 o host para neste run (InHire)
+        self.cortadas = set()  # URLs cujo corpo o http() cortou (prazo/tamanho): formato "quebrado" nelas e prazo, nao alerta
+
+    def alerta_formato(self, e, fonte=""):
+        """Registra a mudanca de formato de um leitor (FormatoMudou) uma vez por fonte. Devolve False (sem alerta) se a pagina foi
+        cortada pelo prazo: o chamador trata como timeout."""
+        if e.info.get("url") in self.cortadas: return False
+        a = dict(e.info, fonte=fonte)
+        with self.lock:
+            if not any(x["fonte"] == fonte and x["ats"] == a["ats"] for x in self.alertas_formato): self.alertas_formato.append(a)
+        print(f"   ALERTA ats_formato_mudou: {a['ats']} em {fonte or a['url']} ({a['porque']})", flush=True)
+        return True
 
     def tr(self, stage, url, status, t_req, nbytes=0, erro=None, para=None):
         p = urlparse(url)
@@ -465,10 +498,10 @@ def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None
         t_req = now()
         try:
             r = requests.request(method, url, data=data, headers=hdrs, timeout=to, allow_redirects=False, stream=True)
-            chunks, size = [], 0
+            chunks, size, cut = [], 0, False
             for ch in r.iter_content(65536):
                 chunks.append(ch); size += len(ch)
-                if size > max_bytes or (deadline is not None and now() > deadline + 1): break
+                if size > max_bytes or (deadline is not None and now() > deadline + 1): cut = True; break
             r.close()
             body = b"".join(chunks)
         except requests.exceptions.Timeout:
@@ -500,6 +533,9 @@ def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None
             raise Blocked(f"HTTP {r.status_code}")
         resp = Resp(r.status_code, url, text, r.headers)
         resp.tr = tr
+        if cut:
+            resp.cortada = True
+            if hasattr(ctx, "cortadas"): ctx.cortadas.add(url)
         return resp
     raise ConnError("redirecionamentos demais")
 
@@ -618,16 +654,71 @@ def trabalhabrasil_jobs(soup, page_url):
                             "; ".join(x for x in (wp, h("employment-type")) if x), remote=bool(re.search(r"remot|home", norm(wp)))))
     return out
 
-LIST_EXTRACTORS = {"bne.com.br": bne_jobs, "trabalhabrasil.com.br": trabalhabrasil_jobs}
+SOLIDES_PORTAL = "vagas.solides.com.br"
+SOLIDES_PUSH = re.compile(r"self\.__next_f\.push\(\[1,(\"(?:[^\"\\]|\\.)*\")\]\)")
+
+def solides_data(soup):
+    """initialData do portal da Solides: o Next.js embute os dados em self.__next_f.push([1,"..."]) (texto escapado, em partes).
+    Devolve o dict {count, totalPages, currentPage, data: [...]} ou None se nao achar."""
+    flight = []
+    for s in soup.find_all("script"):
+        for m in SOLIDES_PUSH.finditer(s.string or s.get_text() or ""):
+            try: flight.append(json.loads(m.group(1)))
+            except Exception: pass
+    flight = "".join(flight)
+    i = flight.find('"initialData":')
+    if i < 0: return None
+    try: o, _ = json.JSONDecoder().raw_decode(flight, i + len('"initialData":'))
+    except Exception: return None
+    return o if isinstance(o, dict) else None
+
+def solides_jobs(soup, page_url):
+    """vagas.solides.com.br/vagas/{termo|todas}/{cidade-uf|UF|remoto}: 14 vagas por pagina no initialData (HANDOFF 6.6-9).
+    Pagina de lista 200 sem initialData legivel (ou com vagas sem titulo) = FormatoMudou. Pagina por empresa ({slug}.vagas...) nao e lida."""
+    p = urlparse(page_url)
+    if p.netloc.lower().removeprefix("www.") != SOLIDES_PORTAL or not p.path.startswith("/vagas/"): return []
+    o = solides_data(soup)
+    if o is None or not isinstance(o.get("data"), list):
+        raise FormatoMudou("solides", page_url, "pagina de lista sem initialData.data legivel", 200, list(o) if o else [])
+    out = []
+    for v in o["data"]:
+        if not isinstance(v, dict) or not v.get("title") or not v.get("id"): continue
+        slug = v.get("slug")
+        url = f"https://{slug}.vagas.solides.com.br/vaga/{v['id']}" if slug else f"https://{SOLIDES_PORTAL}/vaga/{v['id']}"
+        tipo = str(v.get("jobType") or "").lower()
+        sen = ", ".join(s.get("name") for s in v.get("seniority") or [] if isinstance(s, dict) and s.get("name"))
+        desc = v.get("description") if isinstance(v.get("description"), str) and not v["description"].startswith("$") else ""
+        desc = clean(BeautifulSoup(desc, "lxml").get_text(" ")) if desc else ""
+        out.append(_posting(v["title"], v.get("companyName") or "Empresa confidencial", (v.get("city") or {}).get("name"),
+                            (v.get("state") or {}).get("code"), url, "; ".join(x for x in (tipo, sen, desc) if x),
+                            remote=tipo == "remoto" or (not tipo and v.get("homeOffice") is True)))
+    if o["data"] and not out:
+        raise FormatoMudou("solides", page_url, f"{len(o['data'])} itens no initialData sem title/id", 200, list(o["data"][0]) if isinstance(o["data"][0], dict) else [])
+    return out
+
+def solides_paginas(soup, page_url, ate=10):
+    """URLs das paginas seguintes da lista do portal Solides (?page=2..totalPages, ate `ate`): entram no fim de job_links."""
+    p = urlparse(page_url)
+    if p.netloc.lower().removeprefix("www.") != SOLIDES_PORTAL or not p.path.startswith("/vagas/"): return []
+    o = solides_data(soup) or {}
+    try: tot = int(o.get("totalPages") or 1)
+    except (TypeError, ValueError): tot = 1
+    base = page_url.split("?")[0]
+    return [f"{base}?page={n}" for n in range(2, min(tot, ate) + 1)]
+
+LIST_EXTRACTORS = {"bne.com.br": bne_jobs, "trabalhabrasil.com.br": trabalhabrasil_jobs, SOLIDES_PORTAL: solides_jobs}
 
 def list_jobs(soup, page_url):
-    """Vagas de uma pagina de lista sem JSON-LD: extrator do site (se houver) e microdados schema.org."""
+    """Vagas de uma pagina de lista sem JSON-LD: extrator do site (se houver) e microdados schema.org.
+    FormatoMudou do extrator (formato do site mudou) sobe: quem chamou registra o alerta."""
     host = urlparse(page_url).netloc.lower().removeprefix("www.")
     for h, fn in LIST_EXTRACTORS.items():
         if host == h or host.endswith("." + h):
             try:
                 out = fn(soup, page_url)
                 if out: return out
+            except FormatoMudou:
+                raise
             except Exception:
                 pass
     try: return microdata_jobs(soup, page_url)
@@ -812,10 +903,13 @@ def curated_terms(prof, path=None):
     return validate_terms(list(ent.get(prof.get("nivel") or "", [])) + list(ent.get("*", [])))
 
 _listas = {}
-# formato da lista de cada agregador (o termo vem de listas_agregadores.json): BNE e Trabalha Brasil por cidade; Melhores Empregos por UF
+# formato da lista de cada agregador (o termo vem de listas_agregadores.json): BNE, Trabalha Brasil e portal Solides por cidade; Melhores
+# Empregos por UF. Perfil so remoto (decisao 2A do dono, HANDOFF 6.6-9): so o portal Solides, que tem lista de remotas (AGG_URL_REMOTO)
 AGG_URL = {"bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-{t}-em-{cid}-{uf}",
            "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-{cid}-{uf}/{t}",
-           "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-{t}-em-{uf}/"}
+           "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-{t}-em-{uf}/",
+           "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/{t}/{cid}-{uf}"}
+AGG_URL_REMOTO = {"vagas.solides.com.br": "https://vagas.solides.com.br/vagas/{t}/remoto"}
 
 def _modos(modo):
     """Modos do perfil como conjunto: aceita texto ("PRESENCIAL_OU_HIBRIDO", "REMOTO") ou lista."""
@@ -824,10 +918,12 @@ def _modos(modo):
 
 def agg_entries(prof, path=None):
     """{host: URL de lista do lugar do perfil} nos agregadores de leitura autorizada, com o termo da area (estagio usa o termo de
-    'ESTAGIO'; sem ele o host fica de fora). So Brasil, com cidade e UF, e nao so remoto. Arquivo ausente/invalido = nenhum."""
+    'ESTAGIO'; sem ele o host fica de fora). So Brasil, com cidade e UF; perfil so remoto: so os hosts de AGG_URL_REMOTO (Solides).
+    Arquivo ausente/invalido = nenhum."""
     if not USE_LISTAS or not is_br(prof): return {}
     cid, uf = (prof.get("cidade") or "").strip(), (prof.get("uf") or "").strip().lower()
-    if not cid or not uf or _modos(prof.get("modo")) == {"REMOTO"}: return {}
+    remoto = _modos(prof.get("modo")) == {"REMOTO"}
+    if not remoto and (not cid or not uf): return {}
     p = path or LISTAS_FILE
     if p not in _listas:
         try: _listas[p] = {norm(a): v for a, v in (json.load(open(p, encoding="utf-8")).get("areas") or {}).items()}
@@ -841,7 +937,10 @@ def agg_entries(prof, path=None):
     for h, termos in (_listas[p].get(norm(prof.get("area", ""))) or {}).items():
         t = termos.get("ESTAGIO") if prof.get("nivel") == "ESTAGIO" else termos.get("*")
         if h in AGG_URL and t and re.fullmatch(r"[a-z0-9-]+", t):
-            out[h] = AGG_URL[h].format(t=t, cid=cid_s, uf=uf)
+            if remoto:
+                if h in AGG_URL_REMOTO: out[h] = AGG_URL_REMOTO[h].format(t=t)
+            else:
+                out[h] = AGG_URL[h].format(t=t, cid=cid_s, uf=uf)
     return out
 
 def is_talent_pool(title):
@@ -983,12 +1082,17 @@ def known_entries(prof, path=None):
     """{chave: URL de entrada} das fontes aprendidas: a pagina de LISTA que deu vagas da ultima vez (sem ela a sondagem recomeca pela home,
     que muitas vezes nao tem vagas legiveis, e a fonte boa parece vazia). Lista de cidade/UF (bne .../enfermeiro-em-recife-pe) so vale
     para a mesma UF; lista sem marca de lugar ('*') vale para todas. O campo antigo 'entrada' (podia ser uma vaga avulsa de outra cidade:
-    bne Londrina-PR usado em Anapolis-GO no lote v8.6) e ignorado."""
+    bne Londrina-PR usado em Anapolis-GO no lote v8.6) e ignorado. Fonte ATS_API gravada sem entrada (cache antigo) com ats/slug usa a URL
+    do proprio ATS (ats_entrada): senao a chave de dominio proprio (riachuelo.com.br) recomeca pela home e estoura o prazo."""
     ent = load_cache(path or FONTES_FILE).get(fontes_key(prof)) or {}
     uf, out = prof.get("uf"), {}
     for k, v in (ent.get("fontes") or {}).items():
         e = v.get("entradas") or {}
         u = (e.get(uf) if uf else None) or e.get("*")
+        if not u and not e and v.get("estrategia") in ("ATS_API", None):
+            at = v.get("ats")
+            if isinstance(at, str): at = [at, v.get("slug")]
+            if isinstance(at, (list, tuple)) and len(at) >= 2: u = ats_entrada(at)
         if u: out[k] = u
     return out
 
@@ -1585,6 +1689,30 @@ def feed_jobby(items):
     j = [i for i in items if JOB_PATH.search(urlparse(i["url"]).path) or FEED_JOB.search(norm(i["title"]))]
     return j if len(j) >= 2 and len(j) >= 0.3 * len(items) else []
 
+ATS_HOST_GENERICO = {"www", "careers", "carreiras", "carreira", "vagas", "jobs", "trabalheconosco", "trabalhe-conosco", "oportunidades",
+                     "rh", "talentos", "com", "br", "org", "net", "edu", "gov", "io", "app"}
+
+def slug_parece_host(slug, host):
+    """O slug do ATS lembra o nome do site (riachuelo.com.br -> riachuelo; direcional -> direcionalengenharia): o link e da propria
+    empresa. Link de ATS de outra empresa numa pagina de lista (empregos.com.br -> riachuelo.inhire.app) nao parece (HANDOFF 6.6-9).
+    Slug curto (2-3 letras: Workday 'cat' em caterpillar.com ou cat.com) so vale igual a um rotulo do host ou, com 3 letras, como
+    inicio dele (rodada 2)."""
+    s = re.sub(r"[^a-z0-9]", "", norm(str(slug).split("/")[0]))
+    for l in host.lower().split(":")[0].split("."):
+        n = re.sub(r"[^a-z0-9]", "", l)
+        if l in ATS_HOST_GENERICO or not n: continue
+        if len(s) < 4:
+            if len(s) >= 2 and (n == s or (len(s) == 3 and n.startswith(s))): return True
+            continue
+        if len(n) < 4: continue
+        if n in s or s in n or len(os.path.commonprefix([n, s])) >= 5: return True
+    return False
+
+def solides_uf(u):
+    """Lista do portal Solides na cidade (/vagas/{termo}/{cidade}-{uf}) -> [a mesma lista na UF] (fallback quando a da cidade vem vazia)."""
+    m = re.match(rf"^https://{re.escape(SOLIDES_PORTAL)}/vagas/([^/?#]+)/[a-z0-9-]+-([a-z]{{2}})/?$", u or "")
+    return [f"https://{SOLIDES_PORTAL}/vagas/{m.group(1)}/{m.group(2).upper()}"] if m else []
+
 def probe_deadline(ctx):
     """Prazo da sondagem: PROBE_LAT_K requisicoes na mediana de latencia medida (rede lenta = mais tempo), entre PROBE_DEADLINE e PROBE_DEADLINE_MAX."""
     ms = ctx.lat_med()
@@ -1604,12 +1732,17 @@ def probe(ctx, c):
     except Gone as e: res = ("REJEITADO", "dominio_inexistente", None, str(e))
     except RobotsUnavailable as e: res = ("ADIADO", "robots inacessivel", None, str(e))
     except ForaDoAr as e: res = ("REJEITADO", "fora_do_ar", None, str(e)[:150])
+    except FormatoMudou as e:
+        res = (("REJEITADO", "ats_formato_mudou", None, str(e)[:150]) if ctx.alerta_formato(e, c["key"])
+               else ("REJEITADO", "timeout", None, f"prazo de {prazo:.1f} s (pagina cortada pelo prazo)"))
     except DeadlineExceeded: res = ("REJEITADO", "timeout", None, f"prazo de {prazo:.1f} s")
     except ConnError as e: res = ("REJEITADO", "erro_conexao", None, str(e)[:100])
     except Exception as e: res = ("REJEITADO", "erro_interno", None, f"{type(e).__name__}: {str(e)[:100]}")
     c["status"], c["motivo"], c["estrategia"], c["detalhe"] = res
     c["_x"] = x
     if x.get("ats"): c["ats"], c["slug"] = x["ats"]
+    for k_ in ("ats_sem_leitor", "ats_ignorado"):
+        if x.get(k_) and c["status"] != "ACEITO": c[k_] = list(x[k_])
     if x.get("sinal"): c["promissora"] = True
     c["paginas_lidas"], c["requisicoes_e5"] = x.get("pages", 0), cnt.n
     if x.get("early") and c["status"] == "REJEITADO": c["desistencia_antecipada"] = True
@@ -1626,16 +1759,40 @@ def _probe(ctx, c, dl, cnt, x):
         r = http(ctx, f"https://{keyhost}/", stage="E5", deadline=dl, counter=cnt)
         x["pages"] = 1
         if r.status != 200: return ("REJEITADO", "slug_gupy_inexistente", None, f"HTTP {r.status} em {keyhost}")
-    # candidato que ja e um ATS (vindo da busca ou do plano): detecta pela URL
-    if c.get("result_url") and any(keyhost.endswith(d) for d in MULTITENANT + ("gupy.io", "pandape.infojobs.com.br", "myworkdayjobs.com")) or keyhost.endswith(".gupy.io"):
-        ats = detect_ats(c.get("result_url") or "https://" + c["key"])
-        if ats:
-            x["ats"] = ats[0]
+    def aceita_ats(at, como):
+        # InHire: a URL/link so diz o slug; o tenant e conferido no JSON publico (inexistente ou sem vagas = rejeitado; as vagas lidas
+        # ficam para a coleta). API parada, lenta ou fora: aceita sem conferir, como antes (a coleta da o status)
+        x["ats"] = at
+        suf = f"{como}; " if como else ""
+        if at[0] == "inhire":
+            try: js = inhire_collect(ctx, at[1], c["key"], dl, stage="E5")
+            except (Blocked, Skipped, DeadlineExceeded, ConnError, DnsError):
+                return ("ACEITO", None, "ATS_API", f"ATS inhire slug {at[1]} ({suf}empresa nao conferida: API parada ou lenta)")
+            if js is None: return ("REJEITADO", "slug_ats_inexistente", None, f"InHire: empresa '{at[1]}' inexistente (Tenant not found)")
+            if not js: return ("REJEITADO", "ats_sem_vagas_abertas", None, f"InHire: empresa '{at[1]}' sem vagas publicadas agora")
+            x["ats_jobs"] = js
+            return ("ACEITO", None, "ATS_API", f"ATS inhire slug {at[1]} ({suf}{len(js)} vagas publicadas)")
+        return ("ACEITO", None, "ATS_API", f"ATS {at[0]} slug {at[1]}" + (f" ({como})" if como else ""))
+    # candidato que ja e um ATS (vindo da busca ou do plano) ou fonte aprendida cuja entrada e o ATS: detecta pela URL
+    aprendida = "fonte aprendida" in c["origem"]
+    url_ats = c.get("result_url") or ("https://" + c["key"] if aprendida else None)
+    ats_entr = detect_ats(c["result_url"]) if c.get("entrada_aprendida") and c.get("result_url") else []
+    if (url_ats and any(keyhost.endswith(d) for d in ATS_HOSTS_LEITOR)) or keyhost.endswith(".gupy.io") or (
+            ats_entr and ats_entr[0][0] in ATS_SUPPORTED and any(urlparse(c["result_url"]).netloc.lower().endswith(d) for d in ATS_HOSTS_LEITOR)):
+        ats = detect_ats(url_ats or "https://" + c["key"])
+        if ats and ats[0][0] in ATS_SUPPORTED:
             if ats[0][0] == "gupy":
+                x["ats"] = ats[0]
                 ctx.robots_ok(f"https://{keyhost}/", dl, "E5")
-            return ("ACEITO", None, "ATS_API", f"ATS {ats[0][0]} slug {ats[0][1]} (pela URL)")
+            return aceita_ats(ats[0], "pela URL de entrada aprendida" if ats_entr else "pela URL")
+    # o proprio host e de um ATS sem leitor (contego.vagas.solides.com.br, x.kenoby.com, x.workable.com): nada a ler (HANDOFF 6.6-9)
+    own = detect_ats(f"https://{keyhost}/")
+    if own and own[0][0] not in ATS_SUPPORTED:
+        x["ats_sem_leitor"] = own[0]
+        return ("REJEITADO", "ats_sem_leitor", None, f"o proprio host e do ATS {own[0][0]} (slug {own[0][1]}), sem leitor no prototipo")
     base = None
-    st = {"robots": 0, "blocked": None, "timeout": False, "ld": [], "ats": [], "feeds": [], "links": [], "pages": 0}
+    st = {"robots": 0, "blocked": None, "timeout": False, "ld": [], "ats": [], "feeds": [], "links": [], "pages": 0,
+          "sem_leitor": [], "ats_ignorado": []}
     st_lock = threading.Lock()
     first = c.get("result_url")
     tried_hosts = [host] if host.startswith("www.") else [host, "www." + host]
@@ -1723,9 +1880,19 @@ def _probe(ctx, c, dl, cnt, x):
         if a["ld"]:
             if len(a["ld"]) >= x.get("listing_n", 0):
                 x["listing_url"], x["listing_n"] = resp.url, len(a["ld"])
+                # portal Solides: os links /vagas/... sao o menu (todas, por UF, por area); as vagas ja vieram do initialData
                 x["job_links"] = [h for t, h in a["links"] if JOB_PATH.search(urlparse(h).path) and h != resp.url
-                                  and urlparse(h).netloc.lower().removeprefix("www.") in hosts]
-        st["ats"] += a["ats"]; st["feeds"] += a["feeds"]
+                                  and urlparse(h).netloc.lower().removeprefix("www.") in hosts
+                                  and urlparse(h).netloc.lower().removeprefix("www.") != SOLIDES_PORTAL] + solides_paginas(a["soup"], resp.url)
+        # HANDOFF 6.6-9: so ATS com leitor vira fonte; numa pagina com lista legivel (>= 2 vagas) a lista vence o link de ATS, e numa
+        # pagina com sinal de lista (>= 3 links de vaga ou "N vagas" no titulo) o link so vale se o slug lembrar o site (senao e o
+        # anuncio de outra empresa num agregador: empregos.com.br -> riachuelo.inhire.app). ATS sem leitor nao encerra a sondagem.
+        lista_pg = len(a["ld"]) >= 2 or len(dls) >= 3 or bool(VAGAS_N.search(titulo))
+        for at in a["ats"]:
+            if at[0] not in ATS_SUPPORTED: st["sem_leitor"].append(at)
+            elif len(a["ld"]) >= 2 or (lista_pg and not slug_parece_host(at[1], urlparse(resp.url).netloc)): st["ats_ignorado"].append(at)
+            else: st["ats"].append(at)
+        st["feeds"] += a["feeds"]
         return a
     def fora_check():
         if "fora" in st and not hit(): raise marcar_fora(ctx, *st["fora"])
@@ -1733,19 +1900,25 @@ def _probe(ctx, c, dl, cnt, x):
         pages_done = 0
         if first and c.get("entrada_montada"):
             # lista montada: so a propria pagina, sem seguir redirect nem ir a home/sitemap. Redirect ou pagina sem vagas legiveis =
-            # rejeicao da URL montada (reprobar() cai para a url_busca, se houver)
+            # rejeicao da URL montada (reprobar() cai para a url_busca, se houver). Portal Solides: a lista da cidade vazia cai para a da UF
             why[first] = "URL de lista montada (termo da area + lugar do perfil)"
-            seen.add(first)
-            r = http(ctx, first, stage="E5", deadline=dl, counter=cnt, follow=False)
-            if r.tr is not None: r.tr["como"] = why[first]
-            pages_done = 1
-            if 300 <= r.status < 400:
-                return ("REJEITADO", "lista_montada_vazia", None, f"lista montada redirecionou (HTTP {r.status}) para {r.tr.get('para') if r.tr else '?'}")
-            if r.status == 503 and pagina_fora_do_ar(503, r.text): raise marcar_fora(ctx, r.url, f"HTTP 503 em {first}")
-            if not (200 <= r.status < 300): return ("REJEITADO", "lista_montada_vazia", None, f"lista montada deu HTTP {r.status}")
-            take(r, r.url, entrada=True)
-            fora_check()
-            if not hit(): return ("REJEITADO", "lista_montada_vazia", None, "lista montada sem vagas legiveis")
+            falha = None
+            for i, u in enumerate([first] + solides_uf(first)):
+                if i: why[u] = f"lista do portal Solides na UF ({falha})"
+                seen.add(u)
+                r = http(ctx, u, stage="E5", deadline=dl, counter=cnt, follow=False)
+                if r.tr is not None: r.tr["como"] = why[u]
+                pages_done += 1
+                if 300 <= r.status < 400:
+                    falha = f"lista montada redirecionou (HTTP {r.status}) para {r.tr.get('para') if r.tr else '?'}"; continue
+                if r.status == 503 and pagina_fora_do_ar(503, r.text): raise marcar_fora(ctx, r.url, f"HTTP 503 em {u}")
+                if not (200 <= r.status < 300):
+                    falha = f"lista montada deu HTTP {r.status}"; continue
+                take(r, r.url, entrada=True)
+                fora_check()
+                falha = None if hit() else "lista montada sem vagas legiveis"
+                if not falha: break
+            if falha: return ("REJEITADO", "lista_montada_vazia", None, falha)
         elif first:
             # URL do resultado ja parece pagina de vagas: vai direto nela; senao busca ela e a home em paralelo
             direct = bool(JOB_PATH.search(urlparse(first).path))
@@ -1804,9 +1977,12 @@ def _probe(ctx, c, dl, cnt, x):
             fora_check()
             if static_listing and not sig and not hit():
                 x["early"] = True
+        if (x.get("listing_n") or 0) >= 2 and st["ld"]:
+            # lista legivel (>= 2 vagas numa pagina) vence o link de ATS (HANDOFF 6.6-9)
+            x["ld_jobs"] = st["ld"]
+            return ("ACEITO", None, "JSON_LD", f"{len(st['ld'])} JobPosting em {x.get('listing_url')}")
         if st["ats"]:
-            x["ats"] = st["ats"][0]
-            return ("ACEITO", None, "ATS_API", f"ATS {st['ats'][0][0]} slug {st['ats'][0][1]}")
+            return aceita_ats(st["ats"][0], "")
         if st["ld"]:
             x["ld_jobs"] = st["ld"]
             return ("ACEITO", None, "JSON_LD", f"{len(st['ld'])} JobPosting em {x.get('listing_url')}")
@@ -1845,11 +2021,19 @@ def _probe(ctx, c, dl, cnt, x):
         return ("REJEITADO", "robots", None, "Disallow para o nosso User-Agent")
     if st["timeout"]:
         return ("REJEITADO", "timeout", None, f"prazo de {x['prazo']:.1f} s apos {st['pages']} pag.")
+    ign = ""
+    if st["ats_ignorado"]:
+        x["ats_ignorado"] = st["ats_ignorado"][0]
+        ign = f"; link de ATS {st['ats_ignorado'][0][0]} slug {st['ats_ignorado'][0][1]} ignorado (pagina de lista; slug nao lembra o site)"
+    if st["sem_leitor"]:
+        x["ats_sem_leitor"] = st["sem_leitor"][0]
+        return ("REJEITADO", "ats_sem_leitor", None,
+                f"{st['pages']} pag. lidas, sem JSON-LD/sitemap/feed; so aponta para o ATS {st['sem_leitor'][0][0]} (slug {st['sem_leitor'][0][1]}), sem leitor no prototipo{ign}")
     if x.get("early"):
         return ("REJEITADO", "sem_vagas_legiveis_por_maquina", None,
-                f"desistencia antecipada: pagina de vagas estatica ({st['pages']} pag.) sem ATS/JSON-LD/feed, sem lista de vagas e sem sitemap de vagas; nao explorou outros caminhos")
+                f"desistencia antecipada: pagina de vagas estatica ({st['pages']} pag.) sem ATS/JSON-LD/feed, sem lista de vagas e sem sitemap de vagas; nao explorou outros caminhos{ign}")
     extra = f" ({st['robots']} pag. bloqueadas por robots)" if st["robots"] else ""
-    return ("REJEITADO", "sem_vagas_legiveis_por_maquina", None, f"{st['pages']} pag. lidas, sem ATS/JSON-LD/sitemap/feed{extra}")
+    return ("REJEITADO", "sem_vagas_legiveis_por_maquina", None, f"{st['pages']} pag. lidas, sem ATS/JSON-LD/sitemap/feed{extra}{ign}")
 
 # ---------------------------------------------------------------- E6
 def find_jobs(o, out=None):
@@ -1971,6 +2155,93 @@ def pandape_collect(ctx, slug, src, dl):
                           m.group(2) if m else None, m.group(1) if m else None, new=True))
     return jobs
 
+INHIRE_API = "https://api.inhire.app/job-posts/public/pages"
+
+def inhire_collect(ctx, slug, src, dl, stage="E6"):
+    """InHire ({slug}.inhire.app, a pagina monta no navegador): 1 requisicao ao JSON publico que a propria pagina usa, com o
+    cabecalho X-Tenant (decisao 1A do dono, HANDOFF 6.6-9). Empresa inexistente (404 'Tenant not found') = None (a sondagem
+    rejeita como slug_ats_inexistente). No 1o 403/429 a API fica parada no run: a parada e checada no gancho pre_send do http(),
+    depois da espera do rate_wait, entao nenhuma thread envia depois do 1o bloqueio (Skipped). Status fora de 200/404, JSON invalido,
+    sem jobsPage ou itens sem displayName = FormatoMudou."""
+    host = urlparse(INHIRE_API).netloc
+    try:
+        r = http(ctx, INHIRE_API, stage=stage, deadline=dl, headers={"X-Tenant": slug, "Accept": "application/json"},
+                 pre_send=lambda: host not in ctx.parados)
+    except Blocked as e:
+        ctx.parados.setdefault(host, str(e))
+        raise
+    try: o = json.loads(r.text)
+    except Exception: o = None
+    if r.cortada: raise DeadlineExceeded("JSON do InHire cortado pelo prazo")
+    if r.status == 404 and isinstance(o, dict) and re.search(r"tenant not found", str(o.get("message")), re.I):
+        tnote(r, "JSON publico do InHire (empresa inexistente)", 0)
+        return None
+    if r.status != 200:
+        raise FormatoMudou("inhire", INHIRE_API, f"HTTP {r.status} no JSON publico (X-Tenant {slug})", r.status, list(o) if isinstance(o, dict) else [])
+    if not isinstance(o, dict) or not isinstance(o.get("jobsPage"), list):
+        raise FormatoMudou("inhire", INHIRE_API, "resposta sem jobsPage (lista)" if isinstance(o, dict) else "JSON invalido", r.status,
+                           list(o) if isinstance(o, dict) else [])
+    jobs = []
+    for v in o["jobsPage"]:
+        if not isinstance(v, dict) or not v.get("displayName") or not v.get("jobId"): continue
+        if v.get("status") and str(v["status"]).lower() != "published": continue
+        partes = [p.strip() for p in str(v.get("location") or "").split(",") if p.strip()]
+        pais = partes[-1].upper() if partes and len(partes[-1]) == 2 else None
+        uf = partes[-2].upper() if len(partes) >= 2 and len(partes[-2]) == 2 else None
+        city = partes[-3] if len(partes) >= 3 else None
+        wt = str(v.get("workplaceType") or "").lower()
+        rem = True if wt == "remote" else (False if wt in ("hybrid", "on-site", "onsite") else remote_from_text(v.get("location") or ""))
+        j = mkjob(v["displayName"], o.get("tenantName") or slug, ", ".join(partes), f"https://{slug}.inhire.app/vagas/{v['jobId']}", src,
+                  v.get("workplaceType") or "", rem, uf, city, new=True)
+        if pais: j["br"] = pais == "BR"
+        jobs.append(j)
+    if o["jobsPage"] and not jobs and not any(isinstance(v, dict) and v.get("status") and str(v["status"]).lower() != "published" for v in o["jobsPage"]):
+        raise FormatoMudou("inhire", INHIRE_API, f"{len(o['jobsPage'])} itens em jobsPage sem displayName/jobId", r.status,
+                           list(o["jobsPage"][0]) if isinstance(o["jobsPage"][0], dict) else [])
+    tnote(r, "coleta: JSON publico do InHire", len(jobs), [j["title"] for j in jobs])
+    return jobs
+
+LEVER_PAGE = 100  # vagas por requisicao na API do Lever (ciandt: 79 vagas = 1,5 MB, acima do teto de 1,5 MB do http())
+
+def lever_collect(ctx, slug, src, dl, paginas=5):
+    """API publica do Lever paginada (limit/skip), sem truncar a resposta. Remoto pelo workplaceType; Brasil pelo country.
+    404 = slug invalido; outro status, JSON que nao e lista ou itens sem 'text' = FormatoMudou. No 1o 403/429 a API fica parada no
+    run (gancho pre_send, como no InHire). Se uma pagina posterior estourar o prazo ou mudar de formato, a excecao leva as vagas
+    das paginas ja lidas em `parciais` (a coleta as mantem)."""
+    jobs, host = [], "api.lever.co"
+    try:
+        for pg in range(paginas):
+            u = f"https://{host}/v0/postings/{slug}?mode=json&limit={LEVER_PAGE}&skip={pg * LEVER_PAGE}"
+            try:
+                r = http(ctx, u, stage="E6", deadline=dl, robots=False, max_bytes=8_000_000, pre_send=lambda: host not in ctx.parados)
+            except Blocked as e:
+                ctx.parados.setdefault(host, str(e))
+                raise
+            if r.status == 404 and pg == 0: raise ConnError("lever HTTP 404 (slug invalido?)")
+            if r.status != 200: raise FormatoMudou("lever", u, f"HTTP {r.status} na API", r.status)
+            if r.cortada: raise DeadlineExceeded("JSON do Lever cortado pelo prazo")
+            try: data = json.loads(r.text)
+            except Exception: raise FormatoMudou("lever", u, f"JSON invalido ({len(r.text)} bytes)", r.status)
+            if not isinstance(data, list):
+                raise FormatoMudou("lever", u, "resposta nao e lista", r.status, list(data) if isinstance(data, dict) else [])
+            n0 = len(jobs)
+            for d in data:
+                if not isinstance(d, dict) or not d.get("text"): continue
+                loc = (d.get("categories") or {}).get("location", "") or ""
+                wt = str(d.get("workplaceType") or "").lower()
+                rem = True if wt == "remote" else (False if wt in ("onsite", "on-site", "hybrid") else remote_from_text(loc))
+                j = mkjob(d.get("text"), slug, loc, d.get("hostedUrl"), src, d.get("descriptionPlain") or "", rem, new=True)
+                if d.get("country"): j["br"] = str(d["country"]).upper() == "BR"
+                jobs.append(j)
+            if data and len(jobs) == n0:
+                raise FormatoMudou("lever", u, f"{len(data)} itens sem 'text'", r.status, list(data[0]) if isinstance(data[0], dict) else [])
+            tnote(r, "coleta: API Lever", len(jobs) - n0, [j["title"] for j in jobs[n0:]])
+            if len(data) < LEVER_PAGE: break
+    except (DeadlineExceeded, FormatoMudou) as e:
+        if jobs: e.parciais = jobs
+        raise
+    return jobs
+
 LIST_PAGES = 3  # fonte de lista (bne, trabalhabrasil...): paginas seguintes lidas na fase 1 (~2 s cada a 1 req/s); o resto fica para a fase 2
 
 def next_page(u, listing):
@@ -2002,12 +2273,9 @@ def collect(ctx, c, term_tokens, terms=()):
                     jobs.append(mkjob(d.get("title"), slug, loc, d.get("absolute_url"), src, "", remote_from_text(loc), new=True))
                 tnote(r, "coleta: API Greenhouse", len(jobs), [j["title"] for j in jobs])
             elif name == "lever":
-                r = http(ctx, f"https://api.lever.co/v0/postings/{slug}?mode=json", stage="E6", deadline=dl, robots=False)
-                if r.status != 200: raise ConnError(f"lever HTTP {r.status} (slug invalido?)")
-                for d in json.loads(r.text):
-                    loc = (d.get("categories") or {}).get("location", "")
-                    jobs.append(mkjob(d.get("text"), slug, loc, d.get("hostedUrl"), src, d.get("descriptionPlain") or "", remote_from_text(loc), new=True))
-                tnote(r, "coleta: API Lever", len(jobs), [j["title"] for j in jobs])
+                jobs = lever_collect(ctx, slug, src, dl)
+                br = sum(1 for j in jobs if j.get("br"))
+                detail = f"{len(jobs)} vagas ({br} no Brasil pelo country; {sum(1 for j in jobs if j['remote'])} remotas pelo workplaceType)"
             elif name == "ashby":
                 r = http(ctx, f"https://api.ashbyhq.com/posting-api/job-board/{slug}", stage="E6", deadline=dl, robots=False)
                 if r.status != 200: raise ConnError(f"ashby HTTP {r.status} (slug invalido?)")
@@ -2046,11 +2314,12 @@ def collect(ctx, c, term_tokens, terms=()):
             elif name == "pandape":
                 jobs = pandape_collect(ctx, slug, src, dl)
                 if not jobs: status, detail = "VAZIO", "pagina Pandape sem cards de vaga"
-            elif name == "solides":
-                status, detail = "LIMITACAO", ("Solides: a lista de vagas da empresa e carregada no navegador por uma API interna nao documentada "
-                                               "(sem API publica nem permissao de uso conhecida); nao implementado")
+            elif name == "inhire":
+                pre = x.pop("ats_jobs", None)
+                jobs = (pre if pre is not None else inhire_collect(ctx, slug, src, dl)) or []
+                if not jobs: status, detail = "VAZIO", "InHire: empresa sem vagas publicadas ou inexistente (Tenant not found)"
             else:
-                status, detail = "LIMITACAO", f"coletor para o ATS '{name}' nao implementado no prototipo (greenhouse/lever/ashby/gupy/workday/pandape)"
+                status, detail = "LIMITACAO", f"coletor para o ATS '{name}' nao implementado no prototipo ({'/'.join(ATS_SUPPORTED)})"
         elif est in ("JSON_LD", "SITEMAP_JSON_LD"):
             base_jobs = list(x.get("ld_jobs", []))
             for j in base_jobs: j["source"] = src
@@ -2088,8 +2357,17 @@ def collect(ctx, c, term_tokens, terms=()):
         elif est == "FEED":
             for i in x.get("feed_items", []):
                 jobs.append(mkjob(i["title"], host, "", i["url"], src, i["snippet"], new=True))
-    except DeadlineExceeded:
+    except DeadlineExceeded as e:
+        jobs = jobs or list(getattr(e, "parciais", None) or [])
         status, detail = "TIMEOUT", f"orcamento de {COLLECT_BUDGET:.0f} s estourou ({len(jobs)} vagas parciais mantidas)"
+    except FormatoMudou as e:
+        jobs = jobs or list(getattr(e, "parciais", None) or [])
+        if ctx.alerta_formato(e, c["key"]):
+            status, detail = "FORMATO_MUDOU", f"ats_formato_mudou: {e} (HTTP {e.info['status']}; chaves {e.info['chaves'][:6]}); {len(jobs)} vagas parciais mantidas"
+        else:
+            status, detail = "TIMEOUT", f"pagina cortada pelo prazo ({len(jobs)} vagas parciais mantidas)"
+    except Skipped:
+        status, detail = "BLOQUEADO", "API do ATS parada neste run (1o 403/429 em outra fonte); nao contornado"
     except Blocked as e:
         status, detail = "BLOQUEADO", f"{e}; nao contornado"
     except RobotsDisallow:
@@ -2099,12 +2377,23 @@ def collect(ctx, c, term_tokens, terms=()):
     if status == "OK" and not jobs: status = "VAZIO"
     total = len(jobs)
     jobs = [j for j in jobs if j["title"]]
+    fora_local = 0
+    if est == "ATS_API" and (x.get("ats") or ("",))[0] in ("inhire", "lever") and ctx.prof and ctx.prof.get("uf") \
+            and not ("REMOTO" in ctx.prof["modo"] and "PRESENCIAL" not in ctx.prof["modo"]):
+        # ATS de empresa grande (riachuelo.inhire.app: 737 vagas no Brasil todo) com perfil presencial: vaga de outro lugar nao vira
+        # compativel e so gastaria o teto do Jev (HANDOFF 6.6-9, rodada 2). So InHire/Lever; os outros ATS ficam como estavam.
+        n0 = len(jobs)
+        jobs = [j for j in jobs if local_check(ctx.prof, j)[0] is not False]
+        fora_local = n0 - len(jobs)
+        if fora_local:
+            detail = f"{detail + '; ' if detail else ''}{fora_local} vagas de outro local descartadas"
     # pagina grande (empresa inteira, portal): ficam primeiro as vagas do local do perfil e com palavras do termo no titulo
     loc_ok = (lambda j: local_check(ctx.prof, j)[0] is True) if ctx.prof else (lambda j: False)
     jobs.sort(key=lambda j: (not j.get("br"), not loc_ok(j), -len(tokens(j["title"]) & term_tokens)))
     jobs = jobs[:JOBS_PER_SOURCE]
     c["e6"] = {"status": status, "detalhe": detail or f"{total} vagas", "total_na_fonte": total, "vagas": len(jobs),
                "start_s": ctx.rel(s), "end_s": ctx.rel()}
+    if fora_local: c["e6"]["descartadas_local"] = fora_local
     ctx.ev("E6", c["key"], s, now(), status == "OK", f"{status}: {len(jobs)} vagas. {detail}".strip())
     return jobs
 
@@ -2126,7 +2415,11 @@ def collect_more(ctx, c, budget=None):
         except Exception as e:
             x["rest"] = batch[i + 1:] + x["rest"]; status, detail = "FALHA", f"{type(e).__name__}: {str(e)[:80]}"; break
         if r.status == 200:
-            lds = [ld_job(o, r.url, c["key"], c["host"]) for o in page_jobs(BeautifulSoup(r.text, "lxml"), r.url)]
+            try: lds = [ld_job(o, r.url, c["key"], c["host"]) for o in page_jobs(BeautifulSoup(r.text, "lxml"), r.url)]
+            except FormatoMudou as e:
+                if ctx.alerta_formato(e, c["key"]): status, detail = "FORMATO_MUDOU", str(e)[:120]
+                else: x["rest"] = batch[i:] + x["rest"]; status, detail = "TIMEOUT", "pagina cortada pelo prazo"
+                break
             jobs += lds
             tnote(r, "fase 2: pagina de vaga", len(lds), [j["title"] for j in lds])
     jobs = [j for j in jobs if j["title"]]
@@ -2853,7 +3146,7 @@ def run_niche(niche, label, jev, planner=None):
         x_ = c_.get("_x") or {}
         # entrada = pagina de LISTA (>= 2 vagas legiveis); vaga avulsa nao serve de entrada (rende 1 vaga e costuma ser de outra cidade)
         entrada = (x_.get("listing_url") if (x_.get("listing_n") or 0) >= 2 else None) if c_["estrategia"] == "JSON_LD" else (
-            c_.get("result_url") if c_["estrategia"] == "FEED" else None)
+            c_.get("result_url") if c_["estrategia"] == "FEED" else ats_entrada(x_.get("ats")) if c_["estrategia"] == "ATS_API" else None)
         if c_.get("entrada_montada"): entrada = None  # a lista montada e refeita a cada run (listas_agregadores.json): nao vira entrada aprendida
         delivered[k] = {"host": c_["host"], "estrategia": c_["estrategia"], "ats": list((c_.get("_x") or {}).get("ats") or []) or None,
                         "entrada": entrada,
@@ -2876,6 +3169,8 @@ def run_niche(niche, label, jev, planner=None):
                     c_["motivo"] in SECA_ESTRUTURAL_RAPIDA and c_.get("e5_end_s") is not None
                     and c_["e5_end_s"] - c_["e5_start_s"] < 0.8 * (c_.get("prazo_e5") or PROBE_DEADLINE))):
                 secas[k] = ("estrutural", c_["motivo"])
+            # empresa sem vaga aberta agora e temporario: so a espera do perfil (filtro), como a coleta VAZIO
+            elif c_["status"] == "REJEITADO" and c_["motivo"] == "ats_sem_vagas_abertas": secas[k] = ("filtro", "ats_sem_vagas_abertas")
             elif c_["status"] == "ACEITO" and seca(c_): secas[k] = ("filtro", "coleta vazia" if (c_.get("e6") or {}).get("status") == "VAZIO" else "sem vaga relevante")
         if USE_ESPERAS: record_secas(prof, secas, delivered)
     por_termo = {}
@@ -2919,7 +3214,8 @@ def run_niche(niche, label, jev, planner=None):
         "plan": niche["plan"], "plano_uso": {"reserva_usada": plan_uso["reserva_usada"], "teto_e3a": plan_uso["teto"], "gupy_consultas": gupy_budget["calls"],
                                              "gupy_por_termo": por_termo, "gupy_cabecas": plan_uso.get("cabecas", []), "gupy_podadas": plan_uso.get("podadas", 0),
                                              "cache": bool(planner and USE_CACHE), "sinonimos": plan_syn},
-        "eventos": ctx.events, "rastro": ctx.trace, "fora_do_ar": dict(ctx.fora), "listas_montadas": {h: u for h, u in listas.items() if "lista montada" in (cands.get(canon(u)[0]) or {}).get("origem", [])},
+        "eventos": ctx.events, "rastro": ctx.trace, "fora_do_ar": dict(ctx.fora), "alertas_formato": list(ctx.alertas_formato),
+        "listas_montadas": {h: u for h, u in listas.items() if "lista montada" in (cands.get(canon(u)[0]) or {}).get("origem", [])},
         "consultas": [{"query": s_["query"], "status": s_["status"], "n_resultados": len(s_["results"]), "detalhe": s_["detail"],
                        "tentativas": s_.get("tentativas", 1), "irrelevantes": s_["irrelevantes"], "degradada": s_["degradada"],
                        "resultados": s_["results"]} for s_ in searches],
