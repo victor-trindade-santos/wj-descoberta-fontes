@@ -186,6 +186,7 @@ def rodar_um(args):
     d.USE_LISTAS = not args.sem_listas
     d.USE_RANKING = not args.sem_ranking
     d.USE_PRIORIDADE_AREA = args.com_prioridade_area and not args.sem_prioridade_area
+    d.USE_EMPRESAS_PLANO = bool(args.com_empresas_plano)
     d.JEV_BUDGET_USD = args.teto_jev
     d.META_COMPATIVEIS = CRITERIO
     if args.env_file: d.ENV_FILES.insert(0, args.env_file)
@@ -349,7 +350,7 @@ def lote(args):
     perfis = carregar_perfis()
     trava_lote(args.dir, perfis, os.path.join(HERE, "massa-sim" if args.sim else LOTE_PADRAO),
                flags={k: bool(getattr(args, k)) for k in ("sim", "sem_esperas", "sem_curados", "sem_listas", "sem_ranking", "sem_prioridade_area",
-                                                            "com_prioridade_area", "sem_repeticao")})
+                                                            "com_prioridade_area", "sem_repeticao", "com_empresas_plano")})
     os.makedirs(os.path.join(args.dir, "runs"), exist_ok=True)
     resumo = os.path.join(args.dir, "resumo.jsonl")
     feitos = set()
@@ -390,6 +391,7 @@ def _lote_fila(args, d, fila, resumo, gasto):
         if args.sem_ranking: cmd.append("--sem-ranking")
         if args.sem_prioridade_area: cmd.append("--sem-prioridade-area")
         if args.com_prioridade_area: cmd.append("--com-prioridade-area")
+        if args.com_empresas_plano: cmd.append("--com-empresas-plano")
         if args.env_file: cmd += ["--env-file", args.env_file]
         log = open(os.path.join(args.dir, "runs", f"{p['id']}-r{rod}.log"), "w", encoding="utf-8")
         s, erro = time.time(), None
@@ -612,6 +614,7 @@ def main():
     ap.add_argument("--sem-ranking", action="store_true", help="nao usa ranking_fontes.json (nem a lista evitar nem as sementes por area)")
     ap.add_argument("--sem-prioridade-area", action="store_true", help="usa so a lista evitar do ranking_fontes.json, sem as sementes por area (padrao)")
     ap.add_argument("--com-prioridade-area", action="store_true", help="liga as sementes por area do ranking_fontes.json (desligadas por padrao)")
+    ap.add_argument("--com-empresas-plano", action="store_true", help="volta a sondar os empregadores (employers) do plano de IA (desligados por padrao)")
     ap.add_argument("--timeout", type=int, default=360, help="segundos por perfil antes de matar o subprocesso")
     ap.add_argument("--pausa", type=float, default=5, help="segundos entre perfis (alivia os motores do SearXNG)")
     ap.add_argument("--teto-jev", type=float, default=0.05, help="teto do Jev por perfil (US$)")

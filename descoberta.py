@@ -107,6 +107,10 @@ LISTAS_FILE = os.path.join(HERE, "listas_agregadores.json")
 RANKING_FILE = os.path.join(HERE, "ranking_fontes.json")
 USE_RANKING = True
 USE_PRIORIDADE_AREA = False
+# empregadores do plano de IA (antigo item 3, HANDOFF 6.6-11 A1, decisao 1A do Victor): DESLIGADOS por padrao em todas as areas. No v88
+# deram 11 compativeis em 3.542 (0,31%) e, no A/B, 0 compativeis so do plano e +7,7% de tempo. --com-empresas-plano religa. O campo
+# employers continua no schema e no prompt do planejador (mudar o prompt invalidaria o cache_areas.json); so nao vira candidato.
+USE_EMPRESAS_PLANO = False
 RANKING_SEMENTES_MAX = 2
 RANKING_EVITAR = "ranking_evitar"
 # o banco de sinonimos de (area, nivel, pais) cresce a cada execucao (o E2 gera de SYN_MIN ate as vagas restantes) ate SYN_ENOUGH; completo, o E2 deixa de gerar termos
@@ -1691,7 +1695,7 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
             # semente do ranking por area: entra como a fonte aprendida (URL do leitor ATS); a memoria e a lista montada ja vieram antes
             add(key, "ranking area", search_url=url)
             if key in cands and cands[key]["origem"][0] == "ranking area": cands[key]["entrada_aprendida"] = True
-    if use_plan:
+    if use_plan and USE_EMPRESAS_PLANO:
         for e in niche["plan"]["employers"]:
             for slug in (gupy_slugs(e["name"]) if GUPY_SLUG_GUESS else []):
                 add(f"{slug}.gupy.io", "slug Gupy", nome=e["name"], guess=True)
@@ -3216,7 +3220,7 @@ def run_niche(niche, label, jev, planner=None):
     f4 = {k: f4[k] + f4b[k] for k in f4}
     # a chamada antecipada do E4 e a seguinte veem parte dos mesmos resultados: recalcula os totais sem contar duas vezes
     f4["dominios_brutos"] = len({canon(rr["url"])[0] for sr in searches for rr in sr["results"]}
-                                | {canon(e["domain_hint"])[0] for e in niche["plan"]["employers"]})
+                                | ({canon(e["domain_hint"])[0] for e in niche["plan"]["employers"]} if USE_EMPRESAS_PLANO else set()))
     f4["pos_filtro"] = sum(1 for c in cands.values() if c["status"] != "IGNORADO")
     f4["ignorados_politica"] = sum(1 for c in cands.values() if c["status"] == "IGNORADO" and c["motivo"] not in ("em_espera", IRRELEVANTE, RANKING_EVITAR))
     f4["ignorados_ranking"] = sum(1 for c in cands.values() if c["motivo"] == RANKING_EVITAR)
@@ -3328,8 +3332,9 @@ def run_niche(niche, label, jev, planner=None):
     plan_c = [c for c in cands.values() if "plano IA" in c["origem"] and c["status"] not in ("ADIADO", "IGNORADO", "PENDENTE")]
     invalid = [c["key"] for c in plan_c if c["motivo"] == "dominio_inexistente"]
     removidos = []
-    if planner and USE_CACHE:
-        # empregador do plano salvo cujo dominio nao existe e cujos slugs Gupy tambem nao: sai do banco (senao volta em toda execucao)
+    if planner and USE_CACHE and USE_EMPRESAS_PLANO:
+        # empregador do plano salvo cujo dominio nao existe e cujos slugs Gupy tambem nao: sai do banco (senao volta em toda execucao).
+        # Com as empresas do plano desligadas nada foi sondado, entao nada e "inexistente": o banco fica como esta
         for e in niche["plan"]["employers"]:
             def mot(c_): return (c_.get("espera") or {}).get("motivo") if c_.get("motivo") == "em_espera" else c_.get("motivo")
             dom = cands.get(canon(e["domain_hint"])[0]) or {}
@@ -3387,6 +3392,8 @@ def run_niche(niche, label, jev, planner=None):
                    "primeira_vaga_relevante_s": min(ev7r, default=None), "fim_s": t_fase1, "fase2_fim_s": total_s},
         "requisicoes": {"por_etapa": ctx.reqs, "total": sum(ctx.reqs.values())},
         "alucinacao": {"employers_plano": len(niche["plan"]["employers"]), "sondados": len(plan_c), "invalidos": invalid, "removidos_do_banco": removidos},
+        # A1 (HANDOFF 6.6-11): n_employers_plano = empregadores que o plano sugeriu (ignorados quando "desligadas")
+        "empresas_plano": "ligadas" if USE_EMPRESAS_PLANO else "desligadas", "n_employers_plano": len(niche["plan"]["employers"]),
         "prazo_e5": {"base_s": PROBE_DEADLINE, "max_s": PROBE_DEADLINE_MAX, "k": PROBE_LAT_K, "latencia_mediana_ms": ctx.lat_med(),
                      "esperas": "ligadas" if USE_FONTES and USE_ESPERAS else "desligadas"},
     }
@@ -3394,7 +3401,8 @@ def run_niche(niche, label, jev, planner=None):
 
 
 def main():
-    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_CURADOS, USE_LISTAS, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX, USE_RANKING, USE_PRIORIDADE_AREA
+    global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_CURADOS, USE_LISTAS, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX, USE_RANKING, USE_PRIORIDADE_AREA, \
+        USE_EMPRESAS_PLANO
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
@@ -3420,6 +3428,7 @@ def main():
     ap.add_argument("--sem-ranking", action="store_true", help="nao usa ranking_fontes.json (nem a lista evitar nem as sementes por area)")
     ap.add_argument("--sem-prioridade-area", action="store_true", help="usa so a lista evitar do ranking_fontes.json, sem as sementes por area (padrao)")
     ap.add_argument("--com-prioridade-area", action="store_true", help="liga as sementes por area do ranking_fontes.json (desligadas por padrao)")
+    ap.add_argument("--com-empresas-plano", action="store_true", help="volta a sondar os empregadores (employers) do plano de IA (desligados por padrao)")
     ap.add_argument("--meta", type=int, default=META_COMPATIVEIS, help="relevantes compativeis que a fase 2 tenta alcancar (padrao 10)")
     args = ap.parse_args()
     if args.sem_cache: USE_CACHE = USE_FONTES = False
@@ -3432,6 +3441,7 @@ def main():
     if args.sem_ranking: USE_RANKING = False
     if args.com_prioridade_area: USE_PRIORIDADE_AREA = True
     if args.sem_prioridade_area: USE_PRIORIDADE_AREA = False
+    if args.com_empresas_plano: USE_EMPRESAS_PLANO = True
     META_COMPATIVEIS = args.meta
     if args.env_file: ENV_FILES.insert(0, args.env_file)
     provider = args.search

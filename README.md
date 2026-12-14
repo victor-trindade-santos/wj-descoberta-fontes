@@ -193,7 +193,7 @@ Para nichos com pouca oferta (ex.: estágio remoto aeroespacial) as vagas que n�
 
 Medido em todos os relatórios (enfermagem, agronomia, aeroespacial):
 - **Palpites de slug Gupy desligados** (`GUPY_SLUG_GUESS = False`): ocupavam ~5 s de slot de sondagem cada (7 no R15, 9 no agro R10) e renderam 2 vagas relevantes em ~40 execuções (`cocamar.gupy.io`). As 3 do `unimedgoiania.gupy.io` no R6 eram técnicos de enfermagem, que hoje ficam no teto de 0,69. O portal da Gupy (E3a) já cobre essas empresas.
-- **Domínios dos empregadores do plano mantidos**: os inventados custam 0,1–0,3 s (o DNS barra antes de qualquer requisição) e saem do banco (v8.4); os reais às vezes rendem (`raizen.com`: 5 das 8 relevantes do agro no R10). Mesmo com o domínio real (`hugo.org.br`, `hospitalanisrassi.com.br`, HC-UFG/Ebserh), os hospitais de Goiânia não têm vaga legível por máquina.
+- **Domínios dos empregadores do plano mantidos** (desligados por padrão desde o item 6.6-11, A1: ver "Empregadores do plano de IA desligados"): os inventados custam 0,1–0,3 s (o DNS barra antes de qualquer requisição) e saem do banco (v8.4); os reais às vezes rendem (`raizen.com`: 5 das 8 relevantes do agro no R10). Mesmo com o domínio real (`hugo.org.br`, `hospitalanisrassi.com.br`, HC-UFG/Ebserh), os hospitais de Goiânia não têm vaga legível por máquina.
 - **2ª classificação do Jev com sinônimos desligada** (`SYN_FIT_2A = False`): ~600 chamadas nos relatórios 8–15 e nenhuma vaga virou relevante. Os sinônimos continuam no flex (passo "nível acima").
 - **Sinônimos na Gupy**: termos de especialidade nunca trouxeram vaga relevante em nenhum perfil (Goiás: 0 em todos); a ajuda real é indireta, a palavra comum `enfermeiro` (4 das 5 relevantes da Gupy no R15), que a v8.4 consulta primeiro e usa para podar as especialidades.
 - **Sinônimos na busca web** (testado ao vivo, não implementado): consultas por especialidade ("vaga enfermeiro UTI Goiânia") trazem páginas de hospitais locais em `rhgestor`, `sistemapeoplenet` e Solides, que hoje não conseguimos ler (Solides sem API pública; rhgestor deu timeout); só `empregoshub.com.br` rendeu 1 vaga compatível.
@@ -406,6 +406,21 @@ No lote v8.9 (313 runs), 280 hosts foram sondados 3 vezes ou mais sem dar **nenh
     - 0 protegidos ignorados.
     - Por perfil (sem → padrão): Vendas Londrina 89 → 92 e Garçom Campinas 80 → 77.
   - **Por que as sementes ficaram desligadas:** o critério era o ranking completo ficar a no máximo −1% do sem ranking, e ficou a −6,4%. Mesmo com o filtro, a empresa entra com até 50 vagas **do estado** (o filtro é por UF), quase todas de outro cargo, e elas ocupam as 100 classificações do Jev (`MAX_JOBS_E7`) antes dos agregadores. Garçom Campinas: `cocobambu.gupy.io` deixa 48 vagas de SP, nenhuma em Campinas (49 descartadas), só 3 a 7 compatíveis, e o total cai de 79 para 56 (Melhores Empregos 36 → 26 compatíveis; 26 vagas sem classificação). Vendas Londrina (o teto do Jev já estava cheio, com 106 a 133 vagas sem classificação): `ambev.gupy.io` deixa 25 vagas do PR, 22 classificadas e 6 compatíveis, e o total cai de 90 para 75. Sem filtro (rodada 1) era 89 → 49. Para religar com ganho seria preciso limitar as vagas da semente que vão ao Jev ou dar a vez aos agregadores no teto.
+
+## Empregadores do plano de IA desligados (HANDOFF 6.6-11, A1)
+
+- **`USE_EMPRESAS_PLANO = False`** (decisão 1A do Victor, P-019): os `employers` do plano (E2) não viram candidatos no E4, nem como domínio nem como palpite de slug Gupy, e não entram em `funil.dominios_brutos`. Na v8.9 eles deram 0 compatíveis só do plano em 14 perfis e custaram +7,7% de `fim_trabalho_s` (151 contra 110 sondados); 24 dos 66 estavam no `evitar` do ranking.
+- **`--com-empresas-plano`** (em `descoberta.py` e `teste_massa.py`) volta ao comportamento anterior. O `teste_massa.py` repassa a flag ao subprocesso do lote e ao `rodar_um`, e a grava nas flags do `lote.json`. Retomar um lote antigo registra a diferença de flags em "retomadas".
+- **Desligado, o banco de empregadores não é podado:** sem sondagem não há `dominio_inexistente`, então `prune_employers` não roda e o `plano_base` de `cache_areas.json` fica como está (`alucinacao.removidos_do_banco` = []).
+- **O plano não mudou:** schema, prompt e `BASE_KEYS` continuam pedindo `employers`, então o `cache_areas.json` vale nos dois modos. O run registra `empresas_plano` ("desligadas"/"ligadas") e `n_employers_plano`.
+- **Replay rápido** (`massa-sim\item11\A1`, `replayA1.py`: v88 r1, Jev simulado, E5/E6 ao vivo; 6 perfis × 1; padrão contra `--com-empresas-plano`):
+
+  | modo | sondados | do plano | compatíveis | sem BNE/TB/ME | compatíveis do plano | mediana `fim_s` | soma `fim_trabalho_s` |
+  |---|---|---|---|---|---|---|---|
+  | `--com-empresas-plano` | 71 | 16 | 403 | 147 | 0 | 4,23 s | 108,9 s |
+  | **padrão (desligado)** | 59 | 0 | 386 | 149 | 0 | 4,42 s | 98,4 s |
+
+  A diferença no total vem dos agregadores (Lanchonete RJ 63 → 55 e Qualidade POA 77 → 67, ruído da coleta ao vivo); sem eles, 147 → 149. A mediana de `fim_s` tem ruído de ±1 s por run (1 repetição); o trabalho total caiu 9,6%. Teste: `massa-sim\item11\teste_A1.py`.
 
 ## Mudanças da v8.8: fase 1 = 1ª entrega (meta ou 40 s)
 

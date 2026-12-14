@@ -1,6 +1,6 @@
 # HANDOFF — descoberta de fontes por perfil (WatchJobs)
 
-Briefing para retomar em um chat novo. Estado: **v8.10** (ver `git log`), branch `main`. Último teste real: **massa v8.9** (`massa-v88/`, 268 perfis de 67 áreas + 45 repetições, 11/12): acerto 35% bruto, **43% (38/89) sem os runs afetados pela manutenção do BNE/Trabalha Brasil**; resultado e ressalvas na seção 6.7. **Próximos passos: seção 6.6, item 11 (cadastro de empresas fora da Gupy; Fase A parte 1 feita, aguardando decisões P-019); itens 5–10 feitos (`termos_curados.json` aprovado pelo Victor em 12/12; ranking de fontes em `ranking_fontes.json`).** Decisão do Victor: não rerodar a massa; seguir os itens 5–12 e fazer o teste final (item 13) no fim. B, C e E (seção 5, item 13) entram no item 6.6-12.
+Briefing para retomar em um chat novo. Estado: **v8.10** (ver `git log`), branch `main`. Último teste real: **massa v8.9** (`massa-v88/`, 268 perfis de 67 áreas + 45 repetições, 11/12): acerto 35% bruto, **43% (38/89) sem os runs afetados pela manutenção do BNE/Trabalha Brasil**; resultado e ressalvas na seção 6.7. **Próximos passos: seção 6.6, item 11 (cadastro de empresas fora da Gupy; Fase A parte 1 e A1 feitos, Fase B pendente (decisões P-019: 1A 2B 3B 4A 5B)); itens 5–10 feitos (`termos_curados.json` aprovado pelo Victor em 12/12; ranking de fontes em `ranking_fontes.json`).** Decisão do Victor: não rerodar a massa; seguir os itens 5–12 e fazer o teste final (item 13) no fim. B, C e E (seção 5, item 13) entram no item 6.6-12.
 
 ## 1. Objetivo
 Protótipo em Python que, dado um perfil (área, nível, modo, cidade/UF), descobre fontes de vagas e coleta vagas relevantes.
@@ -194,7 +194,19 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 ← **começar aqui**
 
 11. Cadastro de empresas fora da Gupy (busca reversa `site:jobs.lever.co`, `site:boards.greenhouse.io`, `site:pandape.infojobs.com.br`, `myworkdayjobs.com Brazil`; empresas das vagas dos agregadores + `detect_ats`; memória de fontes), rastreio noturno; na busca, só as N com evidência. Prioridade: Solides portal > Pandapé > Greenhouse/Lever só para TI; Workday rende pouco (sem dado forte: 27 aceitas na v8.6). **Inclui o antigo item 3** (desligar empresas do planejador quando a área tiver lista curada).
-   - **Fase A parte 1 feita, aguardando decisões P-019** (plano do planejador, seção 2; desligar as empresas do planejador = A1 e o cadastro da Fase B não foram implementados).
+   - **Decisões do Victor (P-019): 1A 2B 3B 4A 5B.**
+     - 1A: desligar as empresas do planejador em todas as áreas (feito: A1, abaixo).
+     - 2B: Fase A + cadastro experimental (Fase B), desligado por padrão.
+     - 3B: N = 2 empresas do cadastro por busca, sem exploração.
+     - 4A: rastreio rodado à mão.
+     - 5B: Pandapé, mais Greenhouse/Lever só para TI.
+   - **A1 feito** (plano, seção 2): `USE_EMPRESAS_PLANO = False`; `--com-empresas-plano` (em `descoberta.py` e `teste_massa.py`, repassada ao subprocesso, ao `rodar_um` e às flags do `lote.json`) volta ao comportamento anterior.
+     - Desligado: os `employers` do plano (domínio e palpite de slug Gupy) não entram nos candidatos do E4 nem em `dominios_brutos`; `prune_employers` não roda, então o banco não é podado.
+     - O run registra `empresas_plano` ("desligadas"/"ligadas") e `n_employers_plano`. Schema, prompt e `BASE_KEYS` do planejador não mudaram (o `cache_areas.json` continua valendo).
+     - Teste: `massa-sim\item11\teste_A1.py` (e4 desligado: 0 empregadores; ligado: igual ao `171debc`; `run_niche` offline: poda só quando ligado).
+     - Replay rápido (`massa-sim\item11\A1`, 6 perfis × 1, padrão contra `--com-empresas-plano`): sondados 59 contra 71 (16 do plano); compatíveis 386 contra 403, sem BNE/TB/ME 149 contra 147 (a diferença é ruído dos agregadores); 0 compatíveis do plano; mediana `fim_s` 4,42 contra 4,23 s (ruído de ±1 s, 1 repetição); soma de `fim_trabalho_s` 98,4 contra 108,9 s (−9,6%).
+   - **Fase B pendente** (cadastro experimental, desligado por padrão, conforme 2B 3B 4A 5B).
+   - **Fase A parte 1 feita** (commit `171debc`):
      - **A2:** o filtro de local antes do Jev (item 9) vale para todos os ATS com leitor por empresa: `FILTRO_LOCAL_ATS = ("inhire","lever","gupy","pandape","greenhouse","workday","ashby")`. Mesma regra: perfil presencial ou híbrido com UF; vaga sem local fica; perfil só remoto não é filtrado; corte antes de `JOBS_PER_SOURCE`; contagem em `e6.descartadas_local`. Não perde compatível, porque o compatível exige o `local_ok` do mesmo `local_check`. Em troca, a flexibilização (passo 3, outra localização) deixa de receber as vagas de outro local desses ATS, a mesma troca já aceita para inhire/lever/gupy (decisão do orquestrador, rodada 2).
        - Correção na Pandapé: o card PCD trazia "Pessoa com deficiência" como local. Agora vale o 1º detalhe "Cidade - UF".
        - Workday "N Locais" e Pandapé "Todo Brasil" ficam como local: decide a UF no título.
