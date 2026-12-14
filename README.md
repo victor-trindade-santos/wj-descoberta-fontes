@@ -498,7 +498,38 @@ Antes, o `E7Stream` mandava cada lote ao Jev em ordem (FIFO por lote) e o teto d
   | Misses | 0 de 998 | 0 de 1.015 | | |
   | Ruído Σ\|r1 − r2\| | 1 | 0 | | |
 
-  Por perfil (padrão → com): garçom Campinas 81 → 72, vendas Londrina 89 → 80, administração Fortaleza 49 → 45, enfermagem Recife 78,5 → 78, farmácia Salvador 95 → 96; os outros 5 iguais. 9 perfis receberam semente (seg. da informação, 2). As que pesaram: `cocobambu.gupy.io` (garçom: 47 vagas de SP, 31 classificadas, 7 relevantes, 30 vagas locais de agregador sem nota) e `ambev.gupy.io` (vendas: 24 vagas do PR, 15 classificadas, 6 relevantes). **A troca de C não protege os agregadores dessas vagas:** a vaga da semente é do estado, então tem `local_ok = True` (só `city_match = False`) e disputa o teto com a mesma prioridade das vagas da cidade. Para religar, seria preciso pôr `city_match` na `_chave` do Jev ou limitar as vagas da semente que vão ao Jev (ver HANDOFF, seção 7).
+  Por perfil (padrão → com): garçom Campinas 81 → 72, vendas Londrina 89 → 80, administração Fortaleza 49 → 45, enfermagem Recife 78,5 → 78, farmácia Salvador 95 → 96; os outros 5 iguais. 9 perfis receberam semente (seg. da informação, 2). As que pesaram: `cocobambu.gupy.io` (garçom: 47 vagas de SP, 31 classificadas, 7 relevantes, 30 vagas locais de agregador sem nota) e `ambev.gupy.io` (vendas: 24 vagas do PR, 15 classificadas, 6 relevantes). **A troca de C não protege os agregadores dessas vagas:** a vaga da semente é do estado, então tem `local_ok = True` (só `city_match = False`) e disputa o teto com a mesma prioridade das vagas da cidade. Para religar, seria preciso pôr `city_match` na `_chave` do Jev (testado no passo 4b e revertido) ou limitar as vagas da semente que vão ao Jev (decisão 2A do Victor, para depois; ver HANDOFF, seção 7).
+- **Passo 4b: `city_match` na `_chave` (decisão 3A do Victor): testado e REVERTIDO (P-026, 1B); as sementes continuam desligadas.** Motivo da reversão: +0,7% no total dos 26 perfis, mas varejo São Paulo −14% (65 → 56). E C + cidade também não salvou as sementes (−2,9%). O motor voltou à `_chave` do commit `2e489a7`. Abaixo, o registro do experimento. A ideia era a vaga da cidade passar à frente da vaga com local ok só por ser do estado. **Posição testada:** depois de "palavra da área no título", não antes. Nas vagas de local ok classificadas, a relevância é de ~0–18% sem palavra da área contra 61–84% com ela, enquanto cidade × estado dá resultado misto (padrão 10 perfis: estado 0,83 × cidade 0,72; 16 perfis: 0,56 × 0,60). Fitas `fitas10` (10 perfis) e `fitas` (16), 0 misses nos 10 perfis (não precisou de `gravar-faltantes`), 2 tocadas por modo, `cache_fontes.json` intacto; `massa-sim\item12\cadeia_cid_base.ps1` (motor do `2e489a7`) e `cadeia_cid.ps1` (motor com a cidade).
+
+  A/B 5.4 de novo, agora com C + `city_match` (`medidas_cidade_sementes_ab.json`): **não passou.**
+
+  | Medida | padrão | `--com-prioridade-area` | Δ | Critério 5.4 |
+  |---|---|---|---|---|
+  | Compatíveis | 684,0 | 664,5 | **−2,9%** | ≥ −1% |
+  | Pior perfil | garçom Campinas 81 | 72,5 | **−10,5%** (vendas Londrina 91 → 82, −9) | perda ≤ 10% |
+  | t10 mediano | 10,33 s | 9,90 s | −0,43 s | |
+  | Trocas no teto | 221,5 | 278,5 | | |
+  | Ruído Σ\|r1 − r2\| | 2 | 5 | | |
+
+  **Por que a cidade não resolve as sementes:** em garçom, as 47 vagas de `cocobambu.gupy.io` chegam em 2,6 s; 38 não têm palavra da área e são do estado (`local_ok` True, `city_match` False). Elas são classificadas entre 2,6 e 7,4 s, antes de os agregadores chegarem (11–12 s), e por isso não há nada pendente para trocar. É o caso de "reserva", que a decisão 3A excluiu.
+
+  No total, o `city_match` não piorou o padrão (padrão do `2e489a7` × padrão com a cidade, ambos sem sementes; `medidas_cidade_padrao10.json` e `medidas_cidade_padrao16.json`):
+
+  | Medida | 10 perfis: `2e489a7` | 10 perfis: com cidade | 16 perfis: `2e489a7` | 16 perfis: com cidade |
+  |---|---|---|---|---|
+  | Compatíveis | 682,0 | 684,0 (**+0,3%**) | 587,0 | 594,0 (**+1,2%**) |
+  | Pior perfil | | 0 | | varejo São Paulo 65 → 56 (−13,8%) |
+  | Acertos | 10 | 10 | 12 | 12 |
+  | t10 mediano | 9,99 s | 10,33 s (+0,34) | 10,50 s | 10,48 s (−0,02) |
+  | `fim_s` mediano | 9,99 s | 10,33 s | 13,55 s | 13,92 s (+0,37) |
+  | Trocas no teto | 144,0 | 221,5 | 178,0 | 240,0 |
+  | Misses | 0 | 0 | 2 (0,11%) | 4 (0,22%) |
+  | Ruído | 0 | 2 | 0 | 0 |
+
+  Nos 26 perfis, 1.269 → 1.278 (+0,7%), mas a soma esconde trocas grandes entre perfis, e por isso o Victor decidiu reverter (P-026, 1B):
+  - **RH Rio 61 → 77:** saem vagas sem palavra da área e fora da cidade (21 classificadas, 1 relevante) e entram as sem palavra da área e da cidade (33 classificadas, 19 relevantes).
+  - **Varejo São Paulo 65 → 56:** a base classificava 33 vagas com palavra da área fora da cidade (23 relevantes). A chave nova classificou só 10 delas (0 relevantes) e 90 da cidade (56 relevantes). Como o "compatível" conta `local_ok` (estado), as vagas do estado também contam.
+  - vendas Londrina +2, administração Fortaleza +1, produção industrial SP −1; os outros, iguais.
 
 ## Mudanças da v8.8: fase 1 = 1ª entrega (meta ou 40 s)
 
