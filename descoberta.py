@@ -46,6 +46,7 @@ COLLECT_BUDGET, COLLECT_PAGES = 8.0, 8
 JEV_URL, JEV_MODEL, JEV_PRICE = "https://api.typesafe.ai/v1/systemone", "jev-1.14.0", 0.042
 JEV_BUDGET_USD = 0.05
 MAX_JOBS_E7, JEV_PAR = 100, 8
+JEV_FILA = True  # C (HANDOFF 6.6-12): fila global do Jev por prioridade com troca no teto; --sem-fila-jev volta ao FIFO por lote
 CASSETE = None  # HANDOFF 6.6-12: cassete.Cassete que grava/toca as respostas de http() (teste A/B); None = rede ao vivo
 JOBS_PER_SOURCE = 50
 # coleta por empresa: vaga de outro local sai antes do JOBS_PER_SOURCE (collect); pandape/greenhouse/workday/ashby no item 6.6-11
@@ -2758,7 +2759,11 @@ class E7Stream:
         self.area_st = area_stems(tokens(prof["area"]))  # ate o plano chegar, so a area do perfil; depois set_area acrescenta os termos do plano
         self.backlog = []  # vagas que ficaram sem classificacao porque o teto da fase 1 encheu: a fase 2 comeca por elas
         self.on_fit = None  # chamado com a vaga ao fim de cada classificacao (fecha a fase 1 quando a meta e batida)
-        self.lock, self.pool = threading.Lock(), ThreadPoolExecutor(JEV_PAR)
+        # C (HANDOFF 6.6-12): fila global por prioridade (_chave) e troca no teto: vaga melhor que chega com o teto cheio tira a pior que
+        # ainda nao comecou. --sem-fila-jev volta ao FIFO por lote e ao teto por ordem de chegada
+        self.fila = JEV_FILA
+        self.pend, self.trocas = {}, 0  # pend: id(vaga) -> (chave, future, vaga), so as que ainda nao comecaram a classificacao
+        self.lock, self.pool = threading.Lock(), (PrioPool(JEV_PAR) if self.fila else ThreadPoolExecutor(JEV_PAR))
 
     def set_area(self, term_tokens):
         with self.lock: self.area_st = self.area_st | area_stems(term_tokens)
@@ -2821,9 +2826,48 @@ class E7Stream:
                 if why:
                     j["pre_filtrada"] = why; continue
                 if self.sel >= self.cap:
-                    j["nao_classificada"] = "teto"; self.backlog.append(j); continue
+                    if not (self.fila and self._trocar(j)):
+                        j["nao_classificada"] = "teto"; self.backlog.append(j)
+                    continue
                 self.sel += 1
-                self.futs.append(self.pool.submit(self._one, j))
+                self._submeter(j)
+
+    @staticmethod
+    def _chave(j):
+        """Prioridade no Jev (menor primeiro), a mesma do sort por lote: o que pode virar compativel antes; global, o rank intercala as fontes."""
+        return (j.get("tipo") == "banco_de_talentos", j.get("local_ok") is not True, not j.get("titulo_area"),
+                not j.get("new_source"), j.get("rank", 0))
+
+    def _submeter(self, j):
+        """Chamar com self.lock."""
+        if self.fila:
+            k = self._chave(j)
+            f = self.pool.submit(k, self._one_pend, j)
+            self.pend[id(j)] = (k, f, j)
+        else:
+            f = self.pool.submit(self._one, j)
+        self.futs.append(f)
+
+    def _trocar(self, j):
+        """Teto cheio: troca a pior vaga pendente (que ainda nao comecou) por j, se j tiver prioridade melhor. Chamar com self.lock.
+        Future.cancel() devolve False se a vaga ja comecou: essa nao e trocada (tenta a proxima pior).
+        Pior = maior (chave, ordem de chegada): no empate de chave sai a que chegou por ultimo, a mesma que o heap do PrioPool rodaria
+        por ultimo (o pend e um dict, entao a ordem de insercao e a ordem de submissao)."""
+        k = self._chave(j)
+        for _, (kp, f, jp) in sorted(enumerate(self.pend.values()), key=lambda x: (x[1][0], x[0]), reverse=True):
+            if not k < kp: return False
+            if f.cancel():
+                del self.pend[id(jp)]
+                jp["nao_classificada"], jp["trocada_por_prioridade"] = "teto", True
+                self.backlog.append(jp)
+                self.trocas += 1
+                self._submeter(j)
+                return True
+        return False
+
+    def _one_pend(self, j):
+        with self.lock: self.pend.pop(id(j), None)  # comecou: nao pode mais ser trocada
+        self._one(j)
 
     def requeue(self):
         """Fase 2: classifica primeiro as vagas que o teto da fase 1 deixou sem nota (local ok e titulo da area primeiro).
@@ -2836,7 +2880,7 @@ class E7Stream:
                     self.backlog.append(j); continue
                 j.pop("nao_classificada", None); j["fila_fase1"] = True
                 self.sel += 1; n += 1
-                self.futs.append(self.pool.submit(self._one, j))
+                self._submeter(j)
             return n
 
     def _fit(self, desc, j):
@@ -2877,10 +2921,15 @@ class E7Stream:
     def drain(self):
         """Espera todas as classificacoes pendentes (inclusive as que chegarem enquanto espera), sem encerrar o pool."""
         while True:
-            with self.lock: futs = list(self.futs)
+            with self.lock:
+                # trocadas no teto (C): o future cancelado nao roda; sai da lista aqui e no fim (troca durante o wait abaixo)
+                self.futs = [f for f in self.futs if not f.cancelled()]
+                futs = list(self.futs)
             wait(futs)
             with self.lock:
-                if len(self.futs) == len(futs): return
+                if all(f.done() for f in self.futs):
+                    self.futs = [f for f in self.futs if not f.cancelled()]
+                    return
 
     def finish(self):
         self.drain()
@@ -2920,7 +2969,7 @@ def top_up(ctx, prof, stream, jev, cands, seen, term_tokens, meta=None):
     area no titulo. Para por meta, tempo (FASE2_S), custo do Jev (FASE2_USD), limite de vagas (FASE2_JOBS) ou falta de paginas
     (ate FASE2_LOTES lotes por fonte). Devolve (resumo, vagas novas)."""
     meta = META_COMPATIVEIS if meta is None else meta
-    s0, tok0, sel0, n0, c0 = now(), jev.tokens, stream.sel, len(stream.uniq), meta_count(stream.uniq)
+    s0, tok0, sel0, n0, c0, tr0 = now(), jev.tokens, stream.sel, len(stream.uniq), meta_count(stream.uniq), stream.trocas
     stream.area_tokens = area_stems(term_tokens)
     stream.cap = stream.sel + FASE2_JOBS
     st = {"executada": True, "meta": meta, "rodadas": 0, "paginas_gupy": 0, "lotes_fontes": 0, "parou_por": "sem_mais_paginas"}
@@ -2967,6 +3016,7 @@ def top_up(ctx, prof, stream, jev, cands, seen, term_tokens, meta=None):
         stream.drain()
     stream.drain()
     st.update({"vagas_novas": len(stream.uniq) - n0, "classificadas": stream.sel - sel0, "compativeis_ganhas": meta_count(stream.uniq) - c0,
+               "trocas_teto": stream.trocas - tr0,
                "usd": round((jev.tokens - tok0) * JEV_PRICE / 1e6, 6), "duracao_s": round(now() - s0, 2)})
     return st, new_jobs
 
@@ -3260,7 +3310,8 @@ def run_niche(niche, label, jev, planner=None):
     fechar_fase1("concluida")  # todo o trabalho da fase 1 acabou antes da meta e do prazo
     prazo_fase1.cancel()
     t_fase1 = corte["fim_s"]
-    fase1 = dict(corte, compativeis_fim_trabalho=meta_count(stream.uniq), fim_trabalho_s=ctx.rel())
+    fase1 = dict(corte, compativeis_fim_trabalho=meta_count(stream.uniq), fim_trabalho_s=ctx.rel(),
+                 trocas_teto=stream.trocas, jev_fila=stream.fila)
     f2_jobs = []
     # o trabalho em voo apos o fechamento da fase 1 tambem conta: a fase 2 so roda se, com ele, a meta ainda nao foi batida
     if FASE2 and fase1["compativeis_fim_trabalho"] < META_COMPATIVEIS:
@@ -3415,7 +3466,7 @@ def run_niche(niche, label, jev, planner=None):
 
 def main():
     global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_CURADOS, USE_LISTAS, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX, USE_RANKING, USE_PRIORIDADE_AREA, \
-        USE_EMPRESAS_PLANO
+        USE_EMPRESAS_PLANO, JEV_FILA
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
@@ -3437,6 +3488,8 @@ def main():
     ap.add_argument("--sem-fontes", action="store_true", help="nao le nem grava cache_fontes.json (memoria de fontes que ja entregaram vaga)")
     ap.add_argument("--sem-esperas", action="store_true", help="nao le nem grava as esperas (memoria negativa); as fontes aprendidas continuam valendo (para testes repetidos)")
     ap.add_argument("--sem-fase2", action="store_true", help="nao pagina mais fontes depois da 1a entrega (fase 2)")
+    ap.add_argument("--sem-fila-jev", action="store_true", help="Jev em FIFO por lote e teto por ordem de chegada (antes do C, HANDOFF 6.6-12); "
+                                                              "padrao: fila global por prioridade com troca no teto")
     ap.add_argument("--sem-flex", action="store_true", help="nao flexibiliza (modo, senioridade acima, localizacao, area adjacente) as vagas que nao batem no filtro original")
     ap.add_argument("--sem-ranking", action="store_true", help="nao usa ranking_fontes.json (nem a lista evitar nem as sementes por area)")
     ap.add_argument("--sem-prioridade-area", action="store_true", help="usa so a lista evitar do ranking_fontes.json, sem as sementes por area (padrao)")
@@ -3450,6 +3503,7 @@ def main():
     if args.sem_fontes: USE_FONTES = False
     if args.sem_esperas: USE_ESPERAS = False
     if args.sem_fase2: FASE2 = False
+    if args.sem_fila_jev: JEV_FILA = False
     if args.sem_flex: FLEX = False
     if args.sem_ranking: USE_RANKING = False
     if args.com_prioridade_area: USE_PRIORIDADE_AREA = True

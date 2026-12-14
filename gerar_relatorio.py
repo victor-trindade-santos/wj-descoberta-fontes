@@ -231,6 +231,7 @@ function renderCards(){
         <div>relevantes (compat\u00edveis / n\u00e3o informado)</div><div>${f.relevantes} (${f.relevantes_local_ok} / ${f.relevantes_local_desconhecido})</div>
         ${f.fase1?`<div>fase 1 (1\u00aa entrega): compat\u00edveis em ${f1(f.fase1.fim_s)} s</div><div>${f.fase1.relevantes_compativeis}</div>
         ${f.fase1.fim_trabalho_s!=null?`<div>trabalho da fase 1 em voo: compat\u00edveis ao terminar (${f1(f.fase1.fim_trabalho_s)} s)</div><div>${f.fase1.compativeis_fim_trabalho}</div>`:''}
+        ${f.fase1.jev_fila!=null?`<div>trocas no teto do Jev (fase 1${f.fase2.trocas_teto!=null?' / fase 2':''})</div><div>${f.fase1.jev_fila?`${f.fase1.trocas_teto}${f.fase2.trocas_teto!=null?' / '+f.fase2.trocas_teto:''}`:'fila desligada (--sem-fila-jev)'}</div>`:''}
         <div>fase 2 (completar at\u00e9 ${f.fase2.meta})</div><div>${f.fase2.executada?`${esc(f.fase2.parou_por)} \u00b7 ${f.fase2.rodadas} rod. \u00b7 +${f.fase2.vagas_novas} vagas \u00b7 +${f.fase2.compativeis_ganhas} compat. \u00b7 ${f1(f.fase2.duracao_s)} s \u00b7 ${usd(f.fase2.usd)}`:esc(f.fase2.parou_por)}</div>
         <div>fontes aprendidas (usadas / com vagas / relevantes)</div><div>${f.fontes_aprendidas.usadas} / ${f.fontes_aprendidas.com_vagas} / ${f.fontes_aprendidas.relevantes}</div>`:''}
         ${f.flex&&f.flex.executada?`<div>flexibiliza\u00e7\u00e3o (vagas por passo 0\u20134)</div><div>${f.flex.por_passo.join(' / ')} \u00b7 ${f1(f.flex.duracao_s)} s \u00b7 ${usd(f.flex.usd)}</div>`:''}
