@@ -12,7 +12,7 @@ Uso:
   python teste_massa.py --sim --limite 8                      # validacao local em massa-sim/: Jev e planejador simulados, caches isolados
   python teste_massa.py --analisar                            # gera massa-v88/relatorio-massa.html a partir do resumo (--dir massa para o v8.6)
 """
-import argparse, datetime, hashlib, html, json, math, os, re, statistics, subprocess, sys, time, unicodedata
+import argparse, datetime, hashlib, html, json, math, os, random, re, statistics, subprocess, sys, time, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PERFIS_FILE = os.path.join(HERE, "perfis_massa.json")
@@ -195,7 +195,12 @@ def rodar_um(args):
         d.CACHE_FILE = os.path.join(args.dir, "sim_cache_areas.json")
         d.FONTES_FILE = os.path.join(args.dir, "sim_cache_fontes.json")
         alvos = [_stems(c) for c in p["cargos"]]
+        lat = json.load(open(args.sim_latencia, encoding="utf-8")) if args.sim_latencia else None
         def ask(self, state, questions):
+            if lat:
+                # HANDOFF 6.6-12: dorme a latencia real do Jev (amostras do massa-v88), sorteada com semente perfil|rodada e a vaga,
+                # para a fila e o teto do Jev se comportarem como no lote real e a mesma vaga demorar o mesmo em dois modos (A/B)
+                time.sleep(random.Random(hashlib.md5(f"{p['id']}|{args.rodada}|{state}".encode()).hexdigest()).choice(lat))
             m = re.search(r"Job posting: title: (.*?); company:", state)
             t = _stems(m.group(1) if m else "")
             return {k: {"noul": 0.8 if any(a and a <= t for a in alvos) else 0.1} for k in questions}
@@ -216,17 +221,32 @@ def rodar_um(args):
     except SystemExit: d.SEARCH_KEY = "http://localhost:8888"
     niche = {"id": p["id"], "titulo": p["id"], "profile": dict(p["profile"]), "plan": plano_reserva(p)}
     jev = d.Jev()
-    run = d.run_niche(niche, f"rodada {args.rodada}", jev, planner)
+    if args.cassete:
+        from cassete import Cassete
+        if os.environ.get("PYTHONHASHSEED") != "0":
+            # ordem de set/dict de strings muda por processo (ex.: amostra do sitemap): outra URL pedida = miss na fita
+            print("   aviso: cassete sem PYTHONHASHSEED=0; o lote ja passa, para --um defina antes de chamar", flush=True)
+        d.CASSETE = Cassete(arquivo_fita(args.cassete_dir, p["id"], args.rodada), args.cassete)
+    try:
+        run = d.run_niche(niche, f"rodada {args.rodada}", jev, planner)
+    finally:
+        if d.CASSETE is not None: d.CASSETE.salvar()
     out = {"gerado_em": datetime.datetime.now().isoformat(timespec="seconds"), "user_agent": d.UA, "estimativas": d.EST,
            "busca": "searxng", "simulado": bool(args.sim), "ranking": d.ranking_flags(),
            "jev": {"modelo": "simulado" if args.sim else d.JEV_MODEL, "tokens_in": jev.tokens,
                    "usd": 0.0 if args.sim else round(jev.cost(), 6), "teto_usd": d.JEV_BUDGET_USD},
            "runs": [run]}
+    if d.CASSETE is not None: out["cassete"] = d.CASSETE.resumo()
+    if args.sim_latencia: out["sim_latencia"] = args.sim_latencia
     json.dump(out, open(arquivo_run(args.dir, p["id"], args.rodada), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def arquivo_run(pasta, pid, rodada):
     return os.path.join(pasta, "runs", f"{pid}-r{rodada}.json")
+
+
+def arquivo_fita(pasta, pid, rodada):
+    return os.path.join(pasta, f"{pid}-r{rodada}.json.gz")
 
 
 # ---------------------------------------------------------------- resumo de um run
@@ -265,7 +285,10 @@ def resumir(p, rodada, path, seg, erro=None):
                 ignorados_ranking=f.get("ignorados_ranking"), sementes_ranking=f.get("sementes_ranking"),
                 busca_ok=(cons == 0 or ok / cons >= 0.5) and iguais < 2,
                 usd=round((r.get("custo") or {}).get("usd", 0) + (r.get("planner") or {}).get("usd", 0), 6),
-                planner=(r.get("planner") or {}).get("modo"), simulado=D.get("simulado", False), alertas_formato=alertas)
+                planner=(r.get("planner") or {}).get("modo"), simulado=D.get("simulado", False), alertas_formato=alertas,
+                **({"cassete": {k: D["cassete"].get(k) for k in ("modo", "requisicoes", "hits", "misses", "reusadas", "gravadas")}}
+                   if D.get("cassete") else {}),
+                **({"sim_latencia": D["sim_latencia"]} if D.get("sim_latencia") else {}))
 
 
 # ---------------------------------------------------------------- lote
@@ -348,9 +371,11 @@ def trava_lote(pasta, perfis, padrao=None, flags=None):
 
 def lote(args):
     perfis = carregar_perfis()
-    trava_lote(args.dir, perfis, os.path.join(HERE, "massa-sim" if args.sim else LOTE_PADRAO),
-               flags={k: bool(getattr(args, k)) for k in ("sim", "sem_esperas", "sem_curados", "sem_listas", "sem_ranking", "sem_prioridade_area",
-                                                            "com_prioridade_area", "sem_repeticao", "com_empresas_plano")})
+    flags = {k: bool(getattr(args, k)) for k in ("sim", "sem_esperas", "sem_curados", "sem_listas", "sem_ranking", "sem_prioridade_area",
+                                                 "com_prioridade_area", "sem_repeticao", "com_empresas_plano")}
+    if args.cassete: flags.update(cassete=args.cassete, cassete_dir=args.cassete_dir)  # so com cassete: lotes antigos nao mudam
+    if args.sim_latencia: flags["sim_latencia"] = args.sim_latencia
+    trava_lote(args.dir, perfis, os.path.join(HERE, "massa-sim" if args.sim else LOTE_PADRAO), flags=flags)
     os.makedirs(os.path.join(args.dir, "runs"), exist_ok=True)
     resumo = os.path.join(args.dir, "resumo.jsonl")
     feitos = set()
@@ -368,7 +393,7 @@ def lote(args):
     import descoberta as d
     try: url = d.read_key("SEARXNG_URL")
     except SystemExit: url = "http://localhost:8888"
-    d.searx_warmup(url)
+    if args.cassete != "tocar": d.searx_warmup(url)  # tocando a fita, a busca web (SearXNG via http()) tambem vem dela
     if manter_acordado(True): print("suspensao do Windows bloqueada durante o lote (a tela pode apagar)", flush=True)
     try:
         _lote_fila(args, d, fila, resumo, gasto)
@@ -392,12 +417,15 @@ def _lote_fila(args, d, fila, resumo, gasto):
         if args.sem_prioridade_area: cmd.append("--sem-prioridade-area")
         if args.com_prioridade_area: cmd.append("--com-prioridade-area")
         if args.com_empresas_plano: cmd.append("--com-empresas-plano")
+        if args.cassete: cmd += ["--cassete", args.cassete, "--cassete-dir", args.cassete_dir]
+        if args.sim_latencia: cmd += ["--sim-latencia", args.sim_latencia]
         if args.env_file: cmd += ["--env-file", args.env_file]
         log = open(os.path.join(args.dir, "runs", f"{p['id']}-r{rod}.log"), "w", encoding="utf-8")
         s, erro = time.time(), None
         try:
             rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=args.timeout, cwd=HERE,
-                                env=dict(os.environ, PYTHONIOENCODING="utf-8")).returncode
+                                env=dict(os.environ, PYTHONIOENCODING="utf-8",
+                                         **({"PYTHONHASHSEED": "0"} if args.cassete else {}))).returncode
             if rc: erro = f"saiu com codigo {rc} (ver runs/{p['id']}-r{rod}.log)"
         except subprocess.TimeoutExpired:
             erro = f"passou de {args.timeout} s"
@@ -615,6 +643,12 @@ def main():
     ap.add_argument("--sem-prioridade-area", action="store_true", help="usa so a lista evitar do ranking_fontes.json, sem as sementes por area (padrao)")
     ap.add_argument("--com-prioridade-area", action="store_true", help="liga as sementes por area do ranking_fontes.json (desligadas por padrao)")
     ap.add_argument("--com-empresas-plano", action="store_true", help="volta a sondar os empregadores (employers) do plano de IA (desligados por padrao)")
+    ap.add_argument("--cassete", choices=["gravar", "tocar", "gravar-faltantes"], default=None,
+                    help="A/B deterministico (HANDOFF 6.6-12): grava ou toca as respostas HTTP de cada run (um .json.gz por run); "
+                         "gravar-faltantes toca o que a fita tem e grava ao vivo o que falta")
+    ap.add_argument("--cassete-dir", default=None, help="pasta das fitas (padrao <dir>/fitas)")
+    ap.add_argument("--sim-latencia", default=None, help="com --sim: o Jev simulado dorme uma latencia sorteada deste JSON (lista de "
+                                                         "segundos; ex.: massa-v88/lat_jev_v88.json), semente perfil|rodada|vaga")
     ap.add_argument("--timeout", type=int, default=360, help="segundos por perfil antes de matar o subprocesso")
     ap.add_argument("--pausa", type=float, default=5, help="segundos entre perfis (alivia os motores do SearXNG)")
     ap.add_argument("--teto-jev", type=float, default=0.05, help="teto do Jev por perfil (US$)")
@@ -624,6 +658,10 @@ def main():
     ap.add_argument("--rodada", type=int, default=1, help=argparse.SUPPRESS)
     args = ap.parse_args()
     args.dir = os.path.abspath(args.dir or os.path.join(HERE, "massa-sim" if args.sim else LOTE_PADRAO))
+    if args.cassete: args.cassete_dir = os.path.abspath(args.cassete_dir or os.path.join(args.dir, "fitas"))
+    if args.sim_latencia:
+        if not args.sim: ap.error("--sim-latencia so vale com --sim (o Jev real ja tem a latencia dele)")
+        args.sim_latencia = os.path.abspath(args.sim_latencia)
     if args.gerar_perfis:
         ps = gerar_perfis(); print(f"{len(ps)} perfis ({sum(p['repetir'] for p in ps)} com repeticao) em {PERFIS_FILE}"); return
     if args.analisar: return analisar(args)

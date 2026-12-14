@@ -46,6 +46,7 @@ COLLECT_BUDGET, COLLECT_PAGES = 8.0, 8
 JEV_URL, JEV_MODEL, JEV_PRICE = "https://api.typesafe.ai/v1/systemone", "jev-1.14.0", 0.042
 JEV_BUDGET_USD = 0.05
 MAX_JOBS_E7, JEV_PAR = 100, 8
+CASSETE = None  # HANDOFF 6.6-12: cassete.Cassete que grava/toca as respostas de http() (teste A/B); None = rede ao vivo
 JOBS_PER_SOURCE = 50
 # coleta por empresa: vaga de outro local sai antes do JOBS_PER_SOURCE (collect); pandape/greenhouse/workday/ashby no item 6.6-11
 FILTRO_LOCAL_ATS = ("inhire", "lever", "gupy", "pandape", "greenhouse", "workday", "ashby")
@@ -489,6 +490,24 @@ class Ctx:
         return info["rp"] is None or info["rp"].can_fetch(UA_TOKEN, url)
 
 
+def _baixar_vivo(method, url, data, hdrs, to, max_bytes, deadline, _marca=None):
+    r = requests.request(method, url, data=data, headers=hdrs, timeout=to, allow_redirects=False, stream=True)
+    if _marca is not None: _marca.append(now())  # cabecalhos recebidos (o cassete grava essa demora a parte)
+    chunks, size, cut = [], 0, False
+    for ch in r.iter_content(65536):
+        chunks.append(ch); size += len(ch)
+        if size > max_bytes or (deadline is not None and now() > deadline + 1): cut = True; break
+    r.close()
+    return r.status_code, r.headers, b"".join(chunks), cut, r.encoding
+
+def _baixar(method, url, data, hdrs, to, max_bytes, deadline, extra_headers=None):
+    """Uma requisicao sem seguir redirect: (status, headers, corpo, cortado, encoding) ou as excecoes do requests.
+    Com CASSETE (teste A/B, HANDOFF 6.6-12) a resposta vem da fita ou e gravada nela; sem ele, rede ao vivo."""
+    if CASSETE is not None:
+        return CASSETE.baixar(_baixar_vivo, method, url, data, hdrs, to, max_bytes, deadline, extra_headers, now)
+    return _baixar_vivo(method, url, data, hdrs, to, max_bytes, deadline)
+
+
 def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None, headers=None, counter=None,
          pre_send=None, max_hops=4, timeout=8, ua=UA, max_bytes=1_500_000, follow=True):
     hdrs = {"User-Agent": ua, "Accept": "text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.5",
@@ -513,13 +532,7 @@ def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None
         ctx.count(stage)
         t_req = now()
         try:
-            r = requests.request(method, url, data=data, headers=hdrs, timeout=to, allow_redirects=False, stream=True)
-            chunks, size, cut = [], 0, False
-            for ch in r.iter_content(65536):
-                chunks.append(ch); size += len(ch)
-                if size > max_bytes or (deadline is not None and now() > deadline + 1): cut = True; break
-            r.close()
-            body = b"".join(chunks)
+            status, rh, body, cut, enc = _baixar(method, url, data, hdrs, to, max_bytes, deadline, headers)
         except requests.exceptions.Timeout:
             ctx.tr(stage, url, None, t_req, erro="timeout")
             raise DeadlineExceeded("timeout")
@@ -531,23 +544,23 @@ def http(ctx, url, *, stage, deadline=None, robots=True, method="GET", data=None
         except requests.exceptions.RequestException as e:
             ctx.tr(stage, url, None, t_req, erro=type(e).__name__)
             raise ConnError(repr(e)[:150])
-        tr = ctx.tr(stage, url, r.status_code, t_req, len(body),
-                    para=urljoin(url, r.headers["Location"]) if 300 <= r.status_code < 400 and r.headers.get("Location") else None)
-        if 300 <= r.status_code < 400 and r.headers.get("Location"):
+        tr = ctx.tr(stage, url, status, t_req, len(body),
+                    para=urljoin(url, rh["Location"]) if 300 <= status < 400 and rh.get("Location") else None)
+        if 300 <= status < 400 and rh.get("Location"):
             if not follow:
-                resp = Resp(r.status_code, url, "", r.headers)
+                resp = Resp(status, url, "", rh)
                 resp.tr = tr
                 return resp
-            url, method, data = urljoin(url, r.headers["Location"]), "GET", None
+            url, method, data = urljoin(url, rh["Location"]), "GET", None
             continue
         try:
             text = body.decode("utf-8")
         except UnicodeDecodeError:
-            text = body.decode(r.encoding or "latin-1", errors="replace")
-        if r.status_code in (401, 403, 429) or (r.status_code == 503 and CHALLENGE.search(text[:4000])):
+            text = body.decode(enc or "latin-1", errors="replace")
+        if status in (401, 403, 429) or (status == 503 and CHALLENGE.search(text[:4000])):
             tr["erro"] = "bloqueio (nao contornado)"
-            raise Blocked(f"HTTP {r.status_code}")
-        resp = Resp(r.status_code, url, text, r.headers)
+            raise Blocked(f"HTTP {status}")
+        resp = Resp(status, url, text, rh)
         resp.tr = tr
         if cut:
             resp.cortada = True

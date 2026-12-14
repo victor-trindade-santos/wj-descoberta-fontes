@@ -422,6 +422,43 @@ No lote v8.9 (313 runs), 280 hosts foram sondados 3 vezes ou mais sem dar **nenh
 
   A diferença no total vem dos agregadores (Lanchonete RJ 63 → 55 e Qualidade POA 77 → 67, ruído da coleta ao vivo); sem eles, 147 → 149. A mediana de `fim_s` tem ruído de ±1 s por run (1 repetição); o trabalho total caiu 9,6%. Teste: `massa-sim\item11\teste_A1.py`.
 
+## Cassete (A/B determinístico) (HANDOFF 6.6-12, passo 1)
+
+Dois replays iguais ao vivo diferiam ~15% nas compatíveis (604 × 531 em 16 perfis), porque BNE, Trabalha Brasil e os sites respondem diferente a cada vez. O cassete grava as respostas HTTP de um run e as toca depois, com a mesma demora, para dois modos do motor lerem a mesma "internet". Só serve para teste: sem `--cassete`, nada muda.
+
+- **Motor (`descoberta.py`):** o bloco `requests.request` + leitura do corpo do `http()` virou `_baixar()` (`_baixar_vivo()` é o código de antes). Com `descoberta.CASSETE` (padrão `None`), a requisição passa pelo cassete. `rate_wait`, robots, `pre_send`, rastro e contadores ficam no `http()`, então o motor não sabe que está tocando uma fita. Passam pelo cassete a E3a (Gupy), a E3b do SearXNG (que usa o `http()`; por isso o lote tocando a fita não aquece o SearXNG), a E5, a E6 e os `robots.txt`. O replay do `massa-sim\item12` já usa a busca gravada do v88, e o Jev/OpenAI não usam o `http()`.
+- **`cassete.py`:** classe `Cassete(caminho, modo)`, com trava, contadores `hits`, `misses`, `reusadas`, `gravadas` e `requisicoes`, e `salvar()`. Um `.json.gz` por run.
+  - Chave: `(método, URL, data, cabeçalhos extras, n-ésima ocorrência no run)`. O `X-Tenant` do InHire entra na chave, porque todos os tenants usam a mesma URL. `Authorization`, token e chave ficam fora da chave e não vão para a fita.
+  - Entrada: status, `Location` e `Content-Type`, corpo (gzip + base64), `cut`, `encoding`, `ms` (até os cabeçalhos), `ms_total` (até o fim do corpo) e `to`. Se deu erro, grava a exceção (`timeout`, `conn` com a mensagem, que preserva a detecção de DNS, ou `outra`) e o `ms`.
+  - **Tocar:** o timeout do `requests` é por operação (conexão e cada leitura), não pelo total, e ao vivo uma resposta chega mesmo com `ms` > `to` (ex.: cabeçalhos em 6,3 s com timeout de 5,1 s). Por isso só vira `Timeout` (dorme o timeout, determinístico) quando o timeout de agora é menor que o da gravação e `min(ms, to gravado)` não cabe nele. Senão, dorme `ms_total`; se isso passar de prazo + 1 s, corta o corpo como a leitura ao vivo. Uma exceção gravada dorme o `ms` gravado (ou o timeout, pela mesma regra) e é levantada de novo. Uma URL pedida mais vezes que na gravação (re-sondagem em outra ordem) repete a última resposta gravada e conta em `reusadas`. Uma chave ausente levanta `ConnectionError("cassete: miss")`, que o motor trata como erro de conexão, e conta em `misses` (com até 50 exemplos).
+  - **Modos:** `gravar` (rede ao vivo, fita nova), `tocar` (só a fita) e `gravar-faltantes` (toca o que a fita tem e grava ao vivo o que falta).
+- **`teste_massa.py`:**
+  - `--cassete gravar|tocar|gravar-faltantes` e `--cassete-dir` (padrão `<dir>/fitas`). Fita: `<cassete-dir>/<perfil>-r<rodada>.json.gz`.
+  - `--sim-latencia <arquivo>` (só com `--sim`): o Jev simulado dorme uma latência sorteada da lista de segundos do arquivo. A semente é `perfil|rodada|vaga`, então a mesma vaga demora o mesmo nos dois modos de um A/B. O arquivo versionado `massa-v88/lat_jev_v88.json` tem 5.000 latências reais do lote v8.9 (mediana 1,60 s, p90 2,85 s).
+  - As flags vão para o subprocesso do lote e para as `flags` do `lote.json` (só quando usadas, então lotes antigos não mudam). Com `--cassete`, o subprocesso roda com `PYTHONHASHSEED=0`: a ordem de `set` de strings muda a cada processo (ex.: a "vaga de amostra do sitemap"), e outra URL pedida vira miss. O JSON do run grava o bloco `cassete` (modo, arquivo, requisições, hits, misses, reusadas, gravadas, exemplos de miss), e o `resumo.jsonl`, o resumo dele.
+- **Uso no A/B:** grave uma vez, ao vivo, com o modo **base**. Depois toque a mesma fita nos dois modos, cada modo numa pasta (`--dir`) e com a mesma `--rodada`, porque a fita e a semente da latência dependem da rodada.
+
+```powershell
+$env:PYTHONIOENCODING='utf-8'
+# 1) gravar (ao vivo, modo base): um .json.gz por perfil em massa-sim\ab\fitas
+python teste_massa.py --sim --sem-esperas --sem-repeticao --so <ids> --dir massa-sim\ab\grav --cassete gravar --cassete-dir massa-sim\ab\fitas --sim-latencia massa-v88\lat_jev_v88.json
+# 1b) completar a fita no proprio modo base (o tocar e mais rapido que o ao vivo e alcanca URLs que a gravacao nao pediu)
+python teste_massa.py --sim --sem-esperas --sem-repeticao --so <ids> --dir massa-sim\ab\uniao --cassete gravar-faltantes --cassete-dir massa-sim\ab\fitas --sim-latencia massa-v88\lat_jev_v88.json
+# 2) tocar a mesma fita em cada modo (pastas diferentes, mesma rodada)
+python teste_massa.py --sim --sem-esperas --sem-repeticao --so <ids> --dir massa-sim\ab\base --cassete tocar --cassete-dir massa-sim\ab\fitas --sim-latencia massa-v88\lat_jev_v88.json
+python teste_massa.py --sim --sem-esperas --sem-repeticao --so <ids> --dir massa-sim\ab\novo --cassete tocar --cassete-dir massa-sim\ab\fitas --sim-latencia massa-v88\lat_jev_v88.json <flag do modo novo>
+# 3) (opcional) unir fitas: o modo novo pede URLs que a base nao pediu (misses); grava so essas e depois toca os dois modos de novo
+python teste_massa.py --sim --sem-esperas --sem-repeticao --so <ids> --dir massa-sim\ab\uniao_novo --cassete gravar-faltantes --cassete-dir massa-sim\ab\fitas --sim-latencia massa-v88\lat_jev_v88.json <flag do modo novo>
+```
+
+- **Unir fitas:** o `gravar-faltantes` acrescenta à mesma fita o que faltou (as entradas existentes não mudam). Depois disso, os dois modos tocam sem miss. As respostas novas são de outro momento, então, se a união pesar no A/B, grave a fita com os dois modos na mesma janela de tempo. **Rode o `gravar-faltantes` uma vez também no modo base, logo depois de gravar:** a fita crua tem ~3% de miss mesmo no modo que a gravou, porque o tocar é mais rápido que o ao vivo (sem a disputa de CPU da rede, o motor chega a URLs que a gravação não alcançou antes do prazo, como o `sitemap.xml` depois da home). Esses misses se repetem iguais a cada tocada; a união elimina todos.
+- **Memória de fontes:** gravar vai à rede e, sem `--sim`, pode mudar o `cache_fontes.json`. Faça backup antes e restaure depois. O `--sim` já usa caches isolados em `<dir>`.
+- **Aceite** (16 perfis do `massa-sim\item12\roda_rp.ps1`: replay da busca do `massa-v88` + `--sim`; `massa-sim\item12\roda_cass.ps1` e `analisar_cass.py`; números no HANDOFF 6.6-12):
+  - fita crua (só `gravar`), 2 tocadas: Σ|Δ compatíveis| = 11 em 549,5 (**2,0%**; ao vivo ~15%), 15/16 perfis idênticos; misses 59 de 1.786 requisições (3,3%), iguais nas duas tocadas;
+  - fita unida (`gravar` + `gravar-faltantes` no modo base: +58 respostas ao vivo), 2 tocadas: Σ|Δ| = **0 em 555 (0,0%)**, 16/16 idênticos; **misses 0 de 1.804**;
+  - `cache_fontes.json` inalterado (hash `68249C83…`) nas 6 passadas.
+  - Teste: `massa-sim\item12\qa\teste_cassete.py` (servidor HTTP local).
+
 ## Mudanças da v8.8: fase 1 = 1ª entrega (meta ou 40 s)
 
 Rerun real v8.7 (10 perfis, `massa-v87/`): 7/10 bateram a meta, mas `fim_s` passou de 40 s em 4 runs (Recife 47,5; Anápolis 52,4; adm Florianópolis 41,4; Manaus 40,7), embora a 10ª compatível tenha chegado entre 13,9 e 37,0 s. O rabo era trabalho que continuava depois da meta (sondagens tardias, re-sondagens, coletas e Jev).
