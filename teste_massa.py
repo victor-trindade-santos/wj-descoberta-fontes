@@ -188,6 +188,8 @@ def rodar_um(args):
     d.USE_PRIORIDADE_AREA = args.com_prioridade_area and not args.sem_prioridade_area
     d.SEMENTE_FILTRO_TITULO = args.semente_filtro_titulo
     d.USE_EMPRESAS_PLANO = bool(args.com_empresas_plano)
+    d.USE_CADASTRO = bool(args.com_cadastro)
+    d.CADASTRO_N = args.cadastro_n
     d.JEV_FILA = not args.sem_fila_jev
     d.JEV_BUDGET_USD = args.teto_jev
     d.META_COMPATIVEIS = CRITERIO
@@ -290,6 +292,7 @@ def resumir(p, rodada, path, seg, erro=None):
                 planner=(r.get("planner") or {}).get("modo"), simulado=D.get("simulado", False), alertas_formato=alertas,
                 **({"cassete": {k: D["cassete"].get(k) for k in ("modo", "requisicoes", "hits", "misses", "reusadas", "gravadas")}}
                    if D.get("cassete") else {}),
+                **({"cadastro": f["cadastro"]} if f.get("cadastro") else {}),
                 **({"sim_latencia": D["sim_latencia"]} if D.get("sim_latencia") else {}),
                 **({"jev_fila": f["fase1"]["jev_fila"], "trocas_teto": f["fase1"].get("trocas_teto")}
                    if "jev_fila" in (f.get("fase1") or {}) else {}))
@@ -380,6 +383,7 @@ def lote(args):
     if args.cassete: flags.update(cassete=args.cassete, cassete_dir=args.cassete_dir)  # so com cassete: lotes antigos nao mudam
     if args.sim_latencia: flags["sim_latencia"] = args.sim_latencia
     if args.semente_filtro_titulo: flags["semente_filtro_titulo"] = args.semente_filtro_titulo
+    if args.com_cadastro: flags.update(com_cadastro=True, cadastro_n=args.cadastro_n)  # so quando usado: lotes antigos nao mudam
     if args.sem_fila_jev: flags["sem_fila_jev"] = True  # so quando usada: lotes antigos (antes do C) nao mudam
     trava_lote(args.dir, perfis, os.path.join(HERE, "massa-sim" if args.sim else LOTE_PADRAO), flags=flags)
     os.makedirs(os.path.join(args.dir, "runs"), exist_ok=True)
@@ -424,6 +428,7 @@ def _lote_fila(args, d, fila, resumo, gasto):
         if args.com_prioridade_area: cmd.append("--com-prioridade-area")
         if args.semente_filtro_titulo: cmd += ["--semente-filtro-titulo", args.semente_filtro_titulo]
         if args.com_empresas_plano: cmd.append("--com-empresas-plano")
+        if args.com_cadastro: cmd += ["--com-cadastro", "--cadastro-n", str(args.cadastro_n)]
         if args.sem_fila_jev: cmd.append("--sem-fila-jev")
         if args.cassete: cmd += ["--cassete", args.cassete, "--cassete-dir", args.cassete_dir]
         if args.sim_latencia: cmd += ["--sim-latencia", args.sim_latencia]
@@ -653,6 +658,8 @@ def main():
     ap.add_argument("--semente-filtro-titulo", choices=["estrito", "genericos"], default=None,
                     help="experimento da fase 1 com sementes: titulo da area ou titulo da area e cargos genericos")
     ap.add_argument("--com-empresas-plano", action="store_true", help="volta a sondar os empregadores (employers) do plano de IA (desligados por padrao)")
+    ap.add_argument("--com-cadastro", action="store_true", help="injeta empresas do empresas_ats.json (experimental, HANDOFF 6.6-11 Fase B; desligado por padrao)")
+    ap.add_argument("--cadastro-n", type=int, default=2, help="empresas do cadastro por busca (padrao 2)")
     ap.add_argument("--sem-fila-jev", action="store_true", help="Jev em FIFO por lote e teto por ordem de chegada (antes do C, HANDOFF 6.6-12)")
     ap.add_argument("--cassete", choices=["gravar", "tocar", "gravar-faltantes"], default=None,
                     help="A/B deterministico (HANDOFF 6.6-12): grava ou toca as respostas HTTP de cada run (um .json.gz por run); "

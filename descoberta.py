@@ -116,6 +116,15 @@ SEMENTE_TITULOS_GENERICOS = frozenset({"assistente", "auxiliar", "analista"})
 # deram 11 compativeis em 3.542 (0,31%) e, no A/B, 0 compativeis so do plano e +7,7% de tempo. --com-empresas-plano religa. O campo
 # employers continua no schema e no prompt do planejador (mudar o prompt invalidaria o cache_areas.json); so nao vira candidato.
 USE_EMPRESAS_PLANO = False
+# cadastro de empresas fora da Gupy (HANDOFF 6.6-11, Fase B): empresas_ats.json (rastreio_empresas.py; fora do git) diz quantas vagas
+# cada empresa Pandape/Greenhouse/Lever tem por area x UF; ate CADASTRO_N com evidencia na area e na UF do perfil entram como fonte
+# (origem "cadastro", fora do teto de candidatos, como a fonte aprendida). Cada uma manda ao Jev no maximo CADASTRO_VAGAS_MAX vagas do
+# local, com o filtro de titulo V2 estrito (o mesmo das sementes). DESLIGADO por padrao: --com-cadastro liga, --cadastro-n muda o N.
+USE_CADASTRO = False
+CADASTRO_FILE = os.path.join(HERE, "empresas_ats.json")
+CADASTRO_N = 2
+CADASTRO_VAGAS_MAX = 10
+CADASTRO_VALIDADE_DIAS = 7  # cadastro mais velho que isto e ignorado
 RANKING_SEMENTES_MAX = 2
 RANKING_EVITAR = "ranking_evitar"
 # o banco de sinonimos de (area, nivel, pais) cresce a cada execucao (o E2 gera de SYN_MIN ate as vagas restantes) ate SYN_ENOUGH; completo, o E2 deixa de gerar termos
@@ -326,11 +335,11 @@ class PrioPool:
         with self.cv:
             self.stop = True; self.cv.notify_all()
 
-FORA_DO_TETO = ("fonte aprendida", "lista montada", "ranking area")  # origens sondadas fora do teto de candidatos (MAX_CANDIDATES) em todas as chamadas do E4
+FORA_DO_TETO = ("fonte aprendida", "lista montada", "ranking area", "cadastro")  # origens sondadas fora do teto de candidatos (MAX_CANDIDATES) em todas as chamadas do E4
 
 def probe_prio(c):
     """0 = lista montada, fonte aprendida, semente do ranking ou resultado da busca web; 1 = dominio do plano de IA; 2 = slug Gupy chutado."""
-    if {"lista montada", "fonte aprendida", "ranking area", "busca web"} & set(c["origem"]): return 0
+    if {"lista montada", "fonte aprendida", "ranking area", "cadastro", "busca web"} & set(c["origem"]): return 0
     return 2 if c.get("guess_gupy") else 1
 
 DNS_PAT = re.compile(r"getaddrinfo|Name or service not known|NameResolutionError|No address associated|nodename nor servname", re.I)
@@ -1213,6 +1222,32 @@ def known_entries(prof, path=None):
         if u: out[k] = u
     return out
 
+def cadastro_carregar(path=None, agora=None):
+    """empresas_ats.json valido e recente (CADASTRO_VALIDADE_DIAS) ou {}. Ausente, invalido ou velho = o motor segue sem ele."""
+    try:
+        with open(path or CADASTRO_FILE, encoding="utf-8") as fh: dados = json.load(fh)
+        agora = agora or datetime.datetime.now()
+        if (agora - datetime.datetime.fromisoformat(dados["atualizado"])).days > CADASTRO_VALIDADE_DIAS: return {}
+        return dados["empresas"] if isinstance(dados.get("empresas"), dict) else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+def cadastro_entries(prof, excluir=(), n=None, path=None, agora=None):
+    """{chave: URL de entrada} das ate N empresas do cadastro com evidencia para o perfil: presencial/hibrido = vagas em area x UF;
+    so remoto = vagas remotas na area. Mais vagas primeiro (empate: chave). Fora as de `excluir` (fontes aprendidas e listas montadas).
+    A chave e a que canon() da a URL de entrada (a mesma do candidato)."""
+    n = CADASTRO_N if n is None else n
+    area, uf = norm(prof.get("area", "")), prof.get("uf")
+    remoto = _modos(prof.get("modo")) == {"REMOTO"}
+    if not area or (not remoto and not uf) or n <= 0: return {}
+    ok = []
+    for e in cadastro_carregar(path, agora).values():
+        if not isinstance(e, dict): continue
+        v = (e.get("remotas_por_area") or {}).get(area) if remoto else ((e.get("por_area_uf") or {}).get(f"{area}|{uf}") or {}).get("vagas")
+        url = ats_entrada((e.get("ats"), e.get("slug")))
+        if v and v >= 1 and url and canon(url)[0] not in excluir: ok.append((-v, canon(url)[0], url))
+    return {k: u for _, k, u in sorted(ok)[:n]}
+
 UF_SLUG = re.compile(r"-(" + "|".join(u.lower() for u in UF_STATE) + r")(?=/|$|\?|#)")
 
 def url_geo(url):
@@ -1624,7 +1659,7 @@ def result_relevant(rr, prof, stems):
     if uf and (uf_hit(uf, "", title) or url_local(rr["url"], prof)): return True
     return area_hit(RECRUT_WORDS.sub(" ", txt), stems)
 
-def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, learned=(), montadas=None, sementes=None):
+def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, learned=(), montadas=None, sementes=None, cadastro=None):
     """1a chamada (cands=None): candidatos do plano (dominio + palpites de slug Gupy). Chamadas seguintes: resultados da busca web.
     with_plan=True/False forca (ou impede) a inclusao dos empregadores do plano; padrao: so na 1a chamada.
     limit (chamada antecipada, antes de o E2 terminar): sonda so os `limit` melhores candidatos e devolve o resto ao pool (nao os marca
@@ -1633,8 +1668,9 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
     montadas (1a chamada): {host: URL de lista do agregador montada para a area e o lugar do perfil} (agg_entries); fora do teto,
     sem a espera de filtro (a estrutural vale), e vencem a entrada aprendida e a URL da busca.
     sementes (1a chamada): {chave: URL do ATS} do ranking por area (ranking_sementes), origem "ranking area", como a fonte aprendida:
-    fora do teto, prioridade 0; a espera vale. Toda chamada: chave em ctx.evitar (ranking) fica IGNORADO ranking_evitar, salvo as origens
-    fonte aprendida, lista montada e ranking area."""
+    fora do teto, prioridade 0; a espera vale. cadastro (1a chamada): {chave: URL do ATS} de cadastro_entries, origem "cadastro", igual
+    a semente. Toda chamada: chave em ctx.evitar (ranking) fica IGNORADO ranking_evitar, salvo as origens
+    fonte aprendida, lista montada, ranking area e cadastro."""
     s = now()
     first = cands is None
     cands = {} if first else cands
@@ -1677,7 +1713,7 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
             dups += 1
             return
         reason = policy(key, host)
-        if not reason and key in ctx.evitar and origem not in ("fonte aprendida", "lista montada", "ranking area"): reason = RANKING_EVITAR
+        if not reason and key in ctx.evitar and origem not in ("fonte aprendida", "lista montada", "ranking area", "cadastro"): reason = RANKING_EVITAR
         if not reason and not relevante: reason = IRRELEVANTE
         if not reason and key in ctx.espera and origem not in ("fonte aprendida", "lista montada"): reason = "em_espera"
         c = {"key": key, "host": host, "origem": [origem], "nome": nome, "result_url": search_url, "queries": [query] if query else [],
@@ -1696,7 +1732,7 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
                 (order_plan if origem == "plano IA" else order_search).append(key)
         cands[key] = c
         if reason: ignored += 1
-        else: (order_slug if origem == "slug Gupy" else order_learned if origem in ("fonte aprendida", "lista montada", "ranking area")
+        else: (order_slug if origem == "slug Gupy" else order_learned if origem in ("fonte aprendida", "lista montada", "ranking area", "cadastro")
                else order_plan if origem == "plano IA" else order_search).append(key)
     raw_domains = set()
     if first:
@@ -1715,6 +1751,10 @@ def e4(ctx, niche, searches, cands=None, taken=0, with_plan=None, limit=None, le
             # semente do ranking por area: entra como a fonte aprendida (URL do leitor ATS); a memoria e a lista montada ja vieram antes
             add(key, "ranking area", search_url=url)
             if key in cands and cands[key]["origem"][0] == "ranking area": cands[key]["entrada_aprendida"] = True
+        for key, url in (cadastro or {}).items():
+            # cadastro de empresas (6.6-11 Fase B): como a semente; a memoria, a lista montada e a semente ja vieram antes
+            add(key, "cadastro", search_url=url)
+            if key in cands and cands[key]["origem"][0] == "cadastro": cands[key]["entrada_aprendida"] = True
     if use_plan and USE_EMPRESAS_PLANO:
         for e in niche["plan"]["employers"]:
             for slug in (gupy_slugs(e["name"]) if GUPY_SLUG_GUESS else []):
@@ -2540,7 +2580,7 @@ def collect(ctx, c, term_tokens, terms=()):
     # pagina grande (empresa inteira, portal): ficam primeiro as vagas do local do perfil e com palavras do termo no titulo
     loc_ok = (lambda j: local_check(ctx.prof, j)[0] is True) if ctx.prof else (lambda j: False)
     jobs.sort(key=lambda j: (not j.get("br"), not loc_ok(j), -len(tokens(j["title"]) & term_tokens)))
-    jobs = jobs[:JOBS_PER_SOURCE]
+    jobs = jobs[:CADASTRO_VAGAS_MAX if "cadastro" in c["origem"] else JOBS_PER_SOURCE]
     c["e6"] = {"status": status, "detalhe": detail or f"{total} vagas", "total_na_fonte": total, "vagas": len(jobs),
                "start_s": ctx.rel(s), "end_s": ctx.rel()}
     if fora_local: c["e6"]["descartadas_local"] = fora_local
@@ -2765,8 +2805,11 @@ class E7Stream:
         self.area_st = area_stems(tokens(prof["area"]))  # ate o plano chegar, so a area do perfil; depois set_area acrescenta os termos do plano
         self.backlog = []  # teto global; excedentes de semente tambem ficam aqui, mas nao voltam na fase 2
         self.semente_sources, self.semente_jev_count = set(), {}
-        self.semente_jev_max = SEMENTE_JEV_MAX if USE_PRIORIDADE_AREA else None
-        self.semente_filtro_titulo = SEMENTE_FILTRO_TITULO if USE_PRIORIDADE_AREA else None
+        # o limite por fonte e o filtro de titulo valem para as sementes (prioridade por area) e para o cadastro (6.6-11 Fase B); o cadastro
+        # usa o V2 estrito quando nenhum filtro foi pedido (so as fontes de origem cadastro; as sementes seguem --semente-filtro-titulo)
+        self.semente_jev_max = SEMENTE_JEV_MAX if (USE_PRIORIDADE_AREA or USE_CADASTRO) else None
+        self.semente_filtro_titulo = SEMENTE_FILTRO_TITULO if (USE_PRIORIDADE_AREA or USE_CADASTRO) else None
+        self.cadastro_sources = set()
         self.semente_admitidas = set()
         self.semente_teto = 0
         self.on_fit = None  # chamado com a vaga ao fim de cada classificacao (fecha a fase 1 quando a meta e batida)
@@ -2779,9 +2822,15 @@ class E7Stream:
     def set_area(self, term_tokens):
         with self.lock: self.area_st = self.area_st | area_stems(term_tokens)
 
-    def set_sementes(self, sources):
+    def set_sementes(self, sources, cadastro=()):
         with self.lock:
-            self.semente_sources = set(sources)
+            self.cadastro_sources = set(cadastro)
+            self.semente_sources = set(sources) | self.cadastro_sources
+
+    def _filtro_fonte(self, source):
+        """Filtro de titulo da fonte: o do experimento; a fonte do cadastro usa o V2 estrito quando nenhum foi pedido."""
+        if source in self.cadastro_sources: return self.semente_filtro_titulo or "estrito"
+        return self.semente_filtro_titulo
 
     def set_synonyms(self, terms):
         """Sinonimos do plano (sem a palavra do nivel) que o Jev aceita como a MESMA area; libera a classificacao."""
@@ -2849,8 +2898,9 @@ class E7Stream:
                         self.backlog.append(j)
                         self.semente_teto += 1
                         continue
-                    if (self.semente_filtro_titulo and self.area_tokens is None and not j["titulo_area"]
-                            and not (self.semente_filtro_titulo == "genericos"
+                    filtro = self._filtro_fonte(source)
+                    if (filtro and self.area_tokens is None and not j["titulo_area"]
+                            and not (filtro == "genericos"
                                      and tokens(j["title"]) & SEMENTE_TITULOS_GENERICOS)):
                         j["nao_classificada"] = "filtro_titulo_semente"
                         self.backlog.append(j)
@@ -2864,7 +2914,7 @@ class E7Stream:
                     self._submeter(j)
                 if self.semente_jev_max and source in self.semente_sources:
                     self.semente_jev_count[source] = self.semente_jev_count.get(source, 0) + 1
-                    if self.semente_filtro_titulo:
+                    if self._filtro_fonte(source):
                         self.semente_admitidas.add(id(j))
 
     @staticmethod
@@ -2913,12 +2963,12 @@ class E7Stream:
             for j in bl:
                 if j.get("bloqueada_fase2"):
                     self.backlog.append(j); continue
-                filtrada_semente = self.semente_filtro_titulo and j.get("nao_classificada") == "filtro_titulo_semente"
+                filtrada_semente = j.get("nao_classificada") == "filtro_titulo_semente"
                 if self.sel >= self.cap or (not filtrada_semente and self.area_tokens is not None
                                             and not area_hit(j["title"], self.area_tokens)):
                     self.backlog.append(j); continue
                 source = j.get("source")
-                nova_semente = (self.semente_filtro_titulo and source in self.semente_sources
+                nova_semente = (self._filtro_fonte(source) and source in self.semente_sources
                                 and id(j) not in self.semente_admitidas)
                 if nova_semente and self.semente_jev_count.get(source, 0) >= self.semente_jev_max:
                     j["nao_classificada"] = "teto_semente"
@@ -3164,7 +3214,10 @@ def run_niche(niche, label, jev, planner=None):
     ctx.evitar = ranking_evitar() if USE_RANKING else {}
     sementes = ({k: u for k, u in ranking_sementes(prof).items() if k not in learned and k not in {canon(x)[0] for x in listas.values()}}
                 if USE_RANKING and USE_PRIORIDADE_AREA else {})
-    stream.set_sementes(sementes)
+    # cadastro (6.6-11 Fase B): a memoria de fontes, a lista montada e a semente vencem o cadastro; so Brasil (como a lista montada)
+    cadastro = (cadastro_entries(prof, excluir=set(learned) | {canon(x)[0] for x in listas.values()} | set(sementes))
+                if USE_CADASTRO and is_br(prof) else {})
+    stream.set_sementes(set(sementes), set(cadastro))
     rk_vencidas = ranking_vencidas(prof, prioridade=USE_PRIORIDADE_AREA) if USE_RANKING else 0
     def teto_ranking():
         # fontes da lista evitar que ocuparam vaga do teto sem sondagem (decisao 4A)
@@ -3284,7 +3337,7 @@ def run_niche(niche, label, jev, planner=None):
         if planner:
             res0 = fs0.result()
             searches += res0
-            cands, k0, f4 = e4(ctx, {"plan": {"employers": []}}, res0, limit=EARLY_CANDS, learned=learned, montadas=listas, sementes=sementes)
+            cands, k0, f4 = e4(ctx, {"plan": {"employers": []}}, res0, limit=EARLY_CANDS, learned=learned, montadas=listas, sementes=sementes, cadastro=cadastro)
             pfuts += sondar(k0)
             all_keep += k0
             niche = fp.result()
@@ -3318,7 +3371,7 @@ def run_niche(niche, label, jev, planner=None):
         all_keep += k1
         f4 = {k: f4[k] + f4b[k] for k in f4}
     else:
-        cands, keep, f4 = e4(ctx, niche, [], learned=learned, montadas=listas, sementes=sementes)
+        cands, keep, f4 = e4(ctx, niche, [], learned=learned, montadas=listas, sementes=sementes, cadastro=cadastro)
         pfuts += sondar(keep)
         all_keep += keep
     reprobar()
@@ -3496,6 +3549,13 @@ def run_niche(niche, label, jev, planner=None):
                   "ignorados_ranking": f4["ignorados_ranking"], "sementes_ranking": len(sementes),
                   "sementes_ranking_entregaram": sum(1 for k in sementes if k in delivered), "ranking_vencidas": rk_vencidas,
                   "sementes_vagas_teto": stream.semente_teto,
+                  **({"cadastro": {"injetadas": sorted(cadastro), "aceitas": sum(1 for k in cadastro if cands.get(k, {}).get("fonte_valida")),
+                                   "vagas": sum(1 for j in uniq if j.get("source") in cadastro),
+                                   "classificadas": sum(1 for j in uniq if j.get("source") in cadastro and j.get("fit") is not None),
+                                   "classificadas_local_nao_ok": sum(1 for j in uniq if j.get("source") in cadastro and j.get("fit") is not None
+                                                                     and j.get("local_ok") is False),
+                                   "compativeis": sum(1 for j in rel if j.get("source") in cadastro and j["local_ok"] is True)}}
+                     if USE_CADASTRO else {}),
                   "irrelevantes": f4["irrelevantes"], "consultas_degradadas": sum(1 for s_ in searches if s_["degradada"]),
                   "fontes_aprendidas": {"usadas": len(learned_c), "chaves": [c_["key"] for c_ in learned_c],
                                         "com_vagas": sum(1 for c_ in learned_c if c_["fonte_valida"]),
@@ -3518,7 +3578,7 @@ def run_niche(niche, label, jev, planner=None):
 
 def main():
     global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_CURADOS, USE_LISTAS, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX, USE_RANKING, USE_PRIORIDADE_AREA, SEMENTE_FILTRO_TITULO, \
-        USE_EMPRESAS_PLANO, JEV_FILA
+        USE_EMPRESAS_PLANO, JEV_FILA, USE_CADASTRO, CADASTRO_N
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
@@ -3549,6 +3609,9 @@ def main():
     ap.add_argument("--semente-filtro-titulo", choices=["estrito", "genericos"], default=None,
                     help="experimento da fase 1 com sementes: titulo da area ou titulo da area e cargos genericos")
     ap.add_argument("--com-empresas-plano", action="store_true", help="volta a sondar os empregadores (employers) do plano de IA (desligados por padrao)")
+    ap.add_argument("--com-cadastro", action="store_true", help="injeta ate N empresas do empresas_ats.json (rastreio_empresas.py) com evidencia na area x UF, "
+                    "cada uma com no maximo 10 vagas do local no Jev (experimental, desligado por padrao)")
+    ap.add_argument("--cadastro-n", type=int, default=CADASTRO_N, help="empresas do cadastro por busca (padrao 2)")
     ap.add_argument("--meta", type=int, default=META_COMPATIVEIS, help="relevantes compativeis que a fase 2 tenta alcancar (padrao 10)")
     args = ap.parse_args()
     if args.sem_cache: USE_CACHE = USE_FONTES = False
@@ -3564,6 +3627,8 @@ def main():
     if args.sem_prioridade_area: USE_PRIORIDADE_AREA = False
     SEMENTE_FILTRO_TITULO = args.semente_filtro_titulo
     if args.com_empresas_plano: USE_EMPRESAS_PLANO = True
+    if args.com_cadastro: USE_CADASTRO = True
+    CADASTRO_N = args.cadastro_n
     META_COMPATIVEIS = args.meta
     if args.env_file: ENV_FILES.insert(0, args.env_file)
     provider = args.search
