@@ -287,6 +287,7 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
 **Validação e decisões**
 
 13. Rodar a massa de novo (pasta nova; ver seção 2) e comparar (meta ≥ 10 compatíveis em ≤ 40 s). Bases válidas: v8.6 (`massa/`) para os 120 perfis antigos (ela rodou com esperas; a nova roda sem); v8.9 (`massa-v88/`) só nos 89 runs não afetados e nos pares r1/r2 da manhã. Excluir runs marcados pela `sentinela`.
+    - **Pendente para o item 13 (decisão do Victor, 15/12; fazer depois):** (a) observabilidade por fonte no `funil` e no relatório: chegada (s), classificadas, compatíveis e não classificadas por motivo (`teto`, `teto_semente`, `filtro_titulo_semente`), para ver quem tomou a cota do Jev de quem (hoje isso é reconstruído por scripts em `massa-sim`, fora do git); (b) script versionado de análise A/B para rodar na outra máquina; (c) o lote real compara quatro modos com o Jev real: padrão, só sementes + V2 (`--com-prioridade-area --semente-filtro-titulo estrito`), só `--com-cadastro`, e os dois, com repetições (as fontes são ao vivo e a ordem de chegada varia); (d) a reserva de cota do teto global para os agregadores fica adiada até esse lote medir o efeito.
 14. Decidir: índice próprio, auditoria com navegador (Playwright) dos "sem vagas legíveis"/timeout, política dos generalistas.
 
 ### 6.7 Resultado da massa v8.9 (`massa-v88/`, commit 256b7ae, rodada 10/12 22:58 → 11/12 09:08)
