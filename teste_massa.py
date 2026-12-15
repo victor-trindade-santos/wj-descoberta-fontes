@@ -186,6 +186,7 @@ def rodar_um(args):
     d.USE_LISTAS = not args.sem_listas
     d.USE_RANKING = not args.sem_ranking
     d.USE_PRIORIDADE_AREA = args.com_prioridade_area and not args.sem_prioridade_area
+    d.SEMENTE_FILTRO_TITULO = args.semente_filtro_titulo
     d.USE_EMPRESAS_PLANO = bool(args.com_empresas_plano)
     d.JEV_FILA = not args.sem_fila_jev
     d.JEV_BUDGET_USD = args.teto_jev
@@ -378,6 +379,7 @@ def lote(args):
                                                  "com_prioridade_area", "sem_repeticao", "com_empresas_plano")}
     if args.cassete: flags.update(cassete=args.cassete, cassete_dir=args.cassete_dir)  # so com cassete: lotes antigos nao mudam
     if args.sim_latencia: flags["sim_latencia"] = args.sim_latencia
+    if args.semente_filtro_titulo: flags["semente_filtro_titulo"] = args.semente_filtro_titulo
     if args.sem_fila_jev: flags["sem_fila_jev"] = True  # so quando usada: lotes antigos (antes do C) nao mudam
     trava_lote(args.dir, perfis, os.path.join(HERE, "massa-sim" if args.sim else LOTE_PADRAO), flags=flags)
     os.makedirs(os.path.join(args.dir, "runs"), exist_ok=True)
@@ -420,6 +422,7 @@ def _lote_fila(args, d, fila, resumo, gasto):
         if args.sem_ranking: cmd.append("--sem-ranking")
         if args.sem_prioridade_area: cmd.append("--sem-prioridade-area")
         if args.com_prioridade_area: cmd.append("--com-prioridade-area")
+        if args.semente_filtro_titulo: cmd += ["--semente-filtro-titulo", args.semente_filtro_titulo]
         if args.com_empresas_plano: cmd.append("--com-empresas-plano")
         if args.sem_fila_jev: cmd.append("--sem-fila-jev")
         if args.cassete: cmd += ["--cassete", args.cassete, "--cassete-dir", args.cassete_dir]
@@ -647,6 +650,8 @@ def main():
     ap.add_argument("--sem-ranking", action="store_true", help="nao usa ranking_fontes.json (nem a lista evitar nem as sementes por area)")
     ap.add_argument("--sem-prioridade-area", action="store_true", help="forca desligar as sementes por area (padrao; vence se vier com --com-prioridade-area)")
     ap.add_argument("--com-prioridade-area", action="store_true", help="liga as sementes por area; limita cada semente a 10 vagas enviadas ao Jev")
+    ap.add_argument("--semente-filtro-titulo", choices=["estrito", "genericos"], default=None,
+                    help="experimento da fase 1 com sementes: titulo da area ou titulo da area e cargos genericos")
     ap.add_argument("--com-empresas-plano", action="store_true", help="volta a sondar os empregadores (employers) do plano de IA (desligados por padrao)")
     ap.add_argument("--sem-fila-jev", action="store_true", help="Jev em FIFO por lote e teto por ordem de chegada (antes do C, HANDOFF 6.6-12)")
     ap.add_argument("--cassete", choices=["gravar", "tocar", "gravar-faltantes"], default=None,

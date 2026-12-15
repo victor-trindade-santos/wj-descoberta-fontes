@@ -258,6 +258,24 @@ Base: `massa/` (v8.6, 140 runs), `massa-v87/` (12 runs), API pública da Gupy ao
      - Cassete `fitas10`, 10 perfis, duas tocadas por modo; `cadeia_s.ps1` fez gravação/`gravar-faltantes` nos modos antes de `cadeia_s_toca.ps1`; análise em `medidas_sementes_jev10_ab.json`. As 40 tocadas tiveram `rc=0`, misses 0/701 no padrão e 0/737 com sementes, e hash do cache igual em todas.
      - Totais tocados (versão com contador corrigido): padrão 606 e 601 (média **603,5**); com limite 598 e 598 (**−0,91%**). Passa o critério total (≥ padrão −1%), mas administração Fortaleza cai de 48,5 para 40 (**−17,5%**, deve perder no máximo 10%); falha o critério por perfil. Demais médias: Direito Campinas 67→67; Enfermagem Recife 78→78; Farmácia Salvador 94→94,5; Garçom Campinas 81→84; Logística Rondonópolis 0→0; Química Recife 24→24; Segurança da Informação Rio 44→44; Varejo Goiânia 76→80; Vendas Londrina 91→87.
      - Resultado: sementes permanecem desligadas (`USE_PRIORIDADE_AREA = False`); sem nova decisão, não religar. Os excedentes não participam da fase 2, por definição do limite agregado por fonte; os primeiros dez permitidos podem ser reclassificados se não couberam na fase 1.
+   - **Experimento de título da semente, etapa 2:** `--semente-filtro-titulo estrito` e `genericos` são opcionais e só atuam com sementes ligadas; a versão com genéricos aceita assistente, auxiliar e analista. Filtradas vão ao backlog e podem entrar na fase 2 sem palavra da área, com limite de 10 admissões por fonte. No A/B com `fitas10`, quatro perfis, duas tocadas por modo, `gravar-faltantes` antes e zero misses, o padrão sem sementes somou **291/291** compatíveis locais simulados; V1 sem filtro **291/287**, V2 estrito **298/297**, V3 genéricos **294/289**. Médias: 291 → 289 (−0,69%), 297,5 (+2,23%) e 291,5 (+0,17%); os três passaram os critérios nessa amostra e V2 teve o maior total. Medidas: `massa-sim\item12\medidas_filtro_titulo_ab.json` (ignorado pelo Git). O Jev é simulado, não mede relevância real; a fase 2 não ocorreu nessas tocadas.
+   - **Experimento de título, etapa 3:** 10 perfis, `fitas10`, duas tocadas por modo, fila C em ambos: padrão sem sementes × `--com-prioridade-area --semente-filtro-titulo estrito`. Compatíveis locais simulados:
+
+     | Perfil | Padrão 1/2 | V2 1/2 | Variação da média |
+     |---|---:|---:|---:|
+     | Administração Fortaleza | 49/43 | 50/44 | +2,17% |
+     | Direito Campinas | 67/67 | 67/67 | 0% |
+     | Enfermagem Recife | 78/78 | 78/78 | 0% |
+     | Farmácia Salvador | 94/94 | 95/94 | +0,53% |
+     | Garçom Campinas | 81/81 | 83/84 | +3,09% |
+     | Logística Rondonópolis | 0/0 | 0/0 | sem base |
+     | Química Recife | 24/24 | 24/24 | 0% |
+     | Segurança da Informação Rio | 44/44 | 44/44 | 0% |
+     | Varejo Goiânia | 76/76 | 80/80 | +5,26% |
+     | Vendas Londrina | 91/91 | 89/90 | −1,65% |
+     | **Total** | **604/598** | **610/605** | **+1,08%** |
+
+     Médias totais **601 → 607,5**: passou ≥ −1%; pior perfil com base, vendas, caiu **1,65%**, dentro do limite de 10%; logística ficou zero nos dois modos. Misses **0/700 → 0/722**; ruído Σ|r1−r2| **6 → 9**. Após `gravar-faltantes` nos dois modos, a segunda tocada V2 original teve dois misses em Farmácia; as duas URLs foram complementadas individualmente pela implementação de cassete/HTTP, respeitando `robots`, com HTTP 200. Repetiram-se `gravar-faltantes` nos dois modos e **as quatro tocadas de Farmácia**, todas sem misses, preservando os nove demais perfis de cada tocada original. Pastas finais `filt3r_pad1`, `filt3r_pad2`, `filt3r_v21`, `filt3r_v22`; medidas em `massa-sim\item12\medidas_filtro_titulo_v2_10_ab.json` (ignoradas pelo Git). Nos 40 replays, flags, fila C e zero misses conferidos; máximo observado de 10 classificações iniciadas por fonte semente. A fase 2 foi executada em 4 replays; o Jev simulado não mede relevância real e o ganho é próximo ao ruído. Cache preservado: SHA-256 `68249C83F11F776A91E14940014339CA0A21B159852BC94DC80CAF9790A0F638`. **Sementes e filtros seguem desligados por padrão; não religar sem decisão.**
 
 **Validação e decisões**
 
