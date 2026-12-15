@@ -385,9 +385,9 @@ No lote v8.9 (313 runs), 280 hosts foram sondados 3 vezes ou mais sem dar **nenh
 - **Motor** (`ranking_evitar`, `ranking_sementes`, `e4(sementes=)`):
   - **Evitar:** no E4, um candidato de "plano IA" ou "busca web" cujo host está em `evitar` fica IGNORADO com motivo `ranking_evitar` (relatório: "ignorado pelo ranking (0 relevantes em N sondagens; vence dd/mm)"). Fonte aprendida, lista montada e semente nunca são ignoradas.
   - **O tempo economizado vira velocidade (decisão 4A):** o host evitado **ocupa a posição dele no teto** de 20 candidatos (`ranking.ocupou_teto`), sem ser sondado. Assim, um ADIADO não é promovido para o lugar dele: o run fica mais curto, não mais largo. Se o evitado aparece primeiro num resultado irrelevante e depois num relevante, a URL passa a ser a do relevante, para ele disputar a posição pela pontuação certa.
-  - **Sementes (prioridade por área) — DESLIGADAS por padrão** (`USE_PRIORIDADE_AREA = False`; **`--com-prioridade-area`** liga): até `RANKING_SEMENTES_MAX` = 2 por run, na ordem compatíveis/aparição. Entram como candidato de origem "ranking area" (relatório: "semente do ranking"), pela URL do ATS (`entrada`), com prioridade 0 na fila e fora do teto, como a fonte aprendida. Semente que já é fonte aprendida ou lista montada não entra de novo.
-  - **Funil:** `ignorados_ranking`, `sementes_ranking`, `sementes_ranking_entregaram`, `ranking_vencidas` (no relatório: linhas "Ignorados pelo ranking" e "Sementes do ranking (entregaram)", e o texto do E4).
-  - **`--sem-ranking`** (em `descoberta.py` e `teste_massa.py`) desliga tudo (massa de controle). **`--com-prioridade-area`** liga as sementes; `--sem-prioridade-area` (o padrão) força desligar e vence se as duas vierem juntas. O `lote.json` grava as flags.
+  - **Sementes (prioridade por área) — DESLIGADAS por padrão** (`USE_PRIORIDADE_AREA = False`; **`--com-prioridade-area`** liga): até `RANKING_SEMENTES_MAX` = 2 por run, na ordem compatíveis/aparição. Entram como candidato de origem "ranking area" (relatório: "semente do ranking"), pela URL do ATS (`entrada`), com prioridade 0 na fila e fora do teto, como a fonte aprendida. Semente que já é fonte aprendida ou lista montada não entra de novo. Com a prioridade ligada, `SEMENTE_JEV_MAX = 10` limita a 10 por fonte as vagas enviadas ao Jev; excedentes vão ao backlog com `nao_classificada="teto_semente"` e não são reenviados na fase 2.
+  - **Funil:** `ignorados_ranking`, `sementes_ranking`, `sementes_ranking_entregaram`, `sementes_vagas_teto`, `ranking_vencidas` (no relatório, `sementes_vagas_teto` mostra os excedentes que não foram ao Jev).
+  - **`--sem-ranking`** (em `descoberta.py` e `teste_massa.py`) desliga tudo (massa de controle). **`--com-prioridade-area`** liga as sementes; `--sem-prioridade-area` força desligar e vence se as duas vierem juntas. O `lote.json` grava as flags.
 - **A/B (replay da busca do `massa-v88` r1, Jev e planejador simulados, E3a/E5/E6 ao vivo; 10 perfis; `massa-sim\item10\ab2`).** Todos os modos com o filtro de local na Gupy por empresa, menos a "base" (= motor antes do item 10):
 
   | Modo | Sondados | Sondados no teto | Compatíveis fase 1 | Compatíveis total | Mediana `fim_s` |
@@ -405,7 +405,7 @@ No lote v8.9 (313 runs), 280 hosts foram sondados 3 vezes ou mais sem dar **nenh
     - Mediana `fim_s`: 4,83 → 4,79 s. Como a E5 roda ao vivo, há ruído de cerca de ±1 s por run.
     - 0 protegidos ignorados.
     - Por perfil (sem → padrão): Vendas Londrina 89 → 92 e Garçom Campinas 80 → 77.
-  - **Por que as sementes ficaram desligadas:** o critério era o ranking completo ficar a no máximo −1% do sem ranking, e ficou a −6,4%. Mesmo com o filtro, a empresa entra com até 50 vagas **do estado** (o filtro é por UF), quase todas de outro cargo, e elas ocupam as 100 classificações do Jev (`MAX_JOBS_E7`) antes dos agregadores. Garçom Campinas: `cocobambu.gupy.io` deixa 48 vagas de SP, nenhuma em Campinas (49 descartadas), só 3 a 7 compatíveis, e o total cai de 79 para 56 (Melhores Empregos 36 → 26 compatíveis; 26 vagas sem classificação). Vendas Londrina (o teto do Jev já estava cheio, com 106 a 133 vagas sem classificação): `ambev.gupy.io` deixa 25 vagas do PR, 22 classificadas e 6 compatíveis, e o total cai de 90 para 75. Sem filtro (rodada 1) era 89 → 49. Para religar com ganho seria preciso limitar as vagas da semente que vão ao Jev ou dar a vez aos agregadores no teto. Com a fila do Jev com troca no teto (item 6.6-12, C), o A/B com cassete ainda deu −3,2% (garçom Campinas −11,1%), e elas continuam desligadas (seção "Fila global do Jev com troca no teto").
+  - **Por que as sementes ficaram desligadas:** o critério era o ranking completo ficar a no máximo −1% do sem ranking, e ficou a −6,4%. Mesmo com o filtro, a empresa entra com até 50 vagas **do estado** (o filtro é por UF), quase todas de outro cargo, e elas ocupam as 100 classificações do Jev (`MAX_JOBS_E7`) antes dos agregadores. Garçom Campinas: `cocobambu.gupy.io` deixa 48 vagas de SP, nenhuma em Campinas (49 descartadas), só 3 a 7 compatíveis, e o total cai de 79 para 56 (Melhores Empregos 36 → 26 compatíveis; 26 vagas sem classificação). Vendas Londrina (o teto do Jev já estava cheio, com 106 a 133 vagas sem classificação): `ambev.gupy.io` deixa 25 vagas do PR, 22 classificadas e 6 compatíveis, e o total cai de 90 para 75. Sem filtro (rodada 1) era 89 → 49. Com C, o primeiro A/B de sementes ainda deu −3,2% (garçom Campinas −11,1%); o limite de 10 melhorou o total para −0,91%, mas administração Fortaleza perdeu 17,5%, acima do máximo de 10%. Portanto, as sementes continuam desligadas; ver o resultado completo em "Fila global do Jev com troca no teto".
 
 ## Empregadores do plano de IA desligados (HANDOFF 6.6-11, A1)
 
@@ -485,8 +485,8 @@ Antes, o `E7Stream` mandava cada lote ao Jev em ordem (FIFO por lote) e o teto d
   | Ruído Σ\|r1 − r2\| | 0 | 1 | | C ≤ base |
 
   Ganharam: varejo São Paulo 53 → 65, produção industrial SP 58 → 67,5, administração Fortaleza 28 → 37, RH Rio 62 → 67, compras Goiânia 66 → 67; os outros 11 ficaram iguais. O ruído de 1 (produção industrial 67 × 68) vem da troca no teto: `cancel()` depende de a vaga já ter começado, o que varia com a ordem das threads.
-- Teste: `massa-sim\item12\qa\teste_fila.py` (Jev falso com `sleep`; 100 vagas de local não ok e depois 2 × 25 boas: com C as 50 boas são classificadas trocando 50 pendentes, sem dupla classificação nem evento E7 das canceladas; com `--sem-fila-jev` as 50 vão para o backlog).
-- **Sementes do ranking com C (passo 4, decisão 4A: religar se o A/B passar): NÃO passou, ficam desligadas.** A/B com o cassete nos 10 perfis do item 10, no mesmo cenário do A/B do item 10 (memória vazia, `plano_reserva`, busca do v88 por texto de consulta; `massa-sim\item12\replay_qa_cass.py`, `cadeia_s.ps1` + `cadeia_s_toca.ps1`, fita `fitas10` = gravar + `gravar-faltantes` nos dois modos; `medidas_sementes_ab.json`), padrão contra `--com-prioridade-area`, ambos com C, 2 tocadas por modo:
+- Testes: `massa-sim\item12\qa\teste_fila.py` (fila, limite de 10 por semente, excedentes fora da fase 2 e modo desligado) e `teste_qa_fila.py` (QA adversarial; os mutantes `sem_cancel` e `sem_backlog` precisam falhar).
+- **A/B inicial das sementes com C, sem limite por fonte (passo 4; histórico): não passou.** Com o cassete nos 10 perfis do item 10, no mesmo cenário (memória vazia, `plano_reserva`, busca do v88 por texto de consulta; `massa-sim\item12\replay_qa_cass.py`, `cadeia_s.ps1` + `cadeia_s_toca.ps1`, fita `fitas10` = gravar + `gravar-faltantes` nos dois modos; `medidas_sementes_ab.json`), padrão contra `--com-prioridade-area`, ambos com C, 2 tocadas por modo:
 
   | Medida | padrão (sem sementes) | `--com-prioridade-area` | Δ | Critério 5.4 |
   |---|---|---|---|---|
@@ -498,7 +498,7 @@ Antes, o `E7Stream` mandava cada lote ao Jev em ordem (FIFO por lote) e o teto d
   | Misses | 0 de 998 | 0 de 1.015 | | |
   | Ruído Σ\|r1 − r2\| | 1 | 0 | | |
 
-  Por perfil (padrão → com): garçom Campinas 81 → 72, vendas Londrina 89 → 80, administração Fortaleza 49 → 45, enfermagem Recife 78,5 → 78, farmácia Salvador 95 → 96; os outros 5 iguais. 9 perfis receberam semente (seg. da informação, 2). As que pesaram: `cocobambu.gupy.io` (garçom: 47 vagas de SP, 31 classificadas, 7 relevantes, 30 vagas locais de agregador sem nota) e `ambev.gupy.io` (vendas: 24 vagas do PR, 15 classificadas, 6 relevantes). **A troca de C não protege os agregadores dessas vagas:** a vaga da semente é do estado, então tem `local_ok = True` (só `city_match = False`) e disputa o teto com a mesma prioridade das vagas da cidade. Para religar, seria preciso pôr `city_match` na `_chave` do Jev (testado no passo 4b e revertido) ou limitar as vagas da semente que vão ao Jev (decisão 2A do Victor, para depois; ver HANDOFF, seção 7).
+  Por perfil (padrão → com): garçom Campinas 81 → 72, vendas Londrina 89 → 80, administração Fortaleza 49 → 45, enfermagem Recife 78,5 → 78, farmácia Salvador 95 → 96; os outros 5 iguais. 9 perfis receberam semente (seg. da informação, 2). As que pesaram: `cocobambu.gupy.io` (garçom: 47 vagas de SP, 31 classificadas, 7 relevantes, 30 vagas locais de agregador sem nota) e `ambev.gupy.io` (vendas: 24 vagas do PR, 15 classificadas, 6 relevantes). **A troca de C não protege os agregadores dessas vagas:** a vaga da semente é do estado, então tem `local_ok = True` (só `city_match = False`) e disputa o teto com a mesma prioridade das vagas da cidade. A ação P-026, 2A — limite por semente — foi implementada e medida abaixo.
 - **Passo 4b: `city_match` na `_chave` (decisão 3A do Victor): testado e REVERTIDO (P-026, 1B); as sementes continuam desligadas.** Motivo da reversão: +0,7% no total dos 26 perfis, mas varejo São Paulo −14% (65 → 56). E C + cidade também não salvou as sementes (−2,9%). O motor voltou à `_chave` do commit `2e489a7`. Abaixo, o registro do experimento. A ideia era a vaga da cidade passar à frente da vaga com local ok só por ser do estado. **Posição testada:** depois de "palavra da área no título", não antes. Nas vagas de local ok classificadas, a relevância é de ~0–18% sem palavra da área contra 61–84% com ela, enquanto cidade × estado dá resultado misto (padrão 10 perfis: estado 0,83 × cidade 0,72; 16 perfis: 0,56 × 0,60). Fitas `fitas10` (10 perfis) e `fitas` (16), 0 misses nos 10 perfis (não precisou de `gravar-faltantes`), 2 tocadas por modo, `cache_fontes.json` intacto; `massa-sim\item12\cadeia_cid_base.ps1` (motor do `2e489a7`) e `cadeia_cid.ps1` (motor com a cidade).
 
   A/B 5.4 de novo, agora com C + `city_match` (`medidas_cidade_sementes_ab.json`): **não passou.**
@@ -530,6 +530,23 @@ Antes, o `E7Stream` mandava cada lote ao Jev em ordem (FIFO por lote) e o teto d
   - **RH Rio 61 → 77:** saem vagas sem palavra da área e fora da cidade (21 classificadas, 1 relevante) e entram as sem palavra da área e da cidade (33 classificadas, 19 relevantes).
   - **Varejo São Paulo 65 → 56:** a base classificava 33 vagas com palavra da área fora da cidade (23 relevantes). A chave nova classificou só 10 delas (0 relevantes) e 90 da cidade (56 relevantes). Como o "compatível" conta `local_ok` (estado), as vagas do estado também contam.
   - vendas Londrina +2, administração Fortaleza +1, produção industrial SP −1; os outros, iguais.
+
+- **A/B das sementes com limite 10 e C (P-026, 2A; `medidas_sementes_jev10_ab.json`):** padrão contra `--com-prioridade-area`, 10 perfis de `fitas10`, duas tocadas por modo, cassete completado com `gravar-faltantes` antes das tocadas, versão com o contador corrigido (a cota da semente só é consumida quando a vaga é admitida ao teto global ou a troca dá certo). O total foi **603,5 → 598 (−0,91%)**, dentro do limite de −1%; misses 0 nos dois modos. Nenhuma fonte de semente passou de 10 vagas ao Jev. **Não passou no critério por perfil:** administração Fortaleza caiu de 48,5 para 40 (**−17,5%**; limite: no máximo −10%). Causa: a semente `grupocasteloborgesvagas.pandape.infojobs.com.br` chega em ~4 s com 13 vagas, 10 são classificadas e só 1 é compatível; elas gastam o teto global (100) antes da BNE (~18 s), cujas vagas (4 a 12 compatíveis no modo padrão) viram backlog. Decisão do Victor (P-043, 1A): manter o limite como código sob a flag e **deixar as sementes desligadas** (`USE_PRIORIDADE_AREA = False`).
+
+  | Perfil | Padrão (média) | Com sementes (média) | Δ |
+  |---|---:|---:|---:|
+  | Administração Fortaleza | 48,5 | 40 | −17,5% |
+  | Direito Campinas | 67 | 67 | 0,0% |
+  | Enfermagem Recife | 78 | 78 | 0,0% |
+  | Farmácia Salvador | 94 | 94 | 0,0% |
+  | Garçom Campinas | 81 | 84 | +3,7% |
+  | Logística Rondonópolis | 0 | 0 | sem base para percentual |
+  | Química Recife | 24 | 24 | 0,0% |
+  | Segurança da Informação Rio | 44 | 44 | 0,0% |
+  | Varejo Goiânia | 76 | 80 | +5,3% |
+  | Vendas Londrina | 91 | 87 | −4,4% |
+
+  Totais das tocadas: padrão **606, 601**; com limite **598, 598**.
 
 ## Mudanças da v8.8: fase 1 = 1ª entrega (meta ou 40 s)
 

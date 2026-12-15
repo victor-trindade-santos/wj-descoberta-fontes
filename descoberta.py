@@ -105,10 +105,11 @@ USE_LISTAS = True
 LISTAS_FILE = os.path.join(HERE, "listas_agregadores.json")
 # ranking de fontes por area (HANDOFF 6.6-10, ranquear_fontes.py; versionado): lista "evitar" (0 relevantes em >= 3 sondagens) e
 # sementes por area (origem "ranking area"); cada entrada vence em 30 dias. --sem-ranking desliga os dois. As sementes ficam DESLIGADAS por
-# padrao (A/B da rodada 2: total de compativeis -6%, porque as vagas da empresa disputam o teto do Jev); --com-prioridade-area liga
+# padrao (A/B nao passou no criterio por perfil mesmo limitando a 10 vagas por semente); --com-prioridade-area liga.
 RANKING_FILE = os.path.join(HERE, "ranking_fontes.json")
 USE_RANKING = True
 USE_PRIORIDADE_AREA = False
+SEMENTE_JEV_MAX = 10  # so limita fontes de sementes quando a prioridade por area esta ativa
 # empregadores do plano de IA (antigo item 3, HANDOFF 6.6-11 A1, decisao 1A do Victor): DESLIGADOS por padrao em todas as areas. No v88
 # deram 11 compativeis em 3.542 (0,31%) e, no A/B, 0 compativeis so do plano e +7,7% de tempo. --com-empresas-plano religa. O campo
 # employers continua no schema e no prompt do planejador (mudar o prompt invalidaria o cache_areas.json); so nao vira candidato.
@@ -2757,7 +2758,10 @@ class E7Stream:
         self.dup_src = {}  # vagas repetidas por fonte (a 1a que chega fica com a vaga): fonte com repetidas nao e "seca"
         self.cap, self.area_tokens = MAX_JOBS_E7, None  # fase 2: area_tokens = radicais da area; titulo sem nenhum nao gasta Jev
         self.area_st = area_stems(tokens(prof["area"]))  # ate o plano chegar, so a area do perfil; depois set_area acrescenta os termos do plano
-        self.backlog = []  # vagas que ficaram sem classificacao porque o teto da fase 1 encheu: a fase 2 comeca por elas
+        self.backlog = []  # teto global; excedentes de semente tambem ficam aqui, mas nao voltam na fase 2
+        self.semente_sources, self.semente_jev_count = set(), {}
+        self.semente_jev_max = SEMENTE_JEV_MAX if USE_PRIORIDADE_AREA else None
+        self.semente_teto = 0
         self.on_fit = None  # chamado com a vaga ao fim de cada classificacao (fecha a fase 1 quando a meta e batida)
         # C (HANDOFF 6.6-12): fila global por prioridade (_chave) e troca no teto: vaga melhor que chega com o teto cheio tira a pior que
         # ainda nao comecou. --sem-fila-jev volta ao FIFO por lote e ao teto por ordem de chegada
@@ -2767,6 +2771,10 @@ class E7Stream:
 
     def set_area(self, term_tokens):
         with self.lock: self.area_st = self.area_st | area_stems(term_tokens)
+
+    def set_sementes(self, sources):
+        with self.lock:
+            self.semente_sources = set(sources)
 
     def set_synonyms(self, terms):
         """Sinonimos do plano (sem a palavra do nivel) que o Jev aceita como a MESMA area; libera a classificacao."""
@@ -2825,12 +2833,24 @@ class E7Stream:
                     why = "fase 1: titulo sem palavra da area e local incompativel ou desconhecido"
                 if why:
                     j["pre_filtrada"] = why; continue
+                source = j.get("source")
+                if self.semente_jev_max and source in self.semente_sources:
+                    usados = self.semente_jev_count.get(source, 0)
+                    if usados >= self.semente_jev_max:
+                        j["nao_classificada"] = "teto_semente"
+                        j["bloqueada_fase2"] = True
+                        self.backlog.append(j)
+                        self.semente_teto += 1
+                        continue
                 if self.sel >= self.cap:
                     if not (self.fila and self._trocar(j)):
                         j["nao_classificada"] = "teto"; self.backlog.append(j)
-                    continue
-                self.sel += 1
-                self._submeter(j)
+                        continue
+                else:
+                    self.sel += 1
+                    self._submeter(j)
+                if self.semente_jev_max and source in self.semente_sources:
+                    self.semente_jev_count[source] = self.semente_jev_count.get(source, 0) + 1
 
     @staticmethod
     def _chave(j):
@@ -2876,6 +2896,8 @@ class E7Stream:
             bl = sorted(self.backlog, key=lambda j: (j.get("local_ok") is not True, not j.get("titulo_area"), j.get("rank", 0)))
             self.backlog, n = [], 0
             for j in bl:
+                if j.get("bloqueada_fase2"):
+                    self.backlog.append(j); continue
                 if self.sel >= self.cap or (self.area_tokens is not None and not area_hit(j["title"], self.area_tokens)):
                     self.backlog.append(j); continue
                 j.pop("nao_classificada", None); j["fila_fase1"] = True
@@ -3114,6 +3136,7 @@ def run_niche(niche, label, jev, planner=None):
     ctx.evitar = ranking_evitar() if USE_RANKING else {}
     sementes = ({k: u for k, u in ranking_sementes(prof).items() if k not in learned and k not in {canon(x)[0] for x in listas.values()}}
                 if USE_RANKING and USE_PRIORIDADE_AREA else {})
+    stream.set_sementes(sementes)
     rk_vencidas = ranking_vencidas(prof, prioridade=USE_PRIORIDADE_AREA) if USE_RANKING else 0
     def teto_ranking():
         # fontes da lista evitar que ocuparam vaga do teto sem sondagem (decisao 4A)
@@ -3444,6 +3467,7 @@ def run_niche(niche, label, jev, planner=None):
                   "duplicados": f4["duplicados"], "ignorados_politica": f4["ignorados_politica"],
                   "ignorados_ranking": f4["ignorados_ranking"], "sementes_ranking": len(sementes),
                   "sementes_ranking_entregaram": sum(1 for k in sementes if k in delivered), "ranking_vencidas": rk_vencidas,
+                  "sementes_vagas_teto": stream.semente_teto,
                   "irrelevantes": f4["irrelevantes"], "consultas_degradadas": sum(1 for s_ in searches if s_["degradada"]),
                   "fontes_aprendidas": {"usadas": len(learned_c), "chaves": [c_["key"] for c_ in learned_c],
                                         "com_vagas": sum(1 for c_ in learned_c if c_["fonte_valida"]),
@@ -3492,8 +3516,8 @@ def main():
                                                               "padrao: fila global por prioridade com troca no teto")
     ap.add_argument("--sem-flex", action="store_true", help="nao flexibiliza (modo, senioridade acima, localizacao, area adjacente) as vagas que nao batem no filtro original")
     ap.add_argument("--sem-ranking", action="store_true", help="nao usa ranking_fontes.json (nem a lista evitar nem as sementes por area)")
-    ap.add_argument("--sem-prioridade-area", action="store_true", help="usa so a lista evitar do ranking_fontes.json, sem as sementes por area (padrao)")
-    ap.add_argument("--com-prioridade-area", action="store_true", help="liga as sementes por area do ranking_fontes.json (desligadas por padrao)")
+    ap.add_argument("--sem-prioridade-area", action="store_true", help="forca desligar as sementes por area (padrao; vence se vier com --com-prioridade-area)")
+    ap.add_argument("--com-prioridade-area", action="store_true", help="liga as sementes por area; limita cada semente a 10 vagas enviadas ao Jev")
     ap.add_argument("--com-empresas-plano", action="store_true", help="volta a sondar os empregadores (employers) do plano de IA (desligados por padrao)")
     ap.add_argument("--meta", type=int, default=META_COMPATIVEIS, help="relevantes compativeis que a fase 2 tenta alcancar (padrao 10)")
     args = ap.parse_args()
