@@ -1,0 +1,6490 @@
+{
+ "gerado_em": "2026-12-16T08:59:32",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": true,
+  "sem_prioridade_area": false,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b",
+  "semente_filtro_titulo": "estrito"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 55652,
+  "usd": 0.002337,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "nutricao-junior-belo-horizonte#rodada 1",
+   "nicho": "nutricao-junior-belo-horizonte",
+   "run": "rodada 1",
+   "titulo": "nutricao-junior-belo-horizonte",
+   "profile": {
+    "area": "Nutrição",
+    "nivel": "JUNIOR",
+    "modo": "PRESENCIAL",
+    "local": "Belo Horizonte, MG",
+    "uf": "MG",
+    "cidade": "Belo Horizonte",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "nutritionist clinical",
+     "nutritionist community"
+    ],
+    "web_queries": [
+     "site:mg.gov.br nutrição contrato Belo Horizonte",
+     "vagas nutricionista hospitalar MG",
+     "empresas saúde Nutrição MG vagas"
+    ],
+    "employers": [
+     {
+      "name": "Hospital Mater Dei",
+      "domain_hint": "materdei.com.br"
+     },
+     {
+      "name": "Unimed-BH",
+      "domain_hint": "unimedbh.com.br"
+     },
+     {
+      "name": "Fhemig",
+      "domain_hint": "fhemig.mg.gov.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "Saúde Pública",
+     "Educação Física",
+     "Enfermagem"
+    ],
+    "source_types": [
+     "sites corporativos",
+     "portais regionais",
+     "portais de saúde",
+     "sites de hospitais"
+    ],
+    "terms_pt": [
+     "nutricionista",
+     "nutricao",
+     "nutricionista clinico",
+     "nutricionista esportivo",
+     "nutricionista hospitalar",
+     "nutricionista escolar",
+     "nutricionista infantil",
+     "nutricionista dieta",
+     "nutricionista tecnologia",
+     "nutricionista suporte"
+    ],
+    "terms_pt_prioritarios": [
+     "nutricionista",
+     "nutricao",
+     "nutricionista clinico",
+     "nutricionista esportivo"
+    ],
+    "terms_pt_reserva": [
+     "nutricionista hospitalar",
+     "nutricionista escolar",
+     "nutricionista infantil",
+     "nutricionista dieta",
+     "nutricionista tecnologia",
+     "nutricionista suporte"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "nutricionista",
+     "nutricao"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 2,
+    "gupy_por_termo": {
+     "nutricao": {
+      "vagas": 12,
+      "relevantes": 3
+     },
+     "nutricionista": {
+      "vagas": 4,
+      "relevantes": 4
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 2,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.05,
+     "end_s": 0.066,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 3 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "nutricao p1",
+     "lane": 0,
+     "start_s": 0.048,
+     "end_s": 1.197,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 12",
+     "filtros": {
+      "jobName": "nutricao",
+      "offset": 0,
+      "state": "Minas Gerais"
+     },
+     "total_api": 12,
+     "vagas": [
+      {
+       "t": "Auxiliar de Nutrição",
+       "e": "Hospital Mater Dei S/a",
+       "l": "Nova Lima, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "PESSOA MEDIADORA PEDAGOGICA PRESENCIAL - NUTRICAO - DIVINOPOLIS/MG",
+       "e": "Cogna Educação",
+       "l": "Divinópolis, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Copeiro(a) | Nutrição Produção | Hospital Biocor",
+       "e": "Rede D'Or",
+       "l": "Nova Lima, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Cozinheiro(a) - Serviço de Nutrição e Dietética - Santa Casa BH",
+       "e": "Santa Casa BH",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR AUXILIAR NUTRIÇÃO | Afya Centro Universitário de São João Del Rei",
+       "e": "Afya",
+       "l": "São João Del Rei, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Copeira - Serviço de Nutrição e Dietética",
+       "e": "Hospital Felício Rocho",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Cozinheiro(a) | Nutrição Produção | Hospital Biocor",
+       "e": "Rede D'Or",
+       "l": "Nova Lima, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Ajudante de Cozinha | Nutrição Produção | Hospital Biocor",
+       "e": "Rede D'Or",
+       "l": "Nova Lima, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Estágio Nível Superior em Nutrição - Nutrição Clínica (Tarde)",
+       "e": "Santa Casa BH",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de Cozinha (Exclusiva PCD/Reabilitada)- Serviço de Nutrição e Dietétic…",
+       "e": "Santa Casa BH",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Estagiário de Nutrição | Hospital Biocor",
+       "e": "Rede D'Or",
+       "l": "Nova Lima, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Cozinheiro (a) | Nutrição Produção | Hospital Biocor | Minas Gerais",
+       "e": "Rede D'Or",
+       "l": "Nova Lima, Minas Gerais",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Ajudante de Cozinha | Nutrição Produção | Hospita…",
+     "lane": 6,
+     "start_s": 1.201,
+     "end_s": 2.418,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) | Nutrição Produção | Hospital Bioc…",
+     "lane": 7,
+     "start_s": 1.201,
+     "end_s": 2.433,
+     "ok": true,
+     "detail": "fit 0.65"
+    },
+    {
+     "stage": "E7",
+     "item": "Copeiro(a) | Nutrição Produção | Hospital Biocor",
+     "lane": 1,
+     "start_s": 1.2,
+     "end_s": 2.442,
+     "ok": true,
+     "detail": "fit 0.65"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) - Serviço de Nutrição e Dietética -…",
+     "lane": 2,
+     "start_s": 1.2,
+     "end_s": 2.451,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Nutrição",
+     "lane": 0,
+     "start_s": 1.199,
+     "end_s": 2.607,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.90)"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR NUTRIÇÃO | Afya Centro Univers…",
+     "lane": 3,
+     "start_s": 1.2,
+     "end_s": 2.629,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.83)"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MEDIADORA PEDAGOGICA PRESENCIAL - NUTRICAO…",
+     "lane": 4,
+     "start_s": 1.2,
+     "end_s": 2.639,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Copeira - Serviço de Nutrição e Dietética",
+     "lane": 5,
+     "start_s": 1.2,
+     "end_s": 2.687,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Nutrição Belo Horizonte",
+     "lane": 1,
+     "start_s": 0.056,
+     "end_s": 2.783,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3a",
+     "item": "nutricionista p1",
+     "lane": 0,
+     "start_s": 1.199,
+     "end_s": 2.915,
+     "ok": true,
+     "detail": "4 vagas (4 novas), total na API 4",
+     "filtros": {
+      "jobName": "nutricionista",
+      "offset": 0,
+      "state": "Minas Gerais"
+     },
+     "total_api": 4,
+     "vagas": [
+      {
+       "t": "Nutricionista de Produção | Hospital Biocor",
+       "e": "Rede D'Or",
+       "l": "Nova Lima, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "NUTRICIONISTA - MANAUS",
+       "e": "Página de Carreira",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "NUTRICIONISTA I - SND",
+       "e": "Rede Mário Penna",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Nutricionista",
+       "e": "Instituto de Desenvolvimento Humano Nos…",
+       "l": "Sabará, Minas Gerais",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas júnior Nutrição Belo Horizonte",
+     "lane": 0,
+     "start_s": 0.051,
+     "end_s": 3.068,
+     "ok": true,
+     "detail": "20 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 3.069,
+     "end_s": 3.085,
+     "ok": true,
+     "detail": "8 dominios brutos, 5 apos politica, 5 a sondar, 22 duplicados, 2 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 3.086,
+     "end_s": 3.092,
+     "ok": true,
+     "detail": "8 dominios brutos, 1 apos politica, 1 a sondar, 30 duplicados"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro (a) | Nutrição Produção | Hospital Bio…",
+     "lane": 2,
+     "start_s": 2.451,
+     "end_s": 4.261,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Nível Superior em Nutrição - Nutrição Clí…",
+     "lane": 6,
+     "start_s": 2.418,
+     "end_s": 4.277,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário de Nutrição | Hospital Biocor",
+     "lane": 1,
+     "start_s": 2.442,
+     "end_s": 4.281,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Cozinha (Exclusiva PCD/Reabilitada)- …",
+     "lane": 7,
+     "start_s": 2.433,
+     "end_s": 4.293,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E5",
+     "item": "passoseguro.com.br",
+     "lane": 5,
+     "start_s": 3.096,
+     "end_s": 4.58,
+     "ok": false,
+     "detail": "REJEITADO captcha/403 (0 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "NUTRICIONISTA - MANAUS",
+     "lane": 3,
+     "start_s": 2.917,
+     "end_s": 4.859,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "NUTRICIONISTA I - SND",
+     "lane": 4,
+     "start_s": 2.917,
+     "end_s": 4.864,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista de Produção | Hospital Biocor",
+     "lane": 0,
+     "start_s": 2.916,
+     "end_s": 4.942,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 5,
+     "start_s": 2.917,
+     "end_s": 4.949,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:mg.gov.br nutrição contrato Belo Horizonte",
+     "lane": 0,
+     "start_s": 3.159,
+     "end_s": 5.976,
+     "ok": true,
+     "detail": "13 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas nutricionista hospitalar MG",
+     "lane": 1,
+     "start_s": 3.257,
+     "end_s": 6.053,
+     "ok": true,
+     "detail": "12 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "empresas saúde Nutrição MG vagas",
+     "lane": 2,
+     "start_s": 3.374,
+     "end_s": 6.179,
+     "ok": true,
+     "detail": "20 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 6.242,
+     "end_s": 6.249,
+     "ok": true,
+     "detail": "23 dominios brutos, 5 apos politica, 5 a sondar, 27 duplicados, 1 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 3.093,
+     "end_s": 6.583,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 2,
+     "start_s": 3.093,
+     "end_s": 6.774,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 3.094,
+     "end_s": 7.692,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 2,
+     "start_s": 7.71,
+     "end_s": 7.71,
+     "ok": true,
+     "detail": "OK: 6 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 3.092,
+     "end_s": 8.968,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico em nutrição",
+     "lane": 0,
+     "start_s": 7.712,
+     "end_s": 9.346,
+     "ok": true,
+     "detail": "fit 0.38"
+    },
+    {
+     "stage": "E7",
+     "item": "NUTRICIONISTA DE PRODUÇÃO",
+     "lane": 1,
+     "start_s": 7.712,
+     "end_s": 9.35,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "AUXILIAR DE ALMOXARIFADO",
+     "lane": 5,
+     "start_s": 7.714,
+     "end_s": 9.368,
+     "ok": true,
+     "detail": "fit 0.26"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista Representante Comercial",
+     "lane": 2,
+     "start_s": 7.712,
+     "end_s": 9.461,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista de Produção UAN - Unidade Prisional…",
+     "lane": 3,
+     "start_s": 7.712,
+     "end_s": 9.541,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista PJ - BH",
+     "lane": 4,
+     "start_s": 7.713,
+     "end_s": 9.579,
+     "ok": true,
+     "detail": "fit 0.16"
+    },
+    {
+     "stage": "E5",
+     "item": "empregandobrasil.com.br",
+     "lane": 4,
+     "start_s": 3.094,
+     "end_s": 11.027,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (5 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 6.775,
+     "end_s": 12.699,
+     "ok": true,
+     "detail": "OK: 40 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "fhemig.mg.gov.br",
+     "lane": 5,
+     "start_s": 6.25,
+     "end_s": 12.822,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (4 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 0,
+     "start_s": 6.59,
+     "end_s": 13.098,
+     "ok": true,
+     "detail": "OK: 45 vagas. 2 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "SPE- 1102-26 - NUTRICIONISTA - MESA BRASIL SUL DE…",
+     "lane": 3,
+     "start_s": 12.714,
+     "end_s": 14.204,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista- Nutrição Clínica- Unidade Concórdia",
+     "lane": 4,
+     "start_s": 12.714,
+     "end_s": 14.209,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista Clínico (Temporária)",
+     "lane": 5,
+     "start_s": 12.714,
+     "end_s": 14.271,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista-PRAZO DETERMINADO-Nutrição Clínica-…",
+     "lane": 6,
+     "start_s": 12.714,
+     "end_s": 14.274,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "NUTRICIONISTA I - SND",
+     "lane": 7,
+     "start_s": 12.718,
+     "end_s": 14.473,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista Clínico",
+     "lane": 0,
+     "start_s": 12.713,
+     "end_s": 14.511,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista – Unidade de Alimentação e Nutrição…",
+     "lane": 1,
+     "start_s": 12.713,
+     "end_s": 14.518,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista Clínico",
+     "lane": 2,
+     "start_s": 12.713,
+     "end_s": 14.524,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E5",
+     "item": "saude.mg.gov.br",
+     "lane": 7,
+     "start_s": 6.294,
+     "end_s": 16.023,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (5 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 5,
+     "start_s": 14.271,
+     "end_s": 16.037,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista | Pensi Colégio e Curso Juiz de Fora",
+     "lane": 2,
+     "start_s": 14.524,
+     "end_s": 16.04,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "NUTRICIONISTA - MANAUS",
+     "lane": 3,
+     "start_s": 14.204,
+     "end_s": 16.047,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista Saúde Integral II - (CONTRATO TEMPORÁRIO…",
+     "lane": 7,
+     "start_s": 14.473,
+     "end_s": 16.051,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "NUTRICIONISTA - CMI",
+     "lane": 0,
+     "start_s": 14.511,
+     "end_s": 16.055,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 1,
+     "start_s": 14.518,
+     "end_s": 16.061,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista - Santa Casa BH (Plantão Noturno)",
+     "lane": 4,
+     "start_s": 14.209,
+     "end_s": 16.086,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista de Produção | Juiz de Fora - MG",
+     "lane": 6,
+     "start_s": 14.274,
+     "end_s": 16.099,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E5",
+     "item": "cias.mg.gov.br",
+     "lane": 2,
+     "start_s": 6.779,
+     "end_s": 16.149,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "repositorio.fjp.mg.gov.br",
+     "lane": 6,
+     "start_s": 6.251,
+     "end_s": 16.261,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "jucemg.mg.gov.br",
+     "lane": 1,
+     "start_s": 6.592,
+     "end_s": 17.854,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (4 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "NUTRICIONISTA CLÍNICA (Lacerda Alimentação)",
+     "lane": 0,
+     "start_s": 16.056,
+     "end_s": 17.927,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "NUTRICIONISTA DE UAN - EXTREMA/MINAS GERAIS",
+     "lane": 5,
+     "start_s": 16.037,
+     "end_s": 17.929,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista Júnior - Coco Bambu Shopping Del Rey",
+     "lane": 4,
+     "start_s": 16.086,
+     "end_s": 17.934,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista Junior - Coco Bambu Minas Shopping",
+     "lane": 3,
+     "start_s": 16.047,
+     "end_s": 17.937,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "NUTRICIONISTA I - PCD",
+     "lane": 1,
+     "start_s": 16.061,
+     "end_s": 17.942,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista Responsável Técnica",
+     "lane": 7,
+     "start_s": 16.051,
+     "end_s": 17.953,
+     "ok": true,
+     "detail": "fit 0.55"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista de Produção",
+     "lane": 2,
+     "start_s": 16.04,
+     "end_s": 17.96,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista Consultora",
+     "lane": 6,
+     "start_s": 16.099,
+     "end_s": 17.974,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 2,
+     "start_s": 8.969,
+     "end_s": 18.06,
+     "ok": false,
+     "detail": "TIMEOUT: 50 vagas. orcamento de 8 s estourou (60 vagas parciais mantidas)"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 2,
+     "start_s": 17.96,
+     "end_s": 19.023,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "MAGRASS | Nutricionista | Belo Horizonte",
+     "lane": 7,
+     "start_s": 17.953,
+     "end_s": 19.044,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Vaga de Estágio - Engenheiro de Alimentos e/ou Nu…",
+     "lane": 1,
+     "start_s": 17.943,
+     "end_s": 19.05,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 4,
+     "start_s": 17.934,
+     "end_s": 19.055,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista - S.N.D- Unidade Concórdia",
+     "lane": 0,
+     "start_s": 17.927,
+     "end_s": 19.062,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista II",
+     "lane": 6,
+     "start_s": 17.974,
+     "end_s": 19.077,
+     "ok": true,
+     "detail": "fit 0.39"
+    },
+    {
+     "stage": "E7",
+     "item": "NUTRICIONISTA (Aoponto)",
+     "lane": 3,
+     "start_s": 17.937,
+     "end_s": 19.093,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista Jr | Hospital Unimed",
+     "lane": 5,
+     "start_s": 17.929,
+     "end_s": 19.098,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista Jr | Hospital Unimed - TEMPORÁRIO",
+     "lane": 2,
+     "start_s": 19.023,
+     "end_s": 20.086,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 7,
+     "start_s": 19.044,
+     "end_s": 20.122,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Propagandista Nutricionista - Belo Horizonte",
+     "lane": 1,
+     "start_s": 19.05,
+     "end_s": 20.132,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista Responsável Técnica",
+     "lane": 0,
+     "start_s": 19.062,
+     "end_s": 20.133,
+     "ok": true,
+     "detail": "fit 0.40"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 5,
+     "start_s": 19.098,
+     "end_s": 20.168,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 6,
+     "start_s": 19.077,
+     "end_s": 20.174,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 4,
+     "start_s": 19.056,
+     "end_s": 20.204,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 3,
+     "start_s": 19.093,
+     "end_s": 20.21,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 2,
+     "start_s": 20.086,
+     "end_s": 21.119,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 1,
+     "start_s": 20.132,
+     "end_s": 21.178,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 7,
+     "start_s": 20.122,
+     "end_s": 21.183,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 0,
+     "start_s": 20.133,
+     "end_s": 21.186,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 5,
+     "start_s": 20.168,
+     "end_s": 21.249,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 6,
+     "start_s": 20.174,
+     "end_s": 21.259,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 4,
+     "start_s": 20.204,
+     "end_s": 21.272,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 3,
+     "start_s": 20.21,
+     "end_s": 21.284,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 2,
+     "start_s": 21.119,
+     "end_s": 22.209,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 7,
+     "start_s": 21.183,
+     "end_s": 22.279,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 0,
+     "start_s": 21.186,
+     "end_s": 22.321,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 6,
+     "start_s": 21.259,
+     "end_s": 22.41,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 5,
+     "start_s": 21.249,
+     "end_s": 22.413,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 3,
+     "start_s": 21.284,
+     "end_s": 22.433,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 4,
+     "start_s": 21.273,
+     "end_s": 22.44,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 1,
+     "start_s": 21.178,
+     "end_s": 22.445,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 2,
+     "start_s": 22.21,
+     "end_s": 23.212,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 7,
+     "start_s": 22.279,
+     "end_s": 23.307,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 0,
+     "start_s": 22.321,
+     "end_s": 23.342,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 6,
+     "start_s": 22.41,
+     "end_s": 23.462,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 5,
+     "start_s": 22.414,
+     "end_s": 23.481,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 3,
+     "start_s": 22.434,
+     "end_s": 23.487,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 4,
+     "start_s": 22.44,
+     "end_s": 23.499,
+     "ok": true,
+     "detail": "fit 0.49"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 1,
+     "start_s": 22.445,
+     "end_s": 23.528,
+     "ok": true,
+     "detail": "fit 0.48"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 2,
+     "start_s": 23.212,
+     "end_s": 24.245,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 7,
+     "start_s": 23.307,
+     "end_s": 24.382,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 0,
+     "start_s": 23.342,
+     "end_s": 24.442,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 6,
+     "start_s": 23.462,
+     "end_s": 24.558,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 1,
+     "start_s": 23.528,
+     "end_s": 24.646,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 5,
+     "start_s": 23.481,
+     "end_s": 24.654,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 3,
+     "start_s": 23.487,
+     "end_s": 24.667,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 4,
+     "start_s": 23.499,
+     "end_s": 24.706,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 2,
+     "start_s": 24.245,
+     "end_s": 25.164,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 7,
+     "start_s": 24.382,
+     "end_s": 25.303,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 0,
+     "start_s": 24.442,
+     "end_s": 25.359,
+     "ok": true,
+     "detail": "fit 0.28"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 6,
+     "start_s": 24.558,
+     "end_s": 25.485,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 1,
+     "start_s": 24.647,
+     "end_s": 25.524,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Nutricionista",
+     "lane": 5,
+     "start_s": 24.654,
+     "end_s": 25.555,
+     "ok": true,
+     "detail": "fit 0.85"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.048,
+     "ms": 1144,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=nutricao&limit=12&offset=0&state=Minas+Gerais",
+     "status": 200,
+     "bytes": 40078,
+     "como": "consulta ao portal Gupy: nutricao p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Auxiliar de Nutrição",
+       "PESSOA MEDIADORA PEDAGOGICA PRESENCIAL - NUTRICAO - DIVINOPOLIS/MG",
+       "Copeiro(a) | Nutrição Produção | Hospital Biocor",
+       "Cozinheiro(a) - Serviço de Nutrição e Dietética - Santa Casa BH"
+      ]
+     }
+    },
+    {
+     "t": 0.056,
+     "ms": 2726,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Nutri%C3%A7%C3%A3o+Belo+Horizonte&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7524
+    },
+    {
+     "t": 1.199,
+     "ms": 1713,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=nutricionista&limit=12&offset=0&state=Minas+Gerais",
+     "status": 200,
+     "bytes": 13586,
+     "como": "consulta ao portal Gupy: nutricionista p1",
+     "achou": {
+      "vagas": 4,
+      "amostra": [
+       "Nutricionista de Produção | Hospital Biocor",
+       "NUTRICIONISTA - MANAUS",
+       "NUTRICIONISTA I - SND",
+       "Nutricionista"
+      ]
+     }
+    },
+    {
+     "t": 0.051,
+     "ms": 3016,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+j%C3%BAnior+Nutri%C3%A7%C3%A3o+Belo+Horizonte&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 17034
+    },
+    {
+     "t": 3.093,
+     "ms": 1436,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 3.22,
+     "ms": 1360,
+     "etapa": "E5",
+     "fonte": "passoseguro.com.br",
+     "url": "https://www.passoseguro.com.br/robots.txt",
+     "status": 403,
+     "bytes": 153,
+     "erro": "bloqueio (nao contornado)"
+    },
+    {
+     "t": 3.094,
+     "ms": 1657,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 3.094,
+     "ms": 1689,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 3.093,
+     "ms": 2183,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 3.126,
+     "ms": 2371,
+     "etapa": "E5",
+     "fonte": "empregandobrasil.com.br",
+     "url": "https://empregandobrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 2467
+    },
+    {
+     "t": 4.53,
+     "ms": 1262,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista",
+     "status": 200,
+     "bytes": 367555,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Nutricionista em Belo Horizonte | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 20,
+      "links": 59,
+      "amostra": [
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista"
+      ]
+     }
+    },
+    {
+     "t": 3.159,
+     "ms": 2816,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Amg.gov.br+nutri%C3%A7%C3%A3o+contrato+Belo+Horizonte&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 10896
+    },
+    {
+     "t": 3.257,
+     "ms": 2796,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+nutricionista+hospitalar+MG&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 9386
+    },
+    {
+     "t": 3.374,
+     "ms": 2805,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=empresas+sa%C3%BAde+Nutri%C3%A7%C3%A3o+MG+vagas&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 15054
+    },
+    {
+     "t": 4.782,
+     "ms": 1399,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-nutricionista-em-mg/",
+     "status": 200,
+     "bytes": 69300,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE NUTRICIONISTA EM Minas Gerais / MG",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 58,
+      "links": 157,
+      "amostra": [
+       "SPE- 1102-26 - NUTRICIONISTA - MESA BRASIL SUL DE MINAS - VARGINHA /MG",
+       "NUTRICIONISTA I - SND",
+       "NUTRICIONISTA - MANAUS",
+       "Nutricionista – Unidade de Alimentação e Nutrição (UAN)"
+      ]
+     }
+    },
+    {
+     "t": 5.498,
+     "ms": 1425,
+     "etapa": "E5",
+     "fonte": "empregandobrasil.com.br",
+     "url": "https://empregandobrasil.com.br/vagas/nutricionista-junior-belo-horizonte-mg/",
+     "status": 410,
+     "bytes": 10729,
+     "como": "URL do resultado da busca"
+    },
+    {
+     "t": 4.751,
+     "ms": 2535,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/nutricionista/belo-horizonte-mg",
+     "status": 200,
+     "bytes": 143945,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de nutricionista em Belo Horizonte - MG | Sólides Vagas",
+      "jsonld_vagas": 6,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "Nutricionista Representante Comercial",
+       "Nutricionista de Produção UAN - Unidade Prisional Estevão Pinto",
+       "AUXILIAR DE ALMOXARIFADO",
+       "NUTRICIONISTA DE PRODUÇÃO"
+      ]
+     }
+    },
+    {
+     "t": 5.276,
+     "ms": 2255,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-nutricionista-em-belo-horizonte-mg",
+     "status": 200,
+     "bytes": 498800,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Nutricionista em Belo Horizonte / MG",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 158,
+      "links": 245,
+      "amostra": [
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista"
+      ]
+     }
+    },
+    {
+     "t": 6.58,
+     "ms": 1230,
+     "etapa": "E5",
+     "fonte": "saude.mg.gov.br",
+     "url": "https://www.saude.mg.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 644
+    },
+    {
+     "t": 6.356,
+     "ms": 1520,
+     "etapa": "E5",
+     "fonte": "fhemig.mg.gov.br",
+     "url": "https://www.fhemig.mg.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 836
+    },
+    {
+     "t": 6.591,
+     "ms": 2393,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista?Pagina=2",
+     "status": 200,
+     "bytes": 363930,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista"
+      ]
+     }
+    },
+    {
+     "t": 6.778,
+     "ms": 2445,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-nutricionista-em-mg/2/",
+     "status": 200,
+     "bytes": 68257,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Nutricionista Consultora",
+       "Nutricionista Clínico",
+       "Nutricionista - S.N.D- Unidade Concórdia",
+       "Nutricionista- Nutrição Clínica- Unidade Concórdia"
+      ]
+     }
+    },
+    {
+     "t": 6.595,
+     "ms": 2670,
+     "etapa": "E5",
+     "fonte": "jucemg.mg.gov.br",
+     "url": "https://www.jucemg.mg.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 24
+    },
+    {
+     "t": 6.78,
+     "ms": 2489,
+     "etapa": "E5",
+     "fonte": "cias.mg.gov.br",
+     "url": "https://cias.mg.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 49
+    },
+    {
+     "t": 7.876,
+     "ms": 1479,
+     "etapa": "E5",
+     "fonte": "fhemig.mg.gov.br",
+     "url": "https://www.fhemig.mg.gov.br/como-ingressar-na-fhemig/selecao-simplificada/editais-2026",
+     "status": 200,
+     "bytes": 330386,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Editais 2026 - Fundação Hospitalar do Estado de Minas Gerais - FHEMIG",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 398,
+      "amostra": []
+     }
+    },
+    {
+     "t": 6.511,
+     "ms": 2849,
+     "etapa": "E5",
+     "fonte": "repositorio.fjp.mg.gov.br",
+     "url": "https://repositorio.fjp.mg.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 23
+    },
+    {
+     "t": 7.81,
+     "ms": 1656,
+     "etapa": "E5",
+     "fonte": "saude.mg.gov.br",
+     "url": "https://www.saude.mg.gov.br/farmaciademinasbh/",
+     "status": 200,
+     "bytes": 336055,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Farmácia De Minas BH | Secretaria De Estado De Saúde De Minas Gerais",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 0,
+      "links": 242,
+      "amostra": []
+     }
+    },
+    {
+     "t": 7.346,
+     "ms": 2205,
+     "etapa": "E5",
+     "fonte": "empregandobrasil.com.br",
+     "url": "https://empregandobrasil.com.br/carreiras",
+     "status": 404,
+     "bytes": 121836,
+     "como": "caminho comum (chute)"
+    },
+    {
+     "t": 7.726,
+     "ms": 1872,
+     "etapa": "E5",
+     "fonte": "empregandobrasil.com.br",
+     "url": "https://empregandobrasil.com.br/trabalhe-conosco",
+     "status": 404,
+     "bytes": 121843,
+     "como": "caminho comum (chute)"
+    },
+    {
+     "t": 8.423,
+     "ms": 2453,
+     "etapa": "E5",
+     "fonte": "fhemig.mg.gov.br",
+     "url": "https://www.fhemig.mg.gov.br/",
+     "status": 200,
+     "bytes": 90633,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Início",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 186,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.339,
+     "ms": 1607,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-nutricionista-em-mg/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 8.289,
+     "ms": 2730,
+     "etapa": "E5",
+     "fonte": "saude.mg.gov.br",
+     "url": "https://www.saude.mg.gov.br/",
+     "status": 200,
+     "bytes": 556421,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Home | Secretaria De Estado De Saúde De Minas Gerais",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 0,
+      "links": 253,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.16,
+     "ms": 2867,
+     "etapa": "E5",
+     "fonte": "empregandobrasil.com.br",
+     "url": "https://empregandobrasil.com.br/vagas",
+     "status": 404,
+     "bytes": 121832,
+     "como": "caminho comum (chute)"
+    },
+    {
+     "t": 9.361,
+     "ms": 1705,
+     "etapa": "E5",
+     "fonte": "repositorio.fjp.mg.gov.br",
+     "url": "https://repositorio.fjp.mg.gov.br/bitstreams/8b454268-6fdf-467f-8319-33e217a1b6ef/download",
+     "status": 200,
+     "bytes": 4472,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Certificando de que você não é um bot!",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 3,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.773,
+     "ms": 1335,
+     "etapa": "E5",
+     "fonte": "repositorio.fjp.mg.gov.br",
+     "url": "https://repositorio.fjp.mg.gov.br/",
+     "status": 200,
+     "bytes": 4472,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Certificando de que você não é um bot!",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 3,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.979,
+     "ms": 2374,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-nutricionista-em-belo-horizonte-mg?Page=2",
+     "status": 200,
+     "bytes": 497762,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista"
+      ]
+     }
+    },
+    {
+     "t": 9.673,
+     "ms": 1692,
+     "etapa": "E5",
+     "fonte": "cias.mg.gov.br",
+     "url": "https://cias.mg.gov.br/",
+     "status": 200,
+     "bytes": 23001,
+     "como": "home do site",
+     "achou": {
+      "titulo": "CIAS - Consórcio Aliança para a Saúde",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 75,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.214,
+     "ms": 2158,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista?Pagina=3",
+     "status": 200,
+     "bytes": 372841,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista"
+      ]
+     }
+    },
+    {
+     "t": 9.268,
+     "ms": 2444,
+     "etapa": "E5",
+     "fonte": "cias.mg.gov.br",
+     "url": "https://cias.mg.gov.br/uploads/licitacoes/3f44edad00364757b0422f28525aa6bb.pdf",
+     "status": 200,
+     "bytes": 340341,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 6.925,
+     "ms": 4830,
+     "etapa": "E5",
+     "fonte": "empregandobrasil.com.br",
+     "url": "https://empregandobrasil.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 16421
+    },
+    {
+     "t": 10.946,
+     "ms": 1752,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-nutricionista-em-mg/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 9.264,
+     "ms": 3495,
+     "etapa": "E5",
+     "fonte": "jucemg.mg.gov.br",
+     "url": "https://www.jucemg.mg.gov.br/",
+     "status": 200,
+     "bytes": 349241,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Junta Comercial do estado de Minas Gerais - JUCEMG",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 0,
+      "links": 515,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.348,
+     "ms": 1442,
+     "etapa": "E5",
+     "fonte": "fhemig.mg.gov.br",
+     "url": "https://www.fhemig.mg.gov.br/?format=feed&type=rss",
+     "status": 200,
+     "bytes": 13599,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 8,
+      "itens_de_vaga": 0,
+      "amostra": [
+       "Fhemig formaliza parceria para operação do Hospital Regional João Pen…",
+       "Fhemig promove evento sobre Medicina Hospitalar para consolidar o mod…",
+       "Novo tomógrafo começa a funcionar no Hospital Regional Antônio Dias",
+       "Maternidade Odete Valadares mantém título de Hospital Amigo da Criança"
+      ]
+     }
+    },
+    {
+     "t": 9.669,
+     "ms": 3137,
+     "etapa": "E5",
+     "fonte": "jucemg.mg.gov.br",
+     "url": "https://www.jucemg.mg.gov.br/",
+     "status": 200,
+     "bytes": 349241,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Junta Comercial do estado de Minas Gerais - JUCEMG",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 0,
+      "links": 515,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.749,
+     "ms": 1065,
+     "etapa": "E5",
+     "fonte": "fhemig.mg.gov.br",
+     "url": "https://www.fhemig.mg.gov.br/sitemap.xml",
+     "status": 404,
+     "bytes": 1336
+    },
+    {
+     "t": 11.844,
+     "ms": 1959,
+     "etapa": "E5",
+     "fonte": "empregandobrasil.com.br",
+     "url": "https://empregandobrasil.com.br/sitemap-jobs.xml",
+     "status": 200,
+     "bytes": 1013163
+    },
+    {
+     "t": 12.712,
+     "ms": 1678,
+     "etapa": "E5",
+     "fonte": "saude.mg.gov.br",
+     "url": "https://www.saude.mg.gov.br/feed/",
+     "status": 200,
+     "bytes": 46151,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 10,
+      "itens_de_vaga": 0,
+      "amostra": [
+       "Secretaria de Saúde inaugura Serviço de Verificação de Óbito (SVO) em…",
+       "Regional de Montes Claros e municípios reforçam ações para viabilizar…",
+       "SRS de Governador Valadares capacita profissionais de saúde da Macror…",
+       "Pesquisa da ESP-MG mostrou como a formação transforma o trabalho de a…"
+      ]
+     }
+    },
+    {
+     "t": 13.113,
+     "ms": 1544,
+     "etapa": "E5",
+     "fonte": "saude.mg.gov.br",
+     "url": "https://www.saude.mg.gov.br/sitemap.xml",
+     "status": 301,
+     "bytes": 0,
+     "para": "https://www.saude.mg.gov.br/sitemap_index.xml"
+    },
+    {
+     "t": 13.304,
+     "ms": 1998,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-nutricionista-em-belo-horizonte-mg?Page=3",
+     "status": 200,
+     "bytes": 498750,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista",
+       "Nutricionista"
+      ]
+     }
+    },
+    {
+     "t": 14.657,
+     "ms": 1294,
+     "etapa": "E5",
+     "fonte": "saude.mg.gov.br",
+     "url": "https://www.saude.mg.gov.br/sitemap_index.xml",
+     "status": 200,
+     "bytes": 14850
+    },
+    {
+     "t": 14.385,
+     "ms": 1749,
+     "etapa": "E5",
+     "fonte": "cias.mg.gov.br",
+     "url": "https://cias.mg.gov.br/sitemap.xml",
+     "status": 404,
+     "bytes": 1251
+    },
+    {
+     "t": 15.856,
+     "ms": 1874,
+     "etapa": "E5",
+     "fonte": "jucemg.mg.gov.br",
+     "url": "https://www.jucemg.mg.gov.br/feed",
+     "status": 200,
+     "bytes": 8192,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 2,
+      "itens_de_vaga": 0,
+      "amostra": [
+       "Contrato Completo MG disponível no sistema da Jucemg",
+       "Minas Gerais supera, em 11 meses, total de empresas abertas em todo o…"
+      ]
+     }
+    },
+    {
+     "t": 16.257,
+     "ms": 1576,
+     "etapa": "E5",
+     "fonte": "jucemg.mg.gov.br",
+     "url": "https://www.jucemg.mg.gov.br/sitemap.xml",
+     "status": 200,
+     "bytes": 65536
+    },
+    {
+     "t": 11.124,
+     "ms": 6746,
+     "etapa": "E5",
+     "fonte": "repositorio.fjp.mg.gov.br",
+     "url": "https://repositorio.fjp.mg.gov.br/sitemap.xml",
+     "status": null,
+     "bytes": 0,
+     "erro": "timeout"
+    },
+    {
+     "t": 16.684,
+     "ms": 1374,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-nutricionista-em-belo-horizonte-mg?Page=10",
+     "status": null,
+     "bytes": 0,
+     "erro": "timeout"
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-nutricionista-em-belo-horizonte-mg",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-nutricionista-em-mg/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/nutricionista/belo-horizonte-mg"
+   },
+   "consultas": [
+    {
+     "query": "vagas júnior Nutrição Belo Horizonte",
+     "status": "OK",
+     "n_resultados": 20,
+     "detalhe": "20 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.buscojobs.com.br/mecanico-a-ii-84592-vaga-em-cubatao-ID-117456449",
+       "title": "Mecânico (A) Ii - 84592 - Vaga - Cubatão | BuscoJobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.buscojobs.com.br/estagio-ensino-medio-vaga-n-36277-vaga-em-cubatao-ID-112334702",
+       "title": "Buscojobs | Estágio Ensino Médio Vaga N° 36277 - Vaga",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.buscojobs.com.br/jbs-couros-assistente-de-exportacao-em-cubatao-ID-113718367",
+       "title": "Jbs Couros | Assistente De Exportação - Cubatão | BuscoJobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.buscojobs.com.br/brasmeg-transportes-abre-vagas-para-motoristas-carreteiros-em-cubatao-ID-122167614",
+       "title": "Brasmeg Transportes Abre Vagas Para Motoristas Carreteiros",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-nutricionista-jr-l-belo-horizonte,-mg-vagas.html?vjk=2778b42f1cdc4514",
+       "title": "Vagas de Nutricionista Jr em Belo Horizonte, MG | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.buscojobs.com.br/transportadora-contatto-abre-vagas-para-motoristas-carreteiros-em-7-cidades-de-5-estados-em-cubatao-ID-119482353",
+       "title": "Transportadora Contatto Abre Vagas Para Motoristas Carreteiros Em 7 ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.buscojobs.com.br/atendimento-em-sao-paulo-ID-113172136",
+       "title": "Atendimento - São Paulo | BuscoJobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.buscojobs.com.br/lider-de-cozinha-em-sao-paulo-ID-106361985",
+       "title": "Líder De Cozinha - São Paulo | BuscoJobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.buscojobs.com.br/estagiario-departamento-pessoal-em-sao-paulo-ID-122098781",
+       "title": "Estagiário Departamento Pessoal - São Paulo | BuscoJobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-nutricionista-j%C3%BAnior/Belo-Horizonte%2C-MG",
+       "title": "Vagas de emprego Nutricionista júnior Belo Horizonte, MG",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.buscojobs.com.br/data-analyst-em-sao-paulo-ID-115158249",
+       "title": "Data Analyst - São Paulo | BuscoJobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.buscojobs.com.br/banco-de-talentos-vagas-corporativas-pluxee-em-sao-paulo-ID-112739341",
+       "title": "Buscojobs | Banco De Talentos - Vagas Corporativas | Pluxee",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/nutricionista-junior-vagas-SRCH_IC2514646_KO0,20.htm",
+       "title": "25 vagas de nutricionista junior - Belo Horizonte, MG | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/belo-horizonte-nutricionista-junior-vagas-SRCH_IL.0,14_IC2514646_KO15,35.htm",
+       "title": "27 vagas de nutricionista junior - Belo Horizonte, MG | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-nutricionista-junior-l-belo-horizonte,-mg-vagas.html",
+       "title": "Vagas: nutricionista junior - Belo Horizonte, MG - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/nutricionista-vagas-belo-horizonte-e-regi%C3%A3o",
+       "title": "Vagas de Nutricionista em Belo Horizonte e Região (38 vagas) | LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.careerjet.com.br/vagas-nutricionista-junior/Belo-Horizonte-MG",
+       "title": "Vagas de emprego : Nutricionista Júnior em Belo Horizonte - MG",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/nutri%C3%A7%C3%A3o-vagas-belo-horizonte",
+       "title": "Vagas de Nutrição em Belo Horizonte, Minas Gerais, Brasil (109 vagas ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://empregandobrasil.com.br/vagas/nutricionista-junior-belo-horizonte-mg/",
+       "title": "Nutricionista Júnior - Belo Horizonte/MG",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://empregandobrasil.com.br/vagas/nutricionista-junior-belo-horizonte-mg-9004d3/",
+       "title": "Nutricionista Junior - Belo Horizonte/MG",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Nutrição Belo Horizonte",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 9,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "http://www.passoseguro.com.br/",
+       "title": "Verificação de segurança",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/unidade-passo-seguro",
+       "title": "Passo Seguro - Unidade Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/segmentos/infantil/",
+       "title": "Educação Infantil | Pé Pequeno — Colégio Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.passoseguro.com.br/unidade-pe-pequeno",
+       "title": "Passo Seguro - Unidade Pé Pequeno",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/segmentos/playtime/",
+       "title": "Playtime — Curso de Formação Bilíngue | Colégio Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/programa-de-formacao-bilingue",
+       "title": "Programa de Formação Bilingue - Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/galeria",
+       "title": "Passo Seguro - Galeria",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/normas-regulamento-2026.pdf",
+       "title": "NORMAS E REGULAMENTO 2026 - passoseguro.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/segmentos/fundamental-1/",
+       "title": "Fundamental I (1º ao 5º ano) | Colégio Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/cursos-opcionais",
+       "title": "Passo Seguro - Cursos Opcionais",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "site:mg.gov.br nutrição contrato Belo Horizonte",
+     "status": "OK",
+     "n_resultados": 13,
+     "detalhe": "13 resultados",
+     "tentativas": 1,
+     "irrelevantes": 5,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.fhemig.mg.gov.br/como-ingressar-na-fhemig/selecao-simplificada/editais-2026",
+       "title": "Editais 2026 - Fundação Hospitalar do Estado de Minas Gerais - FHEMIG",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.mg.gov.br/estagio/vagasabertas",
+       "title": "Vagas Abertas | Estágio - Portal MG",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://siagepe.educacao.mg.gov.br/",
+       "title": "Sistema de Administração e Gestão de Pessoal Temporário",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://repositorio.fjp.mg.gov.br/bitstreams/8b454268-6fdf-467f-8319-33e217a1b6ef/download",
+       "title": "A POLÍTICA DE SEGURANÇA ALIMENTAR E NUTRICIONAL NO MUNICÍPIO DE BELO ...",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.saude.mg.gov.br/farmaciademinasbh/",
+       "title": "Farmácia De Minas BH | Secretaria De Estado De Saúde ... - Minas Gerais",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.jucemg.mg.gov.br/",
+       "title": "Junta Comercial do estado de Minas Gerais - JUCEMG",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.cmbh.mg.gov.br/transparencia/contratos_convenios_vigentes_finalizados",
+       "title": "Contratos e Convênios vigentes e finalizados a partir 01/04/2023",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.fhemig.mg.gov.br/ensino-e-pesquisa/residencia-em-area-profissional-da-saude",
+       "title": "Residência em Área Profissional da Saúde - Fundação Hospitalar do ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.mg.gov.br/planejamento/pagina/seplag/contratos-e-licitacoes-da-seplag/contratos-e-licitacoes-da-seplag",
+       "title": "Contratos e Licitações da Seplag | Planejamento - Portal MG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://jucemg.mg.gov.br/servicos/20/OBTER+CERTID%C3%95ES",
+       "title": "Junta Comercial do estado de Minas Gerais - JUCEMG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://fhemig.mg.gov.br/ensino-e-pesquisa/processo-seletivo-residencias-fhemig",
+       "title": "Processo Seletivo Residências Fhemig - Fundação Hospitalar do Estado de ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.mg.gov.br/estagio",
+       "title": "Portal MG",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cias.mg.gov.br/uploads/licitacoes/3f44edad00364757b0422f28525aa6bb.pdf",
+       "title": "PDF CONTRATANTE Belo Horizonte/MG, e de outro lado, CONSÓRCIO ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "vagas nutricionista hospitalar MG",
+     "status": "OK",
+     "n_resultados": 12,
+     "detalhe": "12 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.indeed.com/q-nutricionista-hospitalar-l-minas-gerais-vagas.html?vjk=817ac9be62181664",
+       "title": "Vagas de Nutricionista Hospitalar em Minas Gerais | Indeed",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/nutricionista-hospitalar/belo-horizonte-mg/",
+       "title": "Vagas de emprego de Nutricionista hospitalar em Belo Horizonte, MG | Catho",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-nutricionista-hospitalar/Belo-Horizonte%2c-MG",
+       "title": "Vagas de emprego Nutricionista hospitalar Belo Horizonte, MG",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-nutricionista-hospital-l-belo-horizonte,-mg-vagas.html?vjk=6ec07a620f9325b7",
+       "title": "Vagas de Nutricionista Hospital em Belo Horizonte, MG | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-nutricionista-hospitalar/Minas-Gerais",
+       "title": "Vagas de emprego Nutricionista hospitalar Minas Gerais",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/nutricionista-hospitalar-centro/mg/",
+       "title": "Vagas de Nutricionista hospitalar centro em Minas Gerais - Catho",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/nutricionista-vagas-minas-gerais",
+       "title": "Vagas de Nutricionista em Minas Gerais, Brasil (63 vagas) | LinkedIn",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-nutricionista-mg",
+       "title": "Vagas de emprego para nutricionista mg | Vagas.com",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-nutricionista-hospital-l-minas-gerais-vagas.html",
+       "title": "Vagas de Nutricionista Hospital em Minas Gerais | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/nutricionista-vagas-belo-horizonte-e-regi%C3%A3o",
+       "title": "Vagas de Nutricionista em Belo Horizonte e Região (33 vagas ... - LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/belo-horizonte-nutricionista-hospitalar-vagas-SRCH_IL.0,14_IC2514646_KO15,39.htm",
+       "title": "15 vagas de nutricionista hospitalar - Belo Horizonte, MG | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-nutricionista-hospitalar-em-minas-gerais.aspx",
+       "title": "Vagas de Emprego de Nutricionista Hospitalar em Minas Gerais",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "empresas saúde Nutrição MG vagas",
+     "status": "OK",
+     "n_resultados": 20,
+     "detalhe": "20 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://pesquisaempresas.com.br/listas-de-empresas/SP/guarulhos",
+       "title": "Lista de Empresas em Guarulhos (SP): CNPJ, Telefone e Endereço",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.econodata.com.br/maiores-empresas/sp-guarulhos",
+       "title": "Empresas em Guarulhos, SP: as 50 maiores e lista completa",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cnpj.biz/empresas/guarulhos-sp/maiores",
+       "title": "Top 20 maiores empresas de Guarulhos/SP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "http://empresas.acesso.gov.br/",
+       "title": "Empresas gov.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/nutricionista-vagas-minas-gerais",
+       "title": "Vagas de Nutricionista em Minas Gerais, Brasil (67 vagas) | LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br",
+       "title": "Empresas & Negócios",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br/mapa-de-empresas",
+       "title": "Mapa de Empresas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://pesquisaempresas.com.br/listas-de-empresas/SP",
+       "title": "Lista de Empresas em São Paulo (SP): CNPJ, Telefone e Endereço",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cnpj.biz/empresas/guarulhos-sp",
+       "title": "Lista de empresas em Guarulhos, SP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-nutricionista-%2C-mg",
+       "title": "Vagas de Nutricionista, mg (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.econodata.com.br/empresas/sp-guarulhos",
+       "title": "Lista de Empresas em Guarulhos, SP em 2026 - Econodata",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.jucesponline.sp.gov.br/",
+       "title": "Jucesp Online: Pesquisa de Empresas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-nutricionista/Minas-Gerais",
+       "title": "Vagas de emprego Nutricionista Minas Gerais - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/minas-gerais/nutricionista",
+       "title": "Minas Gerais - 707 vagas para nutricionista - Adzuna.com.br",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-nutricionista-mg",
+       "title": "Vagas de emprego para nutricionista mg | Vagas.com",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-nutri%C3%A7%C3%A3o-l-belo-horizonte,-mg-vagas.html?vjk=b30c7b26fc91a246",
+       "title": "Vagas de Nutrição em Belo Horizonte, MG | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-nutri%C3%A7%C3%A3o-l-minas-gerais-vagas.html",
+       "title": "Vagas de Nutrição em Minas Gerais | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/mg-nutricionista-vagas-SRCH_IL.0,2_IS3926_KO3,16.htm",
+       "title": "897 vagas de nutricionista - Minas Gerais | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/belo-horizonte-minas-gerais-nutri%C3%A7%C3%A3o-vagas-SRCH_IL.0,27_IC2514646_KO28,36.htm",
+       "title": "503 vagas de nutrição - Belo Horizonte, MG | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-de-nutricionista-em-mg/",
+       "title": "Vagas de Emprego de NUTRICIONISTA em Minas Gerais / MG",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-nutricionista-em-belo-horizonte-mg",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "TIMEOUT",
+      "detalhe": "orcamento de 8 s estourou (60 vagas parciais mantidas)",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 8.969,
+      "end_s": 18.06
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-nutricionista-em-belo-horizonte-mg",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-nutricionista-em-belo-horizonte-mg",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.092,
+     "e5_end_s": 8.968,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "2 paginas de vaga lidas",
+      "total_na_fonte": 45,
+      "vagas": 45,
+      "start_s": 6.59,
+      "end_s": 13.098
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.093,
+     "e5_end_s": 6.583,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-nutricionista-em-mg/",
+     "queries": [
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 6.775,
+      "end_s": 12.699
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-nutricionista-em-mg/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-nutricionista-em-mg/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.093,
+     "e5_end_s": 6.774,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/nutricionista/belo-horizonte-mg",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 6,
+      "vagas": 6,
+      "start_s": 7.71,
+      "end_s": 7.71
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/nutricionista/belo-horizonte-mg",
+     "detalhe": "6 JobPosting em https://vagas.solides.com.br/vagas/nutricionista/belo-horizonte-mg",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.094,
+     "e5_end_s": 7.692,
+     "fonte_valida": true
+    },
+    {
+     "key": "buscojobs.com.br",
+     "host": "buscojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.buscojobs.com.br/mecanico-a-ii-84592-vaga-em-cubatao-ID-117456449",
+     "queries": [
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/q-nutricionista-jr-l-belo-horizonte,-mg-vagas.html?vjk=2778b42f1cdc4514",
+     "queries": [
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas nutricionista hospitalar MG",
+      "vagas nutricionista hospitalar MG",
+      "vagas nutricionista hospitalar MG",
+      "empresas saúde Nutrição MG vagas",
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-nutricionista-j%C3%BAnior/Belo-Horizonte%2C-MG",
+     "queries": [
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas nutricionista hospitalar MG",
+      "vagas nutricionista hospitalar MG",
+      "empresas saúde Nutrição MG vagas",
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/nutricionista-junior-vagas-SRCH_IC2514646_KO0,20.htm",
+     "queries": [
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas nutricionista hospitalar MG",
+      "empresas saúde Nutrição MG vagas",
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/nutricionista-vagas-belo-horizonte-e-regi%C3%A3o",
+     "queries": [
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas nutricionista hospitalar MG",
+      "vagas nutricionista hospitalar MG",
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "careerjet.com.br",
+     "host": "careerjet.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.careerjet.com.br/vagas-nutricionista-junior/Belo-Horizonte-MG",
+     "queries": [
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 44,
+      "vence": "2027-01-10T09:07:24",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "empregandobrasil.com.br",
+     "host": "empregandobrasil.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://empregandobrasil.com.br/vagas/nutricionista-junior-belo-horizonte-mg/",
+     "queries": [
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte",
+      "vagas júnior Nutrição Belo Horizonte"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://empregandobrasil.com.br/vagas/nutricionista-junior-belo-horizonte-mg/",
+     "detalhe": "0 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 0,
+     "requisicoes_e5": 5,
+     "e5_start_s": 3.094,
+     "e5_end_s": 11.027,
+     "fonte_valida": false
+    },
+    {
+     "key": "passoseguro.com.br",
+     "host": "passoseguro.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.passoseguro.com.br/segmentos/infantil/",
+     "queries": [
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte",
+      "trabalhe conosco Nutrição Belo Horizonte"
+     ],
+     "status": "REJEITADO",
+     "motivo": "captcha/403",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 6,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.passoseguro.com.br/segmentos/infantil/",
+     "detalhe": "BLOQUEADO (HTTP 403); nao contornado",
+     "paginas_lidas": 0,
+     "requisicoes_e5": 0,
+     "e5_start_s": 3.096,
+     "e5_end_s": 4.58,
+     "fonte_valida": false
+    },
+    {
+     "key": "fhemig.mg.gov.br",
+     "host": "fhemig.mg.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.fhemig.mg.gov.br/como-ingressar-na-fhemig/selecao-simplificada/editais-2026",
+     "queries": [
+      "site:mg.gov.br nutrição contrato Belo Horizonte",
+      "site:mg.gov.br nutrição contrato Belo Horizonte",
+      "site:mg.gov.br nutrição contrato Belo Horizonte"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 7,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.fhemig.mg.gov.br/como-ingressar-na-fhemig/selecao-simplificada/editais-2026",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 4,
+     "e5_start_s": 6.25,
+     "e5_end_s": 12.822,
+     "fonte_valida": false
+    },
+    {
+     "key": "mg.gov.br",
+     "host": "mg.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.mg.gov.br/estagio/vagasabertas",
+     "queries": [
+      "site:mg.gov.br nutrição contrato Belo Horizonte",
+      "site:mg.gov.br nutrição contrato Belo Horizonte",
+      "site:mg.gov.br nutrição contrato Belo Horizonte"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "siagepe.educacao.mg.gov.br",
+     "host": "siagepe.educacao.mg.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://siagepe.educacao.mg.gov.br/",
+     "queries": [
+      "site:mg.gov.br nutrição contrato Belo Horizonte"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "repositorio.fjp.mg.gov.br",
+     "host": "repositorio.fjp.mg.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://repositorio.fjp.mg.gov.br/bitstreams/8b454268-6fdf-467f-8319-33e217a1b6ef/download",
+     "queries": [
+      "site:mg.gov.br nutrição contrato Belo Horizonte"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 8,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://repositorio.fjp.mg.gov.br/bitstreams/8b454268-6fdf-467f-8319-33e217a1b6ef/download",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 6.251,
+     "e5_end_s": 16.261,
+     "fonte_valida": false
+    },
+    {
+     "key": "saude.mg.gov.br",
+     "host": "saude.mg.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.saude.mg.gov.br/farmaciademinasbh/",
+     "queries": [
+      "site:mg.gov.br nutrição contrato Belo Horizonte"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 9,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.saude.mg.gov.br/farmaciademinasbh/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 5,
+     "e5_start_s": 6.294,
+     "e5_end_s": 16.023,
+     "fonte_valida": false
+    },
+    {
+     "key": "jucemg.mg.gov.br",
+     "host": "jucemg.mg.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.jucemg.mg.gov.br/",
+     "queries": [
+      "site:mg.gov.br nutrição contrato Belo Horizonte",
+      "site:mg.gov.br nutrição contrato Belo Horizonte"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 10,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.jucemg.mg.gov.br/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 4,
+     "e5_start_s": 6.592,
+     "e5_end_s": 17.854,
+     "fonte_valida": false
+    },
+    {
+     "key": "cmbh.mg.gov.br",
+     "host": "cmbh.mg.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.cmbh.mg.gov.br/transparencia/contratos_convenios_vigentes_finalizados",
+     "queries": [
+      "site:mg.gov.br nutrição contrato Belo Horizonte"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "cias.mg.gov.br",
+     "host": "cias.mg.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cias.mg.gov.br/uploads/licitacoes/3f44edad00364757b0422f28525aa6bb.pdf",
+     "queries": [
+      "site:mg.gov.br nutrição contrato Belo Horizonte"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 11,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://cias.mg.gov.br/uploads/licitacoes/3f44edad00364757b0422f28525aa6bb.pdf",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 6.779,
+     "e5_end_s": 16.149,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/nutricionista-hospitalar/belo-horizonte-mg/",
+     "queries": [
+      "vagas nutricionista hospitalar MG",
+      "vagas nutricionista hospitalar MG"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-de-nutricionista-mg",
+     "queries": [
+      "vagas nutricionista hospitalar MG",
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/vagas-de-nutricionista-hospitalar-em-minas-gerais.aspx",
+     "queries": [
+      "vagas nutricionista hospitalar MG"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "pesquisaempresas.com.br",
+     "host": "pesquisaempresas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pesquisaempresas.com.br/listas-de-empresas/SP/guarulhos",
+     "queries": [
+      "empresas saúde Nutrição MG vagas",
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 25,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "econodata.com.br",
+     "host": "econodata.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.econodata.com.br/maiores-empresas/sp-guarulhos",
+     "queries": [
+      "empresas saúde Nutrição MG vagas",
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 37,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "cnpj.biz",
+     "host": "cnpj.biz",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cnpj.biz/empresas/guarulhos-sp/maiores",
+     "queries": [
+      "empresas saúde Nutrição MG vagas",
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 9,
+      "vence": "2027-01-10T01:23:58"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "empresas.acesso.gov.br",
+     "host": "empresas.acesso.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "http://empresas.acesso.gov.br/",
+     "queries": [
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/empresas-e-negocios/pt-br",
+     "queries": [
+      "empresas saúde Nutrição MG vagas",
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "jucesponline.sp.gov.br",
+     "host": "jucesponline.sp.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.jucesponline.sp.gov.br/",
+     "queries": [
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "adzuna.com.br",
+     "host": "adzuna.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.adzuna.com.br/minas-gerais/nutricionista",
+     "queries": [
+      "empresas saúde Nutrição MG vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 160,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Auxiliar de Nutrição",
+     "company": "Hospital Mater Dei S/a",
+     "location": "Nova Lima, Minas Gerais",
+     "url": "https://materdei.gupy.io/job/eyJqb2JJZCI6MTMwMjYxMzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Montar kits de lanches ambulatoriais conforme solicitações específicas e orientações da equipe de nutrição;Montar lanches setoriais conforme solicitações específicas e orientações da equipe de nutrição;Executar a montagem das bandejas e lanches de pacientes diferenciados, garantindo a adequação às …",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Nova Lima",
+     "new_source": false,
+     "rank": 0,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.9,
+     "e7_start_s": 1.199,
+     "e7_end_s": 2.607,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PESSOA MEDIADORA PEDAGOGICA PRESENCIAL - NUTRICAO - DIVINOPOLIS/MG",
+     "company": "Cogna Educação",
+     "location": "Divinópolis, Minas Gerais",
+     "url": "https://cogna.gupy.io/job/eyJqb2JJZCI6MTI5ODM2MjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Cogna é a maior e mais completa organização de soluções educacionais do Brasil. Com atuação dos 2 aos 100 anos, reúne negócios de Educação Básica, Ensino Superior e Educação Continuada, combinando conteúdo, tecnologia, dados e conhecimento pedagógico para oferecer experiências de aprendizagem cad…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Divinópolis",
+     "new_source": false,
+     "rank": 1,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 1.2,
+     "e7_end_s": 2.639,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.27,
+     "fit_area_adjacente": 0.68,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Copeiro(a) | Nutrição Produção | Hospital Biocor",
+     "company": "Rede D'Or",
+     "location": "Nova Lima, Minas Gerais",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI5OTMxMzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Nova Lima",
+     "new_source": false,
+     "rank": 2,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.65,
+     "e7_start_s": 1.2,
+     "e7_end_s": 2.442,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.29,
+     "fit_area_adjacente": 0.44,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Cozinheiro(a) - Serviço de Nutrição e Dietética - Santa Casa BH",
+     "company": "Santa Casa BH",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://santacasabh.gupy.io/job/eyJqb2JJZCI6MTI5NDI4MjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Realizar o pré-preparo, preparo e finalização das refeições e dietas destinadas aos pacientes, acompanhantes, residentes e colaboradores da Santa Casa BH, Hospital São Lucas, Instituto Geriátrico e Ambulatórios, em conformidade com os cardápios, fichas técnicas, per capita, quantidades e determinaç…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 3,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 1.2,
+     "e7_end_s": 2.451,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PROFESSOR AUXILIAR NUTRIÇÃO | Afya Centro Universitário de São João Del Rei",
+     "company": "Afya",
+     "location": "São João Del Rei, Minas Gerais",
+     "url": "https://afya.gupy.io/job/eyJqb2JJZCI6MTI5NDM4MjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos aliados do médico durante toda a sua jornada e buscamos por pessoas que se identifiquem com nosso propósito, valores e cultura para se juntarem ao nosso time. Vamos juntos transformar a saúde com quem tem a medicina como vocação! Professor para a disciplina de Avaliação e Semiologia Nutricion…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "São João Del Rei",
+     "new_source": false,
+     "rank": 4,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.83,
+     "e7_start_s": 1.2,
+     "e7_end_s": 2.63,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Copeira - Serviço de Nutrição e Dietética",
+     "company": "Hospital Felício Rocho",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://hospitalfeliciorocho.gupy.io/job/eyJqb2JJZCI6MTI4NTM5NjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Cargo: COPEIRASetor: SERVIÇO DE NUTRIÇÃO E DIETÉTICAHorário de trabalho: 07:00 ÀS 19:00HSModelo de Contrato: CLTResponsabilidades e atribuiçõesRealizar o descarte adequado dos resíduos gerados pelo setor, através da dispensação e segregação dos mesmos na central de higienização do SND, na Central d…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 5,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 1.2,
+     "e7_end_s": 2.687,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.18,
+     "fit_area_adjacente": 0.36,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Cozinheiro(a) | Nutrição Produção | Hospital Biocor",
+     "company": "Rede D'Or",
+     "location": "Nova Lima, Minas Gerais",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI4MzQ4MDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Nova Lima",
+     "new_source": false,
+     "rank": 6,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.65,
+     "e7_start_s": 1.201,
+     "e7_end_s": 2.433,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.4,
+     "fit_nivel_acima": 0.23,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Ajudante de Cozinha | Nutrição Produção | Hospital Biocor",
+     "company": "Rede D'Or",
+     "location": "Nova Lima, Minas Gerais",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI4MzExNTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Nova Lima",
+     "new_source": false,
+     "rank": 7,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 1.201,
+     "e7_end_s": 2.418,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.26,
+     "fit_area_adjacente": 0.5,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Estágio Nível Superior em Nutrição - Nutrição Clínica (Tarde)",
+     "company": "Santa Casa BH",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://santacasabh.gupy.io/job/eyJqb2JJZCI6MTI3OTgwMTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Vivenciar atividades que contribuam com a formação do aluno, buscando a compreensão da integração das disciplinas por meio de aplicação dos conhecimentos teóricos em atividades práticas onde situações - problema promovam a vivência em atribuições inerentes a área de atuação.Horário: De segunda a se…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 8,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 2.418,
+     "e7_end_s": 4.277,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.89,
+     "fit_nivel_acima": 0.08,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Auxiliar de Cozinha (Exclusiva PCD/Reabilitada)- Serviço de Nutrição e Dietética - Santa Casa BH",
+     "company": "Santa Casa BH",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://santacasabh.gupy.io/job/eyJqb2JJZCI6MTI3NDUyMzksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Responsável pelo pré-preparo de gêneros alimentícios, apoio ao preparo e transporte das refeições e dietas destinadas aos pacientes, acompanhantes, residentes e colaboradores da Santa Casa BH, Hospital São Lucas, Instituto Geriátrico e Ambulatórios. Realizar a limpeza e organização das áreas do Ser…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 9,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 2.433,
+     "e7_end_s": 4.293,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.43,
+     "fit_nivel_acima": 0.19,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estagiário de Nutrição | Hospital Biocor",
+     "company": "Rede D'Or",
+     "location": "Nova Lima, Minas Gerais",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI3MzMyMDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Nova Lima",
+     "new_source": false,
+     "rank": 10,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 2.442,
+     "e7_end_s": 4.281,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro (a) | Nutrição Produção | Hospital Biocor | Minas Gerais",
+     "company": "Rede D'Or",
+     "location": "Nova Lima, Minas Gerais",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI0MzY3MTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Nova Lima",
+     "new_source": false,
+     "rank": 11,
+     "term": "nutricao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 2.451,
+     "e7_end_s": 4.261,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista de Produção | Hospital Biocor",
+     "company": "Rede D'Or",
+     "location": "Nova Lima, Minas Gerais",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI5OTQ4NTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Nova Lima",
+     "new_source": false,
+     "rank": 0,
+     "term": "nutricionista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 2.916,
+     "e7_end_s": 4.942,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "NUTRICIONISTA - MANAUS",
+     "company": "Página de Carreira",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5NDUwODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 1,
+     "term": "nutricionista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 2.917,
+     "e7_end_s": 4.859,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "NUTRICIONISTA I - SND",
+     "company": "Rede Mário Penna",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://mariopenna.gupy.io/job/eyJqb2JJZCI6MTI5NDQxNzksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Nutricionista I – Serviço de Nutrição e Dietética📍 Belo Horizonte/MG – Bairro Luxemburgo 🏥 Rede Mário Penna 📌 Modelo presencialSobre a oportunidadeVocê é nutricionista e deseja atuar em um ambiente hospitalar com propósito, impacto real e foco em segurança do paciente? Essa pode ser a sua oportunid…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 2,
+     "term": "nutricionista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 2.917,
+     "e7_end_s": 4.864,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Instituto de Desenvolvimento Humano Nossa Senhora Aparecida - INSA",
+     "location": "Sabará, Minas Gerais",
+     "url": "https://insa.gupy.io/job/eyJqb2JJZCI6MTI3OTg0NzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "NÚCLEO DE RECURSOS HUMANOS DO INSTITUTO DE DESENVOLVIMENTO HUMANO NOSSA SENHORA APARECIDA- INSAINGRESSO NO QUADRO DE PESSOAL DA UPA SABARÁ Atuar na Unidade de Pronto Atendimento (UPA) de Sabará, sendo responsável pelo planejamento, supervisão e controle das atividades relacionadas à alimentação e n…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Sabará",
+     "new_source": false,
+     "rank": 3,
+     "term": "nutricionista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 2.917,
+     "e7_end_s": 4.949,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista Representante Comercial",
+     "company": "Investir Recursos Humanos",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://investirrh.vagas.solides.com.br/vaga/961454",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 7.712,
+     "e7_end_s": 9.461,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista de Produção UAN - Unidade Prisional Estevão Pinto",
+     "company": "CONECTAMAIS DEPARTAMENTO PESSOAL LTDA",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://arcconsultoria.vagas.solides.com.br/vaga/943463",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 7.712,
+     "e7_end_s": 9.541,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "NUTRICIONISTA DE PRODUÇÃO",
+     "company": "ASSOCIACAO PAULO DE TARSO",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://redepaulodetarso.vagas.solides.com.br/vaga/935842",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Atividades: Profissional responsável por planejar, coordenar e supervisionar os processos de produção de refeição hospitalar, tanto para o comensal sadio, quanto para o comensal enfermo. Além disso, é o responsável pelas tomadas de decisões, juntamente com toda equipe multidisciplinar, …",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 7.712,
+     "e7_end_s": 9.35,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Técnico em nutrição",
+     "company": "RHBH GESTAO DE PESSOAS LTDA",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://rhbh.vagas.solides.com.br/vaga/823718",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Pleno; Atividades: - Acompanhamento e elaboração para fichas de novas receitas; - Atender e receber fiscais da vigilância sanitária; - Redução e controle sobre as perdas de alimentos na produção; - Orientar toda a equipe sobre a conservação dos recheios e produtos já finalizados, temper…",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.38,
+     "e7_start_s": 7.712,
+     "e7_end_s": 9.346,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.79,
+     "fit_area_adjacente": 0.3,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Nutricionista PJ - BH",
+     "company": "Mosaico Consultoria",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://mosaico.vagas.solides.com.br/vaga/492840",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Pleno",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.16,
+     "e7_start_s": 7.713,
+     "e7_end_s": 9.579,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.18,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AUXILIAR DE ALMOXARIFADO",
+     "company": "ORBENK",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://orbenk.vagas.solides.com.br/vaga/fmUEw1NO6q",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Receber e conferir mercadorias e gêneros alimentícios Organizar e armazenar os produtos conforme as boas práticas Controlar estoque, validade e giro dos itens Registrar entradas e saídas em planilhas e sistema Apoiar a nutricionista no controle de insumos",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.26,
+     "e7_start_s": 7.714,
+     "e7_end_s": 9.368,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.09,
+     "fit_area_adjacente": 0.31,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Nutricionista – Unidade de Alimentação e Nutrição (UAN)",
+     "company": "Empresa Confidencial",
+     "location": "Teófilo Otoni, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-unidade-de-alimentacao-e-nutricao-uan/teofilo-otoni-mg/1482489/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista – Unidade de Alimentação e Nutrição (UAN) em Teófilo Otoni.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Teófilo Otoni",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 12.713,
+     "e7_end_s": 14.518,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista Clínico",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-clinico/belo-horizonte-mg/1477282/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista Clínico em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 12.713,
+     "e7_end_s": 14.511,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista Clínico",
+     "company": "Empresa Confidencial",
+     "location": "Nova Lima, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-clinico/nova-lima-mg/1284531/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista Clínico em Nova Lima.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Nova Lima",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 12.713,
+     "e7_end_s": 14.524,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista- Nutrição Clínica- Unidade Concórdia",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-nutricao-clinica-unidade-concordia/belo-horizonte-mg/1282034/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista- Nutrição Clínica- Unidade Concórdia em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 12.714,
+     "e7_end_s": 14.209,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista Clínico (Temporária)",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-clinico-temporaria/belo-horizonte-mg/1210899/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista Clínico (Temporária) em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 12.714,
+     "e7_end_s": 14.271,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista-PRAZO DETERMINADO-Nutrição Clínica- Unidade Santa Lúcia",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-prazo-determinado-nutricao-clinica-unidade-santa-lucia/belo-horizonte-mg/1198694/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista-PRAZO DETERMINADO-Nutrição Clínica- Unidade Santa Lúcia em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 12.714,
+     "e7_end_s": 14.274,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "SPE- 1102-26 - NUTRICIONISTA - MESA BRASIL SUL DE MINAS - VARGINHA /MG",
+     "company": "Empresa Confidencial",
+     "location": "Varginha, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/spe-1102-26-nutricionista-mesa-brasil-sul-de-minas-varginha-mg/varginha-mg/1506031/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para SPE- 1102-26 - NUTRICIONISTA - MESA BRASIL SUL DE MINAS - VARGINHA /MG em Varginha.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Varginha",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 12.714,
+     "e7_end_s": 14.204,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "NUTRICIONISTA I - SND",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-i-snd/belo-horizonte-mg/1496082/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para NUTRICIONISTA I - SND em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 12.718,
+     "e7_end_s": 14.473,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "NUTRICIONISTA - MANAUS",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-manaus/belo-horizonte-mg/1492151/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para NUTRICIONISTA - MANAUS em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 14.204,
+     "e7_end_s": 16.047,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista - Santa Casa BH (Plantão Noturno)",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-santa-casa-bh-plantao-noturno/belo-horizonte-mg/1437353/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista - Santa Casa BH (Plantão Noturno) em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 14.209,
+     "e7_end_s": 16.086,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista/belo-horizonte-mg/1433304/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 14.271,
+     "e7_end_s": 16.037,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista de Produção | Juiz de Fora - MG",
+     "company": "Empresa Confidencial",
+     "location": "Juiz de Fora, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-de-producao-juiz-de-fora-mg/juiz-de-fora-mg/1425252/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista de Produção | Juiz de Fora - MG em Juiz de Fora.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Juiz de Fora",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 14.274,
+     "e7_end_s": 16.099,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Analista Saúde Integral II - (CONTRATO TEMPORÁRIO) ENFERMAGEM, FISIOTERAPEUTA OU NUTRICIONISTA",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/analista-saude-integral-ii-contrato-temporario-enfermagem-fisioterapeuta-ou-nutricionista/belo-horizonte-mg/1423990/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Analista Saúde Integral II - (CONTRATO TEMPORÁRIO) ENFERMAGEM, FISIOTERAPEUTA OU NUTRICIONISTA em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 14.473,
+     "e7_end_s": 16.051,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "NUTRICIONISTA - CMI",
+     "company": "Empresa Confidencial",
+     "location": "Betim, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-cmi/betim-mg/1403428/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para NUTRICIONISTA - CMI em Betim.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Betim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 14.511,
+     "e7_end_s": 16.055,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Empresa Confidencial",
+     "location": "Uberlândia, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista/uberlandia-mg/1392619/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista em Uberlândia.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Uberlândia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 14.518,
+     "e7_end_s": 16.061,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista | Pensi Colégio e Curso Juiz de Fora",
+     "company": "Empresa Confidencial",
+     "location": "Juiz de Fora, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-pensi-colegio-e-curso-juiz-de-fora/juiz-de-fora-mg/1363790/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista | Pensi Colégio e Curso Juiz de Fora em Juiz de Fora.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Juiz de Fora",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 14.524,
+     "e7_end_s": 16.04,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "NUTRICIONISTA DE UAN - EXTREMA/MINAS GERAIS",
+     "company": "Empresa Confidencial",
+     "location": "Extrema, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-de-uan-extrema-minas-gerais/extrema-mg/1357460/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para NUTRICIONISTA DE UAN - EXTREMA/MINAS GERAIS em Extrema.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Extrema",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 16.037,
+     "e7_end_s": 17.929,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista de Produção",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-de-producao/belo-horizonte-mg/1336665/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista de Produção em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 16.04,
+     "e7_end_s": 17.96,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista Junior - Coco Bambu Minas Shopping",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-junior-coco-bambu-minas-shopping/belo-horizonte-mg/1330013/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista Junior - Coco Bambu Minas Shopping em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 16.047,
+     "e7_end_s": 17.937,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista Responsável Técnica",
+     "company": "Empresa Confidencial",
+     "location": "São Joaquim de Bicas, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-responsavel-tecnica/sao-joaquim-de-bicas-mg/1328772/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista Responsável Técnica em São Joaquim de Bicas.",
+     "remote": false,
+     "uf": "MG",
+     "city": "São Joaquim de Bicas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.55,
+     "e7_start_s": 16.051,
+     "e7_end_s": 17.953,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.77,
+     "fit_nivel_acima": 0.73,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "NUTRICIONISTA CLÍNICA (Lacerda Alimentação)",
+     "company": "Empresa Confidencial",
+     "location": "Contagem, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-clinica-lacerda-alimentacao/contagem-mg/1322418/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para NUTRICIONISTA CLÍNICA (Lacerda Alimentação) em Contagem.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Contagem",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 16.056,
+     "e7_end_s": 17.927,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "NUTRICIONISTA I - PCD",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-i-pcd/belo-horizonte-mg/1291579/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para NUTRICIONISTA I - PCD em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 16.061,
+     "e7_end_s": 17.942,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista Júnior - Coco Bambu Shopping Del Rey",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-junior-coco-bambu-shopping-del-rey/belo-horizonte-mg/1289304/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista Júnior - Coco Bambu Shopping Del Rey em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 16.086,
+     "e7_end_s": 17.934,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista Consultora",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-consultora/belo-horizonte-mg/1284553/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista Consultora em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 16.099,
+     "e7_end_s": 17.974,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista - S.N.D- Unidade Concórdia",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-s-n-d-unidade-concordia/belo-horizonte-mg/1282035/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista - S.N.D- Unidade Concórdia em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 17.927,
+     "e7_end_s": 19.062,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista Jr | Hospital Unimed",
+     "company": "Empresa Confidencial",
+     "location": "Juiz de Fora, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-jr-hospital-unimed/juiz-de-fora-mg/1275063/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista Jr | Hospital Unimed em Juiz de Fora.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Juiz de Fora",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 17.929,
+     "e7_end_s": 19.098,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Empresa Confidencial",
+     "location": "Nova Lima, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista/nova-lima-mg/1240802/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista em Nova Lima.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Nova Lima",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 17.934,
+     "e7_end_s": 19.055,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "NUTRICIONISTA (Aoponto)",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-aoponto/belo-horizonte-mg/1233529/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para NUTRICIONISTA (Aoponto) em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 17.937,
+     "e7_end_s": 19.093,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Vaga de Estágio - Engenheiro de Alimentos e/ou Nutricionista",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/vaga-de-estagio-engenheiro-de-alimentos-e-ou-nutricionista/belo-horizonte-mg/1232673/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Vaga de Estágio - Engenheiro de Alimentos e/ou Nutricionista em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 17.943,
+     "e7_end_s": 19.05,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MAGRASS | Nutricionista | Belo Horizonte",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/magrass-nutricionista-belo-horizonte/belo-horizonte-mg/514993/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MAGRASS | Nutricionista | Belo Horizonte em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 17.953,
+     "e7_end_s": 19.044,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Empresa Confidencial",
+     "location": "Betim, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista/betim-mg/1222229/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista em Betim.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Betim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 17.96,
+     "e7_end_s": 19.023,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista II",
+     "company": "Empresa Confidencial",
+     "location": "Poços de Caldas, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-ii/pocos-de-caldas-mg/1206565/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista II em Poços de Caldas.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Poços de Caldas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.39,
+     "e7_start_s": 17.974,
+     "e7_end_s": 19.077,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.77,
+     "fit_area_adjacente": 0.46,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Nutricionista Jr | Hospital Unimed - TEMPORÁRIO",
+     "company": "Empresa Confidencial",
+     "location": "Juiz de Fora, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-jr-hospital-unimed-temporario/juiz-de-fora-mg/1183965/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista Jr | Hospital Unimed - TEMPORÁRIO em Juiz de Fora.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Juiz de Fora",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 19.023,
+     "e7_end_s": 20.086,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Empresa Confidencial",
+     "location": "Juiz de Fora, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista/juiz-de-fora-mg/1175322/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista em Juiz de Fora.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Juiz de Fora",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 19.044,
+     "e7_end_s": 20.122,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Propagandista Nutricionista - Belo Horizonte",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/propagandista-nutricionista-belo-horizonte/belo-horizonte-mg/1170516/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Propagandista Nutricionista - Belo Horizonte em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 19.05,
+     "e7_end_s": 20.132,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Empresa Confidencial",
+     "location": "Montes Claros, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista/montes-claros-mg/964831/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista em Montes Claros.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Montes Claros",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 19.056,
+     "e7_end_s": 20.204,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista Responsável Técnica",
+     "company": "Empresa Confidencial",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nutricionista-responsavel-tecnica/belo-horizonte-mg/1153632/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nutricionista Responsável Técnica em Belo Horizonte.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.4,
+     "e7_start_s": 19.062,
+     "e7_end_s": 20.133,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.74,
+     "fit_nivel_acima": 0.8,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Alimente Refeicoes Coletivas",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/10210297",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 19.077,
+     "e7_end_s": 20.174,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Nutrimix",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/13305297",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 19.093,
+     "e7_end_s": 20.21,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Rb Foods",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/12625661",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 19.098,
+     "e7_end_s": 20.168,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Ao Ponto",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/12282580",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 20.086,
+     "e7_end_s": 21.119,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Boníssima Mangabeiras",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/11629651",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 20.122,
+     "e7_end_s": 21.183,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Vemser Muitomais",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/11164181",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 20.132,
+     "e7_end_s": 21.178,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Fundação Sara",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/11019753",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 20.133,
+     "e7_end_s": 21.186,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Rapidodistribuidora",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/11011725",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 20.168,
+     "e7_end_s": 21.249,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Vempra Sapore",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/10924356",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 20.174,
+     "e7_end_s": 21.259,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Doutor Agora",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/10804197",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 20.204,
+     "e7_end_s": 21.272,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Mundial Ref",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/10583155",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 20.21,
+     "e7_end_s": 21.284,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Uan Hospitalar",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/10434059",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 21.119,
+     "e7_end_s": 22.209,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Recruta2026",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/13273550",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 21.178,
+     "e7_end_s": 22.445,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Comercial 3 Albe Ltda",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/13102092",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 21.183,
+     "e7_end_s": 22.279,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Projeto Sabor",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/12734378",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 21.186,
+     "e7_end_s": 22.321,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Upnutricao130413",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/11494099",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 21.249,
+     "e7_end_s": 22.413,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Hopecapitalh",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/10395611",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 21.259,
+     "e7_end_s": 22.41,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Santiago Sênior Consultoria Em Alimentos",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/9212265",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Efetivo/CLT +2",
+     "remote": true,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Hospital Geral",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/9961742",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Efetivo/CLT",
+     "remote": true,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Mania De Grelhados",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/9341379",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Efetivo/CLT",
+     "remote": true,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Restaurante",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/7939654",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Efetivo/CLT",
+     "remote": true,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Rede D'or",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/9835642",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Temporário +1",
+     "remote": true,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Área De Atuação",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/8849545",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Efetivo/CLT",
+     "remote": true,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Nível Profissional",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/nutricionista/8786379",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Efetivo/CLT",
+     "remote": true,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Unividas",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-belo-horizonte-mg/nutricionista/5133862",
+     "source": "bne.com.br",
+     "snippet": "Vaga para nutricionista e estagiários em nutrição estamos em busca de profissionais dedicados para integrar nossa equipe! Se você é formado ou está cursando...",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 21.273,
+     "e7_end_s": 22.44,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Coco Bambu",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-belo-horizonte-mg/nutricionista/4916209",
+     "source": "bne.com.br",
+     "snippet": "O coco bambu shopping estação bh contrata nutricionista jr.. Benefícios: Vale transporte almoço/jantar na empresa plano de saúde plano odontológico.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 21.284,
+     "e7_end_s": 22.433,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Lc Recrutamento",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-belo-horizonte-mg/nutricionista/4882006",
+     "source": "bne.com.br",
+     "snippet": "Atividades planejar, organizar, administrar e avaliar unidades de alimentação e nutrição. Qualificar sua equipe de trabalho e ministrar cursos. Estruturar e gerenciar serviços",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 22.21,
+     "e7_end_s": 23.212,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "APAE",
+     "location": "Esmeraldas, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-esmeraldas-mg/nutricionista/5884114",
+     "source": "bne.com.br",
+     "snippet": "Vaga para nutricionista, até o dia para: (Email Confidencial) ao seu currículo, informe a vaga desejada no campo assunto do e-Mail.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Esmeraldas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 22.279,
+     "e7_end_s": 23.307,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "HR Refeições",
+     "location": "Sabará, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sabara-mg/nutricionista/5045397",
+     "source": "bne.com.br",
+     "snippet": "Empresa localizada na cidade de Sabará/MG do ramo Saúde, contrata Nutricionista. Estágio extra curricular para nutricionista em sabará. Requisitos: - - pró ativo(a) - goste de trabalhar em equipe - interesse de trabalhar em uan horário do estágio: 08h às 12h.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Sabará",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 22.321,
+     "e7_end_s": 23.342,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Sabor & Art",
+     "location": "São Joaquim de Bicas, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-joaquim-de-bicas-mg/nutricionista/5275648",
+     "source": "bne.com.br",
+     "snippet": "Necessário graduação em nutrição e crn ativo supervisão das rotinas de produção da uan conhecimento e aplicação da legislação específica e execução das obrigações contratuais ofere",
+     "remote": false,
+     "uf": "MG",
+     "city": "São Joaquim de Bicas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 22.41,
+     "e7_end_s": 23.462,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Grupo Nutrição",
+     "location": "Juatuba, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-juatuba-mg/nutricionista/5228555",
+     "source": "bne.com.br",
+     "snippet": "Vaga para nutricionista - gerente de unidade em juatuba. Requisitos: Experiência em produção boa comunicação e facilidade em liderança noções básicas do pacote office fácil ace",
+     "remote": false,
+     "uf": "MG",
+     "city": "Juatuba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 22.414,
+     "e7_end_s": 23.481,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.65,
+     "fit_nivel_acima": 0.69,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "talentbrand",
+     "location": "Betim, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-betim-mg/nutricionista/5158006",
+     "source": "bne.com.br",
+     "snippet": "Gerenciar unidade de alimentação, controle de custos, controle de colaboradores e atendimento ao cliente informações adicionais contrato: Clt.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Betim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 22.434,
+     "e7_end_s": 23.487,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Mentorage",
+     "location": "Betim, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-betim-mg/nutricionista/5126418",
+     "source": "bne.com.br",
+     "snippet": "Cargo nutricionista - gerente da unidade salário 3.665,90 escala 6x1 (segunda à domingo ) horário 8h:00 às 17h:48 ( cargo de liderança) benefícios vt, va (r$264), am, ao, gympa",
+     "remote": false,
+     "uf": "MG",
+     "city": "Betim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.49,
+     "e7_start_s": 22.44,
+     "e7_end_s": 23.499,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.64,
+     "fit_area_adjacente": 0.31,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Apetit",
+     "location": "Ribeirão das Neves, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-ribeirao-das-neves-mg/nutricionista/4914990",
+     "source": "bne.com.br",
+     "snippet": "Nutricionista com experiência em gestão de unidade coordenação de equipes, controle de processos de produção, e execução de atividades administrativas. Orientar e supervisionar a",
+     "remote": false,
+     "uf": "MG",
+     "city": "Ribeirão das Neves",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.48,
+     "e7_start_s": 22.445,
+     "e7_end_s": 23.528,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.34,
+     "fit_nivel_acima": 0.8,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Grsa",
+     "location": "São José da Lapa, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-jose-da-lapa-mg/nutricionista/5060700",
+     "source": "bne.com.br",
+     "snippet": "\"aplicar e supervisionar os procedimentos da gi pertinentes à unidade operacional. Elaborar fichas técnicas. Elaborar cardápios. Elaborar pedidos de compras. Manter contato com",
+     "remote": false,
+     "uf": "MG",
+     "city": "São José da Lapa",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 23.212,
+     "e7_end_s": 24.245,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Grsa",
+     "location": "Santa Luzia, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-santa-luzia-mg/nutricionista/5060697",
+     "source": "bne.com.br",
+     "snippet": "\"aplicar e supervisionar os procedimentos da gi pertinentes à unidade operacional. Elaborar fichas técnicas. Elaborar cardápios. Elaborar pedidos de compras. Manter contato com",
+     "remote": false,
+     "uf": "MG",
+     "city": "Santa Luzia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 23.307,
+     "e7_end_s": 24.382,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Lc Recrutamento",
+     "location": "Ribeirão das Neves, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-ribeirao-das-neves-mg/nutricionista/4982704",
+     "source": "bne.com.br",
+     "snippet": "Atividades • acompanhar e garantir a execução dos processos de produção de refeições em grande escala, assegurando o cumprimento das metas de qualidade e produtividade; implementa",
+     "remote": false,
+     "uf": "MG",
+     "city": "Ribeirão das Neves",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 23.342,
+     "e7_end_s": 24.442,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Grupo Risotolândia",
+     "location": "Betim, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-betim-mg/nutricionista/5660802",
+     "source": "bne.com.br",
+     "snippet": "Vaga para nutricionista - Gerente de unidade, para atuar em betig, com o objetivo de promover uma alimentação saudável e segura. Requisitos: formação em nutrição e crn ativo, exper",
+     "remote": false,
+     "uf": "MG",
+     "city": "Betim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 23.462,
+     "e7_end_s": 24.558,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "OPTAR Recursos Humanos",
+     "location": "Sete Lagoas, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sete-lagoas-mg/nutricionista/5085362",
+     "source": "bne.com.br",
+     "snippet": "Supervisionar a produção de refeições planejar e elaborar pedidos analisar resultados e acompanhar custos diários gerir pessoas e ministrar treinamentos para a equipe requisitos: E",
+     "remote": false,
+     "uf": "MG",
+     "city": "Sete Lagoas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 23.481,
+     "e7_end_s": 24.654,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.72,
+     "fit_area_adjacente": 0.65,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "ARAUJO PANIFICADORA",
+     "location": "Lagoa Santa, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-lagoa-santa-mg/nutricionista/4777029",
+     "source": "bne.com.br",
+     "snippet": "Ensino médio completo. Necessario experiência na função. Sem mais informações.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Lagoa Santa",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 23.487,
+     "e7_end_s": 24.667,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "QQualit Alimentos",
+     "location": "Contagem, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-contagem-mg/nutricionista/4694469",
+     "source": "bne.com.br",
+     "snippet": "Vaga para nutricionista em um dos clientes da empresa qqualit alimentos, com 44 horas semanais, regime clt e a morar na região de contagem. Tarefas: implementação de boas práticas",
+     "remote": false,
+     "uf": "MG",
+     "city": "Contagem",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 23.499,
+     "e7_end_s": 24.706,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "HR Refeições",
+     "location": "Sete Lagoas, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sete-lagoas-mg/nutricionista/4612642",
+     "source": "bne.com.br",
+     "snippet": "Vaga para nutricionista em sete lagoas. Requisitos: superior completo pró ativo(a) trabalho em equipe escala 5x2 salário + beneficios.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Sete Lagoas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 23.528,
+     "e7_end_s": 24.646,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Massima Alimentação",
+     "location": "Contagem, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-contagem-mg/nutricionista/4549714",
+     "source": "bne.com.br",
+     "snippet": "Buscamos por um estudante proativo(a) e organizado(o), preferencialmente cursando a partir do 3 período. Residir em bairros próximos (região cid. Industrial - Contagem).",
+     "remote": false,
+     "uf": "MG",
+     "city": "Contagem",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 24.245,
+     "e7_end_s": 25.164,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Emagrecentro",
+     "location": "Itaúna, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-itauna-mg/nutricionista/4485632",
+     "source": "bne.com.br",
+     "snippet": "Estamos contratando nutricionista para o emagrecentro. Perfil: - Ter disponibilidade e ser flexivel com horários - Organizada - Ser focada e gostar de trabalhar com metas e desafio",
+     "remote": false,
+     "uf": "MG",
+     "city": "Itaúna",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 24.382,
+     "e7_end_s": 25.303,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "MUITO Mais E VEMSER MUITOMAIS",
+     "location": "Contagem, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-contagem-mg/nutricionista/4346881",
+     "source": "bne.com.br",
+     "snippet": "Vaga para gerente de unidade em nutrição em uma empresa de atuação nacional em cinco segmentos de mercado, destacando-Se no setor de refeições coletivas e reconhecida por important",
+     "remote": false,
+     "uf": "MG",
+     "city": "Contagem",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.28,
+     "e7_start_s": 24.442,
+     "e7_end_s": 25.359,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.35,
+     "fit_nivel_acima": 0.58,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Hospital São Marcos",
+     "location": "Uberaba, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-uberaba-mg/nutricionista/6191837",
+     "source": "bne.com.br",
+     "snippet": "Estamos em busca de nutricionista para atuação na área hospitalar, prestando atendimento nutricional aos pacientes contribuindo para a qualidade e segurança da assistência. Requisi",
+     "remote": false,
+     "uf": "MG",
+     "city": "Uberaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 24.558,
+     "e7_end_s": 25.485,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Grupo Nutrisano",
+     "location": "Araçuaí, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-aracuai-mg/nutricionista/6217545",
+     "source": "bne.com.br",
+     "snippet": "O grupo nutrisano está contratando nutricionista para as seguintes localidades: araçuaí - Mg, sete lagoas - Mg, divinópolis - Mg e morro de são paulo - Ba. Requisitos: ensino super",
+     "remote": false,
+     "uf": "MG",
+     "city": "Araçuaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 24.647,
+     "e7_end_s": 25.524,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "APAE de Muriaé",
+     "location": "Muriaé, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-muriae-mg/nutricionista/6249748",
+     "source": "bne.com.br",
+     "snippet": "Oportunidade na apae de muriaé para nutricionista. O projeto visa a reabilitação e inclusão de pessoas com deficiência. As inscrições vão de 09 a 20 de novembro de 2026, até às 17h",
+     "remote": false,
+     "uf": "MG",
+     "city": "Muriaé",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 24.654,
+     "e7_end_s": 25.555,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Gestão de Pessoas Consultoria Psicológica",
+     "location": "Uberaba, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-uberaba-mg/nutricionista/6230884",
+     "source": "bne.com.br",
+     "snippet": "Atuação em clínica especializada em emagrecimento, composição corporal e mudança de hábitos. Requisitos Graduação em nutrição Crn ativo experiênciaBoa comunicação e desenvoltura di",
+     "remote": false,
+     "uf": "MG",
+     "city": "Uberaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Nutricionista",
+     "company": "Empresa confidencial",
+     "location": "Divinópolis, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-divinopolis-mg/nutricionista/6189022",
+     "source": "bne.com.br",
+     "snippet": "Estamos contratando um nutricionista.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Divinópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 27,
+    "pos_filtro": 11,
+    "sondados": 11,
+    "em_espera": 0,
+    "aceitos": 4,
+    "aceitos_com_vagas": 4,
+    "vagas_e3a": 16,
+    "vagas_e6": 141,
+    "vagas_coletadas": 157,
+    "vagas_unicas": 109,
+    "classificadas": 100,
+    "relevantes": 80,
+    "borderline": 12,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 80,
+    "relevantes_incompativeis": 0,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 9,
+    "duplicadas_titulo_cidade": 12,
+    "rebaixadas_patamar": 2,
+    "relevantes_fonte_nova": 73,
+    "duplicados": 74,
+    "ignorados_politica": 6,
+    "ignorados_ranking": 7,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "irrelevantes": 6,
+    "consultas_degradadas": 3,
+    "fontes_aprendidas": {
+     "usadas": 0,
+     "chaves": [],
+     "com_vagas": 0,
+     "relevantes": 0,
+     "compativeis": 0
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 9.541,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000384,
+     "compativeis_fim_trabalho": 80,
+     "fim_trabalho_s": 25.555,
+     "trocas_teto": 7,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 35,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      80,
+      0,
+      8,
+      0,
+      3
+     ],
+     "total": 91,
+     "usd": 0.000679,
+     "duracao_s": 5.17,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 55652,
+    "usd": 0.002337,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 3.092,
+    "primeira_fonte_aceita_s": 6.583,
+    "primeira_vaga_relevante_s": 2.451,
+    "fim_s": 9.541,
+    "fase2_fim_s": 30.73
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 2,
+     "E3b": 5,
+     "E5": 40,
+     "E6": 8
+    },
+    "total": 55
+   },
+   "alucinacao": {
+    "employers_plano": 3,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 3,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1750.5,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

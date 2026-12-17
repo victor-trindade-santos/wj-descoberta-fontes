@@ -1,0 +1,6426 @@
+{
+ "gerado_em": "2026-12-16T18:33:47",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": false,
+  "sem_prioridade_area": true,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 55819,
+  "usd": 0.002344,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "enfermagem-pleno-goiania#rodada 1",
+   "nicho": "enfermagem-pleno-goiania",
+   "run": "rodada 1",
+   "titulo": "enfermagem-pleno-goiania",
+   "profile": {
+    "area": "Enfermagem",
+    "nivel": "PLENO",
+    "modo": "PRESENCIAL",
+    "local": "Goiânia, GO",
+    "uf": "GO",
+    "cidade": "Goiânia",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "nurse ICU",
+     "nurse oncology"
+    ],
+    "web_queries": [
+     "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro",
+     "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+     "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia"
+    ],
+    "employers": [],
+    "familias_adjacentes": [
+     "tecnico enfermagem",
+     "fisioterapia",
+     "farmacia hospitalar"
+    ],
+    "source_types": [
+     "site institucional hospitalar",
+     "secretaria estadual/municipal de saude",
+     "concurso publico",
+     "portal de hospitais e redes de saúde regionais"
+    ],
+    "terms_pt": [
+     "enfermagem",
+     "enfermeiro",
+     "enfermeiro pronto socorro",
+     "enfermeiro centro cirurgico",
+     "enfermeiro unidade hemodialise",
+     "enfermeiro terapia intensiva",
+     "enfermeiro pediatria",
+     "enfermeiro clinica medica",
+     "enfermeiro obstetrícia",
+     "enfermeiro auditoria"
+    ],
+    "terms_pt_prioritarios": [
+     "enfermagem",
+     "enfermeiro",
+     "enfermeiro pronto socorro",
+     "enfermeiro centro cirurgico"
+    ],
+    "terms_pt_reserva": [
+     "enfermeiro unidade hemodialise",
+     "enfermeiro terapia intensiva",
+     "enfermeiro pediatria",
+     "enfermeiro clinica medica",
+     "enfermeiro obstetrícia",
+     "enfermeiro auditoria"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "enfermagem",
+     "enfermeiro"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 2,
+    "gupy_por_termo": {
+     "enfermagem": {
+      "vagas": 19,
+      "relevantes": 1
+     },
+     "enfermeiro": {
+      "vagas": 7,
+      "relevantes": 4
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 2,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.052,
+     "end_s": 0.078,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 0 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermagem p1",
+     "lane": 0,
+     "start_s": 0.05,
+     "end_s": 1.153,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 19",
+     "filtros": {
+      "jobName": "enfermagem",
+      "offset": 0,
+      "state": "Goiás"
+     },
+     "total_api": 19,
+     "vagas": [
+      {
+       "t": "Tecnico De Enfermagem - Coletador - Laboratório",
+       "e": "Trabalhe Conosco Unimed Goiânia",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Técnico De Enfermagem - Unidomiciliar - Enfermagem",
+       "e": "Trabalhe Conosco Unimed Goiânia",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Técnico de Enfermagem - Imagem",
+       "e": "Trabalhe Conosco Unimed Goiânia",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Técnico De Enfermagem - Unidomiciliar - Enfermagem",
+       "e": "Trabalhe Conosco Unimed Goiânia",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) - domiciliar - Enfermagem",
+       "e": "Segmento da saúde",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Técnico Enfermagem Crônico",
+       "e": "DaVita Tratamento Renal - Serviços Assi…",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Técnico de Enfermagem - Itaberaí / GO",
+       "e": "SSA - São Salvador Alimentos",
+       "l": "Itaberaí, Goiás",
+       "nova": true
+      },
+      {
+       "t": "TECNICO ENFERMAGEM HOSPITALAR - CENTRO CIRURGICO (PROMED)",
+       "e": "Página de Carreira",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "TECNICO ENFERMAGEM HOSPITALAR - CME (PROMED)",
+       "e": "Página de Carreira",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "TECNICO ENFERMAGEM HOSPITALAR - INTERNAÇÃO (PROMED)",
+       "e": "Página de Carreira",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "TECNICO ENFERMAGEM HOSPITALAR - UTI ADULTO (PROMED)",
+       "e": "Página de Carreira",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "TECNICO ENFERMAGEM HOSPITALAR - CLINICA MEDICA PROMED - GO",
+       "e": "Página de Carreira",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermagem p2",
+     "lane": 0,
+     "start_s": 1.153,
+     "end_s": 2.217,
+     "ok": true,
+     "detail": "7 vagas (7 novas), total na API 19",
+     "filtros": {
+      "jobName": "enfermagem",
+      "offset": 12,
+      "state": "Goiás"
+     },
+     "total_api": 19,
+     "vagas": [
+      {
+       "t": "TECNICO DE ENFERMAGEM HOSPITALAR - CME PROMED - GO",
+       "e": "Página de Carreira",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "TÉCNICO DE ENFERMAGEM HOSPITALAR - CENTRO CIRURGICO - PROMED - GO",
+       "e": "Página de Carreira",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "TÉCNICO DE ENFERMAGEM HOSPITALAR - UTI ADULTO PROMED / GO",
+       "e": "Página de Carreira",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Técnico(a) de Enfermagem do Trabalho - Goiânia",
+       "e": "Porto",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos – Talentos que Conectam | Técnicos de Enfermagem",
+       "e": "Trabalhe Conosco Unimed Goiânia",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "COORDENADOR ENFERMAGEM",
+       "e": "Página de Carreira",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "COORDENADOR ENFERMAGEM",
+       "e": "Página de Carreira",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas Enfermagem Goiânia",
+     "lane": 0,
+     "start_s": 0.052,
+     "end_s": 3.052,
+     "ok": true,
+     "detail": "21 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Enfermagem Goiânia",
+     "lane": 1,
+     "start_s": 0.053,
+     "end_s": 3.099,
+     "ok": true,
+     "detail": "17 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 3.099,
+     "end_s": 3.116,
+     "ok": true,
+     "detail": "16 dominios brutos, 7 apos politica, 7 a sondar, 29 duplicados, 1 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 3.117,
+     "end_s": 3.123,
+     "ok": true,
+     "detail": "16 dominios brutos, 0 apos politica, 0 a sondar, 38 duplicados"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO ENFERMAGEM HOSPITALAR - CME (PROMED)",
+     "lane": 4,
+     "start_s": 2.221,
+     "end_s": 3.464,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.73)"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO ENFERMAGEM HOSPITALAR - CENTRO CIRURGICO …",
+     "lane": 5,
+     "start_s": 2.221,
+     "end_s": 3.485,
+     "ok": true,
+     "detail": "fit 0.66"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico De Enfermagem - Unidomiciliar - Enfermagem",
+     "lane": 0,
+     "start_s": 2.22,
+     "end_s": 3.494,
+     "ok": true,
+     "detail": "fit 0.64"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) - domiciliar - Enfermagem",
+     "lane": 1,
+     "start_s": 2.22,
+     "end_s": 3.503,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico Enfermagem Crônico",
+     "lane": 6,
+     "start_s": 2.221,
+     "end_s": 3.566,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.84)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem - Itaberaí / GO",
+     "lane": 7,
+     "start_s": 2.221,
+     "end_s": 3.649,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Tecnico De Enfermagem - Coletador - Laboratório",
+     "lane": 2,
+     "start_s": 2.22,
+     "end_s": 3.706,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.74)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem - Imagem",
+     "lane": 3,
+     "start_s": 2.22,
+     "end_s": 3.713,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.75)"
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermeiro p1",
+     "lane": 0,
+     "start_s": 2.22,
+     "end_s": 3.954,
+     "ok": true,
+     "detail": "8 vagas (7 novas), total na API 8",
+     "filtros": {
+      "jobName": "enfermeiro",
+      "offset": 0,
+      "state": "Goiás"
+     },
+     "total_api": 8,
+     "vagas": [
+      {
+       "t": "Enfermeiro(a) - domiciliar - Enfermagem",
+       "e": "Segmento da saúde",
+       "l": "Goiânia, Goiás",
+       "nova": false
+      },
+      {
+       "t": "Enfermeiro(a) Navegador",
+       "e": "A3 Consultoria",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro (a) Jr - Assistencial - Hugol",
+       "e": "FIDI",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "1232918 ENFERMEIRO AMBULATORIAL - PA ANÁPOLIS",
+       "e": "Página de Carreira",
+       "l": "Anápolis, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro (a)",
+       "e": "Way Brasil",
+       "l": "Morrinhos, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro Administrativo Jr - Goias",
+       "e": "Seguros e Benefícios",
+       "l": "Catalão, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) do Trabalho Junior - Anápolis/GO",
+       "e": "Brainfarma",
+       "l": "Anápolis, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro Assistencial",
+       "e": "Rede HDIA",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO ENFERMAGEM HOSPITALAR - UTI ADULTO (PROME…",
+     "lane": 5,
+     "start_s": 3.485,
+     "end_s": 4.866,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.70)"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO ENFERMAGEM HOSPITALAR - CLINICA MEDICA PR…",
+     "lane": 0,
+     "start_s": 3.494,
+     "end_s": 4.96,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.73)"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO ENFERMAGEM HOSPITALAR - INTERNAÇÃO (PROME…",
+     "lane": 4,
+     "start_s": 3.464,
+     "end_s": 4.997,
+     "ok": true,
+     "detail": "fit 0.65"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO DE ENFERMAGEM HOSPITALAR - CME PROMED - GO",
+     "lane": 1,
+     "start_s": 3.503,
+     "end_s": 5.051,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.71)"
+    },
+    {
+     "stage": "E5",
+     "item": "hospitalsantahelenagoiania.com.br",
+     "lane": 4,
+     "start_s": 3.126,
+     "end_s": 5.207,
+     "ok": false,
+     "detail": "REJEITADO captcha/403 (0 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "COORDENADOR ENFERMAGEM",
+     "lane": 3,
+     "start_s": 3.713,
+     "end_s": 5.688,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO DE ENFERMAGEM HOSPITALAR - UTI ADULTO PRO…",
+     "lane": 7,
+     "start_s": 3.649,
+     "end_s": 5.714,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.73)"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO DE ENFERMAGEM HOSPITALAR - CENTRO CIRURGI…",
+     "lane": 6,
+     "start_s": 3.566,
+     "end_s": 5.735,
+     "ok": true,
+     "detail": "fit 0.66"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro",
+     "lane": 0,
+     "start_s": 3.162,
+     "end_s": 5.872,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico(a) de Enfermagem do Trabalho - Goiânia",
+     "lane": 2,
+     "start_s": 3.706,
+     "end_s": 5.969,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.80)"
+    },
+    {
+     "stage": "E3b",
+     "item": "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia",
+     "lane": 2,
+     "start_s": 3.28,
+     "end_s": 5.989,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+     "lane": 1,
+     "start_s": 3.264,
+     "end_s": 6.133,
+     "ok": true,
+     "detail": "20 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 6.134,
+     "end_s": 6.147,
+     "ok": true,
+     "detail": "24 dominios brutos, 3 apos politica, 3 a sondar, 27 duplicados, 1 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Navegador",
+     "lane": 5,
+     "start_s": 4.866,
+     "end_s": 6.571,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (a) Jr - Assistencial - Hugol",
+     "lane": 0,
+     "start_s": 4.96,
+     "end_s": 6.963,
+     "ok": true,
+     "detail": "fit 0.29"
+    },
+    {
+     "stage": "E7",
+     "item": "1232918 ENFERMEIRO AMBULATORIAL - PA ANÁPOLIS",
+     "lane": 4,
+     "start_s": 4.997,
+     "end_s": 6.966,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (a)",
+     "lane": 1,
+     "start_s": 5.051,
+     "end_s": 7.26,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 3.124,
+     "end_s": 7.642,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro Administrativo Jr - Goias",
+     "lane": 3,
+     "start_s": 5.688,
+     "end_s": 7.655,
+     "ok": true,
+     "detail": "fit 0.50"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro Assistencial",
+     "lane": 6,
+     "start_s": 5.735,
+     "end_s": 7.667,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) do Trabalho Junior - Anápolis/GO",
+     "lane": 7,
+     "start_s": 5.714,
+     "end_s": 7.926,
+     "ok": true,
+     "detail": "fit 0.33"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos – Talentos que Conectam | Técni…",
+     "lane": 2,
+     "start_s": 5.969,
+     "end_s": 7.971,
+     "ok": true,
+     "detail": "fit 0.52"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 2,
+     "start_s": 3.125,
+     "end_s": 8.443,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 3.123,
+     "end_s": 9.684,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "acessoainformacao.aparecida.go.gov.br",
+     "lane": 1,
+     "start_s": 7.645,
+     "end_s": 9.992,
+     "ok": false,
+     "detail": "REJEITADO captcha/403 (0 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 3.125,
+     "end_s": 10.051,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 10.055,
+     "end_s": 10.056,
+     "ok": true,
+     "detail": "OK: 9 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Tec Enfermagem trainee",
+     "lane": 3,
+     "start_s": 10.063,
+     "end_s": 11.486,
+     "ok": true,
+     "detail": "fit 0.19"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 4,
+     "start_s": 10.063,
+     "end_s": 11.49,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Executivo (a) de Vendas / Enfermeiro (a) - Goiâni…",
+     "lane": 5,
+     "start_s": 10.063,
+     "end_s": 11.497,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Enfermagem",
+     "lane": 6,
+     "start_s": 10.063,
+     "end_s": 11.521,
+     "ok": true,
+     "detail": "fit 0.21"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO(A) DO TRABALHO - PL",
+     "lane": 0,
+     "start_s": 10.062,
+     "end_s": 11.526,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Enfermagem (Centro Cirurgico)",
+     "lane": 1,
+     "start_s": 10.062,
+     "end_s": 11.536,
+     "ok": true,
+     "detail": "fit 0.24"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO NAVEGADOR",
+     "lane": 7,
+     "start_s": 10.063,
+     "end_s": 11.547,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio de Enfermagem",
+     "lane": 2,
+     "start_s": 10.062,
+     "end_s": 11.564,
+     "ok": true,
+     "detail": "fit 0.10"
+    },
+    {
+     "stage": "E5",
+     "item": "corengo.org.br",
+     "lane": 6,
+     "start_s": 3.127,
+     "end_s": 11.592,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (5 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "clinicavittagoiania.com.br",
+     "lane": 5,
+     "start_s": 3.126,
+     "end_s": 11.626,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (2 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeira Visitadora | Goiânia - GO | Banco de T…",
+     "lane": 3,
+     "start_s": 11.486,
+     "end_s": 12.436,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E5",
+     "item": "saude.goiania.go.gov.br",
+     "lane": 4,
+     "start_s": 6.15,
+     "end_s": 12.689,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 8.444,
+     "end_s": 13.394,
+     "ok": true,
+     "detail": "OK: 40 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 0,
+     "start_s": 7.644,
+     "end_s": 14.244,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "POL POS - Enfermeiro 36h (Hemodiálise)",
+     "lane": 1,
+     "start_s": 13.399,
+     "end_s": 14.622,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR - CLINICA MÉDICA | AMERICA …",
+     "lane": 0,
+     "start_s": 13.398,
+     "end_s": 14.624,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "POL FOR - Enfermeiro 36h (Hemodiálise)",
+     "lane": 2,
+     "start_s": 13.399,
+     "end_s": 14.636,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(A) - Auditor - Auditoria Autorizativa",
+     "lane": 7,
+     "start_s": 13.4,
+     "end_s": 14.643,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) - Centro De Especialidades Unimed -…",
+     "lane": 3,
+     "start_s": 13.399,
+     "end_s": 14.666,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(A) Auditor - Auditoria De Enfermagem",
+     "lane": 4,
+     "start_s": 13.399,
+     "end_s": 14.679,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR - PRONTO SOCORRO INFANTIL |…",
+     "lane": 5,
+     "start_s": 13.399,
+     "end_s": 14.686,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "HCN - Enfermeiro (Obstetrícia)",
+     "lane": 6,
+     "start_s": 13.399,
+     "end_s": 14.822,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E5",
+     "item": "goiania.go.gov.br",
+     "lane": 7,
+     "start_s": 6.15,
+     "end_s": 15.646,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (5 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Navegador",
+     "lane": 2,
+     "start_s": 14.636,
+     "end_s": 15.724,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (a) Jr - Assistencial - Hugol",
+     "lane": 7,
+     "start_s": 14.643,
+     "end_s": 15.746,
+     "ok": true,
+     "detail": "fit 0.21"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) - Unidomiciliar - Enfermagem",
+     "lane": 1,
+     "start_s": 14.622,
+     "end_s": 15.761,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) - Serviço De Atendimento Unimed Adu…",
+     "lane": 0,
+     "start_s": 14.624,
+     "end_s": 15.799,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO(A)",
+     "lane": 5,
+     "start_s": 14.686,
+     "end_s": 15.803,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "HCN - Enfermeiro",
+     "lane": 3,
+     "start_s": 14.666,
+     "end_s": 15.809,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "1232918 ENFERMEIRO AMBULATORIAL - PA ANÁPOLIS",
+     "lane": 4,
+     "start_s": 14.679,
+     "end_s": 15.816,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro Administrativo Jr - Goias",
+     "lane": 6,
+     "start_s": 14.822,
+     "end_s": 15.875,
+     "ok": true,
+     "detail": "fit 0.48"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) do Trabalho Junior - Anápolis/GO",
+     "lane": 2,
+     "start_s": 15.724,
+     "end_s": 16.815,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E7",
+     "item": "HETRIN - Enfermeiro",
+     "lane": 7,
+     "start_s": 15.746,
+     "end_s": 16.933,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL | GO",
+     "lane": 1,
+     "start_s": 15.761,
+     "end_s": 16.966,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "HCN - Enfermeiro (Oncologia)",
+     "lane": 0,
+     "start_s": 15.799,
+     "end_s": 16.987,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL - GOIÂNIA (GO) - PACIENTE…",
+     "lane": 4,
+     "start_s": 15.816,
+     "end_s": 17.062,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO EXTERNO (GOIÂNIA - GO)",
+     "lane": 3,
+     "start_s": 15.809,
+     "end_s": 17.064,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) do Trabalho",
+     "lane": 5,
+     "start_s": 15.803,
+     "end_s": 17.086,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AUDITOR (Neurológico)",
+     "lane": 6,
+     "start_s": 15.875,
+     "end_s": 17.117,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a)",
+     "lane": 2,
+     "start_s": 16.815,
+     "end_s": 17.813,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro Educador - ISA Experience Regional – G…",
+     "lane": 7,
+     "start_s": 16.934,
+     "end_s": 17.955,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITAR - UTI NEONATAL | AMERICA GOIA…",
+     "lane": 0,
+     "start_s": 16.987,
+     "end_s": 18.028,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) do Trabalho II",
+     "lane": 1,
+     "start_s": 16.966,
+     "end_s": 18.083,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) - Liberador - Quimioterapia",
+     "lane": 4,
+     "start_s": 17.062,
+     "end_s": 18.107,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro RT",
+     "lane": 6,
+     "start_s": 17.118,
+     "end_s": 18.146,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO NIR - Conjunto Vera Cruz",
+     "lane": 3,
+     "start_s": 17.064,
+     "end_s": 18.15,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "HEF - Enfermeiro",
+     "lane": 5,
+     "start_s": 17.087,
+     "end_s": 18.157,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 2,
+     "start_s": 9.684,
+     "end_s": 18.499,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro Posto",
+     "lane": 2,
+     "start_s": 17.813,
+     "end_s": 18.756,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (A) - Programa De Atenção A Saúde",
+     "lane": 7,
+     "start_s": 17.955,
+     "end_s": 18.965,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista II - Enfermeiro(a) do Trabalho",
+     "lane": 0,
+     "start_s": 18.028,
+     "end_s": 19.095,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista II - Enfermeiro(a)",
+     "lane": 1,
+     "start_s": 18.083,
+     "end_s": 19.11,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO EDUCACAO CONTINUADA",
+     "lane": 4,
+     "start_s": 18.107,
+     "end_s": 19.156,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro de Centro Cirúrgico",
+     "lane": 5,
+     "start_s": 18.157,
+     "end_s": 19.185,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro de Centro Cirúrgico",
+     "lane": 3,
+     "start_s": 18.15,
+     "end_s": 19.203,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro de Centro Cirúrgico",
+     "lane": 6,
+     "start_s": 18.146,
+     "end_s": 19.225,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "7 Vagas de Enfermeiro",
+     "lane": 2,
+     "start_s": 18.756,
+     "end_s": 19.687,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 7,
+     "start_s": 18.965,
+     "end_s": 19.951,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 1,
+     "start_s": 19.11,
+     "end_s": 20.109,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 0,
+     "start_s": 19.095,
+     "end_s": 20.13,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 4,
+     "start_s": 19.156,
+     "end_s": 20.178,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 5,
+     "start_s": 19.185,
+     "end_s": 20.2,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 3,
+     "start_s": 19.203,
+     "end_s": 20.205,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 6,
+     "start_s": 19.225,
+     "end_s": 20.234,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 2,
+     "start_s": 19.687,
+     "end_s": 20.704,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 7,
+     "start_s": 19.952,
+     "end_s": 20.911,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 1,
+     "start_s": 20.109,
+     "end_s": 21.088,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 0,
+     "start_s": 20.13,
+     "end_s": 21.118,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 4,
+     "start_s": 20.178,
+     "end_s": 21.192,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 3,
+     "start_s": 20.206,
+     "end_s": 21.201,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 6,
+     "start_s": 20.234,
+     "end_s": 21.211,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 5,
+     "start_s": 20.2,
+     "end_s": 21.218,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 2,
+     "start_s": 20.704,
+     "end_s": 21.652,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 7,
+     "start_s": 20.911,
+     "end_s": 21.841,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 1,
+     "start_s": 21.088,
+     "end_s": 22.176,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro de centro cirúrgico",
+     "lane": 0,
+     "start_s": 21.118,
+     "end_s": 22.223,
+     "ok": true,
+     "detail": "fit 0.33"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro de centro cirúrgico",
+     "lane": 4,
+     "start_s": 21.192,
+     "end_s": 22.304,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro de centro cirúrgico",
+     "lane": 3,
+     "start_s": 21.201,
+     "end_s": 22.314,
+     "ok": true,
+     "detail": "fit 0.49"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 5,
+     "start_s": 21.218,
+     "end_s": 22.328,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 6,
+     "start_s": 21.211,
+     "end_s": 22.357,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 2,
+     "start_s": 21.652,
+     "end_s": 22.612,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 7,
+     "start_s": 21.841,
+     "end_s": 22.713,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 1,
+     "start_s": 22.177,
+     "end_s": 22.954,
+     "ok": true,
+     "detail": "fit 0.93"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.05,
+     "ms": 1095,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermagem&limit=12&offset=0&state=Goi%C3%A1s",
+     "status": 200,
+     "bytes": 60591,
+     "como": "consulta ao portal Gupy: enfermagem p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Tecnico De Enfermagem - Coletador - Laboratório",
+       "Técnico De Enfermagem - Unidomiciliar - Enfermagem",
+       "Técnico de Enfermagem - Imagem",
+       "Técnico De Enfermagem - Unidomiciliar - Enfermagem"
+      ]
+     }
+    },
+    {
+     "t": 1.153,
+     "ms": 1062,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermagem&limit=12&offset=12&state=Goi%C3%A1s",
+     "status": 200,
+     "bytes": 22836,
+     "como": "consulta ao portal Gupy: enfermagem p2",
+     "achou": {
+      "vagas": 7,
+      "amostra": [
+       "TECNICO DE ENFERMAGEM HOSPITALAR - CME PROMED - GO",
+       "TÉCNICO DE ENFERMAGEM HOSPITALAR - CENTRO CIRURGICO - PROMED - GO",
+       "TÉCNICO DE ENFERMAGEM HOSPITALAR - UTI ADULTO   PROMED / GO",
+       "Técnico(a) de Enfermagem do Trabalho - Goiânia"
+      ]
+     }
+    },
+    {
+     "t": 0.052,
+     "ms": 2999,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+Enfermagem+Goi%C3%A2nia&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 15182
+    },
+    {
+     "t": 0.053,
+     "ms": 3045,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Enfermagem+Goi%C3%A2nia&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 12939
+    },
+    {
+     "t": 2.22,
+     "ms": 1730,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermeiro&limit=12&offset=0&state=Goi%C3%A1s",
+     "status": 200,
+     "bytes": 34103,
+     "como": "consulta ao portal Gupy: enfermeiro p1",
+     "achou": {
+      "vagas": 8,
+      "amostra": [
+       "Enfermeiro(a) - domiciliar - Enfermagem",
+       "Enfermeiro(a) Navegador",
+       "Enfermeiro (a) Jr - Assistencial - Hugol",
+       "1232918 ENFERMEIRO AMBULATORIAL - PA ANÁPOLIS"
+      ]
+     }
+    },
+    {
+     "t": 3.125,
+     "ms": 1291,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 3.159,
+     "ms": 1378,
+     "etapa": "E5",
+     "fonte": "corengo.org.br",
+     "url": "https://www.corengo.org.br/robots.txt",
+     "status": 404,
+     "bytes": 146
+    },
+    {
+     "t": 3.125,
+     "ms": 1658,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 3.126,
+     "ms": 1706,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 3.132,
+     "ms": 1710,
+     "etapa": "E5",
+     "fonte": "clinicavittagoiania.com.br",
+     "url": "https://clinicavittagoiania.com.br/robots.txt",
+     "status": 200,
+     "bytes": 118
+    },
+    {
+     "t": 3.124,
+     "ms": 1905,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 3.139,
+     "ms": 2067,
+     "etapa": "E5",
+     "fonte": "hospitalsantahelenagoiania.com.br",
+     "url": "https://hospitalsantahelenagoiania.com.br/robots.txt",
+     "status": 403,
+     "bytes": 199,
+     "erro": "bloqueio (nao contornado)"
+    },
+    {
+     "t": 3.162,
+     "ms": 2709,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+enfermeiro+Goi%C3%A2nia+site%3Agov.br+hospital+municipal+Goiania+enfermeiro&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8869
+    },
+    {
+     "t": 3.28,
+     "ms": 2709,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=concurso+enfermagem+Goi%C3%A1s+SEADSES+edital+enfermeiro+Goi%C3%A2nia&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6878
+    },
+    {
+     "t": 4.417,
+     "ms": 1655,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro",
+     "status": 200,
+     "bytes": 353765,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Enfermeiro em Goiânia | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 16,
+      "links": 50,
+      "amostra": [
+       "7 Vagas de Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro de Centro Cirúrgico"
+      ]
+     }
+    },
+    {
+     "t": 3.264,
+     "ms": 2868,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+enfermeiro+Goi%C3%A2nia+hospital+privado+%22enfermeiro%22+%22Goi%C3%A2nia%22&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 14944
+    },
+    {
+     "t": 4.537,
+     "ms": 1617,
+     "etapa": "E5",
+     "fonte": "corengo.org.br",
+     "url": "https://www.corengo.org.br/categoria/banco-de-emprego/",
+     "status": 200,
+     "bytes": 418003,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Banco de Emprego | Conselho Regional de Enfermagem de Goiás",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 3,
+      "links_de_vaga": 0,
+      "links": 84,
+      "amostra": []
+     }
+    },
+    {
+     "t": 4.843,
+     "ms": 2434,
+     "etapa": "E5",
+     "fonte": "clinicavittagoiania.com.br",
+     "url": "https://clinicavittagoiania.com.br/trabalhe-conosco",
+     "status": 200,
+     "bytes": 92166,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Clínica Vittá Goiânia",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 138,
+      "amostra": []
+     }
+    },
+    {
+     "t": 4.953,
+     "ms": 2434,
+     "etapa": "E5",
+     "fonte": "corengo.org.br",
+     "url": "https://www.corengo.org.br/",
+     "status": 200,
+     "bytes": 430620,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Conselho Regional de Enfermagem de Goiás",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 84,
+      "amostra": []
+     }
+    },
+    {
+     "t": 4.784,
+     "ms": 2856,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-go/",
+     "status": 200,
+     "bytes": 68299,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE ENFERMEIRO EM Goiás / GO",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 58,
+      "links": 160,
+      "amostra": [
+       "Enfermeiro(a) Navegador",
+       "Enfermeiro (a) Jr - Assistencial - Hugol",
+       "HCN - Enfermeiro",
+       "1232918 ENFERMEIRO AMBULATORIAL - PA ANÁPOLIS"
+      ]
+     }
+    },
+    {
+     "t": 6.16,
+     "ms": 1813,
+     "etapa": "E5",
+     "fonte": "saude.goiania.go.gov.br",
+     "url": "https://saude.goiania.go.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 2800
+    },
+    {
+     "t": 6.163,
+     "ms": 1813,
+     "etapa": "E5",
+     "fonte": "goiania.go.gov.br",
+     "url": "https://www.goiania.go.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 2798
+    },
+    {
+     "t": 5.03,
+     "ms": 3187,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-goiania-go",
+     "status": 200,
+     "bytes": 494994,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Enfermeiro em Goiânia / GO",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 158,
+      "links": 247,
+      "amostra": [
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 7.645,
+     "ms": 1077,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro?Pagina=2",
+     "status": 200,
+     "bytes": 351155,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 4.832,
+     "ms": 4003,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/enfermeiro/goiania-go",
+     "status": 200,
+     "bytes": 218330,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de enfermeiro em Goiânia - GO | Sólides Vagas",
+      "jsonld_vagas": 9,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 72,
+      "amostra": [
+       "ENFERMEIRO(A) DO TRABALHO - PL",
+       "Estágio de Enfermagem",
+       "ENFERMEIRO NAVEGADOR",
+       "Enfermeira Visitadora | Goiânia - GO | Banco de Talentos"
+      ]
+     }
+    },
+    {
+     "t": 7.647,
+     "ms": 2344,
+     "etapa": "E5",
+     "fonte": "acessoainformacao.aparecida.go.gov.br",
+     "url": "https://acessoainformacao.aparecida.go.gov.br/robots.txt",
+     "status": 403,
+     "bytes": 118,
+     "erro": "bloqueio (nao contornado)"
+    },
+    {
+     "t": 8.385,
+     "ms": 1673,
+     "etapa": "E5",
+     "fonte": "saude.goiania.go.gov.br",
+     "url": "https://saude.goiania.go.gov.br/",
+     "status": 200,
+     "bytes": 83041,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Página Inicial | Secretaria Municipal de Saúde",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 155,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.622,
+     "ms": 1439,
+     "etapa": "E5",
+     "fonte": "clinicavittagoiania.com.br",
+     "url": "https://clinicavittagoiania.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 273462
+    },
+    {
+     "t": 8.62,
+     "ms": 1450,
+     "etapa": "E5",
+     "fonte": "corengo.org.br",
+     "url": "https://www.corengo.org.br/sitemap.xml",
+     "status": 301,
+     "bytes": 2,
+     "para": "https://www.corengo.org.br/wp-sitemap.xml"
+    },
+    {
+     "t": 7.973,
+     "ms": 2099,
+     "etapa": "E5",
+     "fonte": "saude.goiania.go.gov.br",
+     "url": "https://saude.goiania.go.gov.br/editas-de-chamamento-publico/",
+     "status": 200,
+     "bytes": 138228,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Editais de Chamamento Público | Secretaria Municipal de Saúde",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 76,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.207,
+     "ms": 1876,
+     "etapa": "E5",
+     "fonte": "corengo.org.br",
+     "url": "https://www.corengo.org.br/feed/",
+     "status": 200,
+     "bytes": 106211,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 12,
+      "itens_de_vaga": 0,
+      "amostra": [
+       "Incentivo ao primeiro emprego na Enfermagem vira Lei em Goiás",
+       "Coren-GO reconhece trajetória de Alaniel Morais Silva com indicação a…",
+       "AVISO DE DISPENSA ELETRÔNICA Nº 9/2026",
+       "Coren-GO integra Comitê Estadual de Investigação de Transmissão Verti…"
+      ]
+     }
+    },
+    {
+     "t": 8.4,
+     "ms": 1698,
+     "etapa": "E5",
+     "fonte": "goiania.go.gov.br",
+     "url": "https://www.goiania.go.gov.br/",
+     "status": 200,
+     "bytes": 177303,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Prefeitura de Goiânia – Prefeitura de Goiânia",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 148,
+      "amostra": []
+     }
+    },
+    {
+     "t": 7.976,
+     "ms": 2129,
+     "etapa": "E5",
+     "fonte": "goiania.go.gov.br",
+     "url": "https://www.goiania.go.gov.br/sing_servicos/concursos-e-processos-seletivos/",
+     "status": 200,
+     "bytes": 147108,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Concursos e Processos Seletivos Simplificados – Prefeitura de Goiânia",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 70,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.447,
+     "ms": 1746,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-go/2/",
+     "status": 200,
+     "bytes": 68756,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "HETRIN - Enfermeiro",
+       "Enfermeiro(a)",
+       "Enfermeiro Educador - ISA Experience Regional – Goiânia",
+       "Enfermeiro(a) do Trabalho II"
+      ]
+     }
+    },
+    {
+     "t": 10.07,
+     "ms": 1513,
+     "etapa": "E5",
+     "fonte": "corengo.org.br",
+     "url": "https://www.corengo.org.br/wp-sitemap.xml",
+     "status": 200,
+     "bytes": 1509
+    },
+    {
+     "t": 11.002,
+     "ms": 1438,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro?Pagina=3",
+     "status": 200,
+     "bytes": 352721,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 11.072,
+     "ms": 1386,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-go/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 11.768,
+     "ms": 920,
+     "etapa": "E5",
+     "fonte": "saude.goiania.go.gov.br",
+     "url": "https://saude.goiania.go.gov.br/wp-sitemap.xml",
+     "status": 200,
+     "bytes": 669
+    },
+    {
+     "t": 11.974,
+     "ms": 830,
+     "etapa": "E5",
+     "fonte": "clinicavittagoiania.com.br",
+     "url": "https://clinicavittagoiania.com.br/trabalhe-conosco",
+     "status": 200,
+     "bytes": 92166,
+     "como": "vaga de amostra do sitemap",
+     "achou": {
+      "jsonld_vagas": 0,
+      "urls_de_vaga_no_sitemap": 1
+     }
+    },
+    {
+     "t": 12.239,
+     "ms": 1005,
+     "etapa": "E5",
+     "fonte": "goiania.go.gov.br",
+     "url": "https://www.goiania.go.gov.br/agora/prefeitura-de-goiania-disponibiliza-1-201-vagas-de-emprego-nesta-semana",
+     "status": 200,
+     "bytes": 98301,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Prefeitura de Goiânia disponibiliza 1.201 vagas de emprego nesta semana – Agênci",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 3,
+      "links_de_vaga": 0,
+      "links": 33,
+      "amostra": []
+     }
+    },
+    {
+     "t": 12.459,
+     "ms": 934,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-go/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 12.591,
+     "ms": 1282,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/enfermeiro-de-centro-cirurgico",
+     "status": 200,
+     "bytes": 366781,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "5 Vagas de Enfermeiro",
+       "2 Vagas de Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 9.693,
+     "ms": 4243,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-goiania-go?Page=2",
+     "status": 200,
+     "bytes": 496716,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 13.388,
+     "ms": 1379,
+     "etapa": "E5",
+     "fonte": "goiania.go.gov.br",
+     "url": "https://www.goiania.go.gov.br/feed/",
+     "status": 200,
+     "bytes": 105193,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 10,
+      "itens_de_vaga": 0,
+      "amostra": [
+       "Procon Goiânia encontra variação de até 200,20% nos preços de produto…",
+       "Bairro Capuava celebra 71 anos com shows gratuitos neste sábado, 19",
+       "Natal no Mutirama terá show gratuito com Tirullipa, Rafael Garcez e K…",
+       "Mabel entrega 150 escrituras no Bairro da Vitória e Goiânia chega a 1…"
+      ]
+     }
+    },
+    {
+     "t": 12.639,
+     "ms": 3004,
+     "etapa": "E5",
+     "fonte": "goiania.go.gov.br",
+     "url": "https://www.goiania.go.gov.br/wp-sitemap.xml",
+     "status": 200,
+     "bytes": 2599
+    },
+    {
+     "t": 14.356,
+     "ms": 1686,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-goiania-go?Page=3",
+     "status": 200,
+     "bytes": 496038,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 16.238,
+     "ms": 2056,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-goiania-go?Page=10",
+     "status": 200,
+     "bytes": 496847,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Enfermeiro de centro cirúrgico",
+       "Enfermeiro de centro cirúrgico",
+       "Enfermeiro de centro cirúrgico",
+       "Enfermeiro de centro cirúrgico"
+      ]
+     }
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-goiania-go",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-go/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/enfermeiro/goiania-go"
+   },
+   "consultas": [
+    {
+     "query": "vagas Enfermagem Goiânia",
+     "status": "OK",
+     "n_resultados": 21,
+     "detalhe": "21 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-maua",
+       "title": "Vagas de emprego para maua | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://sistemas.maua.sp.gov.br/Vagas/",
+       "title": "Vagas de Emprego",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-enfermagem-l-goi%C3%A2nia,-go-vagas.html?vjk=7fc27bc1bc0041e3",
+       "title": "Vagas de Enfermagem em Goiânia, GO | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/sp/maua/",
+       "title": "Vagas de emprego em Maua, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/vagas",
+       "title": "Vagas de emprego em | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/em-maua-sp",
+       "title": "107.877 vagas de emprego em Mauá, SP - Empregos.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-enfermagem-em-goiania",
+       "title": "Vagas de emprego para enfermagem em goiania | Vagas.com",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=mau%C3%A1",
+       "title": "Vagas de mauá | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-em-maua,-sp.aspx",
+       "title": "Vagas de Emprego em Mauá - SP | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-enfermeiro-goiania-l-goi%C3%A2nia,-go-vagas.html?vjk=36bdee58334fe169",
+       "title": "Vagas de Enfermeiro Goiania em Goiânia, GO | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/l-mau%c3%a1,-sp-vagas.html",
+       "title": "Vagas em Mauá, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-mau%C3%A1,-sp-vagas.html",
+       "title": "Vagas em Mauá, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/enfermeiro-vagas-goi%C3%A2nia-e-regi%C3%A3o",
+       "title": "65 vagas de Enfermeiro em: Goiânia, Goiás, Brasil - LinkedIn Brasil",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/enfermeiro/goiania-go/",
+       "title": "Vagas de emprego de Enfermeiro em Goiania, GO | Catho",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-enfermagem/Goi%C3%A2nia%2c-GO",
+       "title": "Vagas de Enfermagem em Goiânia, GO (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-goiania-go",
+       "title": "Vagas de emprego para Enfermeiro em Goiânia / GO - BNE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/goi%C3%A2nia-enfermeiro-vagas-SRCH_IL.0,7_IC2398468_KO8,18.htm",
+       "title": "57 vagas de enfermeiro - Goiânia | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/enfermeiro-goi%C3%A2nia-vagas-goi%C3%A2nia",
+       "title": "Vagas de Enfermeiro Goiânia em Brasil (2,000+ vagas) | LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-em-goiania-go/enfermagem",
+       "title": "Vagas de emprego - enfermagem em Goiânia/GO | BNE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Enfermagem Goiânia",
+     "status": "OK",
+     "n_resultados": 17,
+     "detalhe": "17 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-enfermagem-cl%C3%ADnica/Goi%C3%A2nia%2C-GO",
+       "title": "Vagas de emprego Enfermagem clínica Goiânia, GO - Jooble",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-enfermeiro-trabalhe-conosco-l-goi%C3%A2nia,-go-vagas.html",
+       "title": "Vagas: enfermeiro trabalhe conosco - Goiânia, GO - Indeed",
+       "engines": [
+        "duckduckgo",
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/enfermeiro-vagas-goi%C3%A2nia",
+       "title": "Vagas de Enfermeiro em Goiânia, Goiás, Brasil (69 vagas) | LinkedIn",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-enfermagem-em-goiania",
+       "title": "Vagas de emprego para enfermagem em goiania | Vagas.com",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/enfermeiro/goiania-go/",
+       "title": "Vagas de emprego de Enfermeiro em Goiania, GO | Catho",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-enfermeiro-goiania-l-goi%C3%A2nia,-go-vagas.html?vjk=36bdee58334fe169",
+       "title": "Vagas de Enfermeiro Goiania em Goiânia, GO | Indeed",
+       "engines": [
+        "duckduckgo",
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-enfermeiro-trabalhe-conosco-l-goi%c3%a2nia,-go-vagas.html",
+       "title": "Vagas: enfermeiro trabalhe conosco - Goiânia, GO - Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goi%C3%A2nia-go/enfermeiro",
+       "title": "Vagas de Emprego de Enfermeiro em Goiânia | Trabalha Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-em-goiania-go/enfermagem",
+       "title": "Vagas de emprego - enfermagem em Goiânia/GO | BNE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-goiania-go/",
+       "title": "Vagas de Emprego de ENFERMEIRO em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-enfermagem/Goi%c3%a2nia%2c-GO",
+       "title": "Vagas de Enfermagem em Goiânia, GO (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-enfermagem/Goi%C3%A2nia%2c-GO",
+       "title": "Vagas de Enfermagem em Goiânia, GO (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-enfermeiro-goiania-l-goi%c3%a2nia,-go-vagas.html?vjk=36bdee58334fe169",
+       "title": "Vagas de Enfermeiro Goiania em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://clinicavittagoiania.com.br/trabalhe-conosco",
+       "title": "Trabalhe Conosco",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://hospitalsantahelenagoiania.com.br/trabalhe-conosco/",
+       "title": "Trabalhe conosco - Hospital Santa Helena",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.corengo.org.br/categoria/banco-de-emprego/",
+       "title": "Banco de Emprego - Conselho Regional de Enfermagem de Goiás",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=enfermeiro&state=Goi%C3%A1s",
+       "title": "Vagas de enfermeiro em Goiás | Encontre oportunidades",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 4,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://saude.goiania.go.gov.br/editas-de-chamamento-publico/",
+       "title": "Editais de Chamamento Público | Secretaria Municipal de Saúde",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://saude.goiania.go.gov.br/editas-de-chamamento-publico/edital-de-chamamento-publico-no-007-2024/",
+       "title": "EDITAL DE CHAMAMENTO PÚBLICO Nº 007/2024",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.goiania.go.gov.br/sing_servicos/concursos-e-processos-seletivos/",
+       "title": "Concursos e Processos Seletivos Simplificados - Goiânia",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://goias.gov.br/saude/tags/processo-seletivo/",
+       "title": "Processo Seletivo – Saúde",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.goiania.go.gov.br/sing_transparencia/processos-seletivos/",
+       "title": "Processos Seletivos – Prefeitura de Goiânia - goiania.go.gov.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://goias.gov.br/saude/hdt-abre-selecao-para-22-cargos-em-goiania/",
+       "title": "HDT abre seleção para 22 cargos em Goiânia – Saúde",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://selecao.go.gov.br/edital/edital-n-0022026seadses_processo-seletivo-simplificado_ses%7C94",
+       "title": "Processo Seletivo Simplificado - EDITAL Nº 002/2026-SEAD/SES",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://selecao.go.gov.br/edital/edital-n-0012025seadses_processo-seletivo-simplificado_ses%7C76",
+       "title": "Processo Seletivo Simplificado - EDITAL Nº 001/2025-SEAD/SES",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://acessoainformacao.aparecida.go.gov.br/cidadao/concursos_selecoes/selecoes",
+       "title": "Seleções - Prefeitura de Aparecida de Goiânia - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://goianesia.go.gov.br/edital-de-chamamento-publico-para-credenciamento-de-profissionais-de-saude/",
+       "title": "Edital de chamamento público para credenciamento de Profissionais de ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+     "status": "OK",
+     "n_resultados": 20,
+     "detalhe": "20 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-maua",
+       "title": "Vagas de emprego para maua | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://sistemas.maua.sp.gov.br/Vagas/",
+       "title": "Vagas de Emprego",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-enfermeiro-goiania-l-goi%C3%A2nia,-go-vagas.html?vjk=36bdee58334fe169",
+       "title": "Vagas de Enfermeiro Goiania em Goiânia, GO | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/sp/maua/",
+       "title": "Vagas de emprego em Maua, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/vagas",
+       "title": "Vagas de emprego em | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/em-maua-sp",
+       "title": "107.877 vagas de emprego em Mauá, SP - Empregos.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-enfermeiro-l-goi%C3%A2nia,-go-vagas.html?vjk=5e2db1ed8652cd6c",
+       "title": "Vagas de Enfermeiro em Goiânia, GO | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=mau%C3%A1",
+       "title": "Vagas de mauá | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-em-maua,-sp.aspx",
+       "title": "Vagas de Emprego em Mauá - SP | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/goi%C3%A2nia-enfermeiro-enfermeiro-vagas-SRCH_IL.0,7_IC2398468_KO8,29.htm",
+       "title": "82 vagas de enfermeiro enfermeiro - Goiânia | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/l-mau%c3%a1,-sp-vagas.html",
+       "title": "Vagas em Mauá, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-mau%C3%A1,-sp-vagas.html",
+       "title": "Vagas em Mauá, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/goi%C3%A2nia-enfermeiro-vagas-SRCH_IL.0,7_IC2398468_KO8,18.htm",
+       "title": "57 vagas de enfermeiro - Goiânia | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/enfermeiro-vagas-goi%C3%A2nia-e-regi%C3%A3o",
+       "title": "65 vagas de Enfermeiro em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-enfermeiro-hospitalar/Goi%C3%A2nia%2C-GO",
+       "title": "Vagas de emprego Enfermeiro hospitalar Goiânia, GO - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-enfermeiro/Goi%C3%A2nia%2C-GO",
+       "title": "Vagas de Enfermeiro em Goiânia, GO (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goi%C3%A2nia-go/enfermeiro",
+       "title": "Vagas de Emprego de Enfermeiro em Goiânia | Trabalha Brasil",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro-hospitalar",
+       "title": "Vagas de emprego para Enfermeiro Hospitalar em Goiânia/GO",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://concursosnobrasil.com/concursos/",
+       "title": "Concursos Abertos em todo o Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.pciconcursos.com.br/concursos/ba/senhor-do-bonfim",
+       "title": "Concursos em Senhor do Bonfim - BA",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.pciconcursos.com.br/concursos/",
+       "title": "PCI Concursos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://concursosnobrasil.com/",
+       "title": "Concursos no Brasil | Concursos Públicos Abertos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.acheconcursos.com.br/concursos-abertos",
+       "title": "Concursos abertos 2026/2027: lista de hoje com mais de 35 mil vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.acheconcursos.com.br/concursos-previstos",
+       "title": "Concursos previstos para 2026/2027",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://jcconcursos.com.br/",
+       "title": "Concursos Públicos e Empregos - Jornal dos Concursos · JC Concursos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://concursovirtual.com.br/",
+       "title": "Concurso Virtual",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ifbaiano.edu.br/portal/concursos/",
+       "title": "Concursos e Seleções – IF Baiano",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://concursos.estrategia.com/portal/concursos-abertos/",
+       "title": "Concursos Abertos: milhares de vagas e iniciais de até R$ 32 mil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-goiania-go",
+     "queries": [
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 80,
+      "vagas": 50,
+      "start_s": 9.684,
+      "end_s": 18.499
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "url_busca": "https://www.bne.com.br/vagas-de-emprego-em-goiania-go/enfermagem",
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-goiania-go",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-goiania-go",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.123,
+     "e5_end_s": 9.684,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro",
+     "queries": [
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\""
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 7.644,
+      "end_s": 14.244
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "url_busca": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro-hospitalar",
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.124,
+     "e5_end_s": 7.642,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-go/",
+     "queries": [
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 8.444,
+      "end_s": 13.394
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "url_busca": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-goiania-go/",
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-go/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-enfermeiro-em-go/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.125,
+     "e5_end_s": 8.443,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/enfermeiro/goiania-go",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 9,
+      "vagas": 9,
+      "start_s": 10.055,
+      "end_s": 10.056
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/enfermeiro/goiania-go",
+     "detalhe": "9 JobPosting em https://vagas.solides.com.br/vagas/enfermeiro/goiania-go",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.125,
+     "e5_end_s": 10.051,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-em-maua",
+     "queries": [
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\""
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "sistemas.maua.sp.gov.br",
+     "host": "sistemas.maua.sp.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://sistemas.maua.sp.gov.br/Vagas/",
+     "queries": [
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\""
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/q-enfermagem-l-goi%C3%A2nia,-go-vagas.html?vjk=7fc27bc1bc0041e3",
+     "queries": [
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\""
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/sp/maua/",
+     "queries": [
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\""
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.gupy.io",
+     "host": "portal.gupy.io",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.gupy.io/vagas",
+     "queries": [
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\""
+     ],
+     "status": "IGNORADO",
+     "motivo": "ja conectada (E3a: Gupy portal)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/vagas/em-maua-sp",
+     "queries": [
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\""
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/empregos-em-maua,-sp.aspx",
+     "queries": [
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\""
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/enfermeiro-vagas-goi%C3%A2nia-e-regi%C3%A3o",
+     "queries": [
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\""
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-enfermagem/Goi%C3%A2nia%2c-GO",
+     "queries": [
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\""
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/goi%C3%A2nia-enfermeiro-vagas-SRCH_IL.0,7_IC2398468_KO8,18.htm",
+     "queries": [
+      "vagas Enfermagem Goiânia",
+      "vagas Enfermagem Goiânia",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\"",
+      "vagas enfermeiro Goiânia hospital privado \"enfermeiro\" \"Goiânia\""
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "clinicavittagoiania.com.br",
+     "host": "clinicavittagoiania.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://clinicavittagoiania.com.br/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://clinicavittagoiania.com.br/trabalhe-conosco",
+     "detalhe": "desistencia antecipada: pagina de vagas estatica (1 pag.) sem ATS/JSON-LD/feed, sem lista de vagas e sem sitemap de vagas; nao explorou outros caminhos",
+     "paginas_lidas": 1,
+     "requisicoes_e5": 2,
+     "desistencia_antecipada": true,
+     "e5_start_s": 3.126,
+     "e5_end_s": 11.626,
+     "fonte_valida": false
+    },
+    {
+     "key": "hospitalsantahelenagoiania.com.br",
+     "host": "hospitalsantahelenagoiania.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://hospitalsantahelenagoiania.com.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia"
+     ],
+     "status": "REJEITADO",
+     "motivo": "captcha/403",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 6,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://hospitalsantahelenagoiania.com.br/trabalhe-conosco/",
+     "detalhe": "BLOQUEADO (HTTP 403); nao contornado",
+     "paginas_lidas": 0,
+     "requisicoes_e5": 0,
+     "e5_start_s": 3.126,
+     "e5_end_s": 5.207,
+     "fonte_valida": false
+    },
+    {
+     "key": "corengo.org.br",
+     "host": "corengo.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.corengo.org.br/categoria/banco-de-emprego/",
+     "queries": [
+      "trabalhe conosco Enfermagem Goiânia",
+      "trabalhe conosco Enfermagem Goiânia"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 7,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.corengo.org.br/categoria/banco-de-emprego/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 5,
+     "e5_start_s": 3.127,
+     "e5_end_s": 11.592,
+     "fonte_valida": false
+    },
+    {
+     "key": "saude.goiania.go.gov.br",
+     "host": "saude.goiania.go.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://saude.goiania.go.gov.br/editas-de-chamamento-publico/",
+     "queries": [
+      "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro",
+      "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 8,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://saude.goiania.go.gov.br/editas-de-chamamento-publico/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 6.15,
+     "e5_end_s": 12.689,
+     "fonte_valida": false
+    },
+    {
+     "key": "goiania.go.gov.br",
+     "host": "goiania.go.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.goiania.go.gov.br/sing_servicos/concursos-e-processos-seletivos/",
+     "queries": [
+      "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro",
+      "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 9,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.goiania.go.gov.br/sing_servicos/concursos-e-processos-seletivos/",
+     "detalhe": "3 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "promissora": true,
+     "paginas_lidas": 3,
+     "requisicoes_e5": 5,
+     "e5_start_s": 6.15,
+     "e5_end_s": 15.646,
+     "fonte_valida": false
+    },
+    {
+     "key": "goias.gov.br",
+     "host": "goias.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://goias.gov.br/saude/hdt-abre-selecao-para-22-cargos-em-goiania/",
+     "queries": [
+      "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro",
+      "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 8,
+      "vence": "2027-01-10T09:01:43",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "selecao.go.gov.br",
+     "host": "selecao.go.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://selecao.go.gov.br/edital/edital-n-0022026seadses_processo-seletivo-simplificado_ses%7C94",
+     "queries": [
+      "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro",
+      "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "acessoainformacao.aparecida.go.gov.br",
+     "host": "acessoainformacao.aparecida.go.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://acessoainformacao.aparecida.go.gov.br/cidadao/concursos_selecoes/selecoes",
+     "queries": [
+      "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro"
+     ],
+     "status": "REJEITADO",
+     "motivo": "captcha/403",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 10,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://acessoainformacao.aparecida.go.gov.br/cidadao/concursos_selecoes/selecoes",
+     "detalhe": "BLOQUEADO (HTTP 403); nao contornado",
+     "paginas_lidas": 0,
+     "requisicoes_e5": 0,
+     "e5_start_s": 7.645,
+     "e5_end_s": 9.992,
+     "fonte_valida": false
+    },
+    {
+     "key": "goianesia.go.gov.br",
+     "host": "goianesia.go.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://goianesia.go.gov.br/edital-de-chamamento-publico-para-credenciamento-de-profissionais-de-saude/",
+     "queries": [
+      "vagas enfermeiro Goiânia site:gov.br hospital municipal Goiania enfermeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "concursosnobrasil.com",
+     "host": "concursosnobrasil.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://concursosnobrasil.com/concursos/",
+     "queries": [
+      "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia",
+      "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: site de concursos publicos (vagas de concurso, fora do escopo)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "pciconcursos.com.br",
+     "host": "pciconcursos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.pciconcursos.com.br/concursos/ba/senhor-do-bonfim",
+     "queries": [
+      "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia",
+      "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: site de concursos publicos (vagas de concurso, fora do escopo)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "acheconcursos.com.br",
+     "host": "acheconcursos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.acheconcursos.com.br/concursos-abertos",
+     "queries": [
+      "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia",
+      "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: site de concursos publicos (vagas de concurso, fora do escopo)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "jcconcursos.com.br",
+     "host": "jcconcursos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://jcconcursos.com.br/",
+     "queries": [
+      "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: site de concursos publicos (vagas de concurso, fora do escopo)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "concursovirtual.com.br",
+     "host": "concursovirtual.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://concursovirtual.com.br/",
+     "queries": [
+      "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: site de concursos publicos (vagas de concurso, fora do escopo)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ifbaiano.edu.br",
+     "host": "ifbaiano.edu.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ifbaiano.edu.br/portal/concursos/",
+     "queries": [
+      "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "concursos.estrategia.com",
+     "host": "concursos.estrategia.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://concursos.estrategia.com/portal/concursos-abertos/",
+     "queries": [
+      "concurso enfermagem Goiás SEADSES edital enfermeiro Goiânia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: site de concursos publicos (vagas de concurso, fora do escopo)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Tecnico De Enfermagem - Coletador - Laboratório",
+     "company": "Trabalhe Conosco Unimed Goiânia",
+     "location": "Goiânia, Goiás",
+     "url": "https://unimedgoiania.gupy.io/job/eyJqb2JJZCI6MTI5Njk4MjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Unimed Goiânia é uma cooperativa de trabalho médico fundada em 1978, inspirada nos princípios do cooperativismo e na valorização do profissional médico. Integrante do Sistema Nacional Unimed, atua há mais de 47 anos oferecendo assistência à saúde humanizada, ética e de qualidade.Com mais de 2.900…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 0,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.74,
+     "e7_start_s": 2.22,
+     "e7_end_s": 3.706,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico De Enfermagem - Unidomiciliar - Enfermagem",
+     "company": "Trabalhe Conosco Unimed Goiânia",
+     "location": "Goiânia, Goiás",
+     "url": "https://unimedgoiania.gupy.io/job/eyJqb2JJZCI6MTI5ODA3ODQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Unimed Goiânia é uma cooperativa de trabalho médico fundada em 1978, inspirada nos princípios do cooperativismo e na valorização do profissional médico. Integrante do Sistema Nacional Unimed, atua há mais de 47 anos oferecendo assistência à saúde humanizada, ética e de qualidade.Com mais de 2.900…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 1,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.64,
+     "e7_start_s": 2.22,
+     "e7_end_s": 3.494,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.66,
+     "fit_nivel_acima": 0.16,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Técnico de Enfermagem - Imagem",
+     "company": "Trabalhe Conosco Unimed Goiânia",
+     "location": "Goiânia, Goiás",
+     "url": "https://unimedgoiania.gupy.io/job/eyJqb2JJZCI6MTI5Nzc0OTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Unimed Goiânia é uma cooperativa de trabalho médico fundada em 1978, inspirada nos princípios do cooperativismo e na valorização do profissional médico. Integrante do Sistema Nacional Unimed, atua há mais de 47 anos oferecendo assistência à saúde humanizada, ética e de qualidade.Com mais de 2.900…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 2,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.75,
+     "e7_start_s": 2.22,
+     "e7_end_s": 3.713,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro(a) - domiciliar - Enfermagem",
+     "company": "Segmento da saúde",
+     "location": "Goiânia, Goiás",
+     "url": "https://empresa-confidencialsaude.gupy.io/job/eyJqb2JJZCI6MTI5MzEwMTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Unimed Goiânia é uma cooperativa de trabalho médico fundada em 1978, inspirada nos princípios do cooperativismo e na valorização do profissional médico. Integrante do Sistema Nacional Unimed, atua há mais de 47 anos oferecendo assistência à saúde humanizada, ética e de qualidade.Com mais de 2.900…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 4,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 2.22,
+     "e7_end_s": 3.503,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Técnico Enfermagem Crônico",
+     "company": "DaVita Tratamento Renal - Serviços Assistenciais aos Pacientes",
+     "location": "Goiânia, Goiás",
+     "url": "https://servicosassistenciais.gupy.io/job/eyJqb2JJZCI6MTI2Nzk0MjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Jeito DaVita O Jeito de Ser DaVita significa que nós dedicamos nossas Mentes, Corações e Mãos para atingir a Missão, vivenciar os Valores e construir uma Aldeia saudável. Cuidamos uns dos outros com a mesma intensidade com que cuidamos dos nossos pacientes.Gostou? Junte-se a nós e faça a diferença …",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 5,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.84,
+     "e7_start_s": 2.221,
+     "e7_end_s": 3.566,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Enfermagem - Itaberaí / GO",
+     "company": "SSA - São Salvador Alimentos",
+     "location": "Itaberaí, Goiás",
+     "url": "https://ssa.gupy.io/job/eyJqb2JJZCI6MTI5MDAyODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Buscamos Talentos para produzir alimentos com amor, zelando pelos processos e garantindo a qualidade dos nossos produtos para continuarmos alimentando vidas e construindo sonhos!Se você é um(a) profissional determinado, possui senso de propriedade e que busca por desenvolvimento profissional, a SSA…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Itaberaí",
+     "new_source": false,
+     "rank": 6,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 2.221,
+     "e7_end_s": 3.649,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.56,
+     "fit_nivel_acima": 0.16,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "TECNICO ENFERMAGEM HOSPITALAR - CENTRO CIRURGICO (PROMED)",
+     "company": "Página de Carreira",
+     "location": "Goiânia, Goiás",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5MzYyNTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 7,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.66,
+     "e7_start_s": 2.221,
+     "e7_end_s": 3.485,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.77,
+     "fit_nivel_acima": 0.22,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "TECNICO ENFERMAGEM HOSPITALAR - CME (PROMED)",
+     "company": "Página de Carreira",
+     "location": "Goiânia, Goiás",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5MzYyMzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 8,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.73,
+     "e7_start_s": 2.221,
+     "e7_end_s": 3.464,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO ENFERMAGEM HOSPITALAR - INTERNAÇÃO (PROMED)",
+     "company": "Página de Carreira",
+     "location": "Goiânia, Goiás",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5MzYyMDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 9,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.65,
+     "e7_start_s": 3.464,
+     "e7_end_s": 4.997,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.73,
+     "fit_nivel_acima": 0.19,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "TECNICO ENFERMAGEM HOSPITALAR - UTI ADULTO (PROMED)",
+     "company": "Página de Carreira",
+     "location": "Goiânia, Goiás",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5MzU1ODIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 10,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.7,
+     "e7_start_s": 3.485,
+     "e7_end_s": 4.866,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO ENFERMAGEM HOSPITALAR - CLINICA MEDICA PROMED - GO",
+     "company": "Página de Carreira",
+     "location": "Goiânia, Goiás",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5MDE3NjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Exercer atividades assistenciais de Técnico de Enfermagem na Clinica Médica Adulto prestando cuidados integrais aos pacientes de acordo com o plano assistencial estabelecido, atuando na sala de Emergência e setores de cuidado intensivo, de modo a suprir as necessidades dos mesmos segundo planejamen…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 11,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.73,
+     "e7_start_s": 3.494,
+     "e7_end_s": 4.96,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO DE ENFERMAGEM HOSPITALAR - CME PROMED - GO",
+     "company": "Página de Carreira",
+     "location": "Goiânia, Goiás",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5MDE3NTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 12,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.71,
+     "e7_start_s": 3.503,
+     "e7_end_s": 5.051,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TÉCNICO DE ENFERMAGEM HOSPITALAR - CENTRO CIRURGICO - PROMED - GO",
+     "company": "Página de Carreira",
+     "location": "Goiânia, Goiás",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5MDE3NDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 13,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.66,
+     "e7_start_s": 3.566,
+     "e7_end_s": 5.735,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.71,
+     "fit_nivel_acima": 0.22,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "TÉCNICO DE ENFERMAGEM HOSPITALAR - UTI ADULTO PROMED / GO",
+     "company": "Página de Carreira",
+     "location": "Goiânia, Goiás",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5MDE3MjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 14,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.73,
+     "e7_start_s": 3.649,
+     "e7_end_s": 5.714,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico(a) de Enfermagem do Trabalho - Goiânia",
+     "company": "Porto",
+     "location": "Goiânia, Goiás",
+     "url": "https://porto.gupy.io/job/eyJqb2JJZCI6MTI4MDMxNzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O que a área faz na Porto?A área de Gestão Ambulatorial é responsável por fornecer serviços de ambulatório diretamente nas empresas clientes. Nossa equipe de profissionais altamente qualificados é alocada nas empresas para oferecer um atendimento completo e especializado aos colaboradores.Modelo de…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 15,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.8,
+     "e7_start_s": 3.706,
+     "e7_end_s": 5.969,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Banco de Talentos – Talentos que Conectam | Técnicos de Enfermagem",
+     "company": "Trabalhe Conosco Unimed Goiânia",
+     "location": "Goiânia, Goiás",
+     "url": "https://unimedgoiania.gupy.io/job/eyJqb2JJZCI6MTIyODczMzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Talentos que Conectam | Banco de TalentosO \"Talentos que Conectam\" é o banco de talentos da Unimed Goiânia voltado à identificação e aproximação de profissionais interessados em oportunidades nas áreas de Atendimento.Buscamos profissionais para futuras oportunidades na posição de Técnico de Enferma…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 16,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.52,
+     "e7_start_s": 5.969,
+     "e7_end_s": 7.971,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "COORDENADOR ENFERMAGEM",
+     "company": "Página de Carreira",
+     "location": "Goiânia, Goiás",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTE5MzA2OTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora! Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar! Faça seu cadastro e envie seu currículo!Responsa…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 17,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 3.713,
+     "e7_end_s": 5.688,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.86,
+     "fit_area_adjacente": 0.77,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Enfermeiro(a) Navegador",
+     "company": "A3 Consultoria",
+     "location": "Goiânia, Goiás",
+     "url": "https://a3consultoria.gupy.io/job/eyJqb2JJZCI6MTI5ODc3MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A A3 Consultoria atua em âmbito nacional apoiando organizações no desenvolvimento de pessoas e negócios, com foco em decisões estratégicas e resultados sustentáveis.Neste projeto, assessoramos um cliente do segmento de Plano de Saúde / Associação de classe na condução de um processo seletivo para a…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 1,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 4.866,
+     "e7_end_s": 6.571,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro (a) Jr - Assistencial - Hugol",
+     "company": "FIDI",
+     "location": "Goiânia, Goiás",
+     "url": "https://fidi.gupy.io/job/eyJqb2JJZCI6MTI5NzY2MzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Você ama cuidar de gente? Então vem com a FIDI! 💙Buscamos um profissional de enfermagem apaixonado por cuidar e liderar! 💙Você será responsável por garantir que todos os procedimentos sigam os protocolos e legislações vigentes, além de liderar e orientar a equipe técnica com foco em qualidade, segu…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 2,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.29,
+     "e7_start_s": 4.96,
+     "e7_end_s": 6.963,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.13,
+     "fit_area_adjacente": 0.48,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "1232918 ENFERMEIRO AMBULATORIAL - PA ANÁPOLIS",
+     "company": "Página de Carreira",
+     "location": "Anápolis, Goiás",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5NDg0ODYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Anápolis",
+     "new_source": false,
+     "rank": 3,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 4.997,
+     "e7_end_s": 6.966,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro (a)",
+     "company": "Way Brasil",
+     "location": "Morrinhos, Goiás",
+     "url": "https://waybrasil.gupy.io/job/eyJqb2JJZCI6MTI4NTYzOTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Olá! Estamos entusiasmados em receber você aqui. Junte-se ao nosso time. Estamos em busca de profissionais talentosos, motivados e comprometidos com a qualidade e a inovação.Se você se identifica com esse perfil e deseja fazer parte de uma equipe orientada pela excelência e por resultados, inscreva…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Morrinhos",
+     "new_source": false,
+     "rank": 4,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 5.051,
+     "e7_end_s": 7.26,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro Administrativo Jr - Goias",
+     "company": "Seguros e Benefícios",
+     "location": "Catalão, Goiás",
+     "url": "https://segurosconfidencial.gupy.io/job/eyJqb2JJZCI6MTI3ODg5MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Atuar na gestão e acompanhamento de beneficiários dos programas de saúde corporativa, prestando suporte social, orientação e encaminhamento das demandas recebidas. Ser o elo entre colaboradores, cliente, operadora de saúde e demais parceiros, através da escuta ativa e acolhimento. Responsabilidades…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Catalão",
+     "new_source": false,
+     "rank": 5,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.5,
+     "e7_start_s": 5.688,
+     "e7_end_s": 7.655,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.22,
+     "fit_area_adjacente": 0.57,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Enfermeiro(a) do Trabalho Junior - Anápolis/GO",
+     "company": "Brainfarma",
+     "location": "Anápolis, Goiás",
+     "url": "https://brainfarma.gupy.io/job/eyJqb2JJZCI6MTI3Mjc1NzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Buscamos talentos que possam transformar possibilidades em realidade, que contribuam para nos manter como a melhor e mais completa empresa farmacêutica brasileira, participando da vida das pessoas para que elas vivam mais e melhor. Essa oportunidade está aberta à candidatura de todas as pessoas, in…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Anápolis",
+     "new_source": false,
+     "rank": 6,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.33,
+     "e7_start_s": 5.714,
+     "e7_end_s": 7.926,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.1,
+     "fit_area_adjacente": 0.51,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Enfermeiro Assistencial",
+     "company": "Rede HDIA",
+     "location": "Goiânia, Goiás",
+     "url": "https://hdia.gupy.io/job/eyJqb2JJZCI6NjYyMDk1Miwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Buscamos um profissional que tenha amor em cuidar de pessoas.Desempenho das atividadesPresencialHorário: 08:00 às 17:00 de segunda-feira à sexta-feira (1 hora de intervalo) e 08:00 às 12:00 aos sábadosResponsabilidades e atribuiçõesAvaliação e monitoramento contínuo dos pacientesAdministração espec…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 7,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 5.735,
+     "e7_end_s": 7.667,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar de Enfermagem (Centro Cirurgico)",
+     "company": "Hospital Jacob Facuri",
+     "location": "Goiânia, GO, BR",
+     "url": "https://hjf.vagas.solides.com.br/vaga/938976",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Junior",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.24,
+     "e7_start_s": 10.062,
+     "e7_end_s": 11.536,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.26,
+     "fit_nivel_acima": 0.09,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ENFERMEIRO(A) DO TRABALHO - PL",
+     "company": "GAP SSMA",
+     "location": "Goiânia, GO, BR",
+     "url": "https://gap.vagas.solides.com.br/vaga/RYtzkJAf1c",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Principais Responsabilidades: - Gerenciar o Programa de Controle Médico de Saúde Ocupacional (PCMSO), garantindo conformidade com as normas regulamentadoras; - Monitorar indicadores de saúde ocupacional, elaborando relatórios e propondo ações para redução de afastamentos e doenças relac…",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 10.062,
+     "e7_end_s": 11.526,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio de Enfermagem",
+     "company": "CRD - CENTRO DE RECURSOS DIAGNOSTICOS LTDA",
+     "location": "Goiânia, GO, BR",
+     "url": "https://crdmed.vagas.solides.com.br/vaga/965764",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.1,
+     "e7_start_s": 10.062,
+     "e7_end_s": 11.564,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.12,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ENFERMEIRO NAVEGADOR",
+     "company": "ACCG - Araújo Jorge",
+     "location": "Goiânia, GO, BR",
+     "url": "https://accg.vagas.solides.com.br/vaga/GzIPYohgsB",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 10.063,
+     "e7_end_s": 11.547,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Hospital Jacob Facuri",
+     "location": "Goiânia, GO, BR",
+     "url": "https://hjf.vagas.solides.com.br/vaga/949370",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Pleno",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 10.063,
+     "e7_end_s": 11.49,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Tec Enfermagem trainee",
+     "company": "Hospital Jacob Facuri",
+     "location": "Goiânia, GO, BR",
+     "url": "https://hjf.vagas.solides.com.br/vaga/940497",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Junior; Apoiar a assistência ao paciente de cuidados mínimos, intermédiarios e de alta dependência. Auxiliar nas atividades básicas na unidade de internação Preparar e administrar medicamentos e demais atividades na unidade de internação Oferecer suporte aos pacientes e seus familiares,…",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.19,
+     "e7_start_s": 10.063,
+     "e7_end_s": 11.486,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.23,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Executivo (a) de Vendas / Enfermeiro (a) - Goiânia (GO)",
+     "company": "BENENUTRI COMERCIAL LTDA",
+     "location": "Goiânia, GO, BR",
+     "url": "https://benenutri.vagas.solides.com.br/vaga/874854",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 10.063,
+     "e7_end_s": 11.497,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar de Enfermagem",
+     "company": "Hospital Jacob Facuri",
+     "location": "Goiânia, GO, BR",
+     "url": "https://hjf.vagas.solides.com.br/vaga/818998",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Junior",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.21,
+     "e7_start_s": 10.063,
+     "e7_end_s": 11.521,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.08,
+     "fit_area_adjacente": 0.23,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeira Visitadora | Goiânia - GO | Banco de Talentos",
+     "company": "LACOS SAUDE S.A.",
+     "location": "Goiânia, GO, BR",
+     "url": "https://lacosgrupo.vagas.solides.com.br/vaga/962704",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Pleno",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 11.486,
+     "e7_end_s": 12.436,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR - CLINICA MÉDICA | AMERICA GOIANIA",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-hospitalar-clinica-medica-america-goiania/goiania-go/1239024/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO HOSPITALAR - CLINICA MÉDICA | AMERICA GOIANIA em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 13.398,
+     "e7_end_s": 14.624,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(A) Auditor - Auditoria De Enfermagem",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-auditor-auditoria-de-enfermagem/goiania-go/1215024/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(A) Auditor - Auditoria De Enfermagem em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 13.399,
+     "e7_end_s": 14.679,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) - Centro De Especialidades Unimed - Enfermagem",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-centro-de-especialidades-unimed-enfermagem/goiania-go/1175899/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) - Centro De Especialidades Unimed - Enfermagem em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 13.399,
+     "e7_end_s": 14.666,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR - PRONTO SOCORRO INFANTIL | HOSPITAL AMERICA GOIÂNIA",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-hospitalar-pronto-socorro-infantil-hospital-america-goiania/goiania-go/1105761/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO HOSPITALAR - PRONTO SOCORRO INFANTIL | HOSPITAL AMERICA GOIÂNIA em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 13.399,
+     "e7_end_s": 14.686,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "POL POS - Enfermeiro 36h (Hemodiálise)",
+     "company": "Empresa Confidencial",
+     "location": "Posse, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pol-pos-enfermeiro-36h-hemodialise/posse-go/1471489/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para POL POS - Enfermeiro 36h (Hemodiálise) em Posse.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Posse",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 13.399,
+     "e7_end_s": 14.622,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "HCN - Enfermeiro (Obstetrícia)",
+     "company": "Empresa Confidencial",
+     "location": "Uruaçu, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/hcn-enfermeiro-obstetricia/uruacu-go/1410329/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para HCN - Enfermeiro (Obstetrícia) em Uruaçu.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Uruaçu",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 13.399,
+     "e7_end_s": 14.822,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "POL FOR - Enfermeiro 36h (Hemodiálise)",
+     "company": "Empresa Confidencial",
+     "location": "Formosa, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pol-for-enfermeiro-36h-hemodialise/formosa-go/1404772/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para POL FOR - Enfermeiro 36h (Hemodiálise) em Formosa.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Formosa",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 13.399,
+     "e7_end_s": 14.636,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(A) - Auditor - Auditoria Autorizativa",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-auditor-auditoria-autorizativa/goiania-go/1374923/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(A) - Auditor - Auditoria Autorizativa em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 13.4,
+     "e7_end_s": 14.643,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) - Unidomiciliar - Enfermagem",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-unidomiciliar-enfermagem/goiania-go/1327288/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) - Unidomiciliar - Enfermagem em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 14.622,
+     "e7_end_s": 15.761,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) - Serviço De Atendimento Unimed Adulto - Enfermagem",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-servico-de-atendimento-unimed-adulto-enfermagem/goiania-go/1123559/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) - Serviço De Atendimento Unimed Adulto - Enfermagem em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 14.624,
+     "e7_end_s": 15.799,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) Navegador",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-navegador/goiania-go/1505193/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) Navegador em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 14.636,
+     "e7_end_s": 15.724,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro (a) Jr - Assistencial - Hugol",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-jr-assistencial-hugol/goiania-go/1504221/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro (a) Jr - Assistencial - Hugol em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.21,
+     "e7_start_s": 14.643,
+     "e7_end_s": 15.746,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.39,
+     "fit_nivel_acima": 0.11,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "HCN - Enfermeiro",
+     "company": "Empresa Confidencial",
+     "location": "Uruaçu, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/hcn-enfermeiro/uruacu-go/1503389/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para HCN - Enfermeiro em Uruaçu.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Uruaçu",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 14.666,
+     "e7_end_s": 15.809,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "1232918 ENFERMEIRO AMBULATORIAL - PA ANÁPOLIS",
+     "company": "Empresa Confidencial",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/1232918-enfermeiro-ambulatorial-pa-anapolis/anapolis-go/1491924/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para 1232918 ENFERMEIRO AMBULATORIAL - PA ANÁPOLIS em Anápolis.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 14.679,
+     "e7_end_s": 15.816,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO(A)",
+     "company": "Empresa Confidencial",
+     "location": "Morrinhos, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a/morrinhos-go/1471823/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO(A) em Morrinhos.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Morrinhos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.73,
+     "e7_start_s": 14.686,
+     "e7_end_s": 15.803,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro Administrativo Jr - Goias",
+     "company": "Empresa Confidencial",
+     "location": "Catalão, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-administrativo-jr-goias/catalao-go/1449835/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro Administrativo Jr - Goias em Catalão.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Catalão",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.48,
+     "e7_start_s": 14.822,
+     "e7_end_s": 15.875,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.49,
+     "fit_nivel_acima": 0.1,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro(a) do Trabalho Junior - Anápolis/GO",
+     "company": "Empresa Confidencial",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-do-trabalho-junior-anapolis-go/anapolis-go/1444067/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) do Trabalho Junior - Anápolis/GO em Anápolis.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 15.724,
+     "e7_end_s": 16.815,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.49,
+     "fit_nivel_acima": 0.1,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "HETRIN - Enfermeiro",
+     "company": "Empresa Confidencial",
+     "location": "Trindade, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/hetrin-enfermeiro/trindade-go/1415020/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para HETRIN - Enfermeiro em Trindade.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Trindade",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 15.746,
+     "e7_end_s": 16.933,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL | GO",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-ambulatorial-go/goiania-go/1394629/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO AMBULATORIAL | GO em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 15.761,
+     "e7_end_s": 16.966,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "HCN - Enfermeiro (Oncologia)",
+     "company": "Empresa Confidencial",
+     "location": "Uruaçu, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/hcn-enfermeiro-oncologia/uruacu-go/1374955/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para HCN - Enfermeiro (Oncologia) em Uruaçu.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Uruaçu",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 15.799,
+     "e7_end_s": 16.987,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) do Trabalho",
+     "company": "Empresa Confidencial",
+     "location": "Itumbiara, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-do-trabalho/itumbiara-go/1361619/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) do Trabalho em Itumbiara.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Itumbiara",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 15.803,
+     "e7_end_s": 17.086,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO EXTERNO (GOIÂNIA - GO)",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-externo-goiania-go/goiania-go/1348962/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO EXTERNO (GOIÂNIA - GO) em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 15.809,
+     "e7_end_s": 17.064,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL - GOIÂNIA (GO) - PACIENTES CRONICOS",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-ambulatorial-goiania-go-pacientes-cronicos/goiania-go/1343674/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO AMBULATORIAL - GOIÂNIA (GO) - PACIENTES CRONICOS em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 15.816,
+     "e7_end_s": 17.062,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AUDITOR (Neurológico)",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-auditor-neurologico/goiania-go/1342765/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO AUDITOR (Neurológico) em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 15.875,
+     "e7_end_s": 17.117,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a)",
+     "company": "Empresa Confidencial",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a/anapolis-go/1291129/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) em Anápolis.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 16.815,
+     "e7_end_s": 17.813,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro Educador - ISA Experience Regional – Goiânia",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-educador-isa-experience-regional-goiania/goiania-go/1279225/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro Educador - ISA Experience Regional – Goiânia em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 16.934,
+     "e7_end_s": 17.955,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) do Trabalho II",
+     "company": "Empresa Confidencial",
+     "location": "Catalão, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-do-trabalho-ii/catalao-go/1265444/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) do Trabalho II em Catalão.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Catalão",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 16.966,
+     "e7_end_s": 18.083,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO HOSPITAR - UTI NEONATAL | AMERICA GOIANIA",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-hospitar-uti-neonatal-america-goiania/goiania-go/1244088/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO HOSPITAR - UTI NEONATAL | AMERICA GOIANIA em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 16.987,
+     "e7_end_s": 18.028,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) - Liberador - Quimioterapia",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-liberador-quimioterapia/goiania-go/1192620/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) - Liberador - Quimioterapia em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 17.062,
+     "e7_end_s": 18.107,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO NIR - Conjunto Vera Cruz",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-nir-conjunto-vera-cruz/goiania-go/1024747/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO NIR - Conjunto Vera Cruz em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 17.064,
+     "e7_end_s": 18.15,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "HEF - Enfermeiro",
+     "company": "Empresa Confidencial",
+     "location": "Formosa, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/hef-enfermeiro/formosa-go/1178523/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para HEF - Enfermeiro em Formosa.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Formosa",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 17.087,
+     "e7_end_s": 18.157,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro RT",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-rt/goiania-go/1166506/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro RT em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 17.118,
+     "e7_end_s": 18.146,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro Posto",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-posto/goiania-go/1163098/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro Posto em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 17.813,
+     "e7_end_s": 18.756,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro (A) - Programa De Atenção A Saúde",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-programa-de-atencao-a-saude/goiania-go/1113047/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro (A) - Programa De Atenção A Saúde em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 17.955,
+     "e7_end_s": 18.965,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Analista II - Enfermeiro(a) do Trabalho",
+     "company": "Empresa Confidencial",
+     "location": "Rio Verde, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/analista-ii-enfermeiro-a-do-trabalho/rio-verde-go/1112949/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Analista II - Enfermeiro(a) do Trabalho em Rio Verde.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Rio Verde",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 18.028,
+     "e7_end_s": 19.095,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Analista II - Enfermeiro(a)",
+     "company": "Empresa Confidencial",
+     "location": "Itumbiara, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/analista-ii-enfermeiro-a/itumbiara-go/1112948/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Analista II - Enfermeiro(a) em Itumbiara.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Itumbiara",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 18.083,
+     "e7_end_s": 19.11,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO EDUCACAO CONTINUADA",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-educacao-continuada/goiania-go/1105757/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO EDUCACAO CONTINUADA em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 18.107,
+     "e7_end_s": 19.156,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro de Centro Cirúrgico",
+     "company": "Hospital Santa Helena",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro-de-centro-cirurgico/13807911",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 18.146,
+     "e7_end_s": 19.225,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro de Centro Cirúrgico",
+     "company": "Hsfa Saúde",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro-de-centro-cirurgico/13475501",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 18.15,
+     "e7_end_s": 19.203,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro de Centro Cirúrgico",
+     "company": "Bem-T Care Hospital Boutique",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro-de-centro-cirurgico/13408025",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 18.157,
+     "e7_end_s": 19.185,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "7 Vagas de Enfermeiro",
+     "company": "Unividas",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/7457900",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 18.756,
+     "e7_end_s": 19.687,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Hospital Mater Dei Goiânia",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13817834",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 18.965,
+     "e7_end_s": 19.951,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Hospital De Acidentados",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13816040",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 19.095,
+     "e7_end_s": 20.13,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Hospital Santa Helena",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13732040",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT +2",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 19.11,
+     "e7_end_s": 20.109,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Ppt Pessoas, Processos & Treinamentos",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13718879",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 19.156,
+     "e7_end_s": 20.178,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Hospital Goiânia Leste",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13713167",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 19.185,
+     "e7_end_s": 20.2,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Irg Hospital",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13713152",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 19.203,
+     "e7_end_s": 20.206,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Colégio Unus Kids",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13708947",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 19.225,
+     "e7_end_s": 20.234,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Santa Casa De Misericórdia De Goiania",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13698631",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 19.687,
+     "e7_end_s": 20.704,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Instituto De Angiologia E Cardiologia De Goiânia",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13695364",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 19.952,
+     "e7_end_s": 20.911,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Hsfa - Hospital São Francisco De Assis",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13685368",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 20.109,
+     "e7_end_s": 21.088,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Center X Diagnósticos",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13525998",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 20.13,
+     "e7_end_s": 21.118,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13496730",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 20.178,
+     "e7_end_s": 21.192,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Empregos Goiânia E Região",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13432538",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 20.2,
+     "e7_end_s": 21.218,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "São Matheus Clínica De Diagnóstico Por Imagem",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13408339",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 20.206,
+     "e7_end_s": 21.201,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Irg Hospital - Instituto Do Rim",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13398006",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 20.234,
+     "e7_end_s": 21.211,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Grupo Agir",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13385062",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 20.704,
+     "e7_end_s": 21.652,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Pronto Socorro Infantil De Goiânia",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13382954",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 20.911,
+     "e7_end_s": 21.841,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Maternidade Célia Câmara",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/enfermeiro/13376902",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 21.088,
+     "e7_end_s": 22.176,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "5 Vagas de Enfermeiro",
+     "company": "Casa E Saúde Home Care",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-sao-paulo-sp/enfermeiro/13799516",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "2 Vagas de Enfermeiro",
+     "company": "Clínica Médica Dr. Thiago Collares",
+     "location": "Balneário Camboriú, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-balneario-camboriu-sc/enfermeiro/13738158",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Balneário Camboriú",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Anjos Do Lar",
+     "location": "Balneário Camboriú, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-balneario-camboriu-sc/enfermeiro/13188476",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Balneário Camboriú",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Casa Da Praia Residência Assistida Ltda",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/enfermeiro/12864317",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro de centro cirúrgico",
+     "company": "Hospitaliag",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/enfermeiro-de-centro-cirurgico/4858683",
+     "source": "bne.com.br",
+     "snippet": "Temos vagas para costureiro e técnico de enfermagem em centro cirúrgico em maqueiro. Pré-requisitos: Experiência na função benefícios: Plano de saúde, plano odontológico, vale tran",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.33,
+     "e7_start_s": 21.118,
+     "e7_end_s": 22.223,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.38,
+     "fit_nivel_acima": 0.38,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro de centro cirúrgico",
+     "company": "Instituto de Gestão e Humanização",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/enfermeiro-de-centro-cirurgico/5018476",
+     "source": "bne.com.br",
+     "snippet": "Vaga para o hospital estadual e maternidade nossa senhora de lourdes (hemnsl) - vila jaguara (região da 44). Objetivo: Exercer atividades assistenciais de enfermagem sob a supervis",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 21.192,
+     "e7_end_s": 22.304,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro de centro cirúrgico",
+     "company": "Santa Casa de Misericórdia de Goiânia",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/enfermeiro-de-centro-cirurgico/4434877",
+     "source": "bne.com.br",
+     "snippet": "Estamos com oportunidades para técnica em enfermagem nas áreas de hemodiálise, hemo, centro cirúrgico e cme na santa casa de misericórdia de goiânia. Requisitos: coren ativo. Desej",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.49,
+     "e7_start_s": 21.201,
+     "e7_end_s": 22.314,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.55,
+     "fit_area_adjacente": 0.55,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Hemolabor",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/enfermeiro/6203019",
+     "source": "bne.com.br",
+     "snippet": "Realizar o contato direto com os pacientes e familiares garantindo a excelente execução da operação. Requisitos: Graduação completa em enfermagem Pós graduação em oncologia experiê",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 21.211,
+     "e7_end_s": 22.357,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Dasa",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/enfermeiro/5898778",
+     "source": "bne.com.br",
+     "snippet": "Vaga para coletador coleta e vacina em goiânia - Go, se você é comprometido, cuidadoso, tem bom relacionamento interpessoal e gosta de cuidar de pessoas, essa oportunidade é para v",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 21.218,
+     "e7_end_s": 22.328,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Instituto Patris",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/enfermeiro/5899016",
+     "source": "bne.com.br",
+     "snippet": "Vaga para enfermeiro (a) da qualidade, com atuação em goiânia/go. O profissional será responsável por garantir a qualidade dos serviços de enfermagem. Requisitos: formação em enfer",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 21.652,
+     "e7_end_s": 22.612,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Instituto Espírita Batuíra",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/enfermeiro/5723509",
+     "source": "bne.com.br",
+     "snippet": "Vaga para enfermeiro com carga horária de 12x36 ou 44h. Benefícios: assiduidade, insalubridade, alimentação local, vale transporte. Salário: r$5.380,00.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 21.841,
+     "e7_end_s": 22.713,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Apoiarh",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/enfermeiro/5940343",
+     "source": "bne.com.br",
+     "snippet": "Hospital psiquiátrico contrata enfermeiro Descrição: Local: setor oeste goiânia/go. Carga horária: 12h x 36h 19h as 07h. Salário: r$4.344,00 + adicional noturno r$868,80 + insalu",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 22.177,
+     "e7_end_s": 22.954,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Hospital Samaritano de Goiânia",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/enfermeiro/5937723",
+     "source": "bne.com.br",
+     "snippet": "Processo seletivo para enfermeiro(a). Formação: ensino médio completo Competências comportamentais: assiduidade, atenção concentrada, responsabilidade, flexibilidade, comunicação a",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 29,
+    "pos_filtro": 10,
+    "sondados": 10,
+    "em_espera": 0,
+    "aceitos": 4,
+    "aceitos_com_vagas": 4,
+    "vagas_e3a": 26,
+    "vagas_e6": 149,
+    "vagas_coletadas": 175,
+    "vagas_unicas": 105,
+    "classificadas": 100,
+    "relevantes": 72,
+    "borderline": 16,
+    "banco_talentos": 1,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 72,
+    "relevantes_incompativeis": 0,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 5,
+    "duplicadas_titulo_cidade": 0,
+    "rebaixadas_patamar": 9,
+    "relevantes_fonte_nova": 67,
+    "duplicados": 87,
+    "ignorados_politica": 13,
+    "ignorados_ranking": 2,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "irrelevantes": 5,
+    "consultas_degradadas": 3,
+    "fontes_aprendidas": {
+     "usadas": 4,
+     "chaves": [
+      "bne.com.br",
+      "trabalhabrasil.com.br",
+      "melhoresempregos.com",
+      "vagas.solides.com.br"
+     ],
+     "com_vagas": 4,
+     "relevantes": 67,
+     "compativeis": 67
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 12.436,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000592,
+     "compativeis_fim_trabalho": 72,
+     "fim_trabalho_s": 22.955,
+     "trocas_teto": 4,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 34,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      72,
+      0,
+      1,
+      0,
+      8
+     ],
+     "total": 81,
+     "usd": 0.000671,
+     "duracao_s": 5.08,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 55819,
+    "usd": 0.002344,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 3.123,
+    "primeira_fonte_aceita_s": 7.642,
+    "primeira_vaga_relevante_s": 3.503,
+    "fim_s": 12.436,
+    "fase2_fim_s": 28.052
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 3,
+     "E3b": 5,
+     "E5": 30,
+     "E6": 9
+    },
+    "total": 47
+   },
+   "alucinacao": {
+    "employers_plano": 0,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 0,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1692.0,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

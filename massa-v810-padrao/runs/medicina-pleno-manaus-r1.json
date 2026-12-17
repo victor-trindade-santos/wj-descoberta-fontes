@@ -1,0 +1,6592 @@
+{
+ "gerado_em": "2026-12-16T19:57:39",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": false,
+  "sem_prioridade_area": true,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 51234,
+  "usd": 0.002152,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "medicina-pleno-manaus#rodada 1",
+   "nicho": "medicina-pleno-manaus",
+   "run": "rodada 1",
+   "titulo": "medicina-pleno-manaus",
+   "profile": {
+    "area": "Medicina",
+    "nivel": "PLENO",
+    "modo": "PRESENCIAL",
+    "local": "Manaus, AM",
+    "uf": "AM",
+    "cidade": "Manaus",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "physician dermatologist",
+     "physician psychiatrist"
+    ],
+    "web_queries": [
+     "vagas medico dermatologista Joinville SC",
+     "carreira medico psiquiatra Santa Catarina",
+     "oportunidades para medico ginecologista Brasil"
+    ],
+    "employers": [
+     {
+      "name": "Unimed Joinville",
+      "domain_hint": "unimedjoinville.com.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "Enfermagem",
+     "Fisioterapia",
+     "Psicologia"
+    ],
+    "source_types": [
+     "sites hospitalares",
+     "portais de saude regionais",
+     "sites de associações médicas"
+    ],
+    "terms_pt": [
+     "medico",
+     "medicina",
+     "medico clinico",
+     "medico cardiologista",
+     "medico neurologista",
+     "medico pediatra",
+     "medico intensivista",
+     "medico ortopedista",
+     "medico oncologista",
+     "medico dermatologista"
+    ],
+    "terms_pt_prioritarios": [
+     "medico",
+     "medicina",
+     "medico clinico",
+     "medico cardiologista"
+    ],
+    "terms_pt_reserva": [
+     "medico neurologista",
+     "medico pediatra",
+     "medico intensivista",
+     "medico ortopedista",
+     "medico oncologista",
+     "medico dermatologista"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "medico",
+     "medicina"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 2,
+    "gupy_por_termo": {
+     "medicina": {
+      "vagas": 3,
+      "relevantes": 0
+     },
+     "medico": {
+      "vagas": 13,
+      "relevantes": 2
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 2,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.058,
+     "end_s": 0.09,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 1 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "medicina p1",
+     "lane": 0,
+     "start_s": 0.056,
+     "end_s": 1.13,
+     "ok": true,
+     "detail": "3 vagas (3 novas), total na API 3",
+     "filtros": {
+      "jobName": "medicina",
+      "offset": 0,
+      "state": "Amazonas"
+     },
+     "total_api": 3,
+     "vagas": [
+      {
+       "t": "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA - WYDEN FMF",
+       "e": "Wyden",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA - ESTÁCIO CONSTANTINO NERY",
+       "e": "Estácio",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "BANCO DE TALENTOS PROFESSOR AUXILIAR I - MEDICINA VETERINARIA - MARTHA FALCÃO W…",
+       "e": "Wyden",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA - WYD…",
+     "lane": 0,
+     "start_s": 1.131,
+     "end_s": 2.114,
+     "ok": true,
+     "detail": "fit 0.18"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA - EST…",
+     "lane": 1,
+     "start_s": 1.131,
+     "end_s": 2.116,
+     "ok": true,
+     "detail": "fit 0.16"
+    },
+    {
+     "stage": "E7",
+     "item": "BANCO DE TALENTOS PROFESSOR AUXILIAR I - MEDICINA…",
+     "lane": 2,
+     "start_s": 1.132,
+     "end_s": 2.121,
+     "ok": true,
+     "detail": "fit 0.36"
+    },
+    {
+     "stage": "E3a",
+     "item": "medico p1",
+     "lane": 0,
+     "start_s": 1.131,
+     "end_s": 2.364,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 13",
+     "filtros": {
+      "jobName": "medico",
+      "offset": 0,
+      "state": "Amazonas"
+     },
+     "total_api": 13,
+     "vagas": [
+      {
+       "t": "Coordenador Adjunto | AFYA Faculdade de Ciências Médicas Itacoatiara",
+       "e": "Afya",
+       "l": "Itacoatiara, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro (a) - Clínica Médica I",
+       "e": "Hospital Adventista de Manaus",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "Técnico de Enfermagem - Clínica Médica II",
+       "e": "Hospital Adventista de Manaus",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "ENFERMEIRO HOSPITALAR - CLÍNICA MÉDICA | MANAUS (AM)",
+       "e": "Página de Carreira",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "TECNICO ENFERMAGEM HOSPITALAR - CLÍNICA MÉDICA | MANAUS (AM)",
+       "e": "Página de Carreira",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU- CLINICA MED…",
+       "e": "Afya",
+       "l": "Manacapuru, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-CLÍNICA MÉDI…",
+       "e": "Afya",
+       "l": "Manacapuru, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-MÉDICO(A) CI…",
+       "e": "Afya",
+       "l": "Manacapuru, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-MÉDICO(A) PE…",
+       "e": "Afya",
+       "l": "Manacapuru, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "ENFERMEIRO HOSPITALAR - CLÍNICA MÉDICA | MANAUS",
+       "e": "Página de Carreira",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "TÉCNICO DE ENFERMAGEM HOSPITALAR - CLÍNICA MÉDICA | MANAUS",
+       "e": "Página de Carreira",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "MEDICO DO TRABALHO",
+       "e": "Página de Carreira",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas Medicina Manaus",
+     "lane": 0,
+     "start_s": 0.059,
+     "end_s": 2.969,
+     "ok": true,
+     "detail": "22 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Medicina Manaus",
+     "lane": 1,
+     "start_s": 0.06,
+     "end_s": 2.98,
+     "ok": true,
+     "detail": "20 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 2.981,
+     "end_s": 2.995,
+     "ok": true,
+     "detail": "16 dominios brutos, 6 apos politica, 6 a sondar, 32 duplicados, 2 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 2.995,
+     "end_s": 3.0,
+     "ok": true,
+     "detail": "16 dominios brutos, 0 apos politica, 0 a sondar, 42 duplicados"
+    },
+    {
+     "stage": "E3a",
+     "item": "medico p2",
+     "lane": 0,
+     "start_s": 2.365,
+     "end_s": 3.332,
+     "ok": true,
+     "detail": "1 vagas (1 novas), total na API 13",
+     "filtros": {
+      "jobName": "medico",
+      "offset": 12,
+      "state": "Amazonas"
+     },
+     "total_api": 13,
+     "vagas": [
+      {
+       "t": "Enfermeiro (a) - Clínica Médica I",
+       "e": "Hospital Adventista de Manaus",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS M…",
+     "lane": 5,
+     "start_s": 3.337,
+     "end_s": 5.052,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.82)"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR - CLÍNICA MÉDICA | MANAUS (…",
+     "lane": 1,
+     "start_s": 3.336,
+     "end_s": 5.115,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS M…",
+     "lane": 6,
+     "start_s": 3.337,
+     "end_s": 5.17,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.84)"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS M…",
+     "lane": 7,
+     "start_s": 3.337,
+     "end_s": 5.203,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.76)"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO ENFERMAGEM HOSPITALAR - CLÍNICA MÉDICA | …",
+     "lane": 2,
+     "start_s": 3.336,
+     "end_s": 5.209,
+     "ok": true,
+     "detail": "fit 0.47"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (a) - Clínica Médica I",
+     "lane": 3,
+     "start_s": 3.336,
+     "end_s": 5.222,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem - Clínica Médica II",
+     "lane": 4,
+     "start_s": 3.336,
+     "end_s": 5.289,
+     "ok": true,
+     "detail": "fit 0.65"
+    },
+    {
+     "stage": "E7",
+     "item": "Coordenador Adjunto | AFYA Faculdade de Ciências …",
+     "lane": 0,
+     "start_s": 3.335,
+     "end_s": 5.316,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas medico dermatologista Joinville SC",
+     "lane": 0,
+     "start_s": 3.008,
+     "end_s": 5.854,
+     "ok": true,
+     "detail": "22 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "oportunidades para medico ginecologista Brasil",
+     "lane": 2,
+     "start_s": 3.015,
+     "end_s": 5.873,
+     "ok": true,
+     "detail": "20 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "carreira medico psiquiatra Santa Catarina",
+     "lane": 1,
+     "start_s": 3.01,
+     "end_s": 6.146,
+     "ok": true,
+     "detail": "20 resultados (searxng)"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 2,
+     "start_s": 3.002,
+     "end_s": 6.248,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 6.248,
+     "end_s": 6.265,
+     "ok": true,
+     "detail": "33 dominios brutos, 2 apos politica, 2 a sondar, 42 duplicados, 2 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E7",
+     "item": "MEDICO DO TRABALHO",
+     "lane": 7,
+     "start_s": 5.203,
+     "end_s": 6.47,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR - CLÍNICA MÉDICA | MANAUS",
+     "lane": 1,
+     "start_s": 5.115,
+     "end_s": 6.489,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS M…",
+     "lane": 5,
+     "start_s": 5.052,
+     "end_s": 6.503,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.74)"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO DE ENFERMAGEM HOSPITALAR - CLÍNICA MÉDICA…",
+     "lane": 6,
+     "start_s": 5.17,
+     "end_s": 6.538,
+     "ok": true,
+     "detail": "fit 0.49"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 3.001,
+     "end_s": 7.465,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 3.002,
+     "end_s": 7.815,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 2,
+     "start_s": 7.816,
+     "end_s": 7.817,
+     "ok": true,
+     "detail": "OK: 10 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 3.0,
+     "end_s": 9.501,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "concebermanaus.com.br",
+     "lane": 5,
+     "start_s": 3.003,
+     "end_s": 9.632,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (2 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "GRUPO BRINGEL - MÉDICO DO TRABALHO - MANAUS / AM",
+     "lane": 0,
+     "start_s": 7.819,
+     "end_s": 9.753,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "SUPERVISOR DE LABORATÓRIO - APOIOLAB - MANAUS",
+     "lane": 1,
+     "start_s": 7.82,
+     "end_s": 9.922,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "LÍDER DE LABORATÓRIO - APOIOLAB MANAUS",
+     "lane": 2,
+     "start_s": 7.82,
+     "end_s": 9.925,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "GASES DA AMAZÔNIA - TÉCNICO (A) EM MECÂNICA INDUS…",
+     "lane": 3,
+     "start_s": 7.82,
+     "end_s": 9.996,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "GASES DA AMAZÔNIA - OPERADOR DE PLANTA ASU - MANA…",
+     "lane": 6,
+     "start_s": 7.821,
+     "end_s": 10.239,
+     "ok": true,
+     "detail": "fit 0.15"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO DE LABORATÓRIO - APOIOLAB - MANAUS",
+     "lane": 4,
+     "start_s": 7.82,
+     "end_s": 10.335,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.73)"
+    },
+    {
+     "stage": "E7",
+     "item": "COLETOR DE LABORATÓRIO - APOIOLAB MANAUS",
+     "lane": 5,
+     "start_s": 7.82,
+     "end_s": 10.37,
+     "ok": true,
+     "detail": "fit 0.53"
+    },
+    {
+     "stage": "E7",
+     "item": "GASES DA AMAZONIA - OPERADOR DE ENCHIMENTO DE CIL…",
+     "lane": 7,
+     "start_s": 7.821,
+     "end_s": 10.535,
+     "ok": true,
+     "detail": "fit 0.09"
+    },
+    {
+     "stage": "E7",
+     "item": "006 - TÉCNICO DE ENFERMAGEM / MANAUS-AM",
+     "lane": 1,
+     "start_s": 9.923,
+     "end_s": 11.797,
+     "ok": true,
+     "detail": "fit 0.53"
+    },
+    {
+     "stage": "E7",
+     "item": "GRUPO BRINGEL - CONSULTOR(A) INTERNO DE VENDAS - …",
+     "lane": 0,
+     "start_s": 9.753,
+     "end_s": 11.8,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E5",
+     "item": "sobreaviso.com",
+     "lane": 6,
+     "start_s": 6.268,
+     "end_s": 12.022,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 6.256,
+     "end_s": 12.292,
+     "ok": true,
+     "detail": "OK: 32 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "salariosbrasil.com.br",
+     "lane": 2,
+     "start_s": 6.267,
+     "end_s": 13.068,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Clinico Geral",
+     "lane": 0,
+     "start_s": 12.296,
+     "end_s": 13.867,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS M…",
+     "lane": 1,
+     "start_s": 12.296,
+     "end_s": 14.242,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.73)"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS M…",
+     "lane": 5,
+     "start_s": 12.297,
+     "end_s": 14.307,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.78)"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário (Clínico Geral) - Seres Torqua…",
+     "lane": 2,
+     "start_s": 12.296,
+     "end_s": 14.354,
+     "ok": true,
+     "detail": "fit 0.49"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Clinico Geral - Clinica Bemol Saúde",
+     "lane": 3,
+     "start_s": 12.296,
+     "end_s": 14.357,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "MÉDICO DO TRABALHO | Manaus/AM",
+     "lane": 7,
+     "start_s": 12.298,
+     "end_s": 14.362,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "MEDICO DO TRABALHO",
+     "lane": 6,
+     "start_s": 12.297,
+     "end_s": 14.365,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário (Clínico Geral) - Seres Djalma…",
+     "lane": 4,
+     "start_s": 12.296,
+     "end_s": 14.611,
+     "ok": true,
+     "detail": "fit 0.53"
+    },
+    {
+     "stage": "E5",
+     "item": "empregos.com.br",
+     "lane": 4,
+     "start_s": 3.002,
+     "end_s": 14.624,
+     "ok": false,
+     "detail": "REJEITADO timeout (8 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "PROPAGANDISTA MÉDICO - São Geraldo",
+     "lane": 0,
+     "start_s": 13.867,
+     "end_s": 14.84,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 7.466,
+     "end_s": 15.327,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico do Trabalho",
+     "lane": 2,
+     "start_s": 14.354,
+     "end_s": 15.895,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "1992038- MÉDICO DO TRABALHO",
+     "lane": 4,
+     "start_s": 14.611,
+     "end_s": 15.906,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "GRUPO BRINGEL - MÉDICO DO TRABALHO - MANAUS / AM",
+     "lane": 1,
+     "start_s": 14.242,
+     "end_s": 15.924,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "1486035 - MEDICO DO TRABALHO",
+     "lane": 7,
+     "start_s": 14.363,
+     "end_s": 15.978,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "1507559 - MEDICO DO TRABALHO",
+     "lane": 3,
+     "start_s": 14.357,
+     "end_s": 15.981,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "PROPAGANDISTA MÉDICO - FARMÁCIA DE MANIPULAÇÃO AR…",
+     "lane": 5,
+     "start_s": 14.307,
+     "end_s": 15.989,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "1461225 - MÉDICO DO TRABALHO",
+     "lane": 0,
+     "start_s": 14.84,
+     "end_s": 16.023,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "MEDICO TRABALHO",
+     "lane": 6,
+     "start_s": 14.365,
+     "end_s": 16.049,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "EXECUTIVO RELACIONAMENTO MEDICO",
+     "lane": 7,
+     "start_s": 15.978,
+     "end_s": 17.349,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "1461255 - MEDICO TRABALHO (A)",
+     "lane": 5,
+     "start_s": 15.989,
+     "end_s": 17.47,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico (a) do Trabalho",
+     "lane": 1,
+     "start_s": 15.924,
+     "end_s": 17.544,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO EQUIPAMENTO MEDICO",
+     "lane": 3,
+     "start_s": 15.981,
+     "end_s": 17.672,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.86)"
+    },
+    {
+     "stage": "E7",
+     "item": "GDA - REPRESENTANTE COMERCIAL DE EQUIPAMENTOS MÉD…",
+     "lane": 6,
+     "start_s": 16.049,
+     "end_s": 17.674,
+     "ok": true,
+     "detail": "fit 0.54"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Especialista - Seres Manaus",
+     "lane": 2,
+     "start_s": 15.896,
+     "end_s": 17.679,
+     "ok": true,
+     "detail": "fit 0.61"
+    },
+    {
+     "stage": "E7",
+     "item": "MEDICO DO TRABALHO Manaus",
+     "lane": 4,
+     "start_s": 15.906,
+     "end_s": 17.772,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "ASSISTENTE DE ATENDIMENTO MÉDICO - Chapada (Visio…",
+     "lane": 0,
+     "start_s": 16.023,
+     "end_s": 17.992,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 2,
+     "start_s": 9.507,
+     "end_s": 18.629,
+     "ok": false,
+     "detail": "TIMEOUT: 50 vagas. orcamento de 8 s estourou (60 vagas parciais mantidas)"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 2,
+     "start_s": 17.679,
+     "end_s": 18.945,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 4,
+     "start_s": 17.773,
+     "end_s": 18.988,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Clínico Geral",
+     "lane": 3,
+     "start_s": 17.672,
+     "end_s": 19.011,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 0,
+     "start_s": 17.992,
+     "end_s": 19.171,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico em Manutenção de Equipamentos Médicos Hos…",
+     "lane": 5,
+     "start_s": 17.47,
+     "end_s": 19.211,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.85)"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO EM EQUIPAMENTOS MÉDICOS",
+     "lane": 7,
+     "start_s": 17.349,
+     "end_s": 19.264,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.82)"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Clínico Geral",
+     "lane": 1,
+     "start_s": 17.544,
+     "end_s": 19.297,
+     "ok": true,
+     "detail": "fit 0.48"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 6,
+     "start_s": 17.674,
+     "end_s": 19.41,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 2,
+     "start_s": 18.945,
+     "end_s": 20.451,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 4,
+     "start_s": 18.988,
+     "end_s": 20.511,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 0,
+     "start_s": 19.171,
+     "end_s": 20.518,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 3,
+     "start_s": 19.011,
+     "end_s": 20.587,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "3 Vagas de Médico",
+     "lane": 5,
+     "start_s": 19.211,
+     "end_s": 20.698,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "10 Vagas de Médico",
+     "lane": 6,
+     "start_s": 19.41,
+     "end_s": 20.751,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 7,
+     "start_s": 19.264,
+     "end_s": 20.768,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "15 Vagas de Médico",
+     "lane": 1,
+     "start_s": 19.297,
+     "end_s": 20.84,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 6,
+     "start_s": 20.751,
+     "end_s": 22.389,
+     "ok": true,
+     "detail": "fit 0.34"
+    },
+    {
+     "stage": "E7",
+     "item": "20 Vagas de Médico",
+     "lane": 2,
+     "start_s": 20.451,
+     "end_s": 22.401,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 1,
+     "start_s": 20.84,
+     "end_s": 22.408,
+     "ok": true,
+     "detail": "fit 0.11"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 0,
+     "start_s": 20.518,
+     "end_s": 22.413,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 5,
+     "start_s": 20.698,
+     "end_s": 22.416,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 4,
+     "start_s": 20.511,
+     "end_s": 22.418,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 3,
+     "start_s": 20.587,
+     "end_s": 22.426,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 7,
+     "start_s": 20.768,
+     "end_s": 22.465,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E5",
+     "item": "empregos.com.br",
+     "lane": 0,
+     "start_s": 14.627,
+     "end_s": 23.427,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (6 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "empregos.com.br",
+     "lane": 0,
+     "start_s": 23.428,
+     "end_s": 23.429,
+     "ok": true,
+     "detail": "OK: 1 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 6,
+     "start_s": 22.389,
+     "end_s": 23.654,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 3,
+     "start_s": 22.426,
+     "end_s": 23.661,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 1,
+     "start_s": 22.408,
+     "end_s": 23.672,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 5,
+     "start_s": 22.416,
+     "end_s": 23.693,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 2,
+     "start_s": 22.401,
+     "end_s": 23.714,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 0,
+     "start_s": 22.413,
+     "end_s": 23.719,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 7,
+     "start_s": 22.466,
+     "end_s": 23.742,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 4,
+     "start_s": 22.418,
+     "end_s": 23.746,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 3,
+     "start_s": 23.661,
+     "end_s": 24.805,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 5,
+     "start_s": 23.693,
+     "end_s": 24.817,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 2,
+     "start_s": 23.714,
+     "end_s": 24.851,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 1,
+     "start_s": 23.672,
+     "end_s": 24.852,
+     "ok": true,
+     "detail": "fit 0.60"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 0,
+     "start_s": 23.719,
+     "end_s": 24.858,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 7,
+     "start_s": 23.742,
+     "end_s": 24.866,
+     "ok": true,
+     "detail": "fit 0.60"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 6,
+     "start_s": 23.654,
+     "end_s": 24.872,
+     "ok": true,
+     "detail": "fit 0.01"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 4,
+     "start_s": 23.746,
+     "end_s": 24.889,
+     "ok": true,
+     "detail": "fit 0.33"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 3,
+     "start_s": 24.805,
+     "end_s": 25.761,
+     "ok": true,
+     "detail": "fit 0.06"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 5,
+     "start_s": 24.817,
+     "end_s": 25.766,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Ortopedista - Joinville/SC",
+     "lane": 0,
+     "start_s": 24.858,
+     "end_s": 25.773,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 1,
+     "start_s": 24.852,
+     "end_s": 25.793,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico",
+     "lane": 2,
+     "start_s": 24.851,
+     "end_s": 25.804,
+     "ok": true,
+     "detail": "fit 0.30"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.056,
+     "ms": 1072,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=medicina&limit=12&offset=0&state=Amazonas",
+     "status": 200,
+     "bytes": 10711,
+     "como": "consulta ao portal Gupy: medicina p1",
+     "achou": {
+      "vagas": 3,
+      "amostra": [
+       "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA - WYDEN FMF",
+       "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA - ESTÁCIO CONSTANTINO NERY",
+       "BANCO DE TALENTOS PROFESSOR AUXILIAR I - MEDICINA VETERINARIA - MARTH…"
+      ]
+     }
+    },
+    {
+     "t": 1.131,
+     "ms": 1224,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=medico&limit=12&offset=0&state=Amazonas",
+     "status": 200,
+     "bytes": 44217,
+     "como": "consulta ao portal Gupy: medico p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Coordenador Adjunto  | AFYA Faculdade de Ciências Médicas Itacoatiara ",
+       "Enfermeiro (a) - Clínica Médica I",
+       "Técnico de Enfermagem - Clínica Médica II",
+       "ENFERMEIRO HOSPITALAR - CLÍNICA MÉDICA | MANAUS (AM)"
+      ]
+     }
+    },
+    {
+     "t": 0.059,
+     "ms": 2909,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+Medicina+Manaus&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 15734
+    },
+    {
+     "t": 0.06,
+     "ms": 2920,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Medicina+Manaus&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 15774
+    },
+    {
+     "t": 2.365,
+     "ms": 967,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=medico&limit=12&offset=12&state=Amazonas",
+     "status": 200,
+     "bytes": 2146,
+     "como": "consulta ao portal Gupy: medico p2",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Enfermeiro (a) - Clínica Médica I"
+      ]
+     }
+    },
+    {
+     "t": 3.002,
+     "ms": 1322,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 3.002,
+     "ms": 1336,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 3.001,
+     "ms": 1479,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 3.002,
+     "ms": 1492,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://empregos.com.br/robots.txt",
+     "status": 301,
+     "bytes": 161,
+     "para": "https://www.empregos.com.br/robots.txt"
+    },
+    {
+     "t": 3.001,
+     "ms": 1549,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 3.005,
+     "ms": 2104,
+     "etapa": "E5",
+     "fonte": "concebermanaus.com.br",
+     "url": "https://www.concebermanaus.com.br/robots.txt",
+     "status": 200,
+     "bytes": 90
+    },
+    {
+     "t": 3.009,
+     "ms": 2845,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+medico+dermatologista+Joinville+SC&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 16243
+    },
+    {
+     "t": 3.015,
+     "ms": 2858,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=oportunidades+para+medico+ginecologista+Brasil&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 15287
+    },
+    {
+     "t": 4.495,
+     "ms": 1458,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/robots.txt",
+     "status": 200,
+     "bytes": 900
+    },
+    {
+     "t": 4.324,
+     "ms": 1729,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-medico-em-am/",
+     "status": 200,
+     "bytes": 68450,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE MEDICO EM Amazonas / AM",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 52,
+      "links": 155,
+      "amostra": [
+       "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-MÉ…",
+       "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-MÉ…",
+       "MEDICO DO TRABALHO",
+       "Médico Clinico Geral"
+      ]
+     }
+    },
+    {
+     "t": 3.01,
+     "ms": 3136,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=carreira+medico+psiquiatra+Santa+Catarina&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 15087
+    },
+    {
+     "t": 5.109,
+     "ms": 1421,
+     "etapa": "E5",
+     "fonte": "concebermanaus.com.br",
+     "url": "https://www.concebermanaus.com.br/trabalhe-conosco",
+     "status": 200,
+     "bytes": 46896,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Trabalhe Conosco · Clínica Conceber · Clínica Conceber",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 27,
+      "amostra": []
+     }
+    },
+    {
+     "t": 4.48,
+     "ms": 2145,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico",
+     "status": 200,
+     "bytes": 349615,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Médico em Manaus | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 16,
+      "links": 50,
+      "amostra": [
+       "Médico",
+       "Médico",
+       "Médico",
+       "Médico"
+      ]
+     }
+    },
+    {
+     "t": 5.953,
+     "ms": 779,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://empregos.com.br/",
+     "status": 301,
+     "bytes": 151,
+     "para": "https://www.empregos.com.br/"
+    },
+    {
+     "t": 4.551,
+     "ms": 2797,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-em-manaus-am",
+     "status": 200,
+     "bytes": 494497,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Médico em Manaus / AM",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 246,
+      "amostra": [
+       "Médico",
+       "Médico",
+       "Médico",
+       "Médico"
+      ]
+     }
+    },
+    {
+     "t": 4.339,
+     "ms": 3122,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/medicina/manaus-am",
+     "status": 200,
+     "bytes": 191019,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de medicina em Manaus - AM | Sólides Vagas",
+      "jsonld_vagas": 10,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "TÉCNICO DE LABORATÓRIO - APOIOLAB - MANAUS",
+       "COLETOR DE LABORATÓRIO - APOIOLAB MANAUS",
+       "LÍDER DE LABORATÓRIO - APOIOLAB MANAUS",
+       "GRUPO BRINGEL - MÉDICO DO TRABALHO - MANAUS / AM"
+      ]
+     }
+    },
+    {
+     "t": 6.269,
+     "ms": 1217,
+     "etapa": "E5",
+     "fonte": "salariosbrasil.com.br",
+     "url": "https://salariosbrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 2807
+    },
+    {
+     "t": 6.274,
+     "ms": 1257,
+     "etapa": "E5",
+     "fonte": "sobreaviso.com",
+     "url": "https://sobreaviso.com/robots.txt",
+     "status": 200,
+     "bytes": 67
+    },
+    {
+     "t": 6.732,
+     "ms": 1152,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/",
+     "status": 200,
+     "bytes": 73048,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Site de Empregos e Vagas de trabalho | Empregos.com.br",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 89,
+      "links": 165,
+      "amostra": [
+       "comercial-e-vendas",
+       "administrativo-escritorio",
+       "servicos-gerais-e-domiciliares"
+      ]
+     }
+    },
+    {
+     "t": 6.258,
+     "ms": 1655,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-medico-em-am/2/",
+     "status": 200,
+     "bytes": 48416,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Médico Clinico Geral - Clinica Bemol Saúde",
+       "Médico (a) do Trabalho",
+       "TECNICO EM EQUIPAMENTOS MÉDICOS",
+       "EXECUTIVO RELACIONAMENTO MEDICO"
+      ]
+     }
+    },
+    {
+     "t": 6.619,
+     "ms": 1373,
+     "etapa": "E5",
+     "fonte": "concebermanaus.com.br",
+     "url": "https://concebermanaus.com.br/robots.txt",
+     "status": 200,
+     "bytes": 90
+    },
+    {
+     "t": 8.236,
+     "ms": 80,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "http://www.empregos.com.br/sitemap-index.xml",
+     "status": 301,
+     "bytes": 194,
+     "para": "https://www.empregos.com.br/sitemap-index.xml"
+    },
+    {
+     "t": 7.486,
+     "ms": 2161,
+     "etapa": "E5",
+     "fonte": "salariosbrasil.com.br",
+     "url": "https://salariosbrasil.com.br/quanto-ganha/medico-psiquiatra-225133?estado=sc",
+     "status": 200,
+     "bytes": 110389,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Quanto Ganha um Médico psiquiatra em Santa Catarina? Salário 2026 | Salários Bra",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 16,
+      "amostra": []
+     }
+    },
+    {
+     "t": 7.531,
+     "ms": 2145,
+     "etapa": "E5",
+     "fonte": "sobreaviso.com",
+     "url": "https://sobreaviso.com/concursos-medicos/especialidade/psiquiatria/santa-catarina/",
+     "status": 200,
+     "bytes": 13200,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Concurso para psiquiatra em Santa Catarina 2026: nenhum aberto agora",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 20,
+      "amostra": []
+     }
+    },
+    {
+     "t": 7.467,
+     "ms": 2538,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico?Pagina=2",
+     "status": 200,
+     "bytes": 351698,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Médico",
+       "Médico",
+       "Médico",
+       "Médico"
+      ]
+     }
+    },
+    {
+     "t": 7.969,
+     "ms": 2471,
+     "etapa": "E5",
+     "fonte": "sobreaviso.com",
+     "url": "https://sobreaviso.com/",
+     "status": 200,
+     "bytes": 16914,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Sobreaviso: concursos e residência para médicos",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 46,
+      "amostra": []
+     }
+    },
+    {
+     "t": 7.965,
+     "ms": 2531,
+     "etapa": "E5",
+     "fonte": "salariosbrasil.com.br",
+     "url": "https://salariosbrasil.com.br/",
+     "status": 200,
+     "bytes": 146789,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Salários Brasil — Pesquisa Salarial com Dados Oficiais do MTE",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 40,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.765,
+     "ms": 2108,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/area/comercial-e-vendas",
+     "status": 200,
+     "bytes": 443886,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "31.374 vagas de emprego na área Comercial e Vendas",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 446,
+      "amostra": [
+       "vendedor-interno-em-santana-de-parnaiba-sp",
+       "promotor-de-vendas-em-caxias-do-sul-rs",
+       "vendedor-vivo-sao-borja-em-sao-borja-rs"
+      ]
+     }
+    },
+    {
+     "t": 8.198,
+     "ms": 2697,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-medico-em-am/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 7.993,
+     "ms": 2910,
+     "etapa": "E5",
+     "fonte": "concebermanaus.com.br",
+     "url": "https://concebermanaus.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 13822
+    },
+    {
+     "t": 9.259,
+     "ms": 1780,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/area/administrativo-escritorio",
+     "status": 200,
+     "bytes": 430601,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "21.874 vagas de emprego na área Administrativo, Escritório",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 444,
+      "amostra": [
+       "auxiliar-administrativo-operacional-em-sao-jose-sc",
+       "analista-administracao-contrato-jr-em-primavera-pa",
+       "supervisor-de-loja-em-sao-jose-dos-campos-sp"
+      ]
+     }
+    },
+    {
+     "t": 9.513,
+     "ms": 1608,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas",
+     "status": 200,
+     "bytes": 446451,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "279.747 vagas de emprego em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 441,
+      "amostra": [
+       "analista-administrativo-financeiro-pleno-em-rio-de-janeiro-r",
+       "auxiliar-de-servicos-administrativos-pcd-em-belo-horizonte-m",
+       "estagio-em-ciencias-contabeis-direito-ou-administracao-depar"
+      ]
+     }
+    },
+    {
+     "t": 9.906,
+     "ms": 1485,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/sitemap-index.xml",
+     "status": 404,
+     "bytes": 16995
+    },
+    {
+     "t": 9.523,
+     "ms": 2358,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-em-manaus-am?Page=2",
+     "status": 200,
+     "bytes": 498854,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Médico",
+       "Médico",
+       "Médico",
+       "Médico"
+      ]
+     }
+    },
+    {
+     "t": 10.485,
+     "ms": 1460,
+     "etapa": "E5",
+     "fonte": "sobreaviso.com",
+     "url": "https://sobreaviso.com/sitemap.xml",
+     "status": 200,
+     "bytes": 16926
+    },
+    {
+     "t": 10.759,
+     "ms": 1212,
+     "etapa": "E5",
+     "fonte": "salariosbrasil.com.br",
+     "url": "https://salariosbrasil.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 221241
+    },
+    {
+     "t": 10.895,
+     "ms": 1396,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-medico-em-am/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 10.233,
+     "ms": 2090,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico?Pagina=3",
+     "status": 200,
+     "bytes": 354399,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Médico",
+       "Médico",
+       "Médico",
+       "Médico"
+      ]
+     }
+    },
+    {
+     "t": 13.555,
+     "ms": 1576,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/medico-clinico-geral",
+     "status": 200,
+     "bytes": 371558,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "10 Vagas de Médico",
+       "20 Vagas de Médico",
+       "Médico",
+       "Médico"
+      ]
+     }
+    },
+    {
+     "t": 13.254,
+     "ms": 2328,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-em-manaus-am?Page=3",
+     "status": 200,
+     "bytes": 497127,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Médico",
+       "Médico",
+       "Médico",
+       "Médico"
+      ]
+     }
+    },
+    {
+     "t": 14.628,
+     "ms": 2260,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/medico-dermatologista-em-joinville-sc",
+     "status": 200,
+     "bytes": 531877,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "103 vagas de emprego para Medico Dermatologista em Joinville, SC",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 47,
+      "links": 478,
+      "amostra": [
+       "medico-dermatologista",
+       "medico-ortopedista-joinvillesc-em-joinville-sc",
+       "fiscal-de-prevencao-em-joinville-sc"
+      ]
+     }
+    },
+    {
+     "t": 17.781,
+     "ms": 64,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "http://www.empregos.com.br/sitemap-index.xml",
+     "status": 301,
+     "bytes": 194,
+     "para": "https://www.empregos.com.br/sitemap-index.xml"
+    },
+    {
+     "t": 15.764,
+     "ms": 2863,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-em-manaus-am?Page=10",
+     "status": null,
+     "bytes": 0,
+     "erro": "timeout"
+    },
+    {
+     "t": 18.991,
+     "ms": 1373,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas",
+     "status": 200,
+     "bytes": 446451,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "279.747 vagas de emprego em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 441,
+      "amostra": [
+       "analista-administrativo-financeiro-pleno-em-rio-de-janeiro-r",
+       "auxiliar-de-servicos-administrativos-pcd-em-belo-horizonte-m",
+       "estagio-em-ciencias-contabeis-direito-ou-administracao-depar"
+      ]
+     }
+    },
+    {
+     "t": 18.59,
+     "ms": 2271,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vaga/12077919/medico-ortopedista-joinvillesc-em-joinville-sc",
+     "status": 200,
+     "bytes": 38146,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Médico Ortopedista - Joinville/SC na Imtep saúde empresarial - Joinville, SC | E",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 20,
+      "amostra": [
+       "Médico Ortopedista - Joinville/SC"
+      ]
+     }
+    },
+    {
+     "t": 19.381,
+     "ms": 1542,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/sitemap-index.xml",
+     "status": 404,
+     "bytes": 16995
+    },
+    {
+     "t": 18.188,
+     "ms": 2953,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/medico-dermatologista",
+     "status": 200,
+     "bytes": 502685,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "39.960 vagas de emprego para Medico Dermatologista em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 49,
+      "links": 472,
+      "amostra": [
+       "medico-dermatologista-aps-santa-marcelina-em-sao-paulo-sp",
+       "fisioterapeuta-especialista-em-dermatologia-em-campinas-sp",
+       "conteudista-transversal-perfil-nao-medico-ted-n-1642024-em-b"
+      ]
+     }
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-medico-em-manaus-am",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-medico-em-am/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/medicina/manaus-am"
+   },
+   "consultas": [
+    {
+     "query": "vagas Medicina Manaus",
+     "status": "OK",
+     "n_resultados": 22,
+     "detalhe": "22 resultados",
+     "tentativas": 1,
+     "irrelevantes": 12,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-guaruja-sp",
+       "title": "Vagas de emprego para guaruja sp | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/sp/guaruja/",
+       "title": "Vagas de emprego em Guarujá, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/medico-vagas-manaus",
+       "title": "Vagas de Medico em Manaus, Amazonas, Brasil (118 vagas) | LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-guaruj%C3%A1",
+       "title": "Vagas de Vagas em Guarujá, São Paulo, Brasil (1,000+ vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=guaruj%C3%A1",
+       "title": "Vagas de guarujá | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-guaruj%c3%a1-l-guaruj%c3%a1,-sp-vagas.html?vjk=29583c91428d3336",
+       "title": "Vagas de Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-em-guaruja,-sp.aspx",
+       "title": "Vagas de Emprego em Guarujá - SP | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-guaruj%C3%A1-l-guaruj%C3%A1,-sp-vagas.html?vjk=29583c91428d3336",
+       "title": "Vagas de Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-medicina/Manaus%2C-AM",
+       "title": "Vagas de Medicina em Manaus, AM (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/guaruja/",
+       "title": "Vagas de emprego de Guaruja | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-guaruja-sp/",
+       "title": "Vagas de Emprego em Guarujá | Trabalha Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/m%C3%A9dico-vagas-manaus-e-regi%C3%A3o",
+       "title": "Vagas de Médico em Manaus e Região (88 vagas) | LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/manaus-medicina-vagas-SRCH_IL.0,6_IM3051_KO7,15.htm",
+       "title": "41 vagas de medicina - Manaus | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-trabalho-no-guaruj%c3%a1-l-guaruj%c3%a1,-sp-vagas.html?vjk=316235fdecdeb356",
+       "title": "Vagas de Trabalho No Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-trabalho-no-guaruj%C3%A1-l-guaruj%C3%A1,-sp-vagas.html?vjk=316235fdecdeb356",
+       "title": "Vagas de Trabalho No Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-em-manaus-am",
+       "title": "Vagas de emprego para Médico em Manaus / AM - BNE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-m%C3%A9dico-cl%C3%ADnico/Manaus%2C-AM",
+       "title": "Vagas de emprego Médico clínico Manaus, AM - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/manaus-m%C3%A9dico-vagas-SRCH_IL.0,6_IC2502018_KO7,13.htm",
+       "title": "261 vagas de médico - Manaus, AM | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-medico-em-manaus",
+       "title": "Vagas de emprego para medico em manaus | Vagas.com",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-medicina-l-manaus,-am-vagas.html",
+       "title": "Vagas: medicina - Manaus, AM - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/manaus/m%C3%A9dico",
+       "title": "Manaus - 1.116 vagas para médico | Abril 2026 | Adzuna.com.br",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Medicina Manaus",
+     "status": "OK",
+     "n_resultados": 20,
+     "detalhe": "20 resultados",
+     "tentativas": 1,
+     "irrelevantes": 13,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "http://www.passoseguro.com.br/",
+       "title": "Verificação de segurança",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/unidade-passo-seguro",
+       "title": "Passo Seguro - Unidade Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/segmentos/infantil/",
+       "title": "Educação Infantil | Pé Pequeno — Colégio Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/unidade-pe-pequeno",
+       "title": "Passo Seguro - Unidade Pé Pequeno",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/medico-vagas-manaus",
+       "title": "Vagas de Medico em Manaus, Amazonas, Brasil (118 vagas) | LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.passoseguro.com.br/segmentos/playtime/",
+       "title": "Playtime — Curso de Formação Bilíngue | Colégio Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/programa-de-formacao-bilingue",
+       "title": "Programa de Formação Bilingue - Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/galeria",
+       "title": "Passo Seguro - Galeria",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/normas-regulamento-2026.pdf",
+       "title": "NORMAS E REGULAMENTO 2026 - passoseguro.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-medicina/Manaus%2C-AM",
+       "title": "Vagas de Medicina em Manaus, AM (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.passoseguro.com.br/segmentos/fundamental-1/",
+       "title": "Fundamental I (1º ao 5º ano) | Colégio Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/cursos-opcionais",
+       "title": "Passo Seguro - Cursos Opcionais",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-m%C3%A9dico/Manaus%2c-AM",
+       "title": "Vagas de Médico em Manaus, AM (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-trabalhe-conosco-clinica-l-manaus,-am-vagas.html?vjk=c671935478d90acc",
+       "title": "Vagas de Trabalhe Conosco Clinica em Manaus, AM | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/m%C3%A9dico-vagas-manaus-e-regi%C3%A3o",
+       "title": "Vagas de Médico em Manaus e Região (88 vagas) | LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://ham.org.br/trabalhe-conosco",
+       "title": "Trabalhe conosco",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://checkuphospital.com.br/trabalhe-conosco/",
+       "title": "Trabalhe Conosco - Check Up Hospital",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.concebermanaus.com.br/trabalhe-conosco",
+       "title": "Trabalhe Conosco · Clínica Conceber · Clínica Conceber",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "http://hpam.com.br/trabalheconosco/",
+       "title": "Trabalhe Conosco - HPAM",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-em-manaus-am",
+       "title": "Vagas de emprego para Médico em Manaus / AM - BNE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "vagas medico dermatologista Joinville SC",
+     "status": "OK",
+     "n_resultados": 22,
+     "detalhe": "22 resultados",
+     "tentativas": 1,
+     "irrelevantes": 12,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-guaruja-sp",
+       "title": "Vagas de emprego para guaruja sp | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/sp/guaruja/",
+       "title": "Vagas de emprego em Guarujá, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-medico-a-dermatologista-joinville-sc",
+       "title": "Vagas de emprego medico a dermatologista Joinville, SC",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-guaruj%C3%A1",
+       "title": "Vagas de Vagas em Guarujá, São Paulo, Brasil (1,000+ vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=guaruj%C3%A1",
+       "title": "Vagas de guarujá | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-guaruj%c3%a1-l-guaruj%c3%a1,-sp-vagas.html?vjk=29583c91428d3336",
+       "title": "Vagas de Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-em-guaruja,-sp.aspx",
+       "title": "Vagas de Emprego em Guarujá - SP | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-guaruj%C3%A1-l-guaruj%C3%A1,-sp-vagas.html?vjk=29583c91428d3336",
+       "title": "Vagas de Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/medico-dermatologista-em-joinville-sc",
+       "title": "102 vagas de emprego de Medico Dermatologista em Joinville, SC",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/guaruja/",
+       "title": "Vagas de emprego de Guaruja | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-guaruja-sp/",
+       "title": "Vagas de Emprego em Guarujá | Trabalha Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-joinville-sc/medico-dermatologista",
+       "title": "Vagas de emprego para Médico Dermatologista em Joinville/SC",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-dermatologista-em-joinville-sc",
+       "title": "Vagas de emprego para Médico Dermatologista em Joinville / SC",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-trabalho-no-guaruj%c3%a1-l-guaruj%c3%a1,-sp-vagas.html?vjk=316235fdecdeb356",
+       "title": "Vagas de Trabalho No Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-trabalho-no-guaruj%C3%A1-l-guaruj%C3%A1,-sp-vagas.html?vjk=316235fdecdeb356",
+       "title": "Vagas de Trabalho No Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-clinica-de-dermatologia/Joinville%2C-SC",
+       "title": "Vagas de emprego Clinica de dermatologia Joinville, SC",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-medico-l-joinville,-sc-vagas.html?vjk=a74ff01fd82679ca",
+       "title": "Vagas de Medico em Joinville, SC | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-m%C3%A9dico/Joinville%2c-SC",
+       "title": "Vagas de Médico em Joinville, SC (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/dermatologista-vagas-santa-catarina",
+       "title": "Vagas de Dermatologista em Santa Catarina, Brasil (20 vagas ... - LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/m%C3%A9dico-vagas-joinville-sc",
+       "title": "283 vagas de Médico em: Joinville, Santa Catarina, Brasil",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/m%C3%A9dico-dermatologista",
+       "title": "97 Oportunidades para médico dermatologista - Adzuna.com.br",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "carreira medico psiquiatra Santa Catarina",
+     "status": "OK",
+     "n_resultados": 20,
+     "detalhe": "20 resultados",
+     "tentativas": 1,
+     "irrelevantes": 14,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://carreira.com.br/",
+       "title": "Carreira Muller - Consultoria em Remuneração",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://valor.globo.com/carreira/",
+       "title": "Carreira | Valor Econômico",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://pt.wikipedia.org/wiki/Carreira_profissional",
+       "title": "Carreira profissional – Wikipédia, a enciclopédia livre",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.acarreira.net/",
+       "title": "Oportunidades de Carreira - VAGAS",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-medico-psiquiatra/Santa-Catarina",
+       "title": "Vagas de emprego Medico psiquiatra Santa Catarina - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.inovacarreira.com.br/",
+       "title": "Inova Carreira",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.portalcarreira.com/",
+       "title": "Portal Carreira",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://conceito.de/carreira",
+       "title": "Carreira - O que é, conceito e definição",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/mapa-de-carreiras/",
+       "title": "Mapa VAGAS de Carreiras - Informações de apoio para seu desenvolvimento ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-psiquiatra-caps/Santa-Catarina",
+       "title": "Vagas de emprego Psiquiatra caps Santa Catarina - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.todacarreira.com/",
+       "title": "Toda Carreira",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://exame.com/carreira/",
+       "title": "Carreira - Exame",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/career/m%C3%A9dico-psiquiatra/salaries/Santa-Catarina",
+       "title": "Salário de Médico psiquiatra para Santa Catarina - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-medico-psiquiatra-em-santa-catarina.aspx",
+       "title": "Vagas de Emprego de Médico Psiquiatra em Santa Catarina",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://salariosbrasil.com.br/quanto-ganha/medico-psiquiatra-225133?estado=sc",
+       "title": "Quanto Ganha um Médico psiquiatra em Santa Catarina? Salário 2026",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.enterconcursos.com.br/concursos-abertos/sul/santa-catarina/cargo/psiquiatra/",
+       "title": "Concursos para psiquiatra em Santa Catarina (SC) - Vagas e Editais 2026",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/psiquiatra-psicologia/sc/",
+       "title": "Vagas de emprego de Psiquiatra psicologia em Santa Catarina | Catho",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://sobreaviso.com/concursos-medicos/especialidade/psiquiatria/santa-catarina/",
+       "title": "Concurso para psiquiatra em Santa Catarina 2026: 3 abertos",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/psiquiatra-psicologia-sociais/sc/",
+       "title": "Vagas de Psiquiatra psicologia sociais em Santa Catarina",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.jobijoba.com.br/vagas-emprego/medico-psiquiatra/estado-santa-catarina",
+       "title": "Vagas de emprego Médico psiquiatra em Santa Catarina",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "oportunidades para medico ginecologista Brasil",
+     "status": "OK",
+     "n_resultados": 20,
+     "detalhe": "20 resultados",
+     "tentativas": 1,
+     "irrelevantes": 12,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.gov.br/servidor/pt-br/central-de-conteudo/oportunidades/divulgacao",
+       "title": "Currículo e Oportunidades - Portal do Servidor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-oportunidades",
+       "title": "Vagas de emprego para oportunidades | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/",
+       "title": "Vagas de Emprego: +1 Milhão de Oportunidades | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/",
+       "title": "Vagas de Emprego 2026 | +65 mil Oportunidades | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-medico-ginecologista",
+       "title": "Vagas de Medico ginecologista (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-em-sao-paulo",
+       "title": "Vagas de emprego em São Paulo | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.sescsp.org.br/oportunidades-de-trabalho/",
+       "title": "Oportunidades de Trabalho - Sesc São Paulo",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://oportunidadesdf.com/vagas/",
+       "title": "Vagas de Empregos | Oportunidades DF",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.adzuna.com.br/m%C3%A9dico-ginecologista",
+       "title": "145 Oportunidades para médico ginecologista - Adzuna.com.br",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://vagas.terceirosetor.net/",
+       "title": "Portal Vagas Terceiro Setor - Trabalhos em São Paulo e Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://contratamaisbrasil.sistema.gov.br/oportunidades/",
+       "title": "Contrata+Brasil - Oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-ginecologista/Brasil",
+       "title": "Vagas de Ginecologista em Brasil (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/medico-ginecologista-vagas",
+       "title": "Vagas de Medico Ginecologista em Brasil (783 vagas) | LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/m%C3%A9dico-ginecologista-obstetra-vagas?f_EA=true",
+       "title": "Vagas de Médico Ginecologista Obstetra em Brasil (130 vagas ... - LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.pciconcursos.com.br/vagas/medico-ginecologista",
+       "title": "Concursos com vagas para Médico - Ginecologista",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-ginecologista",
+       "title": "Vagas de emprego para ginecologista | Vagas.com",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/medico-ginecologista-vagas-SRCH_KO0,20.htm",
+       "title": "10 vaga (s) de Medico ginecologista - Brasil | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-m%C3%A9dico-ginecologista-brasil",
+       "title": "Vagas de emprego Médico Ginecologista Brasil - Jobsora",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-m%C3%A9dico-a-ginecologista-brasil",
+       "title": "Vagas de emprego médico a ginecologista Brasil - Jobsora",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-medico-em-manaus-am",
+     "queries": [
+      "vagas Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "vagas Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "vagas medico dermatologista Joinville SC"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "TIMEOUT",
+      "detalhe": "orcamento de 8 s estourou (60 vagas parciais mantidas)",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 9.507,
+      "end_s": 18.629
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-medico-em-manaus-am",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-medico-em-manaus-am",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.0,
+     "e5_end_s": 9.501,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico",
+     "queries": [
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas medico dermatologista Joinville SC",
+      "vagas medico dermatologista Joinville SC"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 7.466,
+      "end_s": 15.327
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.001,
+     "e5_end_s": 7.465,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-medico-em-am/",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 32,
+      "vagas": 32,
+      "start_s": 6.256,
+      "end_s": 12.292
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-medico-em-am/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-medico-em-am/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.002,
+     "e5_end_s": 6.248,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/medicina/manaus-am",
+     "queries": [
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 10,
+      "vagas": 10,
+      "start_s": 7.816,
+      "end_s": 7.817
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/medicina/manaus-am",
+     "detalhe": "10 JobPosting em https://vagas.solides.com.br/vagas/medicina/manaus-am",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.002,
+     "e5_end_s": 7.815,
+     "fonte_valida": true
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/vagas/medico-dermatologista-em-joinville-sc",
+     "queries": [
+      "vagas medico dermatologista Joinville SC"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 1,
+      "vagas": 1,
+      "start_s": 23.428,
+      "end_s": 23.429
+     },
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.empregos.com.br/vagas/medico-dermatologista-em-joinville-sc",
+     "detalhe": "1 JobPosting em https://www.empregos.com.br/vaga/12077919/medico-ortopedista-joinvillesc-em-joinville-sc",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 6,
+     "e5_start_s": 14.627,
+     "e5_end_s": 23.427,
+     "reprobada": {
+      "motivo": "timeout",
+      "paginas": 4,
+      "prazo": 10.0,
+      "por": "url_da_busca",
+      "concluida": true
+     },
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-em-guaruja-sp",
+     "queries": [
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas medico dermatologista Joinville SC",
+      "vagas medico dermatologista Joinville SC",
+      "carreira medico psiquiatra Santa Catarina",
+      "oportunidades para medico ginecologista Brasil",
+      "oportunidades para medico ginecologista Brasil",
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/sp/guaruja/",
+     "queries": [
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas medico dermatologista Joinville SC",
+      "vagas medico dermatologista Joinville SC",
+      "carreira medico psiquiatra Santa Catarina",
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/medico-vagas-manaus",
+     "queries": [
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "vagas medico dermatologista Joinville SC",
+      "vagas medico dermatologista Joinville SC",
+      "vagas medico dermatologista Joinville SC",
+      "oportunidades para medico ginecologista Brasil",
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.gupy.io",
+     "host": "portal.gupy.io",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.gupy.io/job-search/term=guaruj%C3%A1",
+     "queries": [
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas medico dermatologista Joinville SC"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ja conectada (E3a: Gupy portal)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/q-guaruj%c3%a1-l-guaruj%c3%a1,-sp-vagas.html?vjk=29583c91428d3336",
+     "queries": [
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "vagas medico dermatologista Joinville SC",
+      "vagas medico dermatologista Joinville SC",
+      "vagas medico dermatologista Joinville SC",
+      "vagas medico dermatologista Joinville SC",
+      "vagas medico dermatologista Joinville SC",
+      "carreira medico psiquiatra Santa Catarina",
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/empregos-em-guaruja,-sp.aspx",
+     "queries": [
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas medico dermatologista Joinville SC",
+      "carreira medico psiquiatra Santa Catarina",
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-medicina/Manaus%2C-AM",
+     "queries": [
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "vagas medico dermatologista Joinville SC",
+      "vagas medico dermatologista Joinville SC",
+      "carreira medico psiquiatra Santa Catarina",
+      "carreira medico psiquiatra Santa Catarina",
+      "oportunidades para medico ginecologista Brasil",
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/manaus-medicina-vagas-SRCH_IL.0,6_IM3051_KO7,15.htm",
+     "queries": [
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "adzuna.com.br",
+     "host": "adzuna.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.adzuna.com.br/manaus/m%C3%A9dico",
+     "queries": [
+      "vagas Medicina Manaus",
+      "vagas Medicina Manaus",
+      "vagas medico dermatologista Joinville SC",
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 160,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "passoseguro.com.br",
+     "host": "passoseguro.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "http://www.passoseguro.com.br/",
+     "queries": [
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ham.org.br",
+     "host": "ham.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ham.org.br/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "checkuphospital.com.br",
+     "host": "checkuphospital.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://checkuphospital.com.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "concebermanaus.com.br",
+     "host": "concebermanaus.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.concebermanaus.com.br/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 6,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.concebermanaus.com.br/trabalhe-conosco",
+     "detalhe": "desistencia antecipada: pagina de vagas estatica (1 pag.) sem ATS/JSON-LD/feed, sem lista de vagas e sem sitemap de vagas; nao explorou outros caminhos",
+     "paginas_lidas": 1,
+     "requisicoes_e5": 2,
+     "desistencia_antecipada": true,
+     "e5_start_s": 3.003,
+     "e5_end_s": 9.631,
+     "fonte_valida": false
+    },
+    {
+     "key": "hpam.com.br",
+     "host": "hpam.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "http://hpam.com.br/trabalheconosco/",
+     "queries": [
+      "trabalhe conosco Medicina Manaus",
+      "trabalhe conosco Medicina Manaus"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jobsora.com",
+     "host": "br.jobsora.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jobsora.com/empregos-medico-a-dermatologista-joinville-sc",
+     "queries": [
+      "vagas medico dermatologista Joinville SC",
+      "oportunidades para medico ginecologista Brasil",
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 231,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "carreira.com.br",
+     "host": "carreira.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://carreira.com.br/",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "valor.globo.com",
+     "host": "valor.globo.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://valor.globo.com/carreira/",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: noticias",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "pt.wikipedia.org",
+     "host": "pt.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pt.wikipedia.org/wiki/Carreira_profissional",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "acarreira.net",
+     "host": "acarreira.net",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.acarreira.net/",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "inovacarreira.com.br",
+     "host": "inovacarreira.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.inovacarreira.com.br/",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portalcarreira.com",
+     "host": "portalcarreira.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.portalcarreira.com/",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "conceito.de",
+     "host": "conceito.de",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://conceito.de/carreira",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 6,
+      "vence": "2027-01-10T08:54:32"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "todacarreira.com",
+     "host": "todacarreira.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.todacarreira.com/",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "exame.com",
+     "host": "exame.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://exame.com/carreira/",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: noticias",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "salariosbrasil.com.br",
+     "host": "salariosbrasil.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://salariosbrasil.com.br/quanto-ganha/medico-psiquiatra-225133?estado=sc",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 7,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://salariosbrasil.com.br/quanto-ganha/medico-psiquiatra-225133?estado=sc",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 6.267,
+     "e5_end_s": 13.068,
+     "fonte_valida": false
+    },
+    {
+     "key": "enterconcursos.com.br",
+     "host": "enterconcursos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.enterconcursos.com.br/concursos-abertos/sul/santa-catarina/cargo/psiquiatra/",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: site de concursos publicos (vagas de concurso, fora do escopo)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "sobreaviso.com",
+     "host": "sobreaviso.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://sobreaviso.com/concursos-medicos/especialidade/psiquiatria/santa-catarina/",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 8,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://sobreaviso.com/concursos-medicos/especialidade/psiquiatria/santa-catarina/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 6.268,
+     "e5_end_s": 12.022,
+     "fonte_valida": false
+    },
+    {
+     "key": "jobijoba.com.br",
+     "host": "jobijoba.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.jobijoba.com.br/vagas-emprego/medico-psiquiatra/estado-santa-catarina",
+     "queries": [
+      "carreira medico psiquiatra Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 61,
+      "vence": "2027-01-10T09:06:37",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/servidor/pt-br/central-de-conteudo/oportunidades/divulgacao",
+     "queries": [
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "sescsp.org.br",
+     "host": "sescsp.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.sescsp.org.br/oportunidades-de-trabalho/",
+     "queries": [
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 5,
+      "vence": "2027-01-10T07:54:22"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "oportunidadesdf.com",
+     "host": "oportunidadesdf.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://oportunidadesdf.com/vagas/",
+     "queries": [
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.terceirosetor.net",
+     "host": "vagas.terceirosetor.net",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.terceirosetor.net/",
+     "queries": [
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 11,
+      "vence": "2027-01-10T07:54:22"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "contratamaisbrasil.sistema.gov.br",
+     "host": "contratamaisbrasil.sistema.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://contratamaisbrasil.sistema.gov.br/oportunidades/",
+     "queries": [
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "pciconcursos.com.br",
+     "host": "pciconcursos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.pciconcursos.com.br/vagas/medico-ginecologista",
+     "queries": [
+      "oportunidades para medico ginecologista Brasil"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: site de concursos publicos (vagas de concurso, fora do escopo)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA - WYDEN FMF",
+     "company": "Wyden",
+     "location": "Manaus, Amazonas",
+     "url": "https://wyden.gupy.io/job/eyJqb2JJZCI6MTMwMzc3ODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE.VENHA SER UM PROFESSOR AUXILIAR I NA WYDEN.Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acesso, tecnologia, customização e o sucesso dos n…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 0,
+     "term": "medicina",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.18,
+     "e7_start_s": 1.131,
+     "e7_end_s": 2.114,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA - ESTÁCIO CONSTANTINO NERY",
+     "company": "Estácio",
+     "location": "Manaus, Amazonas",
+     "url": "https://vempraestacio.gupy.io/job/eyJqb2JJZCI6MTI5ODIyMzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE.VENHA SER UMA PROFESSOR AUXILIAR I NA ESTÁCIO.Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acesso, tecnologia, customização e o sucesso do…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 1,
+     "term": "medicina",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.16,
+     "e7_start_s": 1.131,
+     "e7_end_s": 2.116,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "BANCO DE TALENTOS PROFESSOR AUXILIAR I - MEDICINA VETERINARIA - MARTHA FALCÃO WYDEN",
+     "company": "Wyden",
+     "location": "Manaus, Amazonas",
+     "url": "https://wyden.gupy.io/job/eyJqb2JJZCI6MTI5ODQ0MDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "VENHA TRANSFORMAR VIDAS. INCLUSIVE A SUA.A MARTHA FALCÃO WYDEN é uma marca de ensino que atua na formação e transformação de vidas por meio da educação. Afinal, quando se promove acesso ao ensino de qualidade, é possível impactar toda a sociedade.Por aqui, nossos colaboradores encontram um ambiente…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 2,
+     "term": "medicina",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.36,
+     "e7_start_s": 1.132,
+     "e7_end_s": 2.122,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Coordenador Adjunto | AFYA Faculdade de Ciências Médicas Itacoatiara",
+     "company": "Afya",
+     "location": "Itacoatiara, Amazonas",
+     "url": "https://afya.gupy.io/job/eyJqb2JJZCI6MTMwMTY0MTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos aliados do médico durante toda a sua jornada e buscamos por pessoas que se identifiquem com nosso propósito, valores e cultura para se juntarem ao nosso time. Vamos juntos transformar a saúde com quem tem a medicina como vocação!Esta é uma vaga aberta na frente de Graduação, mais especificame…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Itacoatiara",
+     "new_source": false,
+     "rank": 0,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 3.335,
+     "e7_end_s": 5.316,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.55,
+     "fit_nivel_acima": 0.41,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Enfermeiro (a) - Clínica Médica I",
+     "company": "Hospital Adventista de Manaus",
+     "location": "Manaus, Amazonas",
+     "url": "https://hospitaladventistademanaus.gupy.io/job/eyJqb2JJZCI6MTI4MTUzNDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Você tem a oportunidade de se juntar ao time de profissionais do Hospital Adventista de Manaus. Aqui somos comprometidos com a excelência, inovação e crescimentoo que nos impulsiona a mantermos a qualidade e uma melhor experiência para os nosso clientes.Responsabilidades e atribuiçõesExecutar a sis…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 1,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 3.336,
+     "e7_end_s": 5.222,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Técnico de Enfermagem - Clínica Médica II",
+     "company": "Hospital Adventista de Manaus",
+     "location": "Manaus, Amazonas",
+     "url": "https://hospitaladventistademanaus.gupy.io/job/eyJqb2JJZCI6MTI4NjQyMjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Você tem a oportunidade de se juntar ao time de profissionais do Hospital Adventista de Manaus. Aqui somos comprometidos com a excelência, inovação e crescimentoo que nos impulsiona a mantermos a qualidade e uma melhor experiência para os nosso clientes.Responsabilidades e atribuiçõesPRINCIPAIS ATI…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 2,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.65,
+     "e7_start_s": 3.336,
+     "e7_end_s": 5.289,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.74,
+     "fit_nivel_acima": 0.03,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR - CLÍNICA MÉDICA | MANAUS (AM)",
+     "company": "Página de Carreira",
+     "location": "Manaus, Amazonas",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5NjU0NzksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo! Responsab…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 3,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 3.336,
+     "e7_end_s": 5.115,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.86,
+     "fit_nivel_acima": 0.03,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "TECNICO ENFERMAGEM HOSPITALAR - CLÍNICA MÉDICA | MANAUS (AM)",
+     "company": "Página de Carreira",
+     "location": "Manaus, Amazonas",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5NjUzNzQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 4,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.47,
+     "e7_start_s": 3.336,
+     "e7_end_s": 5.209,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.03,
+     "fit_area_adjacente": 0.71,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU- CLINICA MEDICA",
+     "company": "Afya",
+     "location": "Manacapuru, Amazonas",
+     "url": "https://afya.gupy.io/job/eyJqb2JJZCI6MTI4OTU1MzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos aliados do médico durante toda a sua jornada e buscamos por pessoas que se identifiquem com nosso propósito, valores e cultura para se juntarem ao nosso time. Vamos juntos transformar a saúde com quem tem a medicina como vocação! A Afya Faculdade de Ciências Médicas Manacapuru integra o maior…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manacapuru",
+     "new_source": false,
+     "rank": 5,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.82,
+     "e7_start_s": 3.337,
+     "e7_end_s": 5.052,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-CLÍNICA MÉDICA",
+     "company": "Afya",
+     "location": "Manacapuru, Amazonas",
+     "url": "https://afya.gupy.io/job/eyJqb2JJZCI6MTI4OTU1MzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos aliados do médico durante toda a sua jornada e buscamos por pessoas que se identifiquem com nosso propósito, valores e cultura para se juntarem ao nosso time. Vamos juntos transformar a saúde com quem tem a medicina como vocação! A Afya Faculdade de Ciências Médicas Manacapuru integra o maior…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manacapuru",
+     "new_source": false,
+     "rank": 6,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.84,
+     "e7_start_s": 3.337,
+     "e7_end_s": 5.17,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-MÉDICO(A) CIRURGIÃO(Ã) GERAL",
+     "company": "Afya",
+     "location": "Manacapuru, Amazonas",
+     "url": "https://afya.gupy.io/job/eyJqb2JJZCI6MTI4OTU1MTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos aliados do médico durante toda a sua jornada e buscamos por pessoas que se identifiquem com nosso propósito, valores e cultura para se juntarem ao nosso time. Vamos juntos transformar a saúde com quem tem a medicina como vocação! Esta é uma vaga aberta na frente de GRADUAÇÃO, mais especificam…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manacapuru",
+     "new_source": false,
+     "rank": 7,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.76,
+     "e7_start_s": 3.337,
+     "e7_end_s": 5.203,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-MÉDICO(A) PEDIATRA",
+     "company": "Afya",
+     "location": "Manacapuru, Amazonas",
+     "url": "https://afya.gupy.io/job/eyJqb2JJZCI6MTI4OTE2NzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos aliados do médico durante toda a sua jornada e buscamos por pessoas que se identifiquem com nosso propósito, valores e cultura para se juntarem ao nosso time. Vamos juntos transformar a saúde com quem tem a medicina como vocação! Esta é uma vaga aberta na frente de GRADUAÇÃO, mais especificam…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manacapuru",
+     "new_source": false,
+     "rank": 8,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.74,
+     "e7_start_s": 5.052,
+     "e7_end_s": 6.503,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR - CLÍNICA MÉDICA | MANAUS",
+     "company": "Página de Carreira",
+     "location": "Manaus, Amazonas",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI4OTI4NTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 9,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 5.115,
+     "e7_end_s": 6.489,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.03,
+     "fit_area_adjacente": 0.82,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "TÉCNICO DE ENFERMAGEM HOSPITALAR - CLÍNICA MÉDICA | MANAUS",
+     "company": "Página de Carreira",
+     "location": "Manaus, Amazonas",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI4OTI4MzQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 10,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.49,
+     "e7_start_s": 5.17,
+     "e7_end_s": 6.538,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.04,
+     "fit_area_adjacente": 0.7,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "MEDICO DO TRABALHO",
+     "company": "Página de Carreira",
+     "location": "Manaus, Amazonas",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI4NjA3MDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 11,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 5.203,
+     "e7_end_s": 6.47,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "GRUPO BRINGEL - MÉDICO DO TRABALHO - MANAUS / AM",
+     "company": "Grupo Bringel",
+     "location": "Manaus, AM, BR",
+     "url": "https://grupobringel.vagas.solides.com.br/vaga/939330",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Especialista",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 7.819,
+     "e7_end_s": 9.753,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "TÉCNICO DE LABORATÓRIO - APOIOLAB - MANAUS",
+     "company": "Grupo Bringel",
+     "location": "Manaus, AM, BR",
+     "url": "https://grupobringel.vagas.solides.com.br/vaga/951678",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.73,
+     "e7_start_s": 7.82,
+     "e7_end_s": 10.335,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "COLETOR DE LABORATÓRIO - APOIOLAB MANAUS",
+     "company": "Grupo Bringel",
+     "location": "Manaus, AM, BR",
+     "url": "https://grupobringel.vagas.solides.com.br/vaga/948877",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.53,
+     "e7_start_s": 7.82,
+     "e7_end_s": 10.37,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.03,
+     "fit_area_adjacente": 0.39,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "LÍDER DE LABORATÓRIO - APOIOLAB MANAUS",
+     "company": "Grupo Bringel",
+     "location": "Manaus, AM, BR",
+     "url": "https://grupobringel.vagas.solides.com.br/vaga/939870",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.73,
+     "e7_start_s": 7.82,
+     "e7_end_s": 9.925,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "SUPERVISOR DE LABORATÓRIO - APOIOLAB - MANAUS",
+     "company": "Grupo Bringel",
+     "location": "Manaus, AM, BR",
+     "url": "https://grupobringel.vagas.solides.com.br/vaga/937377",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.7,
+     "e7_start_s": 7.82,
+     "e7_end_s": 9.923,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "GASES DA AMAZÔNIA - TÉCNICO (A) EM MECÂNICA INDUSTRIAL - MANAUS/AM",
+     "company": "Grupo Bringel",
+     "location": "Manaus, AM, BR",
+     "url": "https://grupobringel.vagas.solides.com.br/vaga/928106",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Junior, Pleno",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 7.82,
+     "e7_end_s": 9.996,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.02,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "GASES DA AMAZÔNIA - OPERADOR DE PLANTA ASU - MANAUS/AM",
+     "company": "Grupo Bringel",
+     "location": "Manaus, AM, BR",
+     "url": "https://grupobringel.vagas.solides.com.br/vaga/927934",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Junior",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.15,
+     "e7_start_s": 7.821,
+     "e7_end_s": 10.239,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.03,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "GASES DA AMAZONIA - OPERADOR DE ENCHIMENTO DE CILINDROS - MANAUS/AM",
+     "company": "Grupo Bringel",
+     "location": "Manaus, AM, BR",
+     "url": "https://grupobringel.vagas.solides.com.br/vaga/926772",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.09,
+     "e7_start_s": 7.821,
+     "e7_end_s": 10.535,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.03,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "GRUPO BRINGEL - CONSULTOR(A) INTERNO DE VENDAS - SDR - MANAUS/AM",
+     "company": "Grupo Bringel",
+     "location": "Manaus, AM, BR",
+     "url": "https://grupobringel.vagas.solides.com.br/vaga/897021",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 9.753,
+     "e7_end_s": 11.8,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.02,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "006 - TÉCNICO DE ENFERMAGEM / MANAUS-AM",
+     "company": "Grupo JB",
+     "location": "Manaus, AM, BR",
+     "url": "https://grupojbbrasil.vagas.solides.com.br/vaga/877967",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Principal",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.53,
+     "e7_start_s": 9.923,
+     "e7_end_s": 11.797,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.02,
+     "fit_area_adjacente": 0.65,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-MÉDICO(A) PEDIATRA",
+     "company": "Empresa Confidencial",
+     "location": "Manacapuru, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/professor-auxiliar-afya-faculdade-de-ciencias-medicas-manacapuru-medico-a-pediatra/manacapuru-am/1480109/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-MÉDICO(A) PEDIATRA em Manacapuru.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manacapuru",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.73,
+     "e7_start_s": 12.296,
+     "e7_end_s": 14.242,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico Clinico Geral",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-clinico-geral/manaus-am/1320501/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Clinico Geral em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 12.296,
+     "e7_end_s": 13.867,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário (Clínico Geral) - Seres Djalma Batista",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-clinico-geral-seres-djalma-batista/manaus-am/942193/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário (Clínico Geral) - Seres Djalma Batista em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.53,
+     "e7_start_s": 12.296,
+     "e7_end_s": 14.611,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.02,
+     "fit_area_adjacente": 0.03,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico Veterinário (Clínico Geral) - Seres Torquato Tapajós",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-clinico-geral-seres-torquato-tapajos/manaus-am/333651/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário (Clínico Geral) - Seres Torquato Tapajós em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.49,
+     "e7_start_s": 12.296,
+     "e7_end_s": 14.354,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.04,
+     "fit_nivel_acima": 0.03,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico Clinico Geral - Clinica Bemol Saúde",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-clinico-geral-clinica-bemol-saude/manaus-am/90740/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Clinico Geral - Clinica Bemol Saúde em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 12.296,
+     "e7_end_s": 14.357,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-MÉDICO(A) CIRURGIÃO(Ã) GERAL",
+     "company": "Empresa Confidencial",
+     "location": "Manacapuru, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/professor-auxiliar-afya-faculdade-de-ciencias-medicas-manacapuru-medico-a-cirurgiao-a-geral/manacapuru-am/1480108/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PROFESSOR AUXILIAR | AFYA FACULDADE DE CIÊNCIAS MÉDICAS MANACAPURU-MÉDICO(A) CIRURGIÃO(Ã) GERAL em Manacapuru.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manacapuru",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.78,
+     "e7_start_s": 12.297,
+     "e7_end_s": 14.307,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "MEDICO DO TRABALHO",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-do-trabalho/manaus-am/1470213/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MEDICO DO TRABALHO em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 12.297,
+     "e7_end_s": 14.365,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MÉDICO DO TRABALHO | Manaus/AM",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-do-trabalho-manaus-am/manaus-am/1296582/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MÉDICO DO TRABALHO | Manaus/AM em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 12.298,
+     "e7_end_s": 14.363,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PROPAGANDISTA MÉDICO - São Geraldo",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/propagandista-medico-sao-geraldo/manaus-am/1171952/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PROPAGANDISTA MÉDICO - São Geraldo em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 13.867,
+     "e7_end_s": 14.84,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "GRUPO BRINGEL - MÉDICO DO TRABALHO - MANAUS / AM",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/grupo-bringel-medico-do-trabalho-manaus-am/manaus-am/1151403/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para GRUPO BRINGEL - MÉDICO DO TRABALHO - MANAUS / AM em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 14.242,
+     "e7_end_s": 15.924,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PROPAGANDISTA MÉDICO - FARMÁCIA DE MANIPULAÇÃO ARTESÃ",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/propagandista-medico-farmacia-de-manipulacao-artesa/manaus-am/721571/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PROPAGANDISTA MÉDICO - FARMÁCIA DE MANIPULAÇÃO ARTESÃ em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 14.307,
+     "e7_end_s": 15.989,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico do Trabalho",
+     "company": "Empresa Confidencial",
+     "location": "Silves, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-do-trabalho/silves-am/401442/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico do Trabalho em Silves.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Silves",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 14.354,
+     "e7_end_s": 15.895,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "1507559 - MEDICO DO TRABALHO",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/1507559-medico-do-trabalho/manaus-am/301397/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para 1507559 - MEDICO DO TRABALHO em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 14.357,
+     "e7_end_s": 15.981,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "1486035 - MEDICO DO TRABALHO",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/1486035-medico-do-trabalho/manaus-am/301387/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para 1486035 - MEDICO DO TRABALHO em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 14.363,
+     "e7_end_s": 15.978,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MEDICO TRABALHO",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-trabalho/manaus-am/231062/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MEDICO TRABALHO em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 14.365,
+     "e7_end_s": 16.049,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "1992038- MÉDICO DO TRABALHO",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/1992038-medico-do-trabalho/manaus-am/218405/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para 1992038- MÉDICO DO TRABALHO em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 14.611,
+     "e7_end_s": 15.906,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "1461225 - MÉDICO DO TRABALHO",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/1461225-medico-do-trabalho/manaus-am/218316/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para 1461225 - MÉDICO DO TRABALHO em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 14.84,
+     "e7_end_s": 16.023,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário Especialista - Seres Manaus",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-especialista-seres-manaus/manaus-am/195374/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário Especialista - Seres Manaus em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.61,
+     "e7_start_s": 15.896,
+     "e7_end_s": 17.679,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.03,
+     "fit_area_adjacente": 0.04,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "MEDICO DO TRABALHO Manaus",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-do-trabalho-manaus/manaus-am/151092/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MEDICO DO TRABALHO Manaus em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 15.906,
+     "e7_end_s": 17.772,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico (a) do Trabalho",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-a-do-trabalho/manaus-am/75282/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico (a) do Trabalho em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 15.924,
+     "e7_end_s": 17.544,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "EXECUTIVO RELACIONAMENTO MEDICO",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/executivo-relacionamento-medico/manaus-am/75017/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para EXECUTIVO RELACIONAMENTO MEDICO em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 15.978,
+     "e7_end_s": 17.349,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "TECNICO EQUIPAMENTO MEDICO",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/tecnico-equipamento-medico/manaus-am/58026/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para TECNICO EQUIPAMENTO MEDICO em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.86,
+     "e7_start_s": 15.981,
+     "e7_end_s": 17.672,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "1461255 - MEDICO TRABALHO (A)",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/1461255-medico-trabalho-a/manaus-am/592604/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para 1461255 - MEDICO TRABALHO (A) em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 15.989,
+     "e7_end_s": 17.47,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ASSISTENTE DE ATENDIMENTO MÉDICO - Chapada (Vision Clínica)",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/assistente-de-atendimento-medico-chapada-vision-clinica/manaus-am/490373/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ASSISTENTE DE ATENDIMENTO MÉDICO - Chapada (Vision Clínica) em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 16.023,
+     "e7_end_s": 17.992,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "GDA - REPRESENTANTE COMERCIAL DE EQUIPAMENTOS MÉDICOS - MANAUS/AM",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/gda-representante-comercial-de-equipamentos-medicos-manaus-am/manaus-am/632509/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para GDA - REPRESENTANTE COMERCIAL DE EQUIPAMENTOS MÉDICOS - MANAUS/AM em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.54,
+     "e7_start_s": 16.049,
+     "e7_end_s": 17.674,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.16,
+     "fit_nivel_acima": 0.06,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO EM EQUIPAMENTOS MÉDICOS",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/tecnico-em-equipamentos-medicos/manaus-am/75054/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para TECNICO EM EQUIPAMENTOS MÉDICOS em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.82,
+     "e7_start_s": 17.349,
+     "e7_end_s": 19.264,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico em Manutenção de Equipamentos Médicos Hospitalares",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.melhoresempregos.com/vaga/tecnico-em-manutencao-de-equipamentos-medicos-hospitalares/manaus-am/431477/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Técnico em Manutenção de Equipamentos Médicos Hospitalares em Manaus.",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.85,
+     "e7_start_s": 17.47,
+     "e7_end_s": 19.211,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico Clínico Geral",
+     "company": "Grupo Interface",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico-clinico-geral/13817075",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Aprendiz",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.48,
+     "e7_start_s": 17.544,
+     "e7_end_s": 19.297,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.4,
+     "fit_nivel_acima": 0.17,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico Clínico Geral",
+     "company": "Easy Care Saude",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico-clinico-geral/2880381",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 17.672,
+     "e7_end_s": 19.011,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico",
+     "company": "Mdvieira Serviços",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico/13552044",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 17.674,
+     "e7_end_s": 19.41,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico",
+     "company": "Empresa Confidencial",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico/13474898",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 17.679,
+     "e7_end_s": 18.945,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico",
+     "company": "Unama",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico/12787345",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 17.773,
+     "e7_end_s": 18.988,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico",
+     "company": "Rb Diagnósticos",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico/12336765",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 17.992,
+     "e7_end_s": 19.171,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico",
+     "company": "Bioexata Manaus",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico/12094377",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 18.945,
+     "e7_end_s": 20.451,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico",
+     "company": "Centro Educacional",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico/11340462",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 18.988,
+     "e7_end_s": 20.511,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico",
+     "company": "Grupo Bringel",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico/13817612",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 19.011,
+     "e7_end_s": 20.587,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico",
+     "company": "Inovar Consultoria Rh",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico/13672203",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 19.171,
+     "e7_end_s": 20.518,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "3 Vagas de Médico",
+     "company": "Kenko",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico/5392692",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 19.211,
+     "e7_end_s": 20.698,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "15 Vagas de Médico",
+     "company": "Smart Pericias",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-manaus-am/medico/10594961",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Autônomo",
+     "remote": true,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.73,
+     "e7_start_s": 19.297,
+     "e7_end_s": 20.84,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "10 Vagas de Médico",
+     "company": "Clínica Fogaça",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/medico/12258618",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 19.41,
+     "e7_end_s": 20.751,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "20 Vagas de Médico",
+     "company": "Sbav Nova Soma Clinica Medica Ambulatorial Ltda",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/medico/12058494",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Comissionado +1",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 20.451,
+     "e7_end_s": 22.401,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Center Care",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico/11478261",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT +1",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 20.511,
+     "e7_end_s": 22.418,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Clinica Popular Soma",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/medico/10965947",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Freelancer/MEI +2",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 20.518,
+     "e7_end_s": 22.413,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Anjos Do Lar",
+     "location": "Ponta Porã, MS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-ponta-pora-ms/medico/9863795",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "MS",
+     "city": "Ponta Porã",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 20.587,
+     "e7_end_s": 22.426,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Mestra Ocupacional",
+     "location": "Manaus, AM, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-manaus-am/medico/5494664",
+     "source": "bne.com.br",
+     "snippet": "Médico(a) examinador(a), com disponibilidade para atuação como freelancer, para realização de exames ocupacionais ( periódico), presencialmente na unidade do cliente. Realizar aten",
+     "remote": false,
+     "uf": "AM",
+     "city": "Manaus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 19.264,
+     "e7_end_s": 20.768,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico",
+     "company": "UPAE",
+     "location": "Garanhuns, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-garanhuns-pe/medico/6279853",
+     "source": "bne.com.br",
+     "snippet": "Oportunidades de vagas na área médica: Cardiologia (exames) Cirurgia geral Geriatria Ginecologia Mastologia Nefrologia Neurologia clínica Pneumologia Proctologia Reumatologia Radio",
+     "remote": false,
+     "uf": "PE",
+     "city": "Garanhuns",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 20.698,
+     "e7_end_s": 22.416,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Colégio Força Máxima",
+     "location": "Jardim, CE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-jardim-ce/medico/6277010",
+     "source": "bne.com.br",
+     "snippet": "Processo seletivo para: Mediador(a)(Informação Confidencial) Boa sorte!.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Jardim",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.34,
+     "e7_start_s": 20.751,
+     "e7_end_s": 22.389,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico",
+     "company": "Hospital Day Mais Vida",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-paulo-sp/medico/6261818",
+     "source": "bne.com.br",
+     "snippet": "No hospital day mais vida, acreditamos no cuidado humanizado, no trabalho em equipe e no compromisso com a vida. Oferecemos: Ambiente de trabalho acolhedor Equipe multidisciplinar",
+     "remote": true,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 20.768,
+     "e7_end_s": 22.466,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico",
+     "company": "AmorSaúde",
+     "location": "Várzea Grande, MT, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-varzea-grande-mt/medico/6252583",
+     "source": "bne.com.br",
+     "snippet": "Vaga de recepção Salário + benefícios Área de atuação: Recepção médica Requisitos: Boa comunicação Organização Proatividade Disponibilidade de horário Faça parte do nosso time!(Inf",
+     "remote": false,
+     "uf": "MT",
+     "city": "Várzea Grande",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.11,
+     "e7_start_s": 20.84,
+     "e7_end_s": 22.408,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico",
+     "company": "Protegy",
+     "location": "Aracruz, ES, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-aracruz-es/medico/6244505",
+     "source": "bne.com.br",
+     "snippet": "Vaga para médico examinador. Requisitos: Residir em aracruz - Espírito santo Benefícios:.",
+     "remote": false,
+     "uf": "ES",
+     "city": "Aracruz",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 22.389,
+     "e7_end_s": 23.654,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Fundação do Abc Cosam",
+     "location": "Mauá, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-maua-sp/medico/6244039",
+     "source": "bne.com.br",
+     "snippet": "Atendimento ambulatorial a funcionários.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Mauá",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 22.401,
+     "e7_end_s": 23.714,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "IGEDES",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-rio-de-janeiro-rj/medico/6238255",
+     "source": "bne.com.br",
+     "snippet": "Processo seletivo Vagas para as especialidades: - Obstetrícia - Anestesia - Pediatria - Neonatal As vagas contemplam: Plantões extras e contratações clt Locais: Hospital maternidad",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 22.408,
+     "e7_end_s": 23.672,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Onvita",
+     "location": "Londrina, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-londrina-pr/medico/6236572",
+     "source": "bne.com.br",
+     "snippet": "Vagas para Telemedicina. Profissionais que atuam com o RQE.",
+     "remote": false,
+     "uf": "PR",
+     "city": "Londrina",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 22.413,
+     "e7_end_s": 23.719,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Cec Care",
+     "location": "Itatiba, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-itatiba-sp/medico/6229669",
+     "source": "bne.com.br",
+     "snippet": "Realizar atendimento pediátrico domiciliar, avaliação clínica, acompanhamento da evolução do paciente, orientação aos familiares e elaboração de condutas médicas. Necessário CRM at",
+     "remote": false,
+     "uf": "SP",
+     "city": "Itatiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 22.416,
+     "e7_end_s": 23.693,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Er",
+     "location": "Caxias do Sul, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-caxias-do-sul-rs/medico/6228857",
+     "source": "bne.com.br",
+     "snippet": "Atendimento 1 vez por semana, conforme demanda.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Caxias do Sul",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 22.418,
+     "e7_end_s": 23.746,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Er Agencia de Emprego e Negocios",
+     "location": "Guarulhos, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-guarulhos-sp/medico/6225398",
+     "source": "bne.com.br",
+     "snippet": "Frequência: 1 vez por semana, conforme demanda.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Guarulhos",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 22.426,
+     "e7_end_s": 23.661,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Altavida Saúde Integrada",
+     "location": "Caxias do Sul, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-caxias-do-sul-rs/medico/6216038",
+     "source": "bne.com.br",
+     "snippet": "buscamos profissionais interessados em atuar em uma clínica moderna, com atendimento integrado, estrutura nova e possibilidade de construção de uma agenda própria de pacientes. esp",
+     "remote": false,
+     "uf": "RS",
+     "city": "Caxias do Sul",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 22.466,
+     "e7_end_s": 23.742,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Empresa confidencial",
+     "location": "Botucatu, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-botucatu-sp/medico/6214215",
+     "source": "bne.com.br",
+     "snippet": "Detalhes da vaga vaga aberta projetista 3d/cadista estamos com a oportunidade aberta para projetista 3d/cadista, para atuar no desenvolvimento de desenhos técnicos executivos e pro",
+     "remote": true,
+     "uf": "SP",
+     "city": "Botucatu",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.01,
+     "e7_start_s": 23.654,
+     "e7_end_s": 24.872,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico",
+     "company": "Ruan e Jennifer Entregas Expressas Me",
+     "location": "Bebedouro, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-bebedouro-sp/medico/6209102",
+     "source": "bne.com.br",
+     "snippet": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut euismod ipsum quis lorem placerat, nec mattis erat ullamcorper. Curabitur porta finibus tortor. Nullam ultrices, mi in t",
+     "remote": false,
+     "uf": "SP",
+     "city": "Bebedouro",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 23.661,
+     "e7_end_s": 24.805,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Empresa confidencial",
+     "location": "Garanhuns, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-garanhuns-pe/medico/6208592",
+     "source": "bne.com.br",
+     "snippet": "A upae garanhuns está com contratação aberta para a área médica. Área médica: Alergologia Cardiologia Cirurgia vascular e angiologia Geriatria Mastologia Nefrologia Proctolo",
+     "remote": false,
+     "uf": "PE",
+     "city": "Garanhuns",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.6,
+     "e7_start_s": 23.672,
+     "e7_end_s": 24.852,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Empresa confidencial",
+     "location": "Igarassu, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-igarassu-pe/medico/6208584",
+     "source": "bne.com.br",
+     "snippet": "A upae escada está com contratação aberta para as áreas médica e multidisciplinar. Área médica: - Nefrologia - Cardiologia - Endocrinologia - Reumatologia - Oftalmologia Área mult",
+     "remote": false,
+     "uf": "PE",
+     "city": "Igarassu",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 23.693,
+     "e7_end_s": 24.817,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Farol",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/medico/6206283",
+     "source": "bne.com.br",
+     "snippet": "Estamos buscando um(a) secretário(a) para trabalhar em clínica médica, localizada no setor sul. Requisitos: experiência em recepção ou secretariado em clínicas Habilidade com sist",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.02,
+     "e7_start_s": 23.714,
+     "e7_end_s": 24.851,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico",
+     "company": "Clinica Transpor",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-paulo-sp/medico/6203628",
+     "source": "bne.com.br",
+     "snippet": "Clínica localizada em São Mateus, Zona Leste de São Paulo, busca médico(a) para parceria na realização de exames de aptidão física e mental de candidatos e condutores. Requisitos",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 23.719,
+     "e7_end_s": 24.858,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Lifemed Clínica & Exames",
+     "location": "Campos dos Goytacazes, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-campos-dos-goytacazes-rj/medico/6203052",
+     "source": "bne.com.br",
+     "snippet": "Vaga para Ultrassonografista em Clínica Médica com Rede Credenciada ampla e rede completa em convênios e bom fluxo de particulares.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Campos dos Goytacazes",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.6,
+     "e7_start_s": 23.742,
+     "e7_end_s": 24.866,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico",
+     "company": "Empresa confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-campinas-sp/medico/6195869",
+     "source": "bne.com.br",
+     "snippet": "Responsabilidades: realizar o lançamento de informações de faturamento em sistema verificar e corrigir divergências nas contas médicas, garantindo a precisão dos dado auxiliar na c",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.33,
+     "e7_start_s": 23.746,
+     "e7_end_s": 24.889,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico",
+     "company": "MEDPEJ Equipamentos",
+     "location": "Ribeirão, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-ribeirao-pe/medico/6194125",
+     "source": "bne.com.br",
+     "snippet": "Realiza montagem de equipamentos médicos, seguindo especificações técnicas e utilizando ferramentas manuais e elétricas, garantindo a qualidade dos serviços prestados.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Ribeirão",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.06,
+     "e7_start_s": 24.805,
+     "e7_end_s": 25.761,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico",
+     "company": "MEDPEJ",
+     "location": "Ribeirão Preto, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-ribeirao-preto-sp/medico/6194120",
+     "source": "bne.com.br",
+     "snippet": "Montagem de equipamentos médicos. Requisitos: Curso técnico em eletrônica. experiência com montagem. Benefícios: Salário fixo + horas extras (quando houver). Prl (participação nos",
+     "remote": false,
+     "uf": "SP",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.02,
+     "e7_start_s": 24.817,
+     "e7_end_s": 25.766,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico",
+     "company": "Atria Imagem Ultrassonografia Especializada",
+     "location": "Recife, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-recife-pe/medico/6186735",
+     "source": "bne.com.br",
+     "snippet": "Buscamos profissional ou empresa para prestação de serviços em faturamento médico. As principais atividades incluem faturamento dos atendimentos, conferência de guias, procedimento",
+     "remote": true,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.3,
+     "e7_start_s": 24.851,
+     "e7_end_s": 25.804,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico",
+     "company": "SAÚDE, APRENDIZAGEM & SERVIÇOS GERAIS",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-rio-de-janeiro-rj/medico/6186025",
+     "source": "bne.com.br",
+     "snippet": "Vaga para médico(a) ultrassonografista. Local: praça da bandeira zona norte, rio de janeiro / rj. Inscrição: e-Mail (Email Confidencial).",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 24.852,
+     "e7_end_s": 25.793,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico Ortopedista - Joinville/SC",
+     "company": "Imtep saúde empresarial",
+     "location": "Joinville, SC, BR",
+     "url": "https://www.empregos.com.br/vaga/12077919/medico-ortopedista-joinvillesc-em-joinville-sc",
+     "source": "empregos.com.br",
+     "snippet": "Consultas especializadas para avaliação de queixas osteomusculares. Acompanhamento de casos de afastamento ou restrições médicas decorrentes de questões ortopédicas. Indicação de exames complementares ou encaminhamento a serviços externos quando necessário. Orientações sobre prevenção e reabilitaçã…",
+     "remote": false,
+     "uf": "SC",
+     "city": "Joinville",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 24.858,
+     "e7_end_s": 25.773,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 38,
+    "pos_filtro": 8,
+    "sondados": 8,
+    "em_espera": 0,
+    "aceitos": 5,
+    "aceitos_com_vagas": 5,
+    "vagas_e3a": 16,
+    "vagas_e6": 143,
+    "vagas_coletadas": 159,
+    "vagas_unicas": 95,
+    "classificadas": 95,
+    "relevantes": 54,
+    "borderline": 22,
+    "banco_talentos": 1,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 34,
+    "relevantes_incompativeis": 20,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 3,
+    "rebaixadas_patamar": 10,
+    "relevantes_fonte_nova": 52,
+    "duplicados": 110,
+    "ignorados_politica": 12,
+    "ignorados_ranking": 8,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "irrelevantes": 11,
+    "consultas_degradadas": 5,
+    "fontes_aprendidas": {
+     "usadas": 5,
+     "chaves": [
+      "bne.com.br",
+      "trabalhabrasil.com.br",
+      "melhoresempregos.com",
+      "vagas.solides.com.br",
+      "empregos.com.br"
+     ],
+     "com_vagas": 5,
+     "relevantes": 52,
+     "compativeis": 32
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "empregos.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 14.84,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000585,
+     "compativeis_fim_trabalho": 34,
+     "fim_trabalho_s": 25.805,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 32,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      34,
+      0,
+      0,
+      21,
+      7
+     ],
+     "total": 62,
+     "usd": 0.000595,
+     "duracao_s": 4.92,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 51234,
+    "usd": 0.002152,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 3.0,
+    "primeira_fonte_aceita_s": 6.248,
+    "primeira_vaga_relevante_s": 5.222,
+    "fim_s": 14.84,
+    "fase2_fim_s": 30.752
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 3,
+     "E3b": 5,
+     "E5": 35,
+     "E6": 9
+    },
+    "total": 52
+   },
+   "alucinacao": {
+    "employers_plano": 1,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 1,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1562.5,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,5648 @@
+{
+ "gerado_em": "2026-12-15T18:23:09",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": true,
+  "sem_prioridade_area": false,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b",
+  "semente_filtro_titulo": "estrito"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 24254,
+  "usd": 0.001019,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "frentista-fortaleza#rodada 1",
+   "nicho": "frentista-fortaleza",
+   "run": "rodada 1",
+   "titulo": "frentista-fortaleza",
+   "profile": {
+    "area": "Frentista",
+    "nivel": "",
+    "modo": "PRESENCIAL",
+    "local": "Fortaleza, CE",
+    "uf": "CE",
+    "cidade": "Fortaleza",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "gas station attendant",
+     "fuel station operator"
+    ],
+    "web_queries": [
+     "site:ce.gov.br vagas frentista Fortaleza",
+     "portais de emprego frentista postos de gasolina Fortaleza",
+     "empresas de combustíveis contratando frentista Ceará"
+    ],
+    "employers": [
+     {
+      "name": "Petrobras Distribuidora",
+      "domain_hint": "petrobras.com.br"
+     },
+     {
+      "name": "Raízen",
+      "domain_hint": "raizen.com"
+     },
+     {
+      "name": "Ipiranga",
+      "domain_hint": "ipiranga.com.br"
+     },
+     {
+      "name": "Ale Combustíveis",
+      "domain_hint": "alecombustiveis.com.br"
+     },
+     {
+      "name": "Shell",
+      "domain_hint": "shell.com.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "atendimento ao cliente",
+     "vendas em posto",
+     "operador de bomba"
+    ],
+    "source_types": [
+     "sites de redes de postos de combustíveis",
+     "portais especializados em empregos para varejo",
+     "sites de sindicatos e associações de postos"
+    ],
+    "terms_pt": [
+     "frentista",
+     "frentista combustivel",
+     "frentista loja",
+     "frentista atendimento",
+     "frentista caixa",
+     "frentista abastecimento",
+     "frentista limpeza",
+     "frentista vendas",
+     "frentista manutenção",
+     "frentista estoque"
+    ],
+    "terms_pt_prioritarios": [
+     "frentista",
+     "frentista combustivel",
+     "frentista loja",
+     "frentista atendimento"
+    ],
+    "terms_pt_reserva": [
+     "frentista caixa",
+     "frentista abastecimento",
+     "frentista limpeza",
+     "frentista vendas",
+     "frentista manutenção",
+     "frentista estoque"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "frentista"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 2,
+    "gupy_por_termo": {
+     "frentista": {
+      "vagas": 24,
+      "relevantes": 20
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 3,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.06,
+     "end_s": 0.072,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 1 curados), 5 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "frentista p1",
+     "lane": 0,
+     "start_s": 0.058,
+     "end_s": 1.158,
+     "ok": true,
+     "detail": "1 vagas (1 novas), total na API 1",
+     "filtros": {
+      "jobName": "frentista",
+      "offset": 0,
+      "state": "Ceará"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "FRENTISTA - LAVA JATO",
+       "e": "Grupo J.Sleiman",
+       "l": "Fortaleza, Ceará",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA - LAVA JATO",
+     "lane": 0,
+     "start_s": 1.158,
+     "end_s": 1.989,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E3a",
+     "item": "frentista [BR] p1",
+     "lane": 0,
+     "start_s": 1.158,
+     "end_s": 2.157,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 27",
+     "filtros": {
+      "jobName": "frentista",
+      "offset": 0
+     },
+     "total_api": 27,
+     "vagas": [
+      {
+       "t": "PESSOA FRENTISTA",
+       "e": "Alvoar Lácteos",
+       "l": "Nossa Senhora da Glória, Sergipe",
+       "nova": true
+      },
+      {
+       "t": "Frentista Operador(a) de Caixa (529902)",
+       "e": "GPA",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "FRENTISTA - Baixa Grande do Ribeiro/PI",
+       "e": "REDE CACIQUE",
+       "l": "Baixa Grande do Ribeiro, Piauí",
+       "nova": true
+      },
+      {
+       "t": "BC - Frentista (Lago Sul)",
+       "e": "Brasal",
+       "l": "Lago Sul, Distrito Federal",
+       "nova": true
+      },
+      {
+       "t": "Frentista CDD Curitiba",
+       "e": "Imediato",
+       "l": "São José dos Pinhais, Paraná",
+       "nova": true
+      },
+      {
+       "t": "Frentista - Posto de Combustível - Nova Veneza",
+       "e": "SSA - São Salvador Alimentos",
+       "l": "Nova Veneza, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Frentista Operador(a) de Caixa (529902)",
+       "e": "GPA",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "FRENTISTA 2026",
+       "e": "Transportes Jorgeto",
+       "l": "Canoas, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Frentista - JBS Novos Negócios | TRS Vilhena/RO",
+       "e": "JBS",
+       "l": "Vilhena, Rondônia",
+       "nova": true
+      },
+      {
+       "t": "Frentista- Segundo Turno",
+       "e": "Grupo TIX",
+       "l": "Amparo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Frentista- Escala 12x36- Das 09h00 ás 21h00",
+       "e": "Grupo TIX",
+       "l": "Amparo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Frentista Operador(a) de Caixa (529902)",
+       "e": "GPA",
+       "l": "",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Frentista Fortaleza",
+     "lane": 1,
+     "start_s": 0.066,
+     "end_s": 2.945,
+     "ok": true,
+     "detail": "20 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas Frentista Fortaleza",
+     "lane": 0,
+     "start_s": 0.061,
+     "end_s": 2.96,
+     "ok": true,
+     "detail": "20 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 2.961,
+     "end_s": 2.975,
+     "ok": true,
+     "detail": "24 dominios brutos, 7 apos politica, 7 a sondar, 22 duplicados, 2 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 2.976,
+     "end_s": 2.98,
+     "ok": true,
+     "detail": "24 dominios brutos, 0 apos politica, 0 a sondar, 40 duplicados"
+    },
+    {
+     "stage": "E3a",
+     "item": "frentista [BR] p2",
+     "lane": 0,
+     "start_s": 2.157,
+     "end_s": 3.144,
+     "ok": true,
+     "detail": "12 vagas (11 novas), total na API 27",
+     "filtros": {
+      "jobName": "frentista",
+      "offset": 12
+     },
+     "total_api": 27,
+     "vagas": [
+      {
+       "t": "Posto RZD - HW | Frentista",
+       "e": "Grupo Rezende",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "Frentista (529901)",
+       "e": "GPA",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "FRENTISTA - Floriano/PI",
+       "e": "REDE CACIQUE",
+       "l": "Floriano, Piauí",
+       "nova": true
+      },
+      {
+       "t": "FRENTISTA",
+       "e": "Vagas e oportunidades no Grupo Rodonaves",
+       "l": "Uberlândia, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "FRENTISTA - LAVA JATO",
+       "e": "Grupo J.Sleiman",
+       "l": "Fortaleza, Ceará",
+       "nova": false
+      },
+      {
+       "t": "FRENTISTA - Uruçuí/PI",
+       "e": "REDE CACIQUE",
+       "l": "Uruçuí, Piauí",
+       "nova": true
+      },
+      {
+       "t": "FRENTISTA - RIBP",
+       "e": "Coca-Cola Andina Brasil",
+       "l": "Ribeirão Preto, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Frentista - (Manaus - AM)",
+       "e": "Solar Coca-Cola",
+       "l": "Manaus, Amazonas",
+       "nova": true
+      },
+      {
+       "t": "FRENTISTA",
+       "e": "Vagas e oportunidades no Grupo Rodonaves",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Frentista (529901)",
+       "e": "GPA",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Frentista",
+       "e": "Confidencial",
+       "l": "Arapongas, Paraná",
+       "nova": true
+      },
+      {
+       "t": "FRENTISTA - Teresina /PI",
+       "e": "REDE CACIQUE",
+       "l": "Teresina, Piauí",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista Operador(a) de Caixa (529902)",
+     "lane": 0,
+     "start_s": 3.147,
+     "end_s": 5.234,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista - Posto de Combustível - Nova Veneza",
+     "lane": 4,
+     "start_s": 3.148,
+     "end_s": 5.243,
+     "ok": true,
+     "detail": "fit 0.28"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA - Baixa Grande do Ribeiro/PI",
+     "lane": 1,
+     "start_s": 3.147,
+     "end_s": 5.246,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA 2026",
+     "lane": 5,
+     "start_s": 3.148,
+     "end_s": 5.266,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista CDD Curitiba",
+     "lane": 6,
+     "start_s": 3.148,
+     "end_s": 5.332,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista - JBS Novos Negócios | TRS Vilhena/RO",
+     "lane": 7,
+     "start_s": 3.148,
+     "end_s": 5.358,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA FRENTISTA",
+     "lane": 2,
+     "start_s": 3.147,
+     "end_s": 5.372,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "BC - Frentista (Lago Sul)",
+     "lane": 3,
+     "start_s": 3.147,
+     "end_s": 5.404,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E3b",
+     "item": "empresas de combustíveis contratando frentista Ceará",
+     "lane": 2,
+     "start_s": 3.003,
+     "end_s": 5.804,
+     "ok": true,
+     "detail": "20 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:ce.gov.br vagas frentista Fortaleza",
+     "lane": 0,
+     "start_s": 2.991,
+     "end_s": 5.843,
+     "ok": true,
+     "detail": "13 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "portais de emprego frentista postos de gasolina Fortaleza",
+     "lane": 1,
+     "start_s": 3.001,
+     "end_s": 5.866,
+     "ok": true,
+     "detail": "30 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 5.867,
+     "end_s": 5.911,
+     "ok": true,
+     "detail": "28 dominios brutos, 3 apos politica, 3 a sondar, 47 duplicados, 2 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 2.981,
+     "end_s": 7.884,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista (529901)",
+     "lane": 6,
+     "start_s": 5.332,
+     "end_s": 8.451,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA - Uruçuí/PI",
+     "lane": 3,
+     "start_s": 5.404,
+     "end_s": 8.458,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA - Floriano/PI",
+     "lane": 7,
+     "start_s": 5.358,
+     "end_s": 8.465,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA",
+     "lane": 2,
+     "start_s": 5.372,
+     "end_s": 8.563,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista Operador(a) de Caixa (529902)",
+     "lane": 1,
+     "start_s": 5.246,
+     "end_s": 8.668,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista- Escala 12x36- Das 09h00 ás 21h00",
+     "lane": 4,
+     "start_s": 5.244,
+     "end_s": 8.723,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista- Segundo Turno",
+     "lane": 0,
+     "start_s": 5.234,
+     "end_s": 8.727,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Posto RZD - HW | Frentista",
+     "lane": 5,
+     "start_s": 5.266,
+     "end_s": 8.729,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 2.98,
+     "end_s": 8.811,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 2,
+     "start_s": 2.981,
+     "end_s": 10.205,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA - Teresina /PI",
+     "lane": 1,
+     "start_s": 8.668,
+     "end_s": 10.525,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA",
+     "lane": 7,
+     "start_s": 8.465,
+     "end_s": 10.802,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 2,
+     "start_s": 8.564,
+     "end_s": 10.811,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA - RIBP",
+     "lane": 6,
+     "start_s": 8.452,
+     "end_s": 10.82,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista - (Manaus - AM)",
+     "lane": 3,
+     "start_s": 8.458,
+     "end_s": 10.827,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E5",
+     "item": "portaldajuventude.fortaleza.ce.gov.br",
+     "lane": 6,
+     "start_s": 2.983,
+     "end_s": 10.831,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 7.896,
+     "end_s": 12.831,
+     "ok": true,
+     "detail": "OK: 21 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "ms.dados.sms.fortaleza.ce.gov.br",
+     "lane": 3,
+     "start_s": 2.982,
+     "end_s": 14.252,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "fortalezadigital.fortaleza.ce.gov.br",
+     "lane": 4,
+     "start_s": 2.982,
+     "end_s": 14.351,
+     "ok": false,
+     "detail": "REJEITADO timeout (8 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 0,
+     "start_s": 12.887,
+     "end_s": 14.462,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista - Russas/CE",
+     "lane": 2,
+     "start_s": 12.888,
+     "end_s": 14.463,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA - Pajuçara",
+     "lane": 4,
+     "start_s": 12.895,
+     "end_s": 14.477,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E5",
+     "item": "estagios.sms.fortaleza.ce.gov.br",
+     "lane": 7,
+     "start_s": 5.92,
+     "end_s": 14.477,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (4 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "fortaleza.ce.gov.br",
+     "lane": 5,
+     "start_s": 2.982,
+     "end_s": 14.552,
+     "ok": false,
+     "detail": "REJEITADO timeout (5 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 3,
+     "start_s": 12.894,
+     "end_s": 14.559,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA POSTO MODELO - AVENIDA OLIVEIRA PAIVA",
+     "lane": 5,
+     "start_s": 12.895,
+     "end_s": 14.565,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista Comercial (Posto de Combustível)",
+     "lane": 1,
+     "start_s": 12.887,
+     "end_s": 14.574,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA (TB Transportes)",
+     "lane": 6,
+     "start_s": 12.895,
+     "end_s": 14.576,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista de posto de gasolina",
+     "lane": 7,
+     "start_s": 12.91,
+     "end_s": 14.587,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA",
+     "lane": 2,
+     "start_s": 14.463,
+     "end_s": 16.466,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA - Sem experiência",
+     "lane": 3,
+     "start_s": 14.559,
+     "end_s": 16.468,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA I - Messejana - Sem experiência",
+     "lane": 4,
+     "start_s": 14.477,
+     "end_s": 16.788,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista Perimetral Abril",
+     "lane": 0,
+     "start_s": 14.462,
+     "end_s": 16.941,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista - Mister Hull",
+     "lane": 7,
+     "start_s": 14.587,
+     "end_s": 17.281,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA - Messejana - Sem experiência",
+     "lane": 5,
+     "start_s": 14.566,
+     "end_s": 17.287,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA TARDE - MODELO",
+     "lane": 6,
+     "start_s": 14.577,
+     "end_s": 17.294,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA JR - PENTECOSTE/CE",
+     "lane": 1,
+     "start_s": 14.574,
+     "end_s": 17.298,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 2,
+     "start_s": 10.211,
+     "end_s": 17.798,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 1,
+     "start_s": 8.811,
+     "end_s": 18.089,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA - Genipabu (TB Transportes)",
+     "lane": 3,
+     "start_s": 16.469,
+     "end_s": 18.282,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista - Santos Dumont",
+     "lane": 4,
+     "start_s": 16.788,
+     "end_s": 18.317,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "FRENTISTA (Redemack)",
+     "lane": 2,
+     "start_s": 16.466,
+     "end_s": 18.375,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E5",
+     "item": "educacao.sme.fortaleza.ce.gov.br",
+     "lane": 1,
+     "start_s": 7.902,
+     "end_s": 19.023,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (4 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 0,
+     "start_s": 17.803,
+     "end_s": 19.218,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E5",
+     "item": "urbanismoemeioambiente.fortaleza.ce.gov.br",
+     "lane": 0,
+     "start_s": 8.82,
+     "end_s": 19.49,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (4 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 1,
+     "start_s": 17.803,
+     "end_s": 19.617,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 7,
+     "start_s": 17.804,
+     "end_s": 19.634,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 5,
+     "start_s": 17.803,
+     "end_s": 19.692,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 4,
+     "start_s": 18.318,
+     "end_s": 19.697,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 2,
+     "start_s": 18.375,
+     "end_s": 19.707,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 3,
+     "start_s": 18.282,
+     "end_s": 19.709,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 6,
+     "start_s": 17.803,
+     "end_s": 19.72,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 0,
+     "start_s": 19.218,
+     "end_s": 20.439,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "2 Vagas de Frentista Vendedor de Pista",
+     "lane": 3,
+     "start_s": 19.71,
+     "end_s": 21.049,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 2,
+     "start_s": 19.707,
+     "end_s": 21.054,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 4,
+     "start_s": 19.697,
+     "end_s": 21.078,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 0,
+     "start_s": 20.439,
+     "end_s": 21.756,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 1,
+     "start_s": 19.617,
+     "end_s": 21.797,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 7,
+     "start_s": 19.634,
+     "end_s": 21.804,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 5,
+     "start_s": 19.694,
+     "end_s": 21.968,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "2 Vagas de Frentista Vendedor de Pista",
+     "lane": 6,
+     "start_s": 19.72,
+     "end_s": 22.007,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "4 Vagas de Frentista Vendedor de Pista",
+     "lane": 3,
+     "start_s": 21.049,
+     "end_s": 22.225,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Frentista",
+     "lane": 2,
+     "start_s": 21.054,
+     "end_s": 22.241,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E5",
+     "item": "fortaleza.ce.gov.br",
+     "lane": 0,
+     "start_s": 19.492,
+     "end_s": 26.848,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (5 pag.)"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.059,
+     "ms": 1099,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=frentista&limit=12&offset=0&state=Cear%C3%A1",
+     "status": 200,
+     "bytes": 1413,
+     "como": "consulta ao portal Gupy: frentista p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "FRENTISTA - LAVA JATO"
+      ]
+     }
+    },
+    {
+     "t": 1.158,
+     "ms": 996,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=frentista&limit=12&offset=0",
+     "status": 200,
+     "bytes": 33684,
+     "como": "consulta ao portal Gupy: frentista [BR] p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "PESSOA FRENTISTA",
+       "Frentista Operador(a) de Caixa (529902) ",
+       "FRENTISTA - Baixa Grande do Ribeiro/PI",
+       "BC - Frentista (Lago Sul)"
+      ]
+     }
+    },
+    {
+     "t": 0.066,
+     "ms": 2878,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Frentista+Fortaleza&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 15126
+    },
+    {
+     "t": 0.061,
+     "ms": 2899,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+Frentista+Fortaleza&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 16025
+    },
+    {
+     "t": 2.159,
+     "ms": 983,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=frentista&limit=12&offset=12",
+     "status": 200,
+     "bytes": 29722,
+     "como": "consulta ao portal Gupy: frentista [BR] p2",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Posto RZD - HW | Frentista",
+       "Frentista (529901) ",
+       "FRENTISTA - Floriano/PI",
+       "FRENTISTA"
+      ]
+     }
+    },
+    {
+     "t": 2.981,
+     "ms": 1734,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 2.981,
+     "ms": 1748,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 2.981,
+     "ms": 1821,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 2.987,
+     "ms": 2169,
+     "etapa": "E5",
+     "fonte": "fortalezadigital.fortaleza.ce.gov.br",
+     "url": "https://fortalezadigital.fortaleza.ce.gov.br/robots.txt",
+     "status": 404,
+     "bytes": 0
+    },
+    {
+     "t": 2.984,
+     "ms": 2221,
+     "etapa": "E5",
+     "fonte": "fortaleza.ce.gov.br",
+     "url": "https://www.fortaleza.ce.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 842
+    },
+    {
+     "t": 2.994,
+     "ms": 2301,
+     "etapa": "E5",
+     "fonte": "portaldajuventude.fortaleza.ce.gov.br",
+     "url": "https://portaldajuventude.fortaleza.ce.gov.br/robots.txt",
+     "status": 404,
+     "bytes": 1046
+    },
+    {
+     "t": 2.985,
+     "ms": 2508,
+     "etapa": "E5",
+     "fonte": "ms.dados.sms.fortaleza.ce.gov.br",
+     "url": "https://ms.dados.sms.fortaleza.ce.gov.br/robots.txt",
+     "status": 404,
+     "bytes": 196
+    },
+    {
+     "t": 3.003,
+     "ms": 2800,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=empresas+de+combust%C3%ADveis+contratando+frentista+Cear%C3%A1&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 15685
+    },
+    {
+     "t": 2.991,
+     "ms": 2852,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Ace.gov.br+vagas+frentista+Fortaleza&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 11220
+    },
+    {
+     "t": 3.001,
+     "ms": 2864,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=portais+de+emprego+frentista+postos+de+gasolina+Fortaleza&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 22531
+    },
+    {
+     "t": 4.802,
+     "ms": 2288,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-frentista-em-fortaleza-ce",
+     "status": 200,
+     "bytes": 495320,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Frentista em Fortaleza / CE",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 244,
+      "amostra": [
+       "Frentista",
+       "Frentista",
+       "Frentista",
+       "Frentista"
+      ]
+     }
+    },
+    {
+     "t": 4.73,
+     "ms": 2634,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-frentista-em-ce/",
+     "status": 200,
+     "bytes": 66663,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE FRENTISTA EM Ceará / CE",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 56,
+      "links": 144,
+      "amostra": [
+       "Frentista",
+       "Frentista - Russas/CE",
+       "Frentista",
+       "Frentista"
+      ]
+     }
+    },
+    {
+     "t": 4.716,
+     "ms": 3175,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista",
+     "status": 200,
+     "bytes": 353641,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Frentista em Fortaleza | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 16,
+      "links": 50,
+      "amostra": [
+       "Frentista",
+       "Frentista",
+       "Frentista",
+       "Frentista"
+      ]
+     }
+    },
+    {
+     "t": 5.296,
+     "ms": 2693,
+     "etapa": "E5",
+     "fonte": "portaldajuventude.fortaleza.ce.gov.br",
+     "url": "https://portaldajuventude.fortaleza.ce.gov.br/jovensmonitores/",
+     "status": 200,
+     "bytes": 16601,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Edital Jovens Monitores 2026 | Portal da Juventude",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 14,
+      "amostra": []
+     }
+    },
+    {
+     "t": 5.701,
+     "ms": 2867,
+     "etapa": "E5",
+     "fonte": "portaldajuventude.fortaleza.ce.gov.br",
+     "url": "https://portaldajuventude.fortaleza.ce.gov.br/",
+     "status": 200,
+     "bytes": 2125,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Juvi - O portal da juventude. Confira as melhores oportunidades para a juventude",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 5.61,
+     "ms": 3216,
+     "etapa": "E5",
+     "fonte": "fortaleza.ce.gov.br",
+     "url": "https://www.fortaleza.ce.gov.br/",
+     "status": 200,
+     "bytes": 36863,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Prefeitura Municipal de Fortaleza",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 56,
+      "amostra": []
+     }
+    },
+    {
+     "t": 5.92,
+     "ms": 3004,
+     "etapa": "E5",
+     "fonte": "ms.dados.sms.fortaleza.ce.gov.br",
+     "url": "https://ms.dados.sms.fortaleza.ce.gov.br/",
+     "status": 200,
+     "bytes": 0,
+     "como": "home do site",
+     "achou": {
+      "titulo": "",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 5.935,
+     "ms": 2992,
+     "etapa": "E5",
+     "fonte": "estagios.sms.fortaleza.ce.gov.br",
+     "url": "https://estagios.sms.fortaleza.ce.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 24
+    },
+    {
+     "t": 5.557,
+     "ms": 3380,
+     "etapa": "E5",
+     "fonte": "fortalezadigital.fortaleza.ce.gov.br",
+     "url": "https://fortalezadigital.fortaleza.ce.gov.br/",
+     "status": 302,
+     "bytes": 0,
+     "para": "https://fortalezadigital.fortaleza.ce.gov.br/ords/"
+    },
+    {
+     "t": 5.156,
+     "ms": 3911,
+     "etapa": "E5",
+     "fonte": "fortalezadigital.fortaleza.ce.gov.br",
+     "url": "https://fortalezadigital.fortaleza.ce.gov.br/ords/fortaleza-digital/r/portal/servico?servico=-sine-municipal---vagas-de-trabalho",
+     "status": 200,
+     "bytes": 83421,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Serviço",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 30,
+      "amostra": []
+     }
+    },
+    {
+     "t": 7.901,
+     "ms": 1335,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-frentista-em-ce/2/",
+     "status": 200,
+     "bytes": 22316,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Frentista - Santos Dumont"
+      ]
+     }
+    },
+    {
+     "t": 5.206,
+     "ms": 4994,
+     "etapa": "E5",
+     "fonte": "fortaleza.ce.gov.br",
+     "url": "https://www.fortaleza.ce.gov.br/noticias/sine-municipal-oferta-2-448-vagas-de-emprego-em-fortaleza",
+     "status": 200,
+     "bytes": 55246,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Sine Municipal oferta 2.448 vagas de emprego em Fortaleza",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 34,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.937,
+     "ms": 1805,
+     "etapa": "E5",
+     "fonte": "fortalezadigital.fortaleza.ce.gov.br",
+     "url": "https://fortalezadigital.fortaleza.ce.gov.br/ords/",
+     "status": 302,
+     "bytes": 0,
+     "para": "https://fortalezadigital.fortaleza.ce.gov.br/ords/r/apex/workspace-sign-in/oracle-apex-sign-in?session=4548610823729"
+    },
+    {
+     "t": 8.927,
+     "ms": 1821,
+     "etapa": "E5",
+     "fonte": "estagios.sms.fortaleza.ce.gov.br",
+     "url": "https://estagios.sms.fortaleza.ce.gov.br/login",
+     "status": 200,
+     "bytes": 7360,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "ESPFOR",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 1,
+      "amostra": []
+     }
+    },
+    {
+     "t": 7.906,
+     "ms": 2859,
+     "etapa": "E5",
+     "fonte": "educacao.sme.fortaleza.ce.gov.br",
+     "url": "https://educacao.sme.fortaleza.ce.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 137
+    },
+    {
+     "t": 8.827,
+     "ms": 1989,
+     "etapa": "E5",
+     "fonte": "urbanismoemeioambiente.fortaleza.ce.gov.br",
+     "url": "https://urbanismoemeioambiente.fortaleza.ce.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 842
+    },
+    {
+     "t": 8.844,
+     "ms": 1987,
+     "etapa": "E5",
+     "fonte": "portaldajuventude.fortaleza.ce.gov.br",
+     "url": "https://portaldajuventude.fortaleza.ce.gov.br/sitemap.xml",
+     "status": 404,
+     "bytes": 1047
+    },
+    {
+     "t": 9.391,
+     "ms": 1731,
+     "etapa": "E5",
+     "fonte": "estagios.sms.fortaleza.ce.gov.br",
+     "url": "https://estagios.sms.fortaleza.ce.gov.br/",
+     "status": 302,
+     "bytes": 430,
+     "para": "https://estagios.sms.fortaleza.ce.gov.br/login"
+    },
+    {
+     "t": 10.284,
+     "ms": 1123,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-frentista-em-ce/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 10.212,
+     "ms": 1479,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista?Pagina=2",
+     "status": 200,
+     "bytes": 353521,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Frentista",
+       "Frentista",
+       "Frentista",
+       "Frentista"
+      ]
+     }
+    },
+    {
+     "t": 8.819,
+     "ms": 2889,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-frentista-em-fortaleza-ce?Page=2",
+     "status": 200,
+     "bytes": 494870,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Frentista",
+       "Frentista",
+       "Frentista",
+       "Frentista"
+      ]
+     }
+    },
+    {
+     "t": 10.742,
+     "ms": 1231,
+     "etapa": "E5",
+     "fonte": "fortalezadigital.fortaleza.ce.gov.br",
+     "url": "https://fortalezadigital.fortaleza.ce.gov.br/ords/r/apex/workspace-sign-in/oracle-apex-sign-in?session=4548610823729",
+     "status": null,
+     "bytes": 0,
+     "erro": "erro de conexao"
+    },
+    {
+     "t": 10.735,
+     "ms": 1288,
+     "etapa": "E5",
+     "fonte": "fortaleza.ce.gov.br",
+     "url": "https://www.fortaleza.ce.gov.br/sitemap.xml",
+     "status": 404,
+     "bytes": 1468
+    },
+    {
+     "t": 11.122,
+     "ms": 1456,
+     "etapa": "E5",
+     "fonte": "estagios.sms.fortaleza.ce.gov.br",
+     "url": "https://estagios.sms.fortaleza.ce.gov.br/login",
+     "status": 200,
+     "bytes": 7360,
+     "como": "home do site",
+     "achou": {
+      "titulo": "ESPFOR",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 1,
+      "amostra": []
+     }
+    },
+    {
+     "t": 10.765,
+     "ms": 1843,
+     "etapa": "E5",
+     "fonte": "educacao.sme.fortaleza.ce.gov.br",
+     "url": "https://educacao.sme.fortaleza.ce.gov.br/sme-comunica-sobre-lotacao-presencial-dos-substitutos-ativos-para-ano-letivo-2026/",
+     "status": 200,
+     "bytes": 121832,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Educação de Fortaleza publica convocação para lotação presencial de substitutos ",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 122,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.407,
+     "ms": 1422,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-frentista-em-ce/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 5.493,
+     "ms": 7400,
+     "etapa": "E5",
+     "fonte": "ms.dados.sms.fortaleza.ce.gov.br",
+     "url": "https://ms.dados.sms.fortaleza.ce.gov.br/6CONVOCACAOEDITAL2292022SAMUAssinado.pdf",
+     "status": 200,
+     "bytes": 722343,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.974,
+     "ms": 1195,
+     "etapa": "E5",
+     "fonte": "fortalezadigital.fortaleza.ce.gov.br",
+     "url": "https://fortalezadigital.fortaleza.ce.gov.br/carreiras",
+     "status": 404,
+     "bytes": 0,
+     "como": "caminho comum (chute)"
+    },
+    {
+     "t": 11.135,
+     "ms": 3048,
+     "etapa": "E5",
+     "fonte": "fortaleza.ce.gov.br",
+     "url": "https://www.fortaleza.ce.gov.br/noticias/prefeitura-de-fortaleza-abre-matriculas-2027-para-alunos-novatos-nesta-segunda-feira-14-12",
+     "status": 200,
+     "bytes": 50487,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Prefeitura de Fortaleza abre matrículas 2027 para alunos novatos nesta segunda-f",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 40,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.217,
+     "ms": 2970,
+     "etapa": "E5",
+     "fonte": "urbanismoemeioambiente.fortaleza.ce.gov.br",
+     "url": "https://urbanismoemeioambiente.fortaleza.ce.gov.br/",
+     "status": 200,
+     "bytes": 35927,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Canal Urbanismo e Meio Ambiente - Prefeitura Municipal de Fortaleza",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 61,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.166,
+     "ms": 3091,
+     "etapa": "E5",
+     "fonte": "educacao.sme.fortaleza.ce.gov.br",
+     "url": "https://educacao.sme.fortaleza.ce.gov.br/",
+     "status": 200,
+     "bytes": 209848,
+     "como": "home do site",
+     "achou": {
+      "titulo": "SME",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 186,
+      "amostra": []
+     }
+    },
+    {
+     "t": 12.076,
+     "ms": 2185,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista?Pagina=3",
+     "status": 200,
+     "bytes": 355623,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Frentista",
+       "Frentista",
+       "Frentista",
+       "Frentista"
+      ]
+     }
+    },
+    {
+     "t": 12.151,
+     "ms": 2122,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-frentista-em-fortaleza-ce?Page=3",
+     "status": 200,
+     "bytes": 497287,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Frentista",
+       "Frentista",
+       "Frentista",
+       "Frentista"
+      ]
+     }
+    },
+    {
+     "t": 10.817,
+     "ms": 3463,
+     "etapa": "E5",
+     "fonte": "urbanismoemeioambiente.fortaleza.ce.gov.br",
+     "url": "https://urbanismoemeioambiente.fortaleza.ce.gov.br/images/urbanismo-e-meio-ambiente/parecer_normativo/parecer_normativo_n_40.pdf",
+     "status": 200,
+     "bytes": 1507328,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 12.374,
+     "ms": 1976,
+     "etapa": "E5",
+     "fonte": "fortalezadigital.fortaleza.ce.gov.br",
+     "url": "https://fortalezadigital.fortaleza.ce.gov.br/trabalhe-conosco",
+     "status": 404,
+     "bytes": 0,
+     "como": "caminho comum (chute)"
+    },
+    {
+     "t": 12.594,
+     "ms": 1881,
+     "etapa": "E5",
+     "fonte": "estagios.sms.fortaleza.ce.gov.br",
+     "url": "https://estagios.sms.fortaleza.ce.gov.br/sitemap.xml",
+     "status": 404,
+     "bytes": 207
+    },
+    {
+     "t": 15.609,
+     "ms": 1955,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/frentista-vendedor-de-pista",
+     "status": 200,
+     "bytes": 384043,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "2 Vagas de Frentista Vendedor de Pista",
+       "2 Vagas de Frentista Vendedor de Pista",
+       "Frentista",
+       "4 Vagas de Frentista Vendedor de Pista"
+      ]
+     }
+    },
+    {
+     "t": 15.727,
+     "ms": 2322,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-frentista-em-fortaleza-ce?Page=10",
+     "status": 200,
+     "bytes": 65536,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 15.718,
+     "ms": 2689,
+     "etapa": "E5",
+     "fonte": "educacao.sme.fortaleza.ce.gov.br",
+     "url": "https://educacao.sme.fortaleza.ce.gov.br/wp-sitemap.xml",
+     "status": 200,
+     "bytes": 1025
+    },
+    {
+     "t": 17.187,
+     "ms": 1695,
+     "etapa": "E5",
+     "fonte": "urbanismoemeioambiente.fortaleza.ce.gov.br",
+     "url": "https://urbanismoemeioambiente.fortaleza.ce.gov.br/?format=feed&type=rss",
+     "status": 200,
+     "bytes": 9989,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 0,
+      "itens_de_vaga": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 15.305,
+     "ms": 3700,
+     "etapa": "E5",
+     "fonte": "educacao.sme.fortaleza.ce.gov.br",
+     "url": "https://educacao.sme.fortaleza.ce.gov.br/feed/",
+     "status": 200,
+     "bytes": 67555,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 10,
+      "itens_de_vaga": 0,
+      "amostra": [
+       "Educação de Fortaleza participa da III Jornada Cearense da Abordagem …",
+       "SME oferta cursos de Formação Continuada voltados para Educação Inclu…",
+       "Fortaleza conquista medalhas de prata e bronze na Olimpíada de Ciênci…",
+       "SME divulga carências de professores e assistentes da Educação Infant…"
+      ]
+     }
+    },
+    {
+     "t": 17.588,
+     "ms": 1902,
+     "etapa": "E5",
+     "fonte": "urbanismoemeioambiente.fortaleza.ce.gov.br",
+     "url": "https://urbanismoemeioambiente.fortaleza.ce.gov.br/sitemap.xml",
+     "status": 404,
+     "bytes": 1305
+    },
+    {
+     "t": 19.895,
+     "ms": 2674,
+     "etapa": "E5",
+     "fonte": "fortaleza.ce.gov.br",
+     "url": "https://www.fortaleza.ce.gov.br/",
+     "status": 200,
+     "bytes": 36863,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Prefeitura Municipal de Fortaleza",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 56,
+      "amostra": []
+     }
+    },
+    {
+     "t": 19.494,
+     "ms": 3874,
+     "etapa": "E5",
+     "fonte": "fortaleza.ce.gov.br",
+     "url": "https://www.fortaleza.ce.gov.br/noticias/sine-municipal-oferta-2-448-vagas-de-emprego-em-fortaleza",
+     "status": 200,
+     "bytes": 55246,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Sine Municipal oferta 2.448 vagas de emprego em Fortaleza",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 34,
+      "amostra": []
+     }
+    },
+    {
+     "t": 23.934,
+     "ms": 834,
+     "etapa": "E5",
+     "fonte": "fortaleza.ce.gov.br",
+     "url": "https://www.fortaleza.ce.gov.br/sitemap.xml",
+     "status": 404,
+     "bytes": 1468
+    },
+    {
+     "t": 23.534,
+     "ms": 2384,
+     "etapa": "E5",
+     "fonte": "fortaleza.ce.gov.br",
+     "url": "https://www.fortaleza.ce.gov.br/noticias/prefeitura-de-fortaleza-abre-matriculas-2027-para-alunos-novatos-nesta-segunda-feira-14-12",
+     "status": 200,
+     "bytes": 50487,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Prefeitura de Fortaleza abre matrículas 2027 para alunos novatos nesta segunda-f",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 40,
+      "amostra": []
+     }
+    },
+    {
+     "t": 26.014,
+     "ms": 832,
+     "etapa": "E5",
+     "fonte": "fortaleza.ce.gov.br",
+     "url": "https://www.fortaleza.ce.gov.br/?format=feed&type=rss",
+     "status": 200,
+     "bytes": 644,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 0,
+      "itens_de_vaga": 0,
+      "amostra": []
+     }
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-frentista-em-fortaleza-ce",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-frentista-em-ce/"
+   },
+   "consultas": [
+    {
+     "query": "vagas Frentista Fortaleza",
+     "status": "OK",
+     "n_resultados": 20,
+     "detalhe": "20 resultados",
+     "tentativas": 1,
+     "irrelevantes": 1,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.ce.gov.br/2026/12/02/educacao-profissional-divulgado-edital-para-selecao-de-novos-alunos-das-eeeps-de-fortaleza/",
+       "title": "Educação Profissional: divulgado edital para seleção de novos alunos ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.pm.ce.gov.br/2026/10/06/processo-seletivo-2027-cpms-oferecem-600-vagas-para-novos-alunos/",
+       "title": "Processo Seletivo 2027: CPMs oferecem 600 vagas para novos alunos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.fortaleza.ce.gov.br/noticias/sine-municipal-oferta-2-448-vagas-de-emprego-em-fortaleza",
+       "title": "www.fortaleza.ce.gov.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.fortaleza.ce.gov.br/noticias/fortaleza-disponibiliza-2-6-mil-oportunidades-de-trabalho-com-selecoes-presenciais-pelo-sine-municipal",
+       "title": "Fortaleza disponibiliza 2,6 mil oportunidades de trabalho com seleções ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-frentista-l-fortaleza,-ce-vagas.html?vjk=0cc2b0910b24ffa9",
+       "title": "Vagas: frentista - Fortaleza, CE - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.ce.gov.br/2026/01/20/cogerh-tem-processos-seletivos-para-estagios-abertos-em-fortaleza-pentecoste-limoeiro-do-norte-e-em-crateus/",
+       "title": "Cogerh tem processos seletivos para estágios abertos em Fortaleza ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://concursos.fortaleza.ce.gov.br/home",
+       "title": "Concursos e Seleções - Prefeitura Municipal de Fortaleza",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "http://concursos.fortaleza.ce.gov.br/",
+       "title": "Concursos e Seleções - Prefeitura Municipal de Fortaleza",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://ms.dados.sms.fortaleza.ce.gov.br/6CONVOCACAOEDITAL2292022SAMUAssinado.pdf",
+       "title": "SELEÇÃO PÚBLICA PARA A CONTRATAÇÃO POR TEMPO DETERMINADO DE ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-frentista/Fortaleza%2C-CE",
+       "title": "Vagas de Frentista em Fortaleza, CE (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://fortalezadigital.fortaleza.ce.gov.br/ords/fortaleza-digital/r/portal/servico?servico=-sine-municipal---vagas-de-trabalho",
+       "title": "Serviço - fortalezadigital.fortaleza.ce.gov.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://portaldajuventude.fortaleza.ce.gov.br/jovensmonitores/",
+       "title": "Edital Jovens Monitores 2026 | Portal da Juventude",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-frentista-posto/Fortaleza%2C-CE",
+       "title": "Vagas de emprego Frentista posto Fortaleza, CE - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-frentista-vagas-l-fortaleza,-ce-vagas.html?vjk=608d46e2ea5f8326",
+       "title": "Vagas: frentista vagas - Fortaleza, CE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/fortaleza-frentista-vagas-SRCH_IL.0,9_IC2436932_KO10,19.htm",
+       "title": "12 vagas de frentista - Fortaleza, CE | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/frentista-vagas-fortaleza",
+       "title": "Vagas de Frentista em Fortaleza, Ceará, Brasil (1,000+ vagas ... - LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/frentista/fortaleza-ce/",
+       "title": "Vagas de emprego de frentista em Fortaleza - CE - Catho",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-em-fortaleza-ce/frentista",
+       "title": "Vagas de emprego - frentista em Fortaleza/CE | BNE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-de-frentista-em-fortaleza-ce/",
+       "title": "Vagas de Emprego de FRENTISTA em FORTALEZA - CE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista",
+       "title": "Vagas de Emprego de Frentista em Fortaleza | Trabalha Brasil",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Frentista Fortaleza",
+     "status": "OK",
+     "n_resultados": 20,
+     "detalhe": "20 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://banco.bradesco/carreiras/index.shtm",
+       "title": "CARREIRAS - HOME - Banco Bradesco",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://grupogr.com.br/pt/trabalhe-conosco",
+       "title": "Trabalhe Conosco",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www2.hapvida.com.br/trabalhe-conosco",
+       "title": "Trabalhe Conosco | Oportunidades de carreira | Hapvida",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.cea.com.br/trabalhe-conosco",
+       "title": "Trabalhe Conosco | C&A",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-frentista-l-fortaleza,-ce-vagas.html?vjk=0cc2b0910b24ffa9",
+       "title": "11 vagas de emprego disponíveis hoje (23 de agosto de 2026 ... - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.light.com.br/SitePages/page-trabalhe-conosco.aspx",
+       "title": "Trabalhe Conosco",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.unijui.edu.br/institucional/trabalhe-conosco",
+       "title": "Trabalhe conosco - Unijuí",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.fiemg.com.br/trabalhe-conosco/",
+       "title": "TRABALHE CONOSCO - FIEMG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vale.com/pt/oportunidades-de-carreiras",
+       "title": "Carreiras: vagas e oportunidades - Vale",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-frentista/Fortaleza%2C-CE",
+       "title": "Vagas de Frentista em Fortaleza, CE (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.trabalhabrasil.com.br/",
+       "title": "Vagas de emprego grátis em todo o Brasil, encontre seu novo trabalho hoje!",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.mills.com.br/trabalhe-conosco",
+       "title": "Trabalhe Conosco - Venha fazer parte do time Mills!",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-frentista-noturno-l-fortaleza,-ce-vagas.html",
+       "title": "Vagas: frentista noturno - Fortaleza, CE - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/fortaleza-frentista-vagas-SRCH_IL.0,9_IC2436932_KO10,19.htm",
+       "title": "12 vagas de frentista - Fortaleza, CE | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-para-frentista-em-fortaleza-ce/frentista",
+       "title": "Vagas emprego Frentista - frentista em Fortaleza/CE | BNE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-para-frentista-em-fortaleza-ce",
+       "title": "Vagas de emprego para Frentista em Fortaleza / CE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-de-frentista-em-fortaleza-ce/",
+       "title": "Vagas de Emprego de FRENTISTA em FORTALEZA - CE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/frentista/fortaleza-ce/",
+       "title": "Vagas de emprego de frentista em Fortaleza - CE - Catho",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/frentista-vagas-fortaleza",
+       "title": "Vagas de Frentista em Fortaleza, Ceará, Brasil (1,000+ vagas ... - LinkedIn",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-frentista-posto-gasolina/Fortaleza%2C-CE",
+       "title": "Vagas de emprego Frentista posto gasolina Fortaleza, CE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "site:ce.gov.br vagas frentista Fortaleza",
+     "status": "OK",
+     "n_resultados": 13,
+     "detalhe": "13 resultados",
+     "tentativas": 1,
+     "irrelevantes": 1,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.ce.gov.br/2026/12/02/educacao-profissional-divulgado-edital-para-selecao-de-novos-alunos-das-eeeps-de-fortaleza/",
+       "title": "Educação Profissional: divulgado edital para seleção de novos alunos ...",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://concursos.fortaleza.ce.gov.br/home",
+       "title": "Concursos e Seleções - Prefeitura Municipal de Fortaleza",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.pm.ce.gov.br/2026/10/06/processo-seletivo-2027-cpms-oferecem-600-vagas-para-novos-alunos/",
+       "title": "Processo Seletivo 2027: CPMs oferecem 600 vagas para novos alunos",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.fortaleza.ce.gov.br/noticias/sine-municipal-oferta-2-448-vagas-de-emprego-em-fortaleza",
+       "title": "www.fortaleza.ce.gov.br",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.fortaleza.ce.gov.br/noticias/fortaleza-disponibiliza-2-6-mil-oportunidades-de-trabalho-com-selecoes-presenciais-pelo-sine-municipal",
+       "title": "Fortaleza disponibiliza 2,6 mil oportunidades de trabalho com seleções ...",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://ms.dados.sms.fortaleza.ce.gov.br/6CONVOCACAOEDITAL2292022SAMUAssinado.pdf",
+       "title": "PDF Seleção Pública Para a Contratação Por Tempo Determinado De ...",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://portaldajuventude.fortaleza.ce.gov.br/jovensmonitores/",
+       "title": "Edital Jovens Monitores 2026 | Portal da Juventude",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.ce.gov.br/2026/01/20/cogerh-tem-processos-seletivos-para-estagios-abertos-em-fortaleza-pentecoste-limoeiro-do-norte-e-em-crateus/",
+       "title": "Cogerh tem processos seletivos para estágios abertos em Fortaleza ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "http://concursos.fortaleza.ce.gov.br/",
+       "title": "Concursos e Seleções - Prefeitura Municipal de Fortaleza",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://fortalezadigital.fortaleza.ce.gov.br/ords/fortaleza-digital/r/portal/servico?servico=-sine-municipal---vagas-de-trabalho",
+       "title": "Serviço - fortalezadigital.fortaleza.ce.gov.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://estagios.sms.fortaleza.ce.gov.br/login",
+       "title": "ESPFOR - estagios.sms.fortaleza.ce.gov.br",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://educacao.sme.fortaleza.ce.gov.br/sme-comunica-sobre-lotacao-presencial-dos-substitutos-ativos-para-ano-letivo-2026/",
+       "title": "Educação de Fortaleza publica convocação para lotação presencial de ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://urbanismoemeioambiente.fortaleza.ce.gov.br/images/urbanismo-e-meio-ambiente/parecer_normativo/parecer_normativo_n_40.pdf",
+       "title": "PDF Coordenadoria De Desenvolvimento Urbano - Courb Célula De Normatização ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "portais de emprego frentista postos de gasolina Fortaleza",
+     "status": "OK",
+     "n_resultados": 30,
+     "detalhe": "30 resultados",
+     "tentativas": 1,
+     "irrelevantes": 20,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://maps.google.com.br/",
+       "title": "Google Maps",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ets2.lt/",
+       "title": "ETS2 mods",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-posto-de-combustiveis-l-fortaleza,-ce-vagas.html?vjk=cb51088168757a4d",
+       "title": "Vagas de Posto De Combustiveis em Fortaleza, CE | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://maps.google.com.br/mapfiles/home3.html",
+       "title": "Google Maps",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ets2.lt/en/passenger-mod-v1-6-ets2-1-58/",
+       "title": "Passenger Mod v1.6 [ETS2 1.58] | ETS 2 mods",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-frentista-posto-gasolina/Fortaleza%2C-CE",
+       "title": "Vagas de emprego Frentista posto gasolina Fortaleza, CE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://maps.google.com.br/intl/pt-BR/earth/",
+       "title": "Google Earth",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ets2.lt/en/engine-and-transmission-for-ets2/",
+       "title": "Engine And Transmission For ETS2 | ETS 2 mods",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-frentista-posto/Fortaleza%2C-CE",
+       "title": "Vagas de emprego Frentista posto Fortaleza, CE - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://maps.google.com.br/intl/pt-BR/help/maps/streetview/privacy.html",
+       "title": "Confira o Street View e adicione imagens em 360º ao Google Maps.",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ets2.lt/en/frosty-winter-v10-5/",
+       "title": "Frosty Winter v10.5 | ETS 2 mods",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-posto-de-gasolina-frentista-l-fortaleza,-ce-vagas.html",
+       "title": "Vagas: posto de gasolina frentista - Fortaleza, CE - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://maps.google.com.br/intl/pt-BR/landing/transit/",
+       "title": "Transit – Google Maps",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ets2.lt/en/category/cars/",
+       "title": "Cars | ETS2 mods",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-emprego-frentista+de+posto+de+gasolina-em-fortaleza,-ce.aspx",
+       "title": "Vagas de Emprego de frentista de posto de gasolina em Fortaleza - CE ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://maps.google.com.br/intl/pt-BR/earth/download/ge/agree.html",
+       "title": "Google Earth",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ets2.lt/en/category/cars/page/2/",
+       "title": "Cars | ETS2 mods - Part 2",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-emprego-postos+de+gasolina-em-fortaleza,-ce.aspx",
+       "title": "Vagas de Emprego de postos de gasolina em Fortaleza - CE - Infojobs",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://maps.google.com.br/intl/pt-BR/earth/resources/",
+       "title": "Recursos – Google Earth",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ets2.lt/en/category/other-mods/page/2/",
+       "title": "Others | ETS2 mods - Part 2",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-de-frentista-em-fortaleza-ce/",
+       "title": "Vagas de Emprego de FRENTISTA em FORTALEZA - CE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://maps.google.com.br/intl/pt-BR/streetview/explore/",
+       "title": "Origens das fotos - Google Maps",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ets2.lt/en/tag/1-62/",
+       "title": "ETS2 1.62 mods",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/frentista-de-posto-de-gasolina/",
+       "title": "Vagas de emprego de Frentista de posto de gasolina | Catho",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://maps.google.com.br/intl/pt-BR/earth/versions/",
+       "title": "Versões do Google Earth – Google Earth",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ets2.lt/en/search/mods/",
+       "title": "mods | ETS 2 mods",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/fortaleza-frentista-vagas-SRCH_IL.0,9_IC2436932_KO10,19.htm",
+       "title": "12 vagas de frentista - Fortaleza, CE | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://maps.google.com.br/intl/pt-BR_br/earth/outreach/learn/visualize-your-data-on-a-custom-map-using-google-my-maps/",
+       "title": "Visualizar seus dados em um mapa personalizado usando o Google …",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ets2.lt/en/tag/1-62/page/2/",
+       "title": "ETS2 1.62 mods | ETS2 mods - Part 2",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://empreganordeste.com.br/emprego/ceara/fortaleza/frentista-de-posto-de-gasolina/",
+       "title": "Frentista De Posto De Gasolina em Fortaleza - CE | Emprega Nordeste",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "empresas de combustíveis contratando frentista Ceará",
+     "status": "OK",
+     "n_resultados": 20,
+     "detalhe": "20 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br/mapa-de-empresas",
+       "title": "Mapa de Empresas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.jucesponline.sp.gov.br/",
+       "title": "Jucesp Online: Pesquisa de Empresas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br",
+       "title": "Empresas & Negócios",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://pesquisaempresas.com.br/listas-de-empresas/SP",
+       "title": "Lista de Empresas em São Paulo (SP): CNPJ, Telefone e Endereço",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-frentista/Cear%C3%A1",
+       "title": "Vagas de Frentista em Ceará (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.econodata.com.br/maiores-empresas/sp",
+       "title": "Maiores empresas de São Paulo: ranking 2026 por faturamento",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://empresasbrasileiras.com.br/uf/maiores-empresas-sao-paulo.html",
+       "title": "Maiores Empresas e Indústrias de São Paulo — Top 1000",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.itau.com.br/empresas",
+       "title": "Itaú Empresas: Conta PJ, Crédito e Investimentos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empresaqui.com.br/",
+       "title": "Listas de Empresas Atualizadas | Prospecção B2B - EmpresAqui",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-frentista-de-posto-combustivel-l-cear%C3%A1-vagas.html",
+       "title": "12 vagas de emprego disponíveis hoje (11 de dezembro de 2026 ... - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.econodata.com.br/empresas/todo-brasil",
+       "title": "Lista de Empresas do Brasil - Econodata",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cnpj.biz/empresas/sao-paulo-sp",
+       "title": "Lista de empresas em São Paulo, SP - CNPJ Biz",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-frentista-de-posto-combustivel-vagas-vagas.html",
+       "title": "Vagas de Frentista De Posto Combustivel Vagas | Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-frentista-posto-de-combustivel-estado-do-cear%C3%A1",
+       "title": "Vagas de emprego frentista posto de combustivel Estado do Ceará",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/ce-frentista-vagas-SRCH_IL.0,2_IS3920_KO3,12.htm",
+       "title": "13 vagas de frentista - Ceará | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-frentista-em-ceara.aspx",
+       "title": "Vagas de Emprego de Frentista em Ceará - Infojobs",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-frentista-posto-de-combust%C3%ADvel",
+       "title": "Vagas de emprego Frentista posto de combustível - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/fortaleza-frentista-vagas-SRCH_IL.0,9_IC2436932_KO10,19.htm",
+       "title": "12 vagas de frentista - Fortaleza, CE | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-frentista-posto-de-combustivel-fortaleza-ce",
+       "title": "Vagas de emprego frentista posto de combustivel Fortaleza, CE",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-emprego-frentista+posto+combust%C3%ADvel.aspx",
+       "title": "Vagas de Emprego de frentista posto combustível - Infojobs",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-frentista-em-fortaleza-ce",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 8.811,
+      "end_s": 18.089
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "url_busca": "https://www.bne.com.br/vagas-de-emprego-em-fortaleza-ce/frentista",
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-frentista-em-fortaleza-ce",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-frentista-em-fortaleza-ce",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 2.98,
+     "e5_end_s": 8.811,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 10.211,
+      "end_s": 17.798
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 2.981,
+     "e5_end_s": 10.205,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-frentista-em-ce/",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 21,
+      "vagas": 21,
+      "start_s": 7.896,
+      "end_s": 12.831
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "url_busca": "https://www.melhoresempregos.com/vagas-de-frentista-em-fortaleza-ce/",
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-frentista-em-ce/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-frentista-em-ce/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 2.981,
+     "e5_end_s": 7.884,
+     "fonte_valida": true
+    },
+    {
+     "key": "ce.gov.br",
+     "host": "ce.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.ce.gov.br/2026/12/02/educacao-profissional-divulgado-edital-para-selecao-de-novos-alunos-das-eeeps-de-fortaleza/",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "site:ce.gov.br vagas frentista Fortaleza",
+      "site:ce.gov.br vagas frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 4,
+      "vence": "2027-01-10T08:28:34",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "pm.ce.gov.br",
+     "host": "pm.ce.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.pm.ce.gov.br/2026/10/06/processo-seletivo-2027-cpms-oferecem-600-vagas-para-novos-alunos/",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "site:ce.gov.br vagas frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "fortaleza.ce.gov.br",
+     "host": "fortaleza.ce.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.fortaleza.ce.gov.br/noticias/sine-municipal-oferta-2-448-vagas-de-emprego-em-fortaleza",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "site:ce.gov.br vagas frentista Fortaleza",
+      "site:ce.gov.br vagas frentista Fortaleza"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 4,
+     "prazo_e5": 16.2,
+     "url_inicial": "https://www.fortaleza.ce.gov.br/noticias/sine-municipal-oferta-2-448-vagas-de-emprego-em-fortaleza",
+     "detalhe": "3 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "promissora": true,
+     "paginas_lidas": 3,
+     "requisicoes_e5": 5,
+     "e5_start_s": 19.492,
+     "e5_end_s": 26.848,
+     "reprobada": {
+      "motivo": "timeout",
+      "paginas": 3,
+      "prazo": 10.0,
+      "por": "promissora",
+      "concluida": true
+     },
+     "prazo_fator": 1.5,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/q-frentista-l-fortaleza,-ce-vagas.html?vjk=0cc2b0910b24ffa9",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "empresas de combustíveis contratando frentista Ceará",
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "concursos.fortaleza.ce.gov.br",
+     "host": "concursos.fortaleza.ce.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://concursos.fortaleza.ce.gov.br/home",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "site:ce.gov.br vagas frentista Fortaleza",
+      "site:ce.gov.br vagas frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: site de concursos publicos (vagas de concurso, fora do escopo)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ms.dados.sms.fortaleza.ce.gov.br",
+     "host": "ms.dados.sms.fortaleza.ce.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ms.dados.sms.fortaleza.ce.gov.br/6CONVOCACAOEDITAL2292022SAMUAssinado.pdf",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "site:ce.gov.br vagas frentista Fortaleza"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://ms.dados.sms.fortaleza.ce.gov.br/6CONVOCACAOEDITAL2292022SAMUAssinado.pdf",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 2.982,
+     "e5_end_s": 14.252,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-frentista/Fortaleza%2C-CE",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "empresas de combustíveis contratando frentista Ceará",
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "fortalezadigital.fortaleza.ce.gov.br",
+     "host": "fortalezadigital.fortaleza.ce.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://fortalezadigital.fortaleza.ce.gov.br/ords/fortaleza-digital/r/portal/servico?servico=-sine-municipal---vagas-de-trabalho",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "site:ce.gov.br vagas frentista Fortaleza"
+     ],
+     "status": "REJEITADO",
+     "motivo": "timeout",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 6,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://fortalezadigital.fortaleza.ce.gov.br/ords/fortaleza-digital/r/portal/servico?servico=-sine-municipal---vagas-de-trabalho",
+     "detalhe": "prazo de 10.0 s apos 1 pag.",
+     "paginas_lidas": 1,
+     "requisicoes_e5": 8,
+     "e5_start_s": 2.982,
+     "e5_end_s": 14.351,
+     "fonte_valida": false
+    },
+    {
+     "key": "portaldajuventude.fortaleza.ce.gov.br",
+     "host": "portaldajuventude.fortaleza.ce.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portaldajuventude.fortaleza.ce.gov.br/jovensmonitores/",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "site:ce.gov.br vagas frentista Fortaleza"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 7,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://portaldajuventude.fortaleza.ce.gov.br/jovensmonitores/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 2.983,
+     "e5_end_s": 10.831,
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/fortaleza-frentista-vagas-SRCH_IL.0,9_IC2436932_KO10,19.htm",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "empresas de combustíveis contratando frentista Ceará",
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/frentista-vagas-fortaleza",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/frentista/fortaleza-ce/",
+     "queries": [
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "vagas Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "banco.bradesco",
+     "host": "banco.bradesco",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://banco.bradesco/carreiras/index.shtm",
+     "queries": [
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "grupogr.com.br",
+     "host": "grupogr.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://grupogr.com.br/pt/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 9,
+      "vence": "2027-01-10T00:06:45"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "www2.hapvida.com.br",
+     "host": "www2.hapvida.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www2.hapvida.com.br/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "cea.com.br",
+     "host": "cea.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.cea.com.br/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "light.com.br",
+     "host": "light.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.light.com.br/SitePages/page-trabalhe-conosco.aspx",
+     "queries": [
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "unijui.edu.br",
+     "host": "unijui.edu.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.unijui.edu.br/institucional/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "fiemg.com.br",
+     "host": "fiemg.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.fiemg.com.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vale.com",
+     "host": "vale.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vale.com/pt/oportunidades-de-carreiras",
+     "queries": [
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 25,
+      "vence": "2027-01-10T08:52:47"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "mills.com.br",
+     "host": "mills.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.mills.com.br/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Frentista Fortaleza",
+      "trabalhe conosco Frentista Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "estagios.sms.fortaleza.ce.gov.br",
+     "host": "estagios.sms.fortaleza.ce.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://estagios.sms.fortaleza.ce.gov.br/login",
+     "queries": [
+      "site:ce.gov.br vagas frentista Fortaleza"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 8,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://estagios.sms.fortaleza.ce.gov.br/login",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 4,
+     "e5_start_s": 5.92,
+     "e5_end_s": 14.477,
+     "fonte_valida": false
+    },
+    {
+     "key": "educacao.sme.fortaleza.ce.gov.br",
+     "host": "educacao.sme.fortaleza.ce.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://educacao.sme.fortaleza.ce.gov.br/sme-comunica-sobre-lotacao-presencial-dos-substitutos-ativos-para-ano-letivo-2026/",
+     "queries": [
+      "site:ce.gov.br vagas frentista Fortaleza"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 9,
+     "prazo_e5": 10.8,
+     "url_inicial": "https://educacao.sme.fortaleza.ce.gov.br/sme-comunica-sobre-lotacao-presencial-dos-substitutos-ativos-para-ano-letivo-2026/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 4,
+     "e5_start_s": 7.902,
+     "e5_end_s": 19.023,
+     "fonte_valida": false
+    },
+    {
+     "key": "urbanismoemeioambiente.fortaleza.ce.gov.br",
+     "host": "urbanismoemeioambiente.fortaleza.ce.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://urbanismoemeioambiente.fortaleza.ce.gov.br/images/urbanismo-e-meio-ambiente/parecer_normativo/parecer_normativo_n_40.pdf",
+     "queries": [
+      "site:ce.gov.br vagas frentista Fortaleza"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 10,
+     "prazo_e5": 11.1,
+     "url_inicial": "https://urbanismoemeioambiente.fortaleza.ce.gov.br/images/urbanismo-e-meio-ambiente/parecer_normativo/parecer_normativo_n_40.pdf",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 4,
+     "e5_start_s": 8.82,
+     "e5_end_s": 19.49,
+     "fonte_valida": false
+    },
+    {
+     "key": "maps.google.com.br",
+     "host": "maps.google.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://maps.google.com.br/",
+     "queries": [
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: buscador",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ets2.lt",
+     "host": "ets2.lt",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ets2.lt/",
+     "queries": [
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/vagas-de-emprego-frentista+de+posto+de+gasolina-em-fortaleza,-ce.aspx",
+     "queries": [
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "portais de emprego frentista postos de gasolina Fortaleza",
+      "empresas de combustíveis contratando frentista Ceará",
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empreganordeste.com.br",
+     "host": "empreganordeste.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://empreganordeste.com.br/emprego/ceara/fortaleza/frentista-de-posto-de-gasolina/",
+     "queries": [
+      "portais de emprego frentista postos de gasolina Fortaleza"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 3,
+      "vence": "2027-01-10T08:29:46",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/empresas-e-negocios/pt-br/mapa-de-empresas",
+     "queries": [
+      "empresas de combustíveis contratando frentista Ceará",
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "jucesponline.sp.gov.br",
+     "host": "jucesponline.sp.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.jucesponline.sp.gov.br/",
+     "queries": [
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "pesquisaempresas.com.br",
+     "host": "pesquisaempresas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pesquisaempresas.com.br/listas-de-empresas/SP",
+     "queries": [
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 25,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "econodata.com.br",
+     "host": "econodata.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.econodata.com.br/maiores-empresas/sp",
+     "queries": [
+      "empresas de combustíveis contratando frentista Ceará",
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 37,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "empresasbrasileiras.com.br",
+     "host": "empresasbrasileiras.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://empresasbrasileiras.com.br/uf/maiores-empresas-sao-paulo.html",
+     "queries": [
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 3,
+      "vence": "2027-01-10T08:49:45"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "itau.com.br",
+     "host": "itau.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.itau.com.br/empresas",
+     "queries": [
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empresaqui.com.br",
+     "host": "empresaqui.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empresaqui.com.br/",
+     "queries": [
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 4,
+      "vence": "2027-01-10T08:49:45"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "cnpj.biz",
+     "host": "cnpj.biz",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cnpj.biz/empresas/sao-paulo-sp",
+     "queries": [
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 9,
+      "vence": "2027-01-10T01:23:58"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jobsora.com",
+     "host": "br.jobsora.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jobsora.com/empregos-frentista-posto-de-combustivel-estado-do-cear%C3%A1",
+     "queries": [
+      "empresas de combustíveis contratando frentista Ceará",
+      "empresas de combustíveis contratando frentista Ceará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 231,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "FRENTISTA - LAVA JATO",
+     "company": "Grupo J.Sleiman",
+     "location": "Fortaleza, Ceará",
+     "url": "https://dag.gupy.io/job/eyJqb2JJZCI6MTI4Njg2NjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Venha fazer parte do Posto DAG.Responsabilidades e atribuições Realizar lavagem, secagem, limpeza dos vidros e aspiração dos veículos;Realizar o atendimento aos clientes;Entre outras atividades pertinentes a função. Requisitos e qualificações•Ensino Médio Completo; •Disponibilidade para trabalhar n…",
+     "remote": false,
+     "uf": "Ceará",
+     "city": "Fortaleza",
+     "new_source": false,
+     "rank": 0,
+     "term": "frentista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 1.158,
+     "e7_end_s": 1.989,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA FRENTISTA",
+     "company": "Alvoar Lácteos",
+     "location": "Nossa Senhora da Glória, Sergipe",
+     "url": "https://alvoarlacteos.gupy.io/job/eyJqb2JJZCI6MTMwMzY5MzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Crescer juntos sempre foi nosso jeito!As pessoas são a força do nosso trabalho. A soma das nossas diferenças, com colaboração, criatividade e aprendizado contínuo, impulsionam voos mais altos. Venha fazer parte do nosso time e nos ajude a transformar o universo lácteo. #VemSerAlvoarLácteosResponsab…",
+     "remote": false,
+     "uf": "Sergipe",
+     "city": "Nossa Senhora da Glória",
+     "new_source": false,
+     "rank": 0,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 3.147,
+     "e7_end_s": 5.372,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista Operador(a) de Caixa (529902)",
+     "company": "GPA",
+     "location": "São Paulo, São Paulo",
+     "url": "https://gpa.gupy.io/job/eyJqb2JJZCI6MTMwMjM2OTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "No GPA, todos(as) são bem-vindos(as).Fazemos questão de respeitar e conviver bem com pessoas diferentes, o que garante uma excelente troca de experiências.Seus conhecimentos e habilidades vão contribuir para essa operação gigantesca, e cumprir com o nosso propósito: Alimentar Sonhos e Vidas! Respon…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 1,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 3.147,
+     "e7_end_s": 5.234,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "FRENTISTA - Baixa Grande do Ribeiro/PI",
+     "company": "REDE CACIQUE",
+     "location": "Baixa Grande do Ribeiro, Piauí",
+     "url": "https://redecacique.gupy.io/job/eyJqb2JJZCI6MTMwMjA0NTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um Frentista comprometido e atencioso para integrar nossa equipe! Se você gosta de atender e encantar clientes, garantindo um serviço de qualidade, essa oportunidade é para você.Suas principais responsabilidades serão: atender os clientes com cordialidade, identificar suas neces…",
+     "remote": false,
+     "uf": "Piauí",
+     "city": "Baixa Grande do Ribeiro",
+     "new_source": false,
+     "rank": 2,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 3.147,
+     "e7_end_s": 5.246,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "BC - Frentista (Lago Sul)",
+     "company": "Brasal",
+     "location": "Lago Sul, Distrito Federal",
+     "url": "https://brasal.gupy.io/job/eyJqb2JJZCI6MTI5OTQxMjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Brasal Combustíveis, uma das empresas mais admiradas do Brasil, reconhecida no sistema de distribuição de combustíveis regional pelo desempenho em galonagem, rentabilidade e prestação de serviços, está em busca de profissionais qualificados para integrar sua equipe.Você é um Frentista talentoso, …",
+     "remote": false,
+     "uf": "Distrito Federal",
+     "city": "Lago Sul",
+     "new_source": false,
+     "rank": 3,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 3.147,
+     "e7_end_s": 5.404,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista CDD Curitiba",
+     "company": "Imediato",
+     "location": "São José dos Pinhais, Paraná",
+     "url": "https://imediatonexway.gupy.io/job/eyJqb2JJZCI6MTMwMTYwNDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O Frentista é responsável por realizar o abastecimento de veículos e equipamentos, garantindo o correto funcionamento, a segurança operacional e o cumprimento das normas da empresa e do cliente, sempre com foco na qualidade do atendimento e na conservação do patrimônio.ResponsabilidadesResponsável …",
+     "remote": false,
+     "uf": "Paraná",
+     "city": "São José dos Pinhais",
+     "new_source": false,
+     "rank": 4,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 3.148,
+     "e7_end_s": 5.332,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista - Posto de Combustível - Nova Veneza",
+     "company": "SSA - São Salvador Alimentos",
+     "location": "Nova Veneza, Goiás",
+     "url": "https://ssa.gupy.io/job/eyJqb2JJZCI6MTI5NjY1OTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Buscamos Talentos para produzir alimentos com amor, zelando pelos processos e garantindo a qualidade dos nossos produtos para continuarmos alimentando vidas e construindo sonhos!Se você é um(a) profissional determinado, possui senso de propriedade e que busca por desenvolvimento profissional, a SSA…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Nova Veneza",
+     "new_source": false,
+     "rank": 5,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.28,
+     "e7_start_s": 3.148,
+     "e7_end_s": 5.243,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "FRENTISTA 2026",
+     "company": "Transportes Jorgeto",
+     "location": "Canoas, Rio Grande do Sul",
+     "url": "https://tjorgeto.gupy.io/job/eyJqb2JJZCI6MTMwMDU1MjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Venha ser Frentista TJorgeto! Responsabilidades e atribuições Abastecer a frota: Operar bombas de combustível para abastecer caminhões da transportadora.Completar o Arla: Abastecer o tanque de Arla 32 dos caminhões conforme a necessidade.Receber óleo diesel: Acompanhar e conferir a descarga de comb…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Canoas",
+     "new_source": false,
+     "rank": 7,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 3.148,
+     "e7_end_s": 5.266,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista - JBS Novos Negócios | TRS Vilhena/RO",
+     "company": "JBS",
+     "location": "Vilhena, Rondônia",
+     "url": "https://grupojbs.gupy.io/job/eyJqb2JJZCI6MTMwMDIwOTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Contamos com um time que trabalha com disciplina, determinação e humildade e que reconhece seu papel como agente de transformação para gerar as mudanças que o mundo precisa, movidos pelo propósito de alimentar um futuro melhor.Conheça mais sobre a JBS Novos Negócios:A JBS Novos Negócios é responsáv…",
+     "remote": false,
+     "uf": "Rondônia",
+     "city": "Vilhena",
+     "new_source": false,
+     "rank": 8,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 3.148,
+     "e7_end_s": 5.358,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista- Segundo Turno",
+     "company": "Grupo TIX",
+     "location": "Amparo, São Paulo",
+     "url": "https://grupotix.gupy.io/job/eyJqb2JJZCI6MTI5ODA2MjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O que você encontrará aqui na nossa casa?Um lugar cheio de oportunidades e crescimento, onde cada pessoa é fundamental para o nosso sucesso! Aqui, cultivamos um ambiente amigável, de confiança e desenvolvimento, onde cada colaborador tem a chance de se desenvolver e conquistar novos desafios.Nossa …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Amparo",
+     "new_source": false,
+     "rank": 9,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 5.234,
+     "e7_end_s": 8.727,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista- Escala 12x36- Das 09h00 ás 21h00",
+     "company": "Grupo TIX",
+     "location": "Amparo, São Paulo",
+     "url": "https://grupotix.gupy.io/job/eyJqb2JJZCI6MTI5Nzk4MDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O que você encontrará aqui na nossa casa?Um lugar cheio de oportunidades e crescimento, onde cada pessoa é fundamental para o nosso sucesso! Aqui, cultivamos um ambiente amigável, de confiança e desenvolvimento, onde cada colaborador tem a chance de se desenvolver e conquistar novos desafios.Nossa …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Amparo",
+     "new_source": false,
+     "rank": 10,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 5.244,
+     "e7_end_s": 8.723,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista Operador(a) de Caixa (529902)",
+     "company": "GPA",
+     "location": "",
+     "url": "https://gpa.gupy.io/job/eyJqb2JJZCI6MTI5NDM5NDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "No GPA, todos(as) são bem-vindos(as).Fazemos questão de respeitar e conviver bem com pessoas diferentes, o que garante uma excelente troca de experiências.Seus conhecimentos e habilidades vão contribuir para essa operação gigantesca, e cumprir com o nosso propósito: Alimentar Sonhos e Vidas! Respon…",
+     "remote": false,
+     "uf": "",
+     "city": "",
+     "new_source": false,
+     "rank": 11,
+     "term": "frentista",
+     "local_ok": null,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 5.246,
+     "e7_end_s": 8.668,
+     "classificada": true,
+     "modo_local": "desconhecido",
+     "fit_class": "relevante",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Posto RZD - HW | Frentista",
+     "company": "Grupo Rezende",
+     "location": "Manaus, Amazonas",
+     "url": "https://gruporezende.gupy.io/job/eyJqb2JJZCI6MTI4OTI3MTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O Posto RZD - HW (unidade Flores), do Grupo Rezende, está contratando um(a) Frentista para a pista! Você vai cuidar do abastecimento e do atendimento aos clientes, com agilidade, segurança e simpatia, sendo a primeira impressão de quem passa pelo posto.Se você gosta de lidar com gente, é responsáve…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 12,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 5.266,
+     "e7_end_s": 8.729,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista (529901)",
+     "company": "GPA",
+     "location": "São Paulo, São Paulo",
+     "url": "https://digitalgpa.gupy.io/job/eyJqb2JJZCI6MTI5MTQ4MzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "No GPA, todos(as) são bem-vindos(as).Fazemos questão de respeitar e conviver bem com pessoas diferentes, o que garante uma excelente troca de experiências.Seus conhecimentos e habilidades vão contribuir para essa operação gigantesca, e cumprir com o nosso propósito: Alimentar Sonhos e Vidas! Respon…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 13,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 5.332,
+     "e7_end_s": 8.451,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "FRENTISTA - Floriano/PI",
+     "company": "REDE CACIQUE",
+     "location": "Floriano, Piauí",
+     "url": "https://redecacique.gupy.io/job/eyJqb2JJZCI6MTI5MTU1NzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um Frentista comprometido e atencioso para integrar nossa equipe! Se você gosta de atender e encantar clientes, garantindo um serviço de qualidade, essa oportunidade é para você.Suas principais responsabilidades serão: atender os clientes com cordialidade, identificar suas neces…",
+     "remote": false,
+     "uf": "Piauí",
+     "city": "Floriano",
+     "new_source": false,
+     "rank": 14,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 5.358,
+     "e7_end_s": 8.465,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "FRENTISTA",
+     "company": "Vagas e oportunidades no Grupo Rodonaves",
+     "location": "Uberlândia, Minas Gerais",
+     "url": "https://rodonaves.gupy.io/job/eyJqb2JJZCI6MTI4NjIyMTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Na Rodonaves, cada pessoa tem um papel importante para fazer nossos sonhos se movimentarem. Na operação, manter os veículos prontos para seguir viagem é parte essencial desse trabalho.Como Frentista, você contribuirá para que a operação aconteça com segurança e eficiência, apoiando a rotina dos veí…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Uberlândia",
+     "new_source": false,
+     "rank": 15,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 5.372,
+     "e7_end_s": 8.564,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "FRENTISTA - Uruçuí/PI",
+     "company": "REDE CACIQUE",
+     "location": "Uruçuí, Piauí",
+     "url": "https://redecacique.gupy.io/job/eyJqb2JJZCI6MTI4Njg1ODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um Frentista comprometido e atencioso para integrar nossa equipe! Se você gosta de atender e encantar clientes, garantindo um serviço de qualidade, essa oportunidade é para você.Suas principais responsabilidades serão: atender os clientes com cordialidade, identificar suas neces…",
+     "remote": false,
+     "uf": "Piauí",
+     "city": "Uruçuí",
+     "new_source": false,
+     "rank": 17,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 5.404,
+     "e7_end_s": 8.458,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "FRENTISTA - RIBP",
+     "company": "Coca-Cola Andina Brasil",
+     "location": "Ribeirão Preto, São Paulo",
+     "url": "https://koandina.gupy.io/job/eyJqb2JJZCI6MTI4MDc1OTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "🎯 A sua missão será atuar na área de Logística/Frota.Responsabilidades e atribuiçõesComo será o seu dia a dia:•Verificar diariamente os registros sobre abastecimento, confrontando os dados registrados com as leituras das bombas;•Checar os estoques e o consumo de combustíveis, realizando leituras na…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Ribeirão Preto",
+     "new_source": false,
+     "rank": 18,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 8.452,
+     "e7_end_s": 10.82,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista - (Manaus - AM)",
+     "company": "Solar Coca-Cola",
+     "location": "Manaus, Amazonas",
+     "url": "https://solarcocacola.gupy.io/job/eyJqb2JJZCI6MTI3ODYzMjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Quem somosSomos a Solar Coca-Cola, o segundo maior fabricante do Sistema Coca-Cola no Brasil e um dos 13 maiores do mundo. Um time de pessoas apaixonadas, que distribui alegria em 70% do território nacional, sempre com muito gás, sorriso no rosto, simplicidade e protagonismo.Se atuar por um propósi…",
+     "remote": false,
+     "uf": "Amazonas",
+     "city": "Manaus",
+     "new_source": false,
+     "rank": 19,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 8.458,
+     "e7_end_s": 10.827,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "FRENTISTA",
+     "company": "Vagas e oportunidades no Grupo Rodonaves",
+     "location": "São Paulo, São Paulo",
+     "url": "https://rodonaves.gupy.io/job/eyJqb2JJZCI6MTI2ODcyMDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Na Rodonaves, cada pessoa tem um papel importante para fazer nossos sonhos se movimentarem. Na operação, manter os veículos prontos para seguir viagem é parte essencial desse trabalho.Como Frentista, você contribuirá para que a operação aconteça com segurança e eficiência, apoiando a rotina dos veí…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 20,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 8.465,
+     "e7_end_s": 10.802,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista",
+     "company": "Confidencial",
+     "location": "Arapongas, Paraná",
+     "url": "https://conf-vagas.gupy.io/job/eyJqb2JJZCI6MTI2ODMxNDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Responsável pelo atendimento aos clientes e abastecimento de veículos, garantindo cordialidade, segurança e qualidade na prestação dos serviços. Atuar na comercialização de combustíveis, lubrificantes e produtos automotivos, realizar serviços básicos de apoio ao cliente, receber pagamentos quando a…",
+     "remote": false,
+     "uf": "Paraná",
+     "city": "Arapongas",
+     "new_source": false,
+     "rank": 22,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 8.564,
+     "e7_end_s": 10.811,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "FRENTISTA - Teresina /PI",
+     "company": "REDE CACIQUE",
+     "location": "Teresina, Piauí",
+     "url": "https://redecacique.gupy.io/job/eyJqb2JJZCI6MTI2NjE1NjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um Frentista comprometido(a) e atencioso(a) para integrar nossa equipe! Se você gosta de atender e encantar clientes, garantindo um serviço de qualidade, essa oportunidade é para você.Suas principais responsabilidades serão: atender os clientes com cordialidade, identificar suas…",
+     "remote": false,
+     "uf": "Piauí",
+     "city": "Teresina",
+     "new_source": false,
+     "rank": 23,
+     "term": "frentista",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 8.668,
+     "e7_end_s": 10.525,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista Comercial (Posto de Combustível)",
+     "company": "Empresa Confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-comercial-posto-de-combustivel/fortaleza-ce/914621/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Frentista Comercial (Posto de Combustível) em Fortaleza.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 12.887,
+     "e7_end_s": 14.574,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Empresa Confidencial",
+     "location": "Maracanaú, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista/maracanau-ce/1405421/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Frentista em Maracanaú.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Maracanaú",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 12.887,
+     "e7_end_s": 14.462,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista - Russas/CE",
+     "company": "Empresa Confidencial",
+     "location": "Russas, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-russas-ce/russas-ce/1216843/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Frentista - Russas/CE em Russas.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Russas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 12.888,
+     "e7_end_s": 14.463,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Empresa Confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista/fortaleza-ce/1147681/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Frentista em Fortaleza.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 12.894,
+     "e7_end_s": 14.559,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FRENTISTA - Pajuçara",
+     "company": "Empresa Confidencial",
+     "location": "Maracanaú, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-pajucara/maracanau-ce/826905/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FRENTISTA - Pajuçara em Maracanaú.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Maracanaú",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 12.895,
+     "e7_end_s": 14.477,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FRENTISTA (TB Transportes)",
+     "company": "Empresa Confidencial",
+     "location": "Caucaia, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-tb-transportes/caucaia-ce/727694/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FRENTISTA (TB Transportes) em Caucaia.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Caucaia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 12.895,
+     "e7_end_s": 14.576,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FRENTISTA POSTO MODELO - AVENIDA OLIVEIRA PAIVA",
+     "company": "Empresa Confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-posto-modelo-avenida-oliveira-paiva/fortaleza-ce/1047551/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FRENTISTA POSTO MODELO - AVENIDA OLIVEIRA PAIVA em Fortaleza.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 12.895,
+     "e7_end_s": 14.565,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista de posto de gasolina",
+     "company": "Empresa Confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-de-posto-de-gasolina/fortaleza-ce/1017738/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Frentista de posto de gasolina em Fortaleza.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 12.91,
+     "e7_end_s": 14.587,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista Perimetral Abril",
+     "company": "Empresa Confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-perimetral-abril/fortaleza-ce/866493/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Frentista Perimetral Abril em Fortaleza.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 14.462,
+     "e7_end_s": 16.941,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FRENTISTA",
+     "company": "Empresa Confidencial",
+     "location": "Eusébio, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista/eusebio-ce/962605/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FRENTISTA em Eusébio.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Eusébio",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 14.463,
+     "e7_end_s": 16.466,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FRENTISTA I - Messejana - Sem experiência",
+     "company": "Empresa Confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-i-messejana-sem-experiencia/fortaleza-ce/803909/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FRENTISTA I - Messejana - Sem experiência em Fortaleza.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 14.477,
+     "e7_end_s": 16.788,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FRENTISTA - Sem experiência",
+     "company": "Empresa Confidencial",
+     "location": "Itaitinga, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-sem-experiencia/itaitinga-ce/594754/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FRENTISTA - Sem experiência em Itaitinga.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Itaitinga",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 14.559,
+     "e7_end_s": 16.469,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FRENTISTA - Messejana - Sem experiência",
+     "company": "Empresa Confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-messejana-sem-experiencia/fortaleza-ce/764719/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FRENTISTA - Messejana - Sem experiência em Fortaleza.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 14.566,
+     "e7_end_s": 17.287,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FRENTISTA JR - PENTECOSTE/CE",
+     "company": "Empresa Confidencial",
+     "location": "Pentecoste, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-jr-pentecoste-ce/pentecoste-ce/138290/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FRENTISTA JR - PENTECOSTE/CE em Pentecoste.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Pentecoste",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 14.574,
+     "e7_end_s": 17.298,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FRENTISTA TARDE - MODELO",
+     "company": "Empresa Confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-tarde-modelo/fortaleza-ce/750360/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FRENTISTA TARDE - MODELO em Fortaleza.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 14.577,
+     "e7_end_s": 17.294,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista - Mister Hull",
+     "company": "Empresa Confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-mister-hull/fortaleza-ce/689949/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Frentista - Mister Hull em Fortaleza.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 14.587,
+     "e7_end_s": 17.281,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FRENTISTA (Redemack)",
+     "company": "Empresa Confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-redemack/fortaleza-ce/578906/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FRENTISTA (Redemack) em Fortaleza.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 16.466,
+     "e7_end_s": 18.375,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FRENTISTA - Genipabu (TB Transportes)",
+     "company": "Empresa Confidencial",
+     "location": "Caucaia, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-genipabu-tb-transportes/caucaia-ce/491932/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FRENTISTA - Genipabu (TB Transportes) em Caucaia.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Caucaia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 16.469,
+     "e7_end_s": 18.282,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista - Santos Dumont",
+     "company": "Empresa Confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/frentista-santos-dumont/fortaleza-ce/347458/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Frentista - Santos Dumont em Fortaleza.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 16.788,
+     "e7_end_s": 18.318,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Grupo Jsales\\Nlocal: Av. Heráclito Graça, 575, Centro - Fortaleza\\Nbenefícios: Salário + 30% De Peri",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/13803078",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 17.803,
+     "e7_end_s": 19.218,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Multi Posto",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/13792267",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 17.803,
+     "e7_end_s": 19.693,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Posto Sol Poente",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/13748726",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 17.803,
+     "e7_end_s": 19.617,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Rede Planalto",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/13713360",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 17.803,
+     "e7_end_s": 19.72,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Grupo Olírio",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/13561865",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 17.804,
+     "e7_end_s": 19.634,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Grupo Olíri",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/13559161",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 18.282,
+     "e7_end_s": 19.709,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Papicu",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/13383218",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 18.318,
+     "e7_end_s": 19.697,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Posto Cauipe",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/13308270",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 18.375,
+     "e7_end_s": 19.707,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Posto Caiupe",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/13298486",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 19.218,
+     "e7_end_s": 20.439,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Grupo Baxtech",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/12908161",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 19.617,
+     "e7_end_s": 21.798,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Comercial Varejista Itaoca",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/12853148",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 19.634,
+     "e7_end_s": 21.804,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Kianny Docka Consultoria Em Gestão De Pessoas",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/12710688",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 19.694,
+     "e7_end_s": 21.968,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Frentista",
+     "company": "Iep",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/frentista/12700967",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Estágio",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 19.697,
+     "e7_end_s": 21.078,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "2 Vagas de Frentista Vendedor de Pista",
+     "company": "Posto Sempre América",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/frentista-vendedor-de-pista/13176480",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 19.71,
+     "e7_end_s": 21.049,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "2 Vagas de Frentista Vendedor de Pista",
+     "company": "Posto Manacá",
+     "location": "Cuiabá, MT, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-cuiaba-mt/frentista-vendedor-de-pista/13512850",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MT",
+     "city": "Cuiabá",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 19.72,
+     "e7_end_s": 22.007,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/frentista/8408195",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 20.439,
+     "e7_end_s": 21.756,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "4 Vagas de Frentista Vendedor de Pista",
+     "company": "Posto De Gasolina Sulamerica Ltda",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/frentista-vendedor-de-pista/13729223",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 21.049,
+     "e7_end_s": 22.225,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista",
+     "company": "Employer Trabalho Temporário",
+     "location": "Carambeí, PR, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-carambei-pr/frentista/13456230",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PR",
+     "city": "Carambeí",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 21.054,
+     "e7_end_s": 22.241,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Frentista",
+     "company": "RB CONSULTORIA EM RECURSOS HUMANOS",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-fortaleza-ce/frentista/4932091",
+     "source": "bne.com.br",
+     "snippet": "Ensino médio completo. Necessario experiência na função. Sem mais informações.",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 19.707,
+     "e7_end_s": 21.054,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 40,
+    "pos_filtro": 10,
+    "sondados": 10,
+    "em_espera": 0,
+    "aceitos": 3,
+    "aceitos_com_vagas": 3,
+    "vagas_e3a": 24,
+    "vagas_e6": 121,
+    "vagas_coletadas": 145,
+    "vagas_unicas": 60,
+    "classificadas": 60,
+    "relevantes": 58,
+    "borderline": 1,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 34,
+    "relevantes_incompativeis": 23,
+    "relevantes_local_desconhecido": 1,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 0,
+    "rebaixadas_patamar": 0,
+    "relevantes_fonte_nova": 38,
+    "duplicados": 102,
+    "ignorados_politica": 7,
+    "ignorados_ranking": 12,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 11,
+    "consultas_degradadas": 3,
+    "fontes_aprendidas": {
+     "usadas": 3,
+     "chaves": [
+      "bne.com.br",
+      "trabalhabrasil.com.br",
+      "melhoresempregos.com"
+     ],
+     "com_vagas": 3,
+     "relevantes": 38,
+     "compativeis": 33
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br"
+    ],
+    "fase1": {
+     "fim_s": 16.466,
+     "fechou_por": "meta",
+     "relevantes": 29,
+     "relevantes_compativeis": 10,
+     "usd": 0.000555,
+     "compativeis_fim_trabalho": 34,
+     "fim_trabalho_s": 26.851,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 0,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      34,
+      0,
+      0,
+      24,
+      0
+     ],
+     "total": 58,
+     "usd": 0.0,
+     "duracao_s": 0.0,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 24254,
+    "usd": 0.001019,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 2.98,
+    "primeira_fonte_aceita_s": 7.884,
+    "primeira_vaga_relevante_s": 1.989,
+    "fim_s": 16.466,
+    "fase2_fim_s": 26.872
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 3,
+     "E3b": 5,
+     "E5": 45,
+     "E6": 9
+    },
+    "total": 62
+   },
+   "alucinacao": {
+    "employers_plano": 5,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 5,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 2177.0,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

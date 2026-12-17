@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "C:\tcc\wj-descoberta-fontes\teste_massa.py", line 691, in <module>
+    main()
+    ~~~~^^
+  File "C:\tcc\wj-descoberta-fontes\teste_massa.py", line 686, in main
+    if args.um: return rodar_um(args)
+                       ~~~~~~~~^^^^^^
+  File "C:\tcc\wj-descoberta-fontes\teste_massa.py", line 235, in rodar_um
+    run = d.run_niche(niche, f"rodada {args.rodada}", jev, planner)
+  File "C:\tcc\wj-descoberta-fontes\descoberta.py", line 3397, in run_niche
+    wait(pfuts)
+    ~~~~^^^^^^^
+  File "C:\Users\victo\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 299, in wait
+    waiter.event.wait(timeout)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\victo\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 670, in wait
+    signaled = self._cond.wait(timeout)
+  File "C:\Users\victo\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 369, in wait
+    waiter.acquire()
+    ~~~~~~~~~~~~~~^^
+KeyboardInterrupt
+Exception ignored on threading shutdown:
+Traceback (most recent call last):
+  File "C:\Users\victo\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1577, in _shutdown
+    atexit_call()
+  File "C:\Users\victo\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1548, in <lambda>
+    _threading_atexits.append(lambda: func(*arg, **kwargs))
+  File "C:\Users\victo\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\thread.py", line 31, in _python_exit
+    t.join()
+  File "C:\Users\victo\AppData\Local\Python\pythoncore-3.14-64\Lib\threading.py", line 1133, in join
+    self._os_thread_handle.join(timeout)
+KeyboardInterrupt: 

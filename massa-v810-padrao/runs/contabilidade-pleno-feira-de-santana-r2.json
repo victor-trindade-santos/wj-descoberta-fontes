@@ -1,0 +1,5717 @@
+{
+ "gerado_em": "2026-12-16T21:44:38",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": false,
+  "sem_prioridade_area": true,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 33006,
+  "usd": 0.001386,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "contabilidade-pleno-feira-de-santana#rodada 2",
+   "nicho": "contabilidade-pleno-feira-de-santana",
+   "run": "rodada 2",
+   "titulo": "contabilidade-pleno-feira-de-santana",
+   "profile": {
+    "area": "Contabilidade",
+    "nivel": "PLENO",
+    "modo": "PRESENCIAL_OU_HIBRIDO",
+    "local": "Feira de Santana, BA",
+    "uf": "BA",
+    "cidade": "Feira de Santana",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "accountant financial",
+     "accountant management"
+    ],
+    "web_queries": [
+     "site:empregos.com.br contador Feira de Santana BA",
+     "portal de empregos contador nível pleno Bahia",
+     "vagas contador presencial Feira de Santana"
+    ],
+    "employers": [
+     {
+      "name": "Grupo Boticário",
+      "domain_hint": "grupoboticario.com.br"
+     },
+     {
+      "name": "Banco do Nordeste",
+      "domain_hint": "bnb.gov.br"
+     },
+     {
+      "name": "Unimed Bahia",
+      "domain_hint": "unimedbahia.com.br"
+     },
+     {
+      "name": "Armazém Paraíba",
+      "domain_hint": "armazemparaiba.com.br"
+     },
+     {
+      "name": "Schneider Electric",
+      "domain_hint": "se.com"
+     }
+    ],
+    "familias_adjacentes": [
+     "Auditoria Financeira",
+     "Controladoria",
+     "Tesouraria",
+     "Finanças Corporativas"
+    ],
+    "source_types": [
+     "portais regionais de emprego",
+     "sites de empresas locais",
+     "sites de sindicatos da contabilidade",
+     "sites de associações contábeis"
+    ],
+    "terms_pt": [
+     "analista contabil",
+     "contabilidade",
+     "contador",
+     "analista fiscal",
+     "contador fiscal",
+     "contador trabalhista",
+     "contador societario",
+     "contador planejamento",
+     "contador custeio",
+     "contador auditoria"
+    ],
+    "terms_pt_prioritarios": [
+     "analista contabil",
+     "contabilidade",
+     "contador",
+     "analista fiscal"
+    ],
+    "terms_pt_reserva": [
+     "contador fiscal",
+     "contador trabalhista",
+     "contador societario",
+     "contador planejamento",
+     "contador custeio",
+     "contador auditoria"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "analista contabil",
+     "contabilidade",
+     "contador",
+     "analista fiscal"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 4,
+    "gupy_por_termo": {
+     "contabilidade": {
+      "vagas": 9,
+      "relevantes": 3
+     },
+     "contador": {
+      "vagas": 1,
+      "relevantes": 1
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 0,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.052,
+     "end_s": 0.067,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 4 curados), 5 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "contabilidade p1",
+     "lane": 0,
+     "start_s": 0.051,
+     "end_s": 1.139,
+     "ok": true,
+     "detail": "9 vagas (9 novas), total na API 9",
+     "filtros": {
+      "jobName": "contabilidade",
+      "offset": 0,
+      "state": "Bahia"
+     },
+     "total_api": 9,
+     "vagas": [
+      {
+       "t": "Auxiliar de Contabilidade I Grupo Indiana",
+       "e": "Grupo Indiana",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR AUXILIAR I - CONTABILIDADE GERENCIAL | CONTABILIDADE E ANÁLISE DE CUS…",
+       "e": "Wyden",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "ANALISTA CONTÁBIL | SALVADOR",
+       "e": "Florence Hospital de Transição",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de Contabilidade II - Gerência de Controladoria - Administração Central",
+       "e": "Santa Casa da Bahia",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Analista contábil",
+       "e": "BYD Brasil",
+       "l": "Camaçari, Bahia",
+       "nova": true
+      },
+      {
+       "t": "PESSOA ESTAGIARIA FISCAL CONTÁBIL",
+       "e": "Qualidados",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Estagiário Administrativo - Contabilidade | SEDE",
+       "e": "RBD IMAGEM",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Analista Contábil - Salvador/Ba",
+       "e": "Industria São Miguel",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Analista Contábil",
+       "e": "Obras Sociais Irmã Dulce",
+       "l": "Salvador, Bahia",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Contabilidade I Grupo Indiana",
+     "lane": 0,
+     "start_s": 1.141,
+     "end_s": 2.316,
+     "ok": true,
+     "detail": "fit 0.43"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR I - CONTABILIDADE GERENCIAL | …",
+     "lane": 1,
+     "start_s": 1.141,
+     "end_s": 2.322,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.70)"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA ESTAGIARIA FISCAL CONTÁBIL",
+     "lane": 2,
+     "start_s": 1.142,
+     "end_s": 2.338,
+     "ok": true,
+     "detail": "fit 0.18"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista Contábil - Salvador/Ba",
+     "lane": 3,
+     "start_s": 1.142,
+     "end_s": 2.357,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário Administrativo - Contabilidade | SEDE",
+     "lane": 4,
+     "start_s": 1.142,
+     "end_s": 2.362,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E7",
+     "item": "ANALISTA CONTÁBIL | SALVADOR",
+     "lane": 5,
+     "start_s": 1.142,
+     "end_s": 2.369,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Contabilidade II - Gerência de Contro…",
+     "lane": 6,
+     "start_s": 1.142,
+     "end_s": 2.374,
+     "ok": true,
+     "detail": "fit 0.49"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista contábil",
+     "lane": 7,
+     "start_s": 1.142,
+     "end_s": 2.381,
+     "ok": true,
+     "detail": "fit 0.29"
+    },
+    {
+     "stage": "E3a",
+     "item": "analista contabil p1",
+     "lane": 0,
+     "start_s": 1.141,
+     "end_s": 2.454,
+     "ok": true,
+     "detail": "4 vagas (0 novas), total na API 4",
+     "filtros": {
+      "jobName": "analista contabil",
+      "offset": 0,
+      "state": "Bahia"
+     },
+     "total_api": 4,
+     "vagas": [
+      {
+       "t": "ANALISTA CONTÁBIL | SALVADOR",
+       "e": "Florence Hospital de Transição",
+       "l": "Salvador, Bahia",
+       "nova": false
+      },
+      {
+       "t": "Analista contábil",
+       "e": "BYD Brasil",
+       "l": "Camaçari, Bahia",
+       "nova": false
+      },
+      {
+       "t": "Analista Contábil - Salvador/Ba",
+       "e": "Industria São Miguel",
+       "l": "Salvador, Bahia",
+       "nova": false
+      },
+      {
+       "t": "Analista Contábil",
+       "e": "Obras Sociais Irmã Dulce",
+       "l": "Salvador, Bahia",
+       "nova": false
+      }
+     ]
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas Contabilidade Feira de Santana",
+     "lane": 0,
+     "start_s": 0.053,
+     "end_s": 2.912,
+     "ok": true,
+     "detail": "22 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Contabilidade Feira de Santana",
+     "lane": 1,
+     "start_s": 0.058,
+     "end_s": 2.968,
+     "ok": true,
+     "detail": "20 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 2.968,
+     "end_s": 2.984,
+     "ok": true,
+     "detail": "15 dominios brutos, 8 apos politica, 8 a sondar, 32 duplicados, 3 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 2.985,
+     "end_s": 2.989,
+     "ok": true,
+     "detail": "15 dominios brutos, 1 apos politica, 1 a sondar, 42 duplicados"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista Contábil",
+     "lane": 0,
+     "start_s": 2.316,
+     "end_s": 3.078,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E3a",
+     "item": "contador p1",
+     "lane": 0,
+     "start_s": 2.454,
+     "end_s": 3.473,
+     "ok": true,
+     "detail": "1 vagas (1 novas), total na API 1",
+     "filtros": {
+      "jobName": "contador",
+      "offset": 0,
+      "state": "Bahia"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "Contador",
+       "e": "Obras Sociais Irmã Dulce",
+       "l": "Salvador, Bahia",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 0,
+     "start_s": 3.474,
+     "end_s": 4.68,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E3a",
+     "item": "analista fiscal p1",
+     "lane": 0,
+     "start_s": 3.474,
+     "end_s": 4.925,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "analista fiscal",
+      "offset": 0,
+      "state": "Bahia"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3b",
+     "item": "site:empregos.com.br contador Feira de Santana BA",
+     "lane": 0,
+     "start_s": 2.994,
+     "end_s": 5.631,
+     "ok": true,
+     "detail": "12 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas contador presencial Feira de Santana",
+     "lane": 2,
+     "start_s": 3.007,
+     "end_s": 5.664,
+     "ok": true,
+     "detail": "22 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "portal de empregos contador nível pleno Bahia",
+     "lane": 1,
+     "start_s": 3.005,
+     "end_s": 5.723,
+     "ok": true,
+     "detail": "22 resultados (searxng)"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 2.991,
+     "end_s": 5.819,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 5.826,
+     "end_s": 5.842,
+     "ok": true,
+     "detail": "24 dominios brutos, 1 apos politica, 1 a sondar, 45 duplicados, 4 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 2,
+     "start_s": 2.991,
+     "end_s": 6.8,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 2.99,
+     "end_s": 8.065,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "frcontabilidade.net",
+     "lane": 4,
+     "start_s": 2.992,
+     "end_s": 8.128,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "castupcontabilidade.com.br",
+     "lane": 5,
+     "start_s": 2.992,
+     "end_s": 8.313,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 2.991,
+     "end_s": 8.353,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 8.353,
+     "end_s": 8.353,
+     "ok": true,
+     "detail": "OK: 1 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 5.82,
+     "end_s": 8.788,
+     "ok": true,
+     "detail": "OK: 10 vagas. 2 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "AUXILIAR FISCAL",
+     "lane": 0,
+     "start_s": 8.354,
+     "end_s": 10.241,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "CONTADOR",
+     "lane": 1,
+     "start_s": 8.79,
+     "end_s": 10.607,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 2,
+     "start_s": 8.79,
+     "end_s": 10.61,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "CONTADOR (Ergologic)",
+     "lane": 6,
+     "start_s": 8.791,
+     "end_s": 10.688,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "CONTADOR (Ankara Engenharia)",
+     "lane": 7,
+     "start_s": 8.791,
+     "end_s": 10.74,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "CONTADOR - Patamares",
+     "lane": 3,
+     "start_s": 8.79,
+     "end_s": 10.862,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador | Salvador-Ba",
+     "lane": 4,
+     "start_s": 8.79,
+     "end_s": 10.866,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "CONTADOR EXPERIENTE EM BALANÇO PATRIMONIAL E AUDI…",
+     "lane": 5,
+     "start_s": 8.79,
+     "end_s": 10.869,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "CONTADOR PL III (Salvador)",
+     "lane": 0,
+     "start_s": 10.241,
+     "end_s": 11.285,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 6.8,
+     "end_s": 12.366,
+     "ok": true,
+     "detail": "OK: 45 vagas. 2 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "ellun.com.br",
+     "lane": 1,
+     "start_s": 5.825,
+     "end_s": 12.862,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "handsrh.compleo.com.br",
+     "lane": 6,
+     "start_s": 2.992,
+     "end_s": 13.08,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (6 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "empregos.com.br",
+     "lane": 7,
+     "start_s": 2.992,
+     "end_s": 13.809,
+     "ok": false,
+     "detail": "REJEITADO timeout (8 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 0,
+     "start_s": 12.369,
+     "end_s": 14.004,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 1,
+     "start_s": 12.369,
+     "end_s": 14.012,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 2,
+     "start_s": 12.369,
+     "end_s": 14.016,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 3,
+     "start_s": 12.37,
+     "end_s": 14.019,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 6,
+     "start_s": 12.371,
+     "end_s": 14.027,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 7,
+     "start_s": 12.371,
+     "end_s": 14.03,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 4,
+     "start_s": 12.37,
+     "end_s": 14.034,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 5,
+     "start_s": 12.37,
+     "end_s": 14.086,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 7,
+     "start_s": 14.03,
+     "end_s": 15.52,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 4,
+     "start_s": 14.034,
+     "end_s": 15.528,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 0,
+     "start_s": 14.004,
+     "end_s": 15.532,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 6,
+     "start_s": 14.027,
+     "end_s": 15.536,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 3,
+     "start_s": 14.019,
+     "end_s": 15.537,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 1,
+     "start_s": 14.012,
+     "end_s": 15.541,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 5,
+     "start_s": 14.087,
+     "end_s": 15.543,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 2,
+     "start_s": 14.016,
+     "end_s": 15.546,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E5",
+     "item": "candidato.empregos.com.br",
+     "lane": 2,
+     "start_s": 6.802,
+     "end_s": 16.274,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (8 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 2,
+     "start_s": 8.066,
+     "end_s": 16.721,
+     "ok": false,
+     "detail": "TIMEOUT: 50 vagas. orcamento de 8 s estourou (60 vagas parciais mantidas)"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 0,
+     "start_s": 16.724,
+     "end_s": 18.137,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 3,
+     "start_s": 16.725,
+     "end_s": 18.142,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 4,
+     "start_s": 16.725,
+     "end_s": 18.148,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 5,
+     "start_s": 16.725,
+     "end_s": 18.153,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 6,
+     "start_s": 16.725,
+     "end_s": 18.156,
+     "ok": true,
+     "detail": "fit 0.14"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 7,
+     "start_s": 16.725,
+     "end_s": 18.162,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 1,
+     "start_s": 16.724,
+     "end_s": 18.168,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 2,
+     "start_s": 16.724,
+     "end_s": 18.195,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 3,
+     "start_s": 18.142,
+     "end_s": 19.428,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 0,
+     "start_s": 18.137,
+     "end_s": 19.442,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 2,
+     "start_s": 18.195,
+     "end_s": 19.448,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 7,
+     "start_s": 18.162,
+     "end_s": 19.453,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 5,
+     "start_s": 18.153,
+     "end_s": 19.46,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 6,
+     "start_s": 18.156,
+     "end_s": 19.47,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 1,
+     "start_s": 18.168,
+     "end_s": 19.478,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 4,
+     "start_s": 18.149,
+     "end_s": 19.482,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 1,
+     "start_s": 19.478,
+     "end_s": 21.014,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 2,
+     "start_s": 19.448,
+     "end_s": 21.28,
+     "ok": true,
+     "detail": "fit 0.21"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 3,
+     "start_s": 19.428,
+     "end_s": 21.283,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 5,
+     "start_s": 19.46,
+     "end_s": 21.346,
+     "ok": true,
+     "detail": "fit 0.10"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 6,
+     "start_s": 19.47,
+     "end_s": 21.349,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 0,
+     "start_s": 19.443,
+     "end_s": 21.352,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 7,
+     "start_s": 19.453,
+     "end_s": 21.412,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 4,
+     "start_s": 19.482,
+     "end_s": 21.474,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 1,
+     "start_s": 21.014,
+     "end_s": 22.162,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 5,
+     "start_s": 21.346,
+     "end_s": 22.669,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 2,
+     "start_s": 21.28,
+     "end_s": 22.681,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 0,
+     "start_s": 21.352,
+     "end_s": 22.688,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 3,
+     "start_s": 21.283,
+     "end_s": 22.698,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador",
+     "lane": 6,
+     "start_s": 21.349,
+     "end_s": 22.706,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E5",
+     "item": "empregos.com.br",
+     "lane": 0,
+     "start_s": 16.275,
+     "end_s": 23.155,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (6 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "empregos.com.br",
+     "lane": 0,
+     "start_s": 23.156,
+     "end_s": 23.156,
+     "ok": true,
+     "detail": "OK: 1 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Contador para Escritório de Contabilidade (com pl…",
+     "lane": 0,
+     "start_s": 23.157,
+     "end_s": 23.884,
+     "ok": true,
+     "detail": "fit 0.79"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.051,
+     "ms": 1086,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=contabilidade&limit=12&offset=0&state=Bahia",
+     "status": 200,
+     "bytes": 24816,
+     "como": "consulta ao portal Gupy: contabilidade p1",
+     "achou": {
+      "vagas": 9,
+      "amostra": [
+       "Auxiliar de Contabilidade I Grupo Indiana    ",
+       "PROFESSOR AUXILIAR I - CONTABILIDADE GERENCIAL | CONTABILIDADE E ANÁL…",
+       "ANALISTA CONTÁBIL | SALVADOR",
+       "Auxiliar de Contabilidade II - Gerência de Controladoria - Administra…"
+      ]
+     }
+    },
+    {
+     "t": 1.141,
+     "ms": 1313,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=analista+contabil&limit=12&offset=0&state=Bahia",
+     "status": 200,
+     "bytes": 12773,
+     "como": "consulta ao portal Gupy: analista contabil p1",
+     "achou": {
+      "vagas": 4,
+      "amostra": [
+       "ANALISTA CONTÁBIL | SALVADOR",
+       "Analista contábil",
+       "Analista Contábil - Salvador/Ba",
+       "Analista Contábil"
+      ]
+     }
+    },
+    {
+     "t": 0.053,
+     "ms": 2858,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+Contabilidade+Feira+de+Santana&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 16342
+    },
+    {
+     "t": 0.058,
+     "ms": 2908,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Contabilidade+Feira+de+Santana&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 17193
+    },
+    {
+     "t": 2.454,
+     "ms": 1018,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=contador&limit=12&offset=0&state=Bahia",
+     "status": 200,
+     "bytes": 4817,
+     "como": "consulta ao portal Gupy: contador p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Contador"
+      ]
+     }
+    },
+    {
+     "t": 2.991,
+     "ms": 986,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 2.991,
+     "ms": 1007,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 2.991,
+     "ms": 1031,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 2.99,
+     "ms": 1034,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 3.001,
+     "ms": 1031,
+     "etapa": "E5",
+     "fonte": "castupcontabilidade.com.br",
+     "url": "https://www.castupcontabilidade.com.br/robots.txt",
+     "status": 200,
+     "bytes": 87
+    },
+    {
+     "t": 2.992,
+     "ms": 1045,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://empregos.com.br/robots.txt",
+     "status": 301,
+     "bytes": 161,
+     "para": "https://www.empregos.com.br/robots.txt"
+    },
+    {
+     "t": 2.992,
+     "ms": 1079,
+     "etapa": "E5",
+     "fonte": "handsrh.compleo.com.br",
+     "url": "https://handsrh.compleo.com.br/robots.txt",
+     "status": 200,
+     "bytes": 130
+    },
+    {
+     "t": 2.997,
+     "ms": 1320,
+     "etapa": "E5",
+     "fonte": "frcontabilidade.net",
+     "url": "https://frcontabilidade.net/robots.txt",
+     "status": 200,
+     "bytes": 120
+    },
+    {
+     "t": 3.474,
+     "ms": 1451,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=analista+fiscal&limit=12&offset=0&state=Bahia",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: analista fiscal p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 4.037,
+     "ms": 1010,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/robots.txt",
+     "status": 200,
+     "bytes": 38
+    },
+    {
+     "t": 4.033,
+     "ms": 1103,
+     "etapa": "E5",
+     "fonte": "castupcontabilidade.com.br",
+     "url": "https://www.castupcontabilidade.com.br/site/trabalhe-conosco",
+     "status": 200,
+     "bytes": 70730,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Trabalhe Conosco - Cast Up Contabilidade",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 44,
+      "amostra": []
+     }
+    },
+    {
+     "t": 4.317,
+     "ms": 1018,
+     "etapa": "E5",
+     "fonte": "frcontabilidade.net",
+     "url": "https://frcontabilidade.net/trabalhe-conosco-na-fr/",
+     "status": 200,
+     "bytes": 147058,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Trabalhe conosco – Contabilidade em Feira de Santana – BA | FR",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 45,
+      "amostra": []
+     }
+    },
+    {
+     "t": 4.022,
+     "ms": 1554,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-contador-em-ba/",
+     "status": 200,
+     "bytes": 43326,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE CONTADOR EM Bahia / BA",
+      "jsonld_vagas": 10,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 41,
+      "links": 93,
+      "amostra": [
+       "Contador",
+       "Contador | Salvador-Ba",
+       "CONTADOR - Patamares",
+       "Contador"
+      ]
+     }
+    },
+    {
+     "t": 3.977,
+     "ms": 1603,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-feira-de-santana-ba/contador",
+     "status": 200,
+     "bytes": 368843,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Contador em Feira de Santana | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 20,
+      "links": 59,
+      "amostra": [
+       "Contador",
+       "Contador",
+       "Contador",
+       "Contador"
+      ]
+     }
+    },
+    {
+     "t": 2.994,
+     "ms": 2636,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Aempregos.com.br+contador+Feira+de+Santana+BA&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8540
+    },
+    {
+     "t": 3.007,
+     "ms": 2656,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+contador+presencial+Feira+de+Santana&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 16360
+    },
+    {
+     "t": 3.005,
+     "ms": 2716,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=portal+de+empregos+contador+n%C3%ADvel+pleno+Bahia&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 14995
+    },
+    {
+     "t": 4.025,
+     "ms": 1828,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-contador-em-feira-de-santana-ba",
+     "status": 200,
+     "bytes": 495282,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Contador em Feira de Santana / BA",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 160,
+      "links": 246,
+      "amostra": [
+       "Contador",
+       "Contador",
+       "Contador",
+       "Contador"
+      ]
+     }
+    },
+    {
+     "t": 5.048,
+     "ms": 858,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://empregos.com.br/",
+     "status": 301,
+     "bytes": 151,
+     "para": "https://www.empregos.com.br/"
+    },
+    {
+     "t": 4.071,
+     "ms": 2023,
+     "etapa": "E5",
+     "fonte": "handsrh.compleo.com.br",
+     "url": "https://handsrh.compleo.com.br/",
+     "status": 200,
+     "bytes": 41102,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Trabalhe Conosco",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 14,
+      "amostra": []
+     }
+    },
+    {
+     "t": 5.285,
+     "ms": 967,
+     "etapa": "E5",
+     "fonte": "castupcontabilidade.com.br",
+     "url": "https://www.castupcontabilidade.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 43407
+    },
+    {
+     "t": 5.905,
+     "ms": 992,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/",
+     "status": 200,
+     "bytes": 73048,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Site de Empregos e Vagas de trabalho | Empregos.com.br",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 89,
+      "links": 165,
+      "amostra": [
+       "comercial-e-vendas",
+       "administrativo-escritorio",
+       "servicos-gerais-e-domiciliares"
+      ]
+     }
+    },
+    {
+     "t": 5.972,
+     "ms": 1238,
+     "etapa": "E5",
+     "fonte": "frcontabilidade.net",
+     "url": "https://frcontabilidade.net/wp-sitemap.xml",
+     "status": 200,
+     "bytes": 651
+    },
+    {
+     "t": 5.844,
+     "ms": 1377,
+     "etapa": "E5",
+     "fonte": "ellun.com.br",
+     "url": "https://ellun.com.br/robots.txt",
+     "status": 200,
+     "bytes": 168
+    },
+    {
+     "t": 5.823,
+     "ms": 1403,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-contador-em-ba/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 5.571,
+     "ms": 1665,
+     "etapa": "E5",
+     "fonte": "frcontabilidade.net",
+     "url": "https://frcontabilidade.net/feed/",
+     "status": 200,
+     "bytes": 87338,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 10,
+      "itens_de_vaga": 0,
+      "amostra": [
+       "Confusão Patrimonial: Como Pagar Contas Pessoais na Conta da Empresa …",
+       "Sublimite do Simples Nacional (R$ 3,6 Milhões): O Que Acontece Quando…",
+       "Obrigações de Fim de Ano do Departamento Pessoal: Guia do 13º Salário…",
+       "Certificado Digital Vencido: O Prejuízo Invisível da Empresa Parada e…"
+      ]
+     }
+    },
+    {
+     "t": 3.998,
+     "ms": 3244,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/analista-contabil/feira-de-santana-ba",
+     "status": 200,
+     "bytes": 101898,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de analista contabil em Feira de Santana - BA | Sólides Vagas",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "AUXILIAR FISCAL"
+      ]
+     }
+    },
+    {
+     "t": 6.803,
+     "ms": 1332,
+     "etapa": "E5",
+     "fonte": "candidato.empregos.com.br",
+     "url": "https://candidato.empregos.com.br/robots.txt",
+     "status": 200,
+     "bytes": 965
+    },
+    {
+     "t": 6.9,
+     "ms": 1242,
+     "etapa": "E5",
+     "fonte": "handsrh.compleo.com.br",
+     "url": "https://handsrh.compleo.com.br/carreiras",
+     "status": 404,
+     "bytes": 0,
+     "como": "caminho comum (chute)"
+    },
+    {
+     "t": 7.211,
+     "ms": 936,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://empregos.com.br/sitemap.xml",
+     "status": 301,
+     "bytes": 162,
+     "para": "https://www.empregos.com.br/sitemap.xml"
+    },
+    {
+     "t": 7.014,
+     "ms": 1166,
+     "etapa": "E5",
+     "fonte": "castupcontabilidade.com.br",
+     "url": "https://castupcontabilidade.com.br/robots.txt",
+     "status": 200,
+     "bytes": 87
+    },
+    {
+     "t": 6.895,
+     "ms": 1290,
+     "etapa": "E5",
+     "fonte": "emphasys.compleo.com.br",
+     "url": "https://emphasys.compleo.com.br/robots.txt",
+     "status": 200,
+     "bytes": 130
+    },
+    {
+     "t": 7.214,
+     "ms": 1216,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/area/comercial-e-vendas",
+     "status": 200,
+     "bytes": 430834,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "31.770 vagas de emprego na área Comercial e Vendas",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 440,
+      "amostra": [
+       "vendedora-internoa-farmacia-sorocaba-em-sao-paulo-sp",
+       "assessora-comercial-educacao-brasilia-em-brasilia-df",
+       "assistente-comercial-vendas-em-vitoria-es"
+      ]
+     }
+    },
+    {
+     "t": 6.801,
+     "ms": 1635,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-feira-de-santana-ba/contador?Pagina=2",
+     "status": 200,
+     "bytes": 357688,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Contador",
+       "Contador",
+       "Contador",
+       "Contador"
+      ]
+     }
+    },
+    {
+     "t": 7.226,
+     "ms": 1561,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-contador-em-ba/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 7.222,
+     "ms": 1675,
+     "etapa": "E5",
+     "fonte": "ellun.com.br",
+     "url": "https://ellun.com.br/trabalhe-conosco/",
+     "status": 200,
+     "bytes": 216835,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Trabalhe Conosco | Ellun Inteligência Tributária e Financeira",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 55,
+      "amostra": []
+     }
+    },
+    {
+     "t": 7.661,
+     "ms": 2127,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/area/administrativo-escritorio",
+     "status": 200,
+     "bytes": 430600,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "21.874 vagas de emprego na área Administrativo, Escritório",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 444,
+      "amostra": [
+       "auxiliar-administrativo-operacional-em-sao-jose-sc",
+       "analista-administracao-contrato-jr-em-primavera-pa",
+       "supervisor-de-loja-em-sao-jose-dos-campos-sp"
+      ]
+     }
+    },
+    {
+     "t": 7.305,
+     "ms": 2510,
+     "etapa": "E5",
+     "fonte": "handsrh.compleo.com.br",
+     "url": "https://handsrh.compleo.com.br/trabalhe-conosco",
+     "status": 404,
+     "bytes": 0,
+     "como": "caminho comum (chute)"
+    },
+    {
+     "t": 7.861,
+     "ms": 1962,
+     "etapa": "E5",
+     "fonte": "handsrh.compleo.com.br",
+     "url": "https://handsrh.compleo.com.br/vagas",
+     "status": 404,
+     "bytes": 0,
+     "como": "caminho comum (chute)"
+    },
+    {
+     "t": 8.076,
+     "ms": 1757,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas",
+     "status": 200,
+     "bytes": 457475,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "286.189 vagas de emprego em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 413,
+      "amostra": [
+       "eletricista-de-refrigeracao-junior-em-valinhos-sp",
+       "ferramenteiro-de-moldes-senior-em-jundiai-sp",
+       "auxiliar-de-servicos-gerais-diurno-vitoria-em-vitoria-es"
+      ]
+     }
+    },
+    {
+     "t": 8.136,
+     "ms": 1873,
+     "etapa": "E5",
+     "fonte": "candidato.empregos.com.br",
+     "url": "https://candidato.empregos.com.br/oportunidades/cargos/p/pintor-de-autos/ba",
+     "status": 200,
+     "bytes": 56947,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Vagas de Pintor de autos em Bahia (BA) | Empregos.com.br",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 163,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.414,
+     "ms": 1812,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/sitemap.xml",
+     "status": 404,
+     "bytes": 16977
+    },
+    {
+     "t": 8.181,
+     "ms": 2071,
+     "etapa": "E5",
+     "fonte": "castupcontabilidade.com.br",
+     "url": "https://castupcontabilidade.com.br/site/trabalhe_conosco",
+     "status": 200,
+     "bytes": 70294,
+     "como": "vaga de amostra do sitemap",
+     "achou": {
+      "jsonld_vagas": 0,
+      "urls_de_vaga_no_sitemap": 1
+     }
+    },
+    {
+     "t": 10.243,
+     "ms": 77,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "http://www.empregos.com.br/sitemap-index.xml",
+     "status": 301,
+     "bytes": 194,
+     "para": "https://www.empregos.com.br/sitemap-index.xml"
+    },
+    {
+     "t": 8.185,
+     "ms": 2426,
+     "etapa": "E5",
+     "fonte": "emphasys.compleo.com.br",
+     "url": "https://emphasys.compleo.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 62
+    },
+    {
+     "t": 8.075,
+     "ms": 2980,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-contador-em-feira-de-santana-ba?Page=2",
+     "status": 200,
+     "bytes": 495549,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Contador",
+       "Contador",
+       "Contador",
+       "Contador"
+      ]
+     }
+    },
+    {
+     "t": 10.242,
+     "ms": 865,
+     "etapa": "E5",
+     "fonte": "candidato.empregos.com.br",
+     "url": "https://candidato.empregos.com.br/oportunidades",
+     "status": 301,
+     "bytes": 165,
+     "para": "https://www.empregos.com.br/oportunidades/"
+    },
+    {
+     "t": 8.669,
+     "ms": 2546,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-feira-de-santana-ba/contador?Pagina=3",
+     "status": 200,
+     "bytes": 366265,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Contador",
+       "Contador",
+       "Contador",
+       "Contador"
+      ]
+     }
+    },
+    {
+     "t": 10.195,
+     "ms": 1185,
+     "etapa": "E5",
+     "fonte": "ellun.com.br",
+     "url": "https://ellun.com.br/wp-sitemap.xml",
+     "status": 200,
+     "bytes": 524
+    },
+    {
+     "t": 9.711,
+     "ms": 2606,
+     "etapa": "E5",
+     "fonte": "ellun.com.br",
+     "url": "https://ellun.com.br/feed/",
+     "status": 200,
+     "bytes": 1500180,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 95,
+      "itens_de_vaga": 0,
+      "amostra": [
+       "Redução do INSS de obra: o que a Ellun revisa e quais documentos reun…",
+       "Fim da escala 6×1: a empresa de serviços deve contratar, pagar hora e…",
+       "Por que o Simples de dezembro vai cobrar imposto sobre dinheiro que a…",
+       "Contabilidade para construtora: da primeira obra ao RET, com a Ellun."
+      ]
+     }
+    },
+    {
+     "t": 10.856,
+     "ms": 1532,
+     "etapa": "E5",
+     "fonte": "candidato.empregos.com.br",
+     "url": "https://candidato.empregos.com.br/oportunidades/cargos",
+     "status": 302,
+     "bytes": 109,
+     "para": "https://candidato.empregos.com.br/oportunidades/cargos/a"
+    },
+    {
+     "t": 10.794,
+     "ms": 1604,
+     "etapa": "E5",
+     "fonte": "holden.compleo.com.br",
+     "url": "https://holden.compleo.com.br/robots.txt",
+     "status": 200,
+     "bytes": 130
+    },
+    {
+     "t": 10.684,
+     "ms": 1739,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/sitemap-index.xml",
+     "status": 404,
+     "bytes": 16995
+    },
+    {
+     "t": 11.107,
+     "ms": 1344,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/oportunidades/",
+     "status": 200,
+     "bytes": 95102,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Vagas de Emprego Online: Encontre Oportunidades em Todo o Brasil | Empregos.com.",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 147,
+      "links": 301,
+      "amostra": [
+       "vale-do-acre",
+       "vale-do-jurua",
+       "agreste-alagoano"
+      ]
+     }
+    },
+    {
+     "t": 12.388,
+     "ms": 1870,
+     "etapa": "E5",
+     "fonte": "candidato.empregos.com.br",
+     "url": "https://candidato.empregos.com.br/oportunidades/cargos/a",
+     "status": 200,
+     "bytes": 395978,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Encontre Vagas de Emprego de Forma Organizada por Cargo | Empregos.com.br",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 980,
+      "links": 1170,
+      "amostra": [
+       "analista-de-qualidade",
+       "auxiliar-de-treinamento",
+       "auxiliar-topografo"
+      ]
+     }
+    },
+    {
+     "t": 12.399,
+     "ms": 2054,
+     "etapa": "E5",
+     "fonte": "holden.compleo.com.br",
+     "url": "https://holden.compleo.com.br/sitemap.xml",
+     "status": null,
+     "bytes": 0,
+     "erro": "timeout"
+    },
+    {
+     "t": 12.3,
+     "ms": 2370,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-contador-em-feira-de-santana-ba?Page=3",
+     "status": 200,
+     "bytes": 499337,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Contador",
+       "Contador",
+       "Contador",
+       "Contador"
+      ]
+     }
+    },
+    {
+     "t": 15.331,
+     "ms": 807,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/oportunidades",
+     "status": 200,
+     "bytes": 95101,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Vagas de Emprego Online: Encontre Oportunidades em Todo o Brasil | Empregos.com.",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 147,
+      "links": 301,
+      "amostra": [
+       "vale-do-acre",
+       "vale-do-jurua",
+       "agreste-alagoano"
+      ]
+     }
+    },
+    {
+     "t": 15.442,
+     "ms": 1278,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-contador-em-feira-de-santana-ba?Page=10",
+     "status": null,
+     "bytes": 0,
+     "erro": "timeout"
+    },
+    {
+     "t": 16.276,
+     "ms": 670,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/contador/feira-de-santana/ba",
+     "status": 200,
+     "bytes": 469617,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "7.186 vagas de emprego para Contador,feira De Santana,ba em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 2,
+      "links": 430,
+      "amostra": [
+       "2",
+       "3"
+      ]
+     }
+    },
+    {
+     "t": 17.953,
+     "ms": 932,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/contador/feira-de-santana/ba/2",
+     "status": 200,
+     "bytes": 470152,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "7.186 vagas de emprego para Contador,feira De Santana,ba em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 1,
+      "links": 439,
+      "amostra": [
+       "3"
+      ]
+     }
+    },
+    {
+     "t": 18.354,
+     "ms": 1168,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/sitemap.xml",
+     "status": 404,
+     "bytes": 16977
+    },
+    {
+     "t": 18.753,
+     "ms": 984,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/contador/feira-de-santana/ba/3",
+     "status": 200,
+     "bytes": 492375,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "7.186 vagas de emprego para Contador,feira De Santana,ba em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 1,
+      "links": 428,
+      "amostra": [
+       "2"
+      ]
+     }
+    },
+    {
+     "t": 19.155,
+     "ms": 932,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas",
+     "status": 200,
+     "bytes": 457475,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "286.189 vagas de emprego em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 413,
+      "amostra": [
+       "eletricista-de-refrigeracao-junior-em-valinhos-sp",
+       "ferramenteiro-de-moldes-senior-em-jundiai-sp",
+       "auxiliar-de-servicos-gerais-diurno-vitoria-em-vitoria-es"
+      ]
+     }
+    },
+    {
+     "t": 22.469,
+     "ms": 633,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vaga/12069102/contador-para-escritorio-de-contabilidade-com-plano-de-carreira-em-ribeirao-preto-sp",
+     "status": 200,
+     "bytes": 43409,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Contador para Escritório de Contabilidade (com plano de carreira) na Rhf talento",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 22,
+      "amostra": [
+       "Contador para Escritório de Contabilidade (com plano de carreira)"
+      ]
+     }
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-contador-em-feira-de-santana-ba",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-feira-de-santana-ba/contador",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-contador-em-ba/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/analista-contabil/feira-de-santana-ba"
+   },
+   "consultas": [
+    {
+     "query": "vagas Contabilidade Feira de Santana",
+     "status": "OK",
+     "n_resultados": 22,
+     "detalhe": "22 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-guaruja-sp",
+       "title": "Vagas de emprego para guaruja sp | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/sp/guaruja/",
+       "title": "Vagas de emprego em Guarujá, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/empregos-de-Contabilidade-em-Feira-de-Santana,-BA",
+       "title": "Vagas: Contabilidade - Feira de Santana, BA - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-guaruj%C3%A1",
+       "title": "Vagas de Vagas em Guarujá, São Paulo, Brasil (1,000+ vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=guaruj%C3%A1",
+       "title": "Vagas de guarujá | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-guaruj%c3%a1-l-guaruj%c3%a1,-sp-vagas.html?vjk=29583c91428d3336",
+       "title": "Vagas de Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-em-guaruja,-sp.aspx",
+       "title": "Vagas de Emprego em Guarujá - SP | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-guaruj%C3%A1-l-guaruj%C3%A1,-sp-vagas.html?vjk=29583c91428d3336",
+       "title": "Vagas de Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-contabilidade/Feira-de-Santana%2c-BA",
+       "title": "Vagas de emprego Contabilidade Feira de Santana, BA - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/guaruja/",
+       "title": "Vagas de emprego de Guaruja | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-guaruja-sp/",
+       "title": "Vagas de Emprego em Guarujá | Trabalha Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/feira-de-santana-contabilidade-vagas-SRCH_IL.0,16_IC2372245_KO17,30.htm",
+       "title": "20 vagas de contabilidade - Feira de Santana | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-cont%C3%A1bil-l-feira-de-santana,-ba-vagas.html",
+       "title": "Vagas: contábil - Feira de Santana, BA - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-trabalho-no-guaruj%c3%a1-l-guaruj%c3%a1,-sp-vagas.html?vjk=316235fdecdeb356",
+       "title": "Vagas de Trabalho No Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-trabalho-no-guaruj%C3%A1-l-guaruj%C3%A1,-sp-vagas.html?vjk=316235fdecdeb356",
+       "title": "Vagas de Trabalho No Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-profissional-de-contabilidade/Feira-de-Santana%2C-BA",
+       "title": "Vagas de emprego Profissional de contabilidade Feira de Santana, BA",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-contabilidade-feira-de-santana-ba",
+       "title": "Vagas de emprego contabilidade Feira de Santana, BA - Jobsora",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-contabilidade-em-feira-santana,-ba.aspx",
+       "title": "Vagas de Emprego de Contabilidade em Feira de Santana - BA",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-profissional-de-contabilidade-feira-de-santana-ba",
+       "title": "Vagas de emprego profissional de contabilidade Feira de Santana, BA ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-emprego-contabilidade+++escrit%C3%B3rio+cont%C3%A1bil-em-feira-santana,-ba.aspx",
+       "title": "Vagas de Emprego de contabilidade escritório contábil em Feira de ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/feira-de-santana/contabilista",
+       "title": "Feira de Santana - 24 vagas para contabilista | Dezembro 2026 | Adzuna ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Contabilidade Feira de Santana",
+     "status": "OK",
+     "n_resultados": 20,
+     "detalhe": "20 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "http://www.passoseguro.com.br/",
+       "title": "Verificação de segurança",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/unidade-passo-seguro",
+       "title": "Passo Seguro - Unidade Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/segmentos/infantil/",
+       "title": "Educação Infantil | Pé Pequeno — Colégio Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/unidade-pe-pequeno",
+       "title": "Passo Seguro - Unidade Pé Pequeno",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/feira-de-santana-contabilidade-vagas-SRCH_IL.0,16_IC2372245_KO17,30.htm",
+       "title": "20 vagas de contabilidade - Feira de Santana | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.passoseguro.com.br/segmentos/playtime/",
+       "title": "Playtime — Curso de Formação Bilíngue | Colégio Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/programa-de-formacao-bilingue",
+       "title": "Programa de Formação Bilingue - Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/galeria",
+       "title": "Passo Seguro - Galeria",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/normas-regulamento-2026.pdf",
+       "title": "NORMAS E REGULAMENTO 2026 - passoseguro.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/empregos-de-Contabilidade-em-Feira-de-Santana,-BA",
+       "title": "Vagas: Contabilidade - Feira de Santana, BA - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.passoseguro.com.br/segmentos/fundamental-1/",
+       "title": "Fundamental I (1º ao 5º ano) | Colégio Passo Seguro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.passoseguro.com.br/cursos-opcionais",
+       "title": "Passo Seguro - Cursos Opcionais",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-contabilidade/Feira-de-Santana%2c-BA",
+       "title": "Vagas de emprego Contabilidade Feira de Santana, BA - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://frcontabilidade.net/trabalhe-conosco-na-fr/",
+       "title": "Trabalhe conosco - Contabilidade em Feira de Santana - BA | FR",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.castupcontabilidade.com.br/site/trabalhe-conosco",
+       "title": "Trabalhe Conosco - Cast Up Contabilidade",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-contabilidade-feira-de-santana-ba",
+       "title": "Vagas de emprego contabilidade Feira de Santana, BA - Jobsora",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-contabilidade-em-feira-santana,-ba.aspx",
+       "title": "Vagas de Emprego de Contabilidade em Feira de Santana - BA",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://ellun.com.br/trabalhe-conosco/",
+       "title": "Trabalhe Conosco | Ellun Inteligência Tributária e Financeira",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/feira-de-santana/vagas-contabilidade-financas",
+       "title": "Feira de Santana - Recrutamento para Vagas em Contabilidade e Finanças ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-profissional-de-contabilidade-feira-de-santana-ba",
+       "title": "Vagas de emprego profissional de contabilidade Feira de Santana, BA ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "site:empregos.com.br contador Feira de Santana BA",
+     "status": "OK",
+     "n_resultados": 12,
+     "detalhe": "12 resultados",
+     "tentativas": 1,
+     "irrelevantes": 1,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.empregos.com.br/vagas/contador/feira-de-santana/ba",
+       "title": "7.140 vagas de emprego de Contador,feira De Santana,ba em todo o Brasil",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/contador-em-direito-em-feira-de-santana-ba",
+       "title": "1 vagas de emprego de Contador Em Direito em Feira de Santana, BA",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/contador-em-direito-em-direito-em-direito-em-feira-de-santana-ba",
+       "title": "Vagas de Contador em Feira de Santana, BA - empregos.com.br",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/em-feira-de-santana-ba",
+       "title": "1.548 vagas de emprego em Feira de Santana, BA",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/feira-de-santana",
+       "title": "24.939 vagas de emprego de Feira De Santana em todo o Brasil",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/oportunidades/cargos/c/contador-gerencial/ba",
+       "title": "Vagas de Contador Gerencial em Bahia (B) | Empregos.com.br",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/empresas/grande-porte/feira-de-santana/ba",
+       "title": "Empresas de grande porte em feira de santana: Confira oportunidades",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/contador",
+       "title": "613 vagas de emprego para Contador em todo o Brasil",
+       "engines": [
+        "duckduckgo",
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/empresa/cat-bahia-feira-de-santana/e-98967",
+       "title": "Cat - Bahia - Feira de Santana - O que fazemos e vagas de emprego ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/auxiliar-de-producao-em-feira-de-santana-ba",
+       "title": "120 vagas de emprego de Auxiliar De Producao em Feira de Santana, BA",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://candidato.empregos.com.br/oportunidades/cargos/p/passador/centro-norte-baiano",
+       "title": "Vagas de Passador em Região do Centro Norte Baiano | Empregos.com.br",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://candidato.empregos.com.br/oportunidades/cargos/p/pintor-de-autos/ba",
+       "title": "Vagas de Pintor de autos em Bahia (BA) | Empregos.com.br",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "portal de empregos contador nível pleno Bahia",
+     "status": "OK",
+     "n_resultados": 22,
+     "detalhe": "22 resultados",
+     "tentativas": 1,
+     "irrelevantes": 7,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-contador/Bahia",
+       "title": "Vagas de Contador em Bahia (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo",
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/bahia/contador",
+       "title": "Bahia - 13 vagas para contador | Dezembro 2026 | Adzuna.com.br",
+       "engines": [
+        "duckduckgo",
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-contador-l-bahia-vagas.html?vjk=f1d338718ce248b7",
+       "title": "Vagas de Contador em Bahia | Indeed",
+       "engines": [
+        "duckduckgo",
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.nfe.fazenda.gov.br/portal/principal.aspx",
+       "title": "Portal da Nota Fiscal Eletrônica",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.careerjet.com.br/vagas-contador/Bahia",
+       "title": "Vagas de emprego : Contador na Bahia - Careerjet",
+       "engines": [
+        "duckduckgo",
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-contador-em-bahia.aspx",
+       "title": "Vagas de Emprego de Contador em Bahia - Infojobs",
+       "engines": [
+        "duckduckgo",
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.nfse.gov.br/EmissorNacional/Dashboard",
+       "title": "NFS-e | Portal Contribuinte",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://servicos.acesso.gov.br/",
+       "title": "Portal Logado",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-contabilidade/Bahia",
+       "title": "Vagas de Contabilidade em Bahia (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://portal.espm.br/",
+       "title": "Portal | ESPM",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.nfe.fazenda.gov.br/portal/consulta.aspx",
+       "title": "Portal da Nota Fiscal Eletrônica",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-contador-da-empresa-estado-da-bahia",
+       "title": "Vagas de emprego contador da empresa Estado da Bahia",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://outlook.office.com/mail/inbox/id/portal.office.com",
+       "title": "Outlook",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-contador-contabilidade/Salvador%2c-BA",
+       "title": "Vagas de emprego Contador contabilidade Salvador, BA",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-contador-gerente-contabilidade-estado-da-bahia",
+       "title": "Vagas de emprego contador gerente contabilidade Estado da Bahia",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.rj.gov.br/sourj/",
+       "title": "Portal do Servidor",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/contador/ba/",
+       "title": "Vagas de emprego de Contador em Bahia | Catho",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://portal.fazenda.rj.gov.br/",
+       "title": "portal.fazenda.rj.gov.br",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/ba-contador-vagas-SRCH_IL.0,2_IS3919_KO3,11.htm",
+       "title": "23 vagas de contador - Bahia | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.gov.br/nfse/pt-br",
+       "title": "Português (Brasil) - Portal da Nota Fiscal de Serviço eletrônica",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.jobijoba.com.br/vagas-emprego/contador/estado-bahia",
+       "title": "Vagas de emprego Contador no estado de Bahia - Jobijoba Brasil",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br",
+       "title": "Empresas & Negócios",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "vagas contador presencial Feira de Santana",
+     "status": "OK",
+     "n_resultados": 22,
+     "detalhe": "22 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-guaruja-sp",
+       "title": "Vagas de emprego para guaruja sp | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/sp/guaruja/",
+       "title": "Vagas de emprego em Guarujá, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/empregos-de-Contabilidade-em-Feira-de-Santana,-BA",
+       "title": "Vagas: Contabilidade - Feira de Santana, BA - Indeed",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-guaruj%C3%A1",
+       "title": "Vagas de Vagas em Guarujá, São Paulo, Brasil (1,000+ vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=guaruj%C3%A1",
+       "title": "Vagas de guarujá | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-guaruj%c3%a1-l-guaruj%c3%a1,-sp-vagas.html?vjk=29583c91428d3336",
+       "title": "Vagas de Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-em-guaruja,-sp.aspx",
+       "title": "Vagas de Emprego em Guarujá - SP | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-guaruj%C3%A1-l-guaruj%C3%A1,-sp-vagas.html?vjk=29583c91428d3336",
+       "title": "Vagas de Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/feira-de-santana-contabilidade-vagas-SRCH_IL.0,16_IC2372245_KO17,30.htm",
+       "title": "20 vagas de contabilidade - Feira de Santana | Glassdoor",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/guaruja/",
+       "title": "Vagas de emprego de Guaruja | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-guaruja-sp/",
+       "title": "Vagas de Emprego em Guarujá | Trabalha Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-contabilidade-em-feira-santana,-ba.aspx",
+       "title": "Vagas de Emprego de Contabilidade em Feira de Santana - BA",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-emprego-contabilidade+++escrit%C3%B3rio+cont%C3%A1bil-em-feira-santana,-ba.aspx",
+       "title": "Vagas de Emprego de contabilidade escritório contábil em Feira de ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-trabalho-no-guaruj%c3%a1-l-guaruj%c3%a1,-sp-vagas.html?vjk=316235fdecdeb356",
+       "title": "Vagas de Trabalho No Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-trabalho-no-guaruj%C3%A1-l-guaruj%C3%A1,-sp-vagas.html?vjk=316235fdecdeb356",
+       "title": "Vagas de Trabalho No Guarujá em Guarujá, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/contabilidade/feira-de-santana-ba/",
+       "title": "Vagas de emprego de Contabilidade em Feira de Santana, BA | Catho",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-contador-contabilidade/Feira-de-Santana%2c-BA",
+       "title": "Vagas de emprego Contador contabilidade Feira de Santana, BA",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-contabilidade/Feira-de-Santana%2c-BA",
+       "title": "Vagas de emprego Contabilidade Feira de Santana, BA - Jooble",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/feira-de-santana/contabilista",
+       "title": "Feira de Santana - 24 vagas para contabilista | Dezembro 2026 | Adzuna ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-para-assessor-contabil-em-feira-de-santana-ba",
+       "title": "Vagas de emprego para Assessor Contábil em Feira de Santana / BA",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-profissional-de-contabilidade-feira-de-santana-ba",
+       "title": "Vagas de emprego profissional de contabilidade Feira de Santana, BA ...",
+       "engines": [
+        "duckduckgo"
+       ],
+       "relevante": true
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-contador-em-feira-de-santana-ba",
+     "queries": [
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "TIMEOUT",
+      "detalhe": "orcamento de 8 s estourou (60 vagas parciais mantidas)",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 8.066,
+      "end_s": 16.721
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-contador-em-feira-de-santana-ba",
+     "url_busca": "https://www.bne.com.br/vagas-de-emprego-para-assessor-contabil-em-feira-de-santana-ba",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-contador-em-feira-de-santana-ba",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 2.99,
+     "e5_end_s": 8.065,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-feira-de-santana-ba/contador",
+     "queries": [
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "2 paginas de vaga lidas",
+      "total_na_fonte": 45,
+      "vagas": 45,
+      "start_s": 6.8,
+      "end_s": 12.366
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-feira-de-santana-ba/contador",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-feira-de-santana-ba/contador",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 2.991,
+     "e5_end_s": 6.8,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-contador-em-ba/",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "2 paginas de vaga lidas",
+      "total_na_fonte": 10,
+      "vagas": 10,
+      "start_s": 5.82,
+      "end_s": 8.788
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-contador-em-ba/",
+     "detalhe": "10 JobPosting em https://www.melhoresempregos.com/vagas-de-contador-em-ba/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 2.991,
+     "e5_end_s": 5.819,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/analista-contabil/feira-de-santana-ba",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 1,
+      "vagas": 1,
+      "start_s": 8.353,
+      "end_s": 8.353
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/analista-contabil/feira-de-santana-ba",
+     "detalhe": "1 JobPosting em https://vagas.solides.com.br/vagas/analista-contabil/feira-de-santana-ba",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 2.991,
+     "e5_end_s": 8.353,
+     "fonte_valida": true
+    },
+    {
+     "key": "handsrh.compleo.com.br",
+     "host": "handsrh.compleo.com.br",
+     "origem": [
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": null,
+     "queries": [],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": null,
+     "detalhe": "1 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 1,
+     "requisicoes_e5": 6,
+     "e5_start_s": 2.992,
+     "e5_end_s": 13.08,
+     "fonte_valida": false
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/vagas/contador/feira-de-santana/ba",
+     "queries": [
+      "site:empregos.com.br contador Feira de Santana BA",
+      "site:empregos.com.br contador Feira de Santana BA",
+      "site:empregos.com.br contador Feira de Santana BA",
+      "site:empregos.com.br contador Feira de Santana BA",
+      "site:empregos.com.br contador Feira de Santana BA",
+      "site:empregos.com.br contador Feira de Santana BA",
+      "site:empregos.com.br contador Feira de Santana BA",
+      "site:empregos.com.br contador Feira de Santana BA",
+      "site:empregos.com.br contador Feira de Santana BA",
+      "site:empregos.com.br contador Feira de Santana BA"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 1,
+      "vagas": 1,
+      "start_s": 23.156,
+      "end_s": 23.156
+     },
+     "guess_gupy": false,
+     "posicao": 6,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.empregos.com.br/vagas/contador/feira-de-santana/ba",
+     "detalhe": "1 JobPosting em https://www.empregos.com.br/vaga/12069102/contador-para-escritorio-de-contabilidade-com-plano-de-carreira-em-ribeirao-preto-sp",
+     "promissora": true,
+     "paginas_lidas": 5,
+     "requisicoes_e5": 6,
+     "e5_start_s": 16.275,
+     "e5_end_s": 23.155,
+     "reprobada": {
+      "motivo": "timeout",
+      "paginas": 4,
+      "prazo": 10.0,
+      "por": "url_da_busca",
+      "concluida": true
+     },
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-em-guaruja-sp",
+     "queries": [
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas contador presencial Feira de Santana",
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/sp/guaruja/",
+     "queries": [
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "portal de empregos contador nível pleno Bahia",
+      "vagas contador presencial Feira de Santana",
+      "vagas contador presencial Feira de Santana",
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/empregos-de-Contabilidade-em-Feira-de-Santana,-BA",
+     "queries": [
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "portal de empregos contador nível pleno Bahia",
+      "vagas contador presencial Feira de Santana",
+      "vagas contador presencial Feira de Santana",
+      "vagas contador presencial Feira de Santana",
+      "vagas contador presencial Feira de Santana",
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/vagas-em-guaruj%C3%A1",
+     "queries": [
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.gupy.io",
+     "host": "portal.gupy.io",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.gupy.io/job-search/term=guaruj%C3%A1",
+     "queries": [
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ja conectada (E3a: Gupy portal)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/empregos-em-guaruja,-sp.aspx",
+     "queries": [
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "portal de empregos contador nível pleno Bahia",
+      "vagas contador presencial Feira de Santana",
+      "vagas contador presencial Feira de Santana",
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-contabilidade/Feira-de-Santana%2c-BA",
+     "queries": [
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "portal de empregos contador nível pleno Bahia",
+      "portal de empregos contador nível pleno Bahia",
+      "portal de empregos contador nível pleno Bahia",
+      "vagas contador presencial Feira de Santana",
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/feira-de-santana-contabilidade-vagas-SRCH_IL.0,16_IC2372245_KO17,30.htm",
+     "queries": [
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "portal de empregos contador nível pleno Bahia",
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jobsora.com",
+     "host": "br.jobsora.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jobsora.com/empregos-contabilidade-feira-de-santana-ba",
+     "queries": [
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "portal de empregos contador nível pleno Bahia",
+      "portal de empregos contador nível pleno Bahia",
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 231,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "adzuna.com.br",
+     "host": "adzuna.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.adzuna.com.br/feira-de-santana/contabilista",
+     "queries": [
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "vagas Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "portal de empregos contador nível pleno Bahia",
+      "vagas contador presencial Feira de Santana"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 160,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "passoseguro.com.br",
+     "host": "passoseguro.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "http://www.passoseguro.com.br/",
+     "queries": [
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "frcontabilidade.net",
+     "host": "frcontabilidade.net",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://frcontabilidade.net/trabalhe-conosco-na-fr/",
+     "queries": [
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 7,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://frcontabilidade.net/trabalhe-conosco-na-fr/",
+     "detalhe": "desistencia antecipada: pagina de vagas estatica (1 pag.) sem ATS/JSON-LD/feed, sem lista de vagas e sem sitemap de vagas; nao explorou outros caminhos",
+     "paginas_lidas": 1,
+     "requisicoes_e5": 3,
+     "desistencia_antecipada": true,
+     "e5_start_s": 2.992,
+     "e5_end_s": 8.128,
+     "fonte_valida": false
+    },
+    {
+     "key": "castupcontabilidade.com.br",
+     "host": "castupcontabilidade.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.castupcontabilidade.com.br/site/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 8,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.castupcontabilidade.com.br/site/trabalhe-conosco",
+     "detalhe": "desistencia antecipada: pagina de vagas estatica (1 pag.) sem ATS/JSON-LD/feed, sem lista de vagas e sem sitemap de vagas; nao explorou outros caminhos",
+     "paginas_lidas": 1,
+     "requisicoes_e5": 3,
+     "desistencia_antecipada": true,
+     "e5_start_s": 2.992,
+     "e5_end_s": 8.313,
+     "fonte_valida": false
+    },
+    {
+     "key": "ellun.com.br",
+     "host": "ellun.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ellun.com.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Contabilidade Feira de Santana",
+      "trabalhe conosco Contabilidade Feira de Santana"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 9,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://ellun.com.br/trabalhe-conosco/",
+     "detalhe": "desistencia antecipada: pagina de vagas estatica (1 pag.) sem ATS/JSON-LD/feed, sem lista de vagas e sem sitemap de vagas; nao explorou outros caminhos",
+     "paginas_lidas": 1,
+     "requisicoes_e5": 3,
+     "desistencia_antecipada": true,
+     "e5_start_s": 5.825,
+     "e5_end_s": 12.862,
+     "fonte_valida": false
+    },
+    {
+     "key": "candidato.empregos.com.br",
+     "host": "candidato.empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://candidato.empregos.com.br/oportunidades/cargos/p/pintor-de-autos/ba",
+     "queries": [
+      "site:empregos.com.br contador Feira de Santana BA",
+      "site:empregos.com.br contador Feira de Santana BA"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 10,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://candidato.empregos.com.br/oportunidades/cargos/p/pintor-de-autos/ba",
+     "detalhe": "4 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 8,
+     "e5_start_s": 6.802,
+     "e5_end_s": 16.274,
+     "fonte_valida": false
+    },
+    {
+     "key": "nfe.fazenda.gov.br",
+     "host": "nfe.fazenda.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.nfe.fazenda.gov.br/portal/principal.aspx",
+     "queries": [
+      "portal de empregos contador nível pleno Bahia",
+      "portal de empregos contador nível pleno Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 3,
+      "vence": "2027-01-10T01:05:44",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "careerjet.com.br",
+     "host": "careerjet.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.careerjet.com.br/vagas-contador/Bahia",
+     "queries": [
+      "portal de empregos contador nível pleno Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 44,
+      "vence": "2027-01-10T09:07:24",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "nfse.gov.br",
+     "host": "nfse.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.nfse.gov.br/EmissorNacional/Dashboard",
+     "queries": [
+      "portal de empregos contador nível pleno Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 3,
+      "vence": "2027-01-10T01:05:44"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "servicos.acesso.gov.br",
+     "host": "servicos.acesso.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://servicos.acesso.gov.br/",
+     "queries": [
+      "portal de empregos contador nível pleno Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.espm.br",
+     "host": "portal.espm.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.espm.br/",
+     "queries": [
+      "portal de empregos contador nível pleno Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "outlook.office.com",
+     "host": "outlook.office.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://outlook.office.com/mail/inbox/id/portal.office.com",
+     "queries": [
+      "portal de empregos contador nível pleno Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "rj.gov.br",
+     "host": "rj.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.rj.gov.br/sourj/",
+     "queries": [
+      "portal de empregos contador nível pleno Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.fazenda.rj.gov.br",
+     "host": "portal.fazenda.rj.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.fazenda.rj.gov.br/",
+     "queries": [
+      "portal de empregos contador nível pleno Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/nfse/pt-br",
+     "queries": [
+      "portal de empregos contador nível pleno Bahia",
+      "portal de empregos contador nível pleno Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "jobijoba.com.br",
+     "host": "jobijoba.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.jobijoba.com.br/vagas-emprego/contador/estado-bahia",
+     "queries": [
+      "portal de empregos contador nível pleno Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 61,
+      "vence": "2027-01-10T09:06:37",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Auxiliar de Contabilidade I Grupo Indiana",
+     "company": "Grupo Indiana",
+     "location": "Salvador, Bahia",
+     "url": "https://grupoindiana.gupy.io/job/eyJqb2JJZCI6MTMwMjM5ODYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Buscamos uma pessoa com alto desempenho, disposição para proporcionar a melhor experiência aos nossos clientes, para juntos alcançarmos objetivos.Você atuará com atendimento a clientes internos e externos, a sua principal responsabilidade será a realização de controles e rotinas pertinentes à Conta…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 0,
+     "term": "contabilidade",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.43,
+     "e7_start_s": 1.141,
+     "e7_end_s": 2.316,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.14,
+     "fit_area_adjacente": 0.48,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PROFESSOR AUXILIAR I - CONTABILIDADE GERENCIAL | CONTABILIDADE E ANÁLISE DE CUSTOS.- WYDEN SALVADOR IMBUI",
+     "company": "Wyden",
+     "location": "Salvador, Bahia",
+     "url": "https://wyden.gupy.io/job/eyJqb2JJZCI6MTI5ODc3NDEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE. VENHA SER UM PROFESSOR AUXILIAR I NA WYDEN.Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acesso, tecnologia, customização e o sucesso dos …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 1,
+     "term": "contabilidade",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.7,
+     "e7_start_s": 1.141,
+     "e7_end_s": 2.322,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ANALISTA CONTÁBIL | SALVADOR",
+     "company": "Florence Hospital de Transição",
+     "location": "Salvador, Bahia",
+     "url": "https://clinicaflorence.gupy.io/job/eyJqb2JJZCI6MTI5OTA3ODQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O(A) Analista Contábil realiza análise, classificação e conciliação contábeis e financeiras, confere as obrigações acessórias e impostos diretos e indiretos. Elabora balanços e balancetes e relatórios contábeis, por meio de análises de lançamentos e despesas. Responsabilidades e atribuiçõesRealizar…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 2,
+     "term": "contabilidade",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 1.142,
+     "e7_end_s": 2.369,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar de Contabilidade II - Gerência de Controladoria - Administração Central",
+     "company": "Santa Casa da Bahia",
+     "location": "Salvador, Bahia",
+     "url": "https://santacasaba.gupy.io/job/eyJqb2JJZCI6MTI5ODYwOTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos uma instituição que tem a tradição e inovação como pilares. A Santa Casa da Bahia é uma associação beneficente de assistência social, que se propõe ao exercício da caridade e prestação de serviços nas áreas de saúde, ensino e pesquisa, cultura, assistência social e educação, sem subordinação …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 3,
+     "term": "contabilidade",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.49,
+     "e7_start_s": 1.142,
+     "e7_end_s": 2.374,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.41,
+     "fit_nivel_acima": 0.12,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista contábil",
+     "company": "BYD Brasil",
+     "location": "Camaçari, Bahia",
+     "url": "https://bydbrasil.gupy.io/job/eyJqb2JJZCI6MTI5NzUyMjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um(a) profissional para atuar na área financeira, contribuindo diretamente para o desenvolvimento e a melhoria contínua dos processos, por meio de auditorias, acompanhamento de não conformidades e gestão de problemas relacionados à qualidade de produtos e fornecedores.Se você po…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Camaçari",
+     "new_source": false,
+     "rank": 4,
+     "term": "contabilidade",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.29,
+     "e7_start_s": 1.142,
+     "e7_end_s": 2.381,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.26,
+     "fit_area_adjacente": 0.4,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PESSOA ESTAGIARIA FISCAL CONTÁBIL",
+     "company": "Qualidados",
+     "location": "Salvador, Bahia",
+     "url": "https://qualidados.gupy.io/job/eyJqb2JJZCI6MTI5NTMzNDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Você quer fazer parte da equipe Qualidados?Buscamos profissionais com conhecimentos e experiências alinhados à área de atuação, que demonstrem iniciativa, capacidade de análise, orientação para resultados, colaboração, organização, liderança, inovação e interesse por novos desafios, atuando com agi…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 5,
+     "term": "contabilidade",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.18,
+     "e7_start_s": 1.142,
+     "e7_end_s": 2.338,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.13,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estagiário Administrativo - Contabilidade | SEDE",
+     "company": "RBD IMAGEM",
+     "location": "Salvador, Bahia",
+     "url": "https://rbdimagem.gupy.io/job/eyJqb2JJZCI6MTI5NTEyMTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Faça parte da 1ª PPP em Diagnóstico por Imagem da Bahia!Essa é a sua chance de crescer em uma empresa que transforma a saúde pública com propósito e cuidado de verdade.Na RBD Imagem, há 12 anos dedicamos nossa energia a levar diagnósticos rápidos e precisos para milhares de pacientes do SUS. Estamo…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 6,
+     "term": "contabilidade",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 1.142,
+     "e7_end_s": 2.362,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.06,
+     "fit_area_adjacente": 0.15,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista Contábil - Salvador/Ba",
+     "company": "Industria São Miguel",
+     "location": "Salvador, Bahia",
+     "url": "https://ism.gupy.io/job/eyJqb2JJZCI6MTI4MjQ5OTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Indústria São Miguel (ISM) nasceu em 1988, na cidade de Ayacucho, no Peru, fundada por Don Jorge Añaños e Sr.ª Tania Alcázar. Ao longo de sua trajetória, consolidou sua atuação multinacional e hoje está presente em países como Brasil, Chile, Guatemala, Haiti e República Dominicana.No Brasil, a IS…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 7,
+     "term": "contabilidade",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 1.142,
+     "e7_end_s": 2.357,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Analista Contábil",
+     "company": "Obras Sociais Irmã Dulce",
+     "location": "Salvador, Bahia",
+     "url": "https://obrassociaisirmadulce.gupy.io/job/eyJqb2JJZCI6MTIwNjAyNDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A OSID – Obras Sociais Irmã Dulce é uma das maiores instituições filantrópicas do país, com cerca de 5,6 milhões de procedimentos ambulatoriais por ano, na Bahia, a usuários do Sistema Único de Saúde (SUS), idosos, pessoas com deficiência e com deformidades craniofaciais, pessoas em situação de rua…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 8,
+     "term": "contabilidade",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 2.316,
+     "e7_end_s": 3.078,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Obras Sociais Irmã Dulce",
+     "location": "Salvador, Bahia",
+     "url": "https://obrassociaisirmadulce.gupy.io/job/eyJqb2JJZCI6MTI2MDE3NDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A OSID – Obras Sociais Irmã Dulce é uma das maiores instituições filantrópicas do país, com cerca de 5,6 milhões de procedimentos ambulatoriais por ano, na Bahia, a usuários do Sistema Único de Saúde (SUS), idosos, pessoas com deficiência e com deformidades craniofaciais, pessoas em situação de rua…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 0,
+     "term": "contador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 3.474,
+     "e7_end_s": 4.68,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "AUXILIAR FISCAL",
+     "company": "Empresa confidencial",
+     "location": "Feira de Santana, BA, BR",
+     "url": "https://vagas.solides.com.br/vaga/88028",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Formação: Nível superior concluído ou cursando a partir do 5º semestre em Ciências Contábeis. Salário: A negociar. Necessária experiência no setor fiscal. Atribuições: Conferências de escrituração fiscal; Apuração de impostos (ICMS, antecipação parcial e substituição tributária do ICMS,…",
+     "remote": false,
+     "uf": "BA",
+     "city": "Feira de Santana",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 8.354,
+     "e7_end_s": 10.241,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.18,
+     "fit_area_adjacente": 0.46,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "CONTADOR EXPERIENTE EM BALANÇO PATRIMONIAL E AUDITORIA (Preferência Moradores de Camaçari)",
+     "company": "Empresa Confidencial",
+     "location": "Camaçari, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/contador-experiente-em-balanco-patrimonial-e-auditoria-preferencia-moradores-de-camacari/camacari-ba/591427/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para CONTADOR EXPERIENTE EM BALANÇO PATRIMONIAL E AUDITORIA (Preferência Moradores de Camaçari) em Camaçari.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Camaçari",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 8.79,
+     "e7_end_s": 10.869,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/contador/salvador-ba/1376733/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Contador em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 8.79,
+     "e7_end_s": 10.61,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador | Salvador-Ba",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/contador-salvador-ba/salvador-ba/632526/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Contador | Salvador-Ba em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 8.79,
+     "e7_end_s": 10.866,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "CONTADOR - Patamares",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/contador-patamares/salvador-ba/903353/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para CONTADOR - Patamares em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 8.79,
+     "e7_end_s": 10.862,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "CONTADOR",
+     "company": "Empresa Confidencial",
+     "location": "Santa Maria da Vitória, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/contador/santa-maria-da-vitoria-ba/916014/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para CONTADOR em Santa Maria da Vitória.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Santa Maria da Vitória",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 8.79,
+     "e7_end_s": 10.607,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "CONTADOR (Ergologic)",
+     "company": "Empresa Confidencial",
+     "location": "Camaçari, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/contador-ergologic/camacari-ba/622733/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para CONTADOR (Ergologic) em Camaçari.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Camaçari",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 8.791,
+     "e7_end_s": 10.688,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "CONTADOR (Ankara Engenharia)",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/contador-ankara-engenharia/salvador-ba/577823/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para CONTADOR (Ankara Engenharia) em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 8.791,
+     "e7_end_s": 10.74,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "CONTADOR PL III (Salvador)",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/contador-pl-iii-salvador/salvador-ba/600392/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para CONTADOR PL III (Salvador) em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 10.241,
+     "e7_end_s": 11.285,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Catbahia",
+     "location": "Feira de Santana, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-feira-de-santana-ba/contador/11540216",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Feira de Santana",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 12.369,
+     "e7_end_s": 14.004,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Empresa Confidencial",
+     "location": "Feira de Santana, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-feira-de-santana-ba/contador/12841691",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Feira de Santana",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 12.369,
+     "e7_end_s": 14.016,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Pax Bahia",
+     "location": "Feira de Santana, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-feira-de-santana-ba/contador/10731741",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Feira de Santana",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 12.369,
+     "e7_end_s": 14.012,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Hiper Baratão",
+     "location": "Governador Mangabeira, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-governador-mangabeira-ba/contador/11932730",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Governador Mangabeira",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 12.37,
+     "e7_end_s": 14.034,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Mastertop Empreedimentos",
+     "location": "Dias D'Ávila, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-dias-d'avila-ba/contador/5675047",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Dias D'Ávila",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 12.37,
+     "e7_end_s": 14.086,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Virtus Medica",
+     "location": "Camaçari, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-camacari-ba/contador/11930512",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Camaçari",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 12.37,
+     "e7_end_s": 14.019,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Icatu Brasil",
+     "location": "Camaçari, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-camacari-ba/contador/11647231",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Camaçari",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 12.371,
+     "e7_end_s": 14.027,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Empresa Confidencial",
+     "location": "Camaçari, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-camacari-ba/contador/13401100",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Camaçari",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 12.371,
+     "e7_end_s": 14.03,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Pacioli Servicos Contabeis Sociedade Simples Ltda",
+     "location": "Camaçari, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-camacari-ba/contador/13180252",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Camaçari",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 14.004,
+     "e7_end_s": 15.532,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Calculus Contabilidade",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/contador/12873432",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 14.012,
+     "e7_end_s": 15.541,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Calculos Contabilidade",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/contador/12491445",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 14.016,
+     "e7_end_s": 15.546,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Vitalmed",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/contador/11861772",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 14.019,
+     "e7_end_s": 15.537,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Icatu Brasil",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/contador/11645025",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 14.027,
+     "e7_end_s": 15.536,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Omnilife",
+     "location": "Santo Amaro, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-santo-amaro-ba/contador/9787347",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Efetivo/CLT",
+     "remote": true,
+     "uf": "BA",
+     "city": "Santo Amaro",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 14.03,
+     "e7_end_s": 15.52,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Contador",
+     "company": "Amvox",
+     "location": "Camaçari, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-camacari-ba/contador/9814772",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Efetivo/CLT",
+     "remote": true,
+     "uf": "BA",
+     "city": "Camaçari",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 14.034,
+     "e7_end_s": 15.528,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Contador",
+     "company": "Fator",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/contador/5642567",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Freelancer/MEI",
+     "remote": true,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.73,
+     "e7_start_s": 14.087,
+     "e7_end_s": 15.543,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Contador",
+     "company": "Vencer Recursos Humanos",
+     "location": "Barra, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-barra-ba/contador/6234951",
+     "source": "bne.com.br",
+     "snippet": "Contratação clt - Efetivo para contador(a). Empresa: vencer recursos humanos Local: barra da tijuca rio de janeiro / rj Horário: segunda a sexta-Feira horário a combinar Salário:",
+     "remote": false,
+     "uf": "BA",
+     "city": "Barra",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 16.724,
+     "e7_end_s": 18.137,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "67.723.228 NATALIA ROCHA DOS SANTOS",
+     "location": "Xique-Xique, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-xique-xique-ba/contador/6231322",
+     "source": "bne.com.br",
+     "snippet": "Organizar e dirigir os trabalhos inerentes à contabilidade da empresa, órgão governamentais e outras instituições públicas ou privadas, planejando, supervisionando, orientando sua",
+     "remote": false,
+     "uf": "BA",
+     "city": "Xique-Xique",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 16.724,
+     "e7_end_s": 18.195,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Ultrasistech Sistemas",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-salvador-ba/contador/6194282",
+     "source": "bne.com.br",
+     "snippet": "A UltraSistech está em busca de um(a) Contador(a) para integrar nossa equipe! Procuramos um profissional organizado, analítico, responsável e comprometido, que tenha domínio das ro",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 16.724,
+     "e7_end_s": 18.168,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Fks Administracao Online Ltda",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-salvador-ba/contador/6174136",
+     "source": "bne.com.br",
+     "snippet": "Resumo da Vaga Estamos em busca de uma pessoa talentosa e proativa para integrar nossa equipe como Estagiária em Contabilidade em Salvador, BA. Esta é uma oport",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.14,
+     "e7_start_s": 16.725,
+     "e7_end_s": 18.156,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Contador",
+     "company": "Soltech",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-salvador-ba/contador/5976671",
+     "source": "bne.com.br",
+     "snippet": "Estamos contratando Contador(a) para atuação presencial em Salvador/BA. Formação superior em Ciências Contábeis; Registro ativo no CRC; experiência; Conhecimento em legislação tributária e obrigações acessórias; Domínio de Excel e sistemas ERP contábei",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 16.725,
+     "e7_end_s": 18.162,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Rede B2",
+     "location": "Santa Luzia, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-santa-luzia-ba/contador/6005222",
+     "source": "bne.com.br",
+     "snippet": "Venha fazer parte do nosso time financeiro contas a pagar. Atividades: Programação e pagamentos Emissão de relatórios Fluxo de caixa Demais atividades pertinentes a função Requisit",
+     "remote": false,
+     "uf": "BA",
+     "city": "Santa Luzia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 16.725,
+     "e7_end_s": 18.148,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Empresa confidencial",
+     "location": "Central, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-central-ba/contador/5910743",
+     "source": "bne.com.br",
+     "snippet": "Vaga para contador, com requisitos: formado em ciências contábeis, experiência com rotinas contábeis e administrativas, boa comunicação e organização.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Central",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 16.725,
+     "e7_end_s": 18.142,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Empresa confidencial",
+     "location": "Barreiras, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-barreiras-ba/contador/5648876",
+     "source": "bne.com.br",
+     "snippet": "Vaga para contador, com experiência na área, para atuar em barreiras - Bahia. Salário a combinar.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Barreiras",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 16.725,
+     "e7_end_s": 18.153,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "SGE Soluções em Gestão Empresarial",
+     "location": "Luís Eduardo Magalhães, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-luis-eduardo-magalhaes-ba/contador/4860293",
+     "source": "bne.com.br",
+     "snippet": "A vaga de contador exige conhecimento em contabilidade. Ou entrar em contato pelo (informação confidencial). Procurar adriana no horário comercial para levar o currículo pessoalm",
+     "remote": false,
+     "uf": "BA",
+     "city": "Luís Eduardo Magalhães",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 18.137,
+     "e7_end_s": 19.442,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "CDL Barreiras",
+     "location": "Correntina, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-correntina-ba/contador/4903665",
+     "source": "bne.com.br",
+     "snippet": "Empresa localizada na cidade de Correntina/BA do ramo Contabilidade, contrata Contador. Oportunidade de trabalho para contador em correntina-ba. Pré-requisitos: - crc ativo - residir em correntina-ba - experiência com tributação no regime lucro real salário: R$ 7.000.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Correntina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 18.142,
+     "e7_end_s": 19.428,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Empresa confidencial",
+     "location": "Correntina, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-correntina-ba/contador/4903637",
+     "source": "bne.com.br",
+     "snippet": "Precisa-se de contador com crc ativo. Requisitos: - residir em correntina-ba - experiência com tributação no regime lucro real. Salário: R$ 7.000.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Correntina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 18.149,
+     "e7_end_s": 19.482,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "VCA",
+     "location": "Vitória da Conquista, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-vitoria-da-conquista-ba/contador/4819418",
+     "source": "bne.com.br",
+     "snippet": "Vaga para contador em vitória da conquista. Requisitos: Conclusão em ciências contábeis conhecimentos em pacote office proativo e organizado conhecimento em sistema erp sienge.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Vitória da Conquista",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 18.153,
+     "e7_end_s": 19.46,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Escritório de Contabilidade",
+     "location": "Barra, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-barra-ba/contador/4732106",
+     "source": "bne.com.br",
+     "snippet": "Finalidade do cargo: Manter os lançamentos contábeis e o fluxo de notas de saída em dia, bem como relacionamento entre o cliente local e as áreas para a entrega das obrigações fisc",
+     "remote": false,
+     "uf": "BA",
+     "city": "Barra",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 18.156,
+     "e7_end_s": 19.47,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "NOBRE ASSESSORIA ORGANIZACIONAL",
+     "location": "Lauro de Freitas, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-lauro-de-freitas-ba/contador/4652956",
+     "source": "bne.com.br",
+     "snippet": "Atuar na administração dos tributos da empresa e demais demandas do setor. Requisitos: - Ensino superior completo em ciências contábeis. - Desejável pós graduação. - experiência n",
+     "remote": false,
+     "uf": "BA",
+     "city": "Lauro de Freitas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 18.162,
+     "e7_end_s": 19.453,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Empresa confidencial",
+     "location": "Lauro de Freitas, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-lauro-de-freitas-ba/contador/4470695",
+     "source": "bne.com.br",
+     "snippet": "A vaga de contador requer um profissional com ensino superior em ciências contábeis com crc ativo e experiência na área. É necessário também ter conhecimento no sistema no domínio.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Lauro de Freitas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 18.168,
+     "e7_end_s": 19.478,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Usetelecom",
+     "location": "Lauro de Freitas, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-lauro-de-freitas-ba/contador/4470694",
+     "source": "bne.com.br",
+     "snippet": "Vaga para contador na cidade de lauro de freitas, bahia. É necessário conhecimento em rotinas contábeis.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Lauro de Freitas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 18.195,
+     "e7_end_s": 19.448,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Fazenda Roso",
+     "location": "Barreiras, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-barreiras-ba/contador/4633665",
+     "source": "bne.com.br",
+     "snippet": "Vaga para contador na fazenda roso, localizada em barreiras, bahia. Para se candidatar,(Informação Confidencial)",
+     "remote": false,
+     "uf": "BA",
+     "city": "Barreiras",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 19.428,
+     "e7_end_s": 21.283,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Vittasaúde",
+     "location": "Eunápolis, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-eunapolis-ba/contador/4349057",
+     "source": "bne.com.br",
+     "snippet": "Atividades relacionadas ao setor contábil/fiscal e previdenciário. Lançamentos e acompanhamento patrimonial da empresa. Manutenção e verificação de certidões e alvarás. Requisitos:",
+     "remote": false,
+     "uf": "BA",
+     "city": "Eunápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 19.443,
+     "e7_end_s": 21.352,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Humana Povo para Povo Brasile",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-salvador-ba/contador/4327547",
+     "source": "bne.com.br",
+     "snippet": "Vaga para contador(a) júnior Requisitos: -Graduação em ciências contábeis -Domínio excel. Carga horária: 40h semanais Local de atuação: piatã, salvador-Ba.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.21,
+     "e7_start_s": 19.448,
+     "e7_end_s": 21.28,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.13,
+     "fit_nivel_acima": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Contador",
+     "company": "TELSOS",
+     "location": "Itaberaba, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-itaberaba-ba/contador/4435770",
+     "source": "bne.com.br",
+     "snippet": "Atuação com elaboração de planilhas, realizar abertura e fechamento de empresas.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Itaberaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 19.453,
+     "e7_end_s": 21.412,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Contador",
+     "company": "Sementes Lima",
+     "location": "Jataí, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-jatai-go/contador/6288996",
+     "source": "bne.com.br",
+     "snippet": "Vaga para contador sênior em jataí - Go. Área: contabilidade e controladoria Atividades: Rotinas contábeis, fiscais e tributárias. Contribuição estratégica com a gestão financeira,",
+     "remote": false,
+     "uf": "GO",
+     "city": "Jataí",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.1,
+     "e7_start_s": 19.46,
+     "e7_end_s": 21.346,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Contador",
+     "company": "Ômega Comércio Exterior",
+     "location": "Recife, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-recife-pe/contador/6278293",
+     "source": "bne.com.br",
+     "snippet": "A ômega comércio exterior está em busca de um(a) profissional de contabilidade, com ensino superior completo e inglês avançado ou fluente, para integrar sua equipe e atuar nas roti",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 19.47,
+     "e7_end_s": 21.349,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Contador",
+     "company": "Ambipar",
+     "location": "Nova Odessa, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-nova-odessa-sp/contador/6259819",
+     "source": "bne.com.br",
+     "snippet": "Vaga para contador em nova odessa. Responsabilidades: realizar o fechamento mensal completo das empresas do grupo e atuar na liderança do time sob sua responsabilidade cálculo de",
+     "remote": false,
+     "uf": "SP",
+     "city": "Nova Odessa",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 19.478,
+     "e7_end_s": 21.014,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Contador",
+     "company": "Merlive",
+     "location": "Recife, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-recife-pe/contador/6279823",
+     "source": "bne.com.br",
+     "snippet": "Estamos contratando contador(a) para indústria. Local: recife Requisitos: Vivência com contabilidade industrial e lucro real (irpj, csll, lalur/lacs) Icms, ipi, pis e cofins Conhec",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 19.482,
+     "e7_end_s": 21.474,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Contador",
+     "company": "FALA Consultoria R.H",
+     "location": "Recife, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-recife-pe/contador/6278381",
+     "source": "bne.com.br",
+     "snippet": "Local: recife, pe Requisitos: ensino superior completo com crc ativo. experiência na função. Conhecimento em legislação tributária, nbc e departamento pessoal Contratação: clt Remu",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 21.014,
+     "e7_end_s": 22.162,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Contador",
+     "company": "Empresa confidencial",
+     "location": "Contagem, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-contagem-mg/contador/6275694",
+     "source": "bne.com.br",
+     "snippet": "Vaga para contagem inconfidentes. Preferência pessoas na região de contagem, bh e betim. Jornada: segunda a sexta de 08:00 às 18:00. Vaga para clt. Venha fazer parte do nosso time!",
+     "remote": false,
+     "uf": "MG",
+     "city": "Contagem",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 21.28,
+     "e7_end_s": 22.681,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Contador",
+     "company": "Empresa confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-campinas-sp/contador/6273265",
+     "source": "bne.com.br",
+     "snippet": "Responsabilidades: responsabilidade pelas rotinas contábeis e fiscais das empresas apuração de impostos e acompanhamento tributário entrega de obrigações acessórias elaboração e an",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 21.283,
+     "e7_end_s": 22.698,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Contador",
+     "company": "Empresa confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-recife-pe/contador/6265940",
+     "source": "bne.com.br",
+     "snippet": "Profissional com formação em ciências contábeis, crc ativo e experiência em rotinas contábeis e financeiras. A vaga oferece salário mensal de R$ 4.000,00 e jornada de 40 horas sema",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 21.346,
+     "e7_end_s": 22.669,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Contador",
+     "company": "Empresa confidencial",
+     "location": "Araçatuba, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-aracatuba-sp/contador/6259605",
+     "source": "bne.com.br",
+     "snippet": "Uma grande empresa em araçatuba está contratando contador(a) com experiência. Requisitos: Ensino superior completo em ciências contábeis. experiência na função. Oferecemos: Salário",
+     "remote": false,
+     "uf": "SP",
+     "city": "Araçatuba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 21.349,
+     "e7_end_s": 22.706,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Contador",
+     "company": "Falarh Consultoria RH",
+     "location": "Recife, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-recife-pe/contador/6257533",
+     "source": "bne.com.br",
+     "snippet": "Local: recife, pe Requisitos: ensino superior completo com crc ativo. experiência na função. Conhecimento em legislação tributária, nbc e departamento pessoal Contratação: clt Remu",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 21.352,
+     "e7_end_s": 22.688,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Contador para Escritório de Contabilidade (com plano de carreira)",
+     "company": "Rhf talentos",
+     "location": "Ribeirão Preto, SP, BR",
+     "url": "https://www.empregos.com.br/vaga/12069102/contador-para-escritorio-de-contabilidade-com-plano-de-carreira-em-ribeirao-preto-sp",
+     "source": "empregos.com.br",
+     "snippet": "Contador #1360 Buscamos um Contador (com registro ativo no CRC) para compor a equipe do Grupo Delfos em Ribeirão Preto. Este profissional será o responsável técnico pela elaboração e revisão de demonstrações financeiras, apuração de impostos e supervisão dos lançamentos contábeis, assegurando total…",
+     "remote": false,
+     "uf": "SP",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 23.157,
+     "e7_end_s": 23.884,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 28,
+    "pos_filtro": 10,
+    "sondados": 10,
+    "em_espera": 0,
+    "aceitos": 5,
+    "aceitos_com_vagas": 5,
+    "vagas_e3a": 10,
+    "vagas_e6": 107,
+    "vagas_coletadas": 117,
+    "vagas_unicas": 66,
+    "classificadas": 66,
+    "relevantes": 56,
+    "borderline": 2,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 43,
+    "relevantes_incompativeis": 13,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 1,
+    "rebaixadas_patamar": 1,
+    "relevantes_fonte_nova": 52,
+    "duplicados": 111,
+    "ignorados_politica": 7,
+    "ignorados_ranking": 8,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "irrelevantes": 6,
+    "consultas_degradadas": 3,
+    "fontes_aprendidas": {
+     "usadas": 6,
+     "chaves": [
+      "bne.com.br",
+      "trabalhabrasil.com.br",
+      "melhoresempregos.com",
+      "vagas.solides.com.br",
+      "handsrh.compleo.com.br",
+      "empregos.com.br"
+     ],
+     "com_vagas": 5,
+     "relevantes": 52,
+     "compativeis": 39
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "empregos.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br"
+    ],
+    "fase1": {
+     "fim_s": 10.866,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000317,
+     "compativeis_fim_trabalho": 43,
+     "fim_trabalho_s": 23.885,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 14,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      43,
+      0,
+      0,
+      10,
+      0
+     ],
+     "total": 53,
+     "usd": 0.000275,
+     "duracao_s": 2.24,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 33006,
+    "usd": 0.001386,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 2.99,
+    "primeira_fonte_aceita_s": 5.819,
+    "primeira_vaga_relevante_s": 2.357,
+    "fim_s": 10.866,
+    "fase2_fim_s": 26.15
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 4,
+     "E3b": 5,
+     "E5": 54,
+     "E6": 7
+    },
+    "total": 70
+   },
+   "alucinacao": {
+    "employers_plano": 5,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 5,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1313,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}
