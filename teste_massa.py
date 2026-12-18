@@ -190,6 +190,7 @@ def rodar_um(args):
     d.USE_EMPRESAS_PLANO = bool(args.com_empresas_plano)
     d.USE_CADASTRO = bool(args.com_cadastro)
     d.CADASTRO_N = args.cadastro_n
+    if args.teto_vagas: d.MAX_JOBS_E7 = args.teto_vagas
     d.JEV_FILA = not args.sem_fila_jev
     d.JEV_BUDGET_USD = args.teto_jev
     d.META_COMPATIVEIS = CRITERIO
@@ -385,6 +386,7 @@ def lote(args):
     if args.semente_filtro_titulo: flags["semente_filtro_titulo"] = args.semente_filtro_titulo
     if args.com_cadastro: flags.update(com_cadastro=True, cadastro_n=args.cadastro_n)  # so quando usado: lotes antigos nao mudam
     if args.sem_fila_jev: flags["sem_fila_jev"] = True  # so quando usada: lotes antigos (antes do C) nao mudam
+    if args.teto_vagas: flags["teto_vagas"] = args.teto_vagas
     trava_lote(args.dir, perfis, os.path.join(HERE, "massa-sim" if args.sim else LOTE_PADRAO), flags=flags)
     os.makedirs(os.path.join(args.dir, "runs"), exist_ok=True)
     resumo = os.path.join(args.dir, "resumo.jsonl")
@@ -430,6 +432,7 @@ def _lote_fila(args, d, fila, resumo, gasto):
         if args.com_empresas_plano: cmd.append("--com-empresas-plano")
         if args.com_cadastro: cmd += ["--com-cadastro", "--cadastro-n", str(args.cadastro_n)]
         if args.sem_fila_jev: cmd.append("--sem-fila-jev")
+        if args.teto_vagas: cmd += ["--teto-vagas", str(args.teto_vagas)]
         if args.cassete: cmd += ["--cassete", args.cassete, "--cassete-dir", args.cassete_dir]
         if args.sim_latencia: cmd += ["--sim-latencia", args.sim_latencia]
         if args.env_file: cmd += ["--env-file", args.env_file]
@@ -660,6 +663,7 @@ def main():
     ap.add_argument("--com-empresas-plano", action="store_true", help="volta a sondar os empregadores (employers) do plano de IA (desligados por padrao)")
     ap.add_argument("--com-cadastro", action="store_true", help="injeta empresas do empresas_ats.json (experimental, HANDOFF 6.6-11 Fase B; desligado por padrao)")
     ap.add_argument("--cadastro-n", type=int, default=2, help="empresas do cadastro por busca (padrao 2)")
+    ap.add_argument("--teto-vagas", type=int, default=None, help="teto global de vagas enviadas ao Jev por busca (padrao 100; H2 do HANDOFF 6.6-13)")
     ap.add_argument("--sem-fila-jev", action="store_true", help="Jev em FIFO por lote e teto por ordem de chegada (antes do C, HANDOFF 6.6-12)")
     ap.add_argument("--cassete", choices=["gravar", "tocar", "gravar-faltantes"], default=None,
                     help="A/B deterministico (HANDOFF 6.6-12): grava ou toca as respostas HTTP de cada run (um .json.gz por run); "

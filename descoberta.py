@@ -3578,7 +3578,7 @@ def run_niche(niche, label, jev, planner=None):
 
 def main():
     global SEARCH_KEY, SEARCH_PROVIDER, USE_CACHE, USE_CURADOS, USE_LISTAS, USE_FONTES, USE_ESPERAS, FASE2, META_COMPATIVEIS, FLEX, USE_RANKING, USE_PRIORIDADE_AREA, SEMENTE_FILTRO_TITULO, \
-        USE_EMPRESAS_PLANO, JEV_FILA, USE_CADASTRO, CADASTRO_N
+        USE_EMPRESAS_PLANO, JEV_FILA, USE_CADASTRO, CADASTRO_N, MAX_JOBS_E7
     ap = argparse.ArgumentParser(description="Teste de descoberta de fontes de vagas por perfil")
     ap.add_argument("--planner", choices=["file", "openai"], default="file",
                     help="file = plano de plans.json (E2 nao medido); openai = chama a API e mede o E2")
@@ -3612,6 +3612,7 @@ def main():
     ap.add_argument("--com-cadastro", action="store_true", help="injeta ate N empresas do empresas_ats.json (rastreio_empresas.py) com evidencia na area x UF, "
                     "cada uma com no maximo 10 vagas do local no Jev (experimental, desligado por padrao)")
     ap.add_argument("--cadastro-n", type=int, default=CADASTRO_N, help="empresas do cadastro por busca (padrao 2)")
+    ap.add_argument("--teto-vagas", type=int, default=None, help=f"teto global de vagas enviadas ao Jev por busca (padrao {MAX_JOBS_E7}; experimento H2 do HANDOFF 6.6-13)")
     ap.add_argument("--meta", type=int, default=META_COMPATIVEIS, help="relevantes compativeis que a fase 2 tenta alcancar (padrao 10)")
     args = ap.parse_args()
     if args.sem_cache: USE_CACHE = USE_FONTES = False
@@ -3629,6 +3630,7 @@ def main():
     if args.com_empresas_plano: USE_EMPRESAS_PLANO = True
     if args.com_cadastro: USE_CADASTRO = True
     CADASTRO_N = args.cadastro_n
+    if args.teto_vagas: MAX_JOBS_E7 = args.teto_vagas
     META_COMPATIVEIS = args.meta
     if args.env_file: ENV_FILES.insert(0, args.env_file)
     provider = args.search
