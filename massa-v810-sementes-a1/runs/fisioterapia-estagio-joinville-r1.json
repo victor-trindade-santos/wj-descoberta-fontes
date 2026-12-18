@@ -1,0 +1,2888 @@
+{
+ "gerado_em": "2026-12-18T09:48:23",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": true,
+  "sem_prioridade_area": false,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b",
+  "semente_filtro_titulo": "estrito"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 3845,
+  "usd": 0.000161,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "fisioterapia-estagio-joinville#rodada 1",
+   "nicho": "fisioterapia-estagio-joinville",
+   "run": "rodada 1",
+   "titulo": "fisioterapia-estagio-joinville",
+   "profile": {
+    "area": "Fisioterapia",
+    "nivel": "ESTAGIO",
+    "modo": "PRESENCIAL",
+    "local": "Joinville, SC",
+    "uf": "SC",
+    "cidade": "Joinville",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "physical therapy internship",
+     "physiotherapy trainee"
+    ],
+    "web_queries": [
+     "estagio fisioterapia site:sc.gov.br",
+     "estagio fisioterapia Joinville vagas",
+     "programa estágio fisioterapia Santa Catarina"
+    ],
+    "employers": [],
+    "familias_adjacentes": [
+     "terapia ocupacional",
+     "enfermagem",
+     "psicologia"
+    ],
+    "source_types": [
+     "portais regionais de emprego",
+     "sites de hospitais",
+     "sites de universidades"
+    ],
+    "terms_pt": [
+     "fisioterapeuta",
+     "fisioterapia",
+     "estagio fisioterapia musculos",
+     "estagio fisioterapia respiratorio",
+     "estagio fisioterapia neurologia",
+     "estagio fisioterapia ortopedia",
+     "estagio fisioterapia cardiaca",
+     "estagio fisioterapia pediatrica",
+     "estagio fisioterapia esportiva",
+     "estagio fisioterapia traumatologia"
+    ],
+    "terms_pt_prioritarios": [
+     "fisioterapeuta",
+     "fisioterapia",
+     "estagio fisioterapia musculos",
+     "estagio fisioterapia respiratorio"
+    ],
+    "terms_pt_reserva": [
+     "estagio fisioterapia neurologia",
+     "estagio fisioterapia ortopedia",
+     "estagio fisioterapia cardiaca",
+     "estagio fisioterapia pediatrica",
+     "estagio fisioterapia esportiva",
+     "estagio fisioterapia traumatologia"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "fisioterapeuta",
+     "fisioterapia"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": true,
+    "teto_e3a": null,
+    "gupy_consultas": 16,
+    "gupy_por_termo": {
+     "fisioterapia": {
+      "vagas": 3,
+      "relevantes": 3
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 12,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.042,
+     "end_s": 0.072,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 0 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapia [estagio] p1",
+     "lane": 0,
+     "start_s": 0.041,
+     "end_s": 1.095,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "fisioterapia",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapeuta [estagio] p1",
+     "lane": 0,
+     "start_s": 1.096,
+     "end_s": 2.092,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "fisioterapeuta",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Fisioterapia Joinville",
+     "lane": 1,
+     "start_s": 0.044,
+     "end_s": 2.709,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas estágio Fisioterapia Joinville",
+     "lane": 0,
+     "start_s": 0.043,
+     "end_s": 2.714,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 2.715,
+     "end_s": 2.725,
+     "ok": true,
+     "detail": "9 dominios brutos, 1 apos politica, 1 a sondar, 11 duplicados"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 2.726,
+     "end_s": 2.729,
+     "ok": true,
+     "detail": "9 dominios brutos, 0 apos politica, 0 a sondar, 20 duplicados"
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapia [estagio] [BR] p1",
+     "lane": 0,
+     "start_s": 2.092,
+     "end_s": 3.057,
+     "ok": true,
+     "detail": "3 vagas (3 novas), total na API 3",
+     "filtros": {
+      "jobName": "fisioterapia",
+      "offset": 0,
+      "type": "vacancy_type_internship"
+     },
+     "total_api": 3,
+     "vagas": [
+      {
+       "t": "Estágio em Fisioterapia- Nova Iguaçu",
+       "e": "UNIG Carreiras",
+       "l": "Nova Iguaçu, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Estagiário de Fisioterapia - Botafogo",
+       "e": "Vitus",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Estagiário de Fisioterapia - Copacabana",
+       "e": "Vitus",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário de Fisioterapia - Botafogo",
+     "lane": 0,
+     "start_s": 3.058,
+     "end_s": 4.088,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Fisioterapia- Nova Iguaçu",
+     "lane": 1,
+     "start_s": 3.058,
+     "end_s": 4.091,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário de Fisioterapia - Copacabana",
+     "lane": 2,
+     "start_s": 3.059,
+     "end_s": 4.097,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapeuta [estagio] [BR] p1",
+     "lane": 0,
+     "start_s": 3.058,
+     "end_s": 4.404,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "fisioterapeuta",
+      "offset": 0,
+      "type": "vacancy_type_internship"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 2.729,
+     "end_s": 4.499,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E3b",
+     "item": "estagio fisioterapia site:sc.gov.br",
+     "lane": 0,
+     "start_s": 2.731,
+     "end_s": 5.236,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia musculos p1",
+     "lane": 0,
+     "start_s": 4.405,
+     "end_s": 5.435,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia musculos",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3b",
+     "item": "estagio fisioterapia Joinville vagas",
+     "lane": 1,
+     "start_s": 2.732,
+     "end_s": 5.56,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "programa estágio fisioterapia Santa Catarina",
+     "lane": 2,
+     "start_s": 2.734,
+     "end_s": 5.607,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 5.608,
+     "end_s": 5.622,
+     "ok": true,
+     "detail": "20 dominios brutos, 1 apos politica, 1 a sondar, 14 duplicados, 2 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia respiratorio p1",
+     "lane": 0,
+     "start_s": 5.435,
+     "end_s": 7.009,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia respiratorio",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 4.5,
+     "end_s": 7.167,
+     "ok": true,
+     "detail": "OK: 5 vagas. 2 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA DE ESTÁGIO DE FISIOTERAPIA - SC/S…",
+     "lane": 0,
+     "start_s": 7.169,
+     "end_s": 8.486,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA -SC/JAR…",
+     "lane": 1,
+     "start_s": 7.169,
+     "end_s": 8.504,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA ESTAGIO - FISIOTERAPIA - JOINVILL…",
+     "lane": 3,
+     "start_s": 7.17,
+     "end_s": 8.515,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA - SC/SA…",
+     "lane": 2,
+     "start_s": 7.169,
+     "end_s": 8.519,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia neurologia p1",
+     "lane": 0,
+     "start_s": 7.01,
+     "end_s": 8.601,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia neurologia",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia ortopedia p1",
+     "lane": 0,
+     "start_s": 8.601,
+     "end_s": 9.747,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia ortopedia",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E5",
+     "item": "superestagios.com.br",
+     "lane": 0,
+     "start_s": 5.623,
+     "end_s": 10.554,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (6 pag.)"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia cardiaca p1",
+     "lane": 0,
+     "start_s": 9.747,
+     "end_s": 11.032,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia cardiaca",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia pediatrica p1",
+     "lane": 0,
+     "start_s": 11.033,
+     "end_s": 12.013,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia pediatrica",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia musculos [BR] p1",
+     "lane": 0,
+     "start_s": 12.013,
+     "end_s": 13.038,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia musculos",
+      "offset": 0
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia respiratorio [BR] p1",
+     "lane": 0,
+     "start_s": 13.039,
+     "end_s": 14.101,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia respiratorio",
+      "offset": 0
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia neurologia [BR] p1",
+     "lane": 0,
+     "start_s": 14.101,
+     "end_s": 15.157,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia neurologia",
+      "offset": 0
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia ortopedia [BR] p1",
+     "lane": 0,
+     "start_s": 15.157,
+     "end_s": 16.191,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia ortopedia",
+      "offset": 0
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia cardiaca [BR] p1",
+     "lane": 0,
+     "start_s": 16.191,
+     "end_s": 17.176,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia cardiaca",
+      "offset": 0
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia pediatrica [BR] p1",
+     "lane": 0,
+     "start_s": 17.176,
+     "end_s": 18.173,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia pediatrica",
+      "offset": 0
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E6",
+     "item": "superestagios.com.br",
+     "lane": 0,
+     "start_s": 10.554,
+     "end_s": 18.455,
+     "ok": true,
+     "detail": "OK: 2 vagas. 8 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em FISIOTERAPIA",
+     "lane": 0,
+     "start_s": 18.455,
+     "end_s": 19.23,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em FISIOTERAPIA",
+     "lane": 1,
+     "start_s": 18.455,
+     "end_s": 19.239,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E6",
+     "item": "superestagios.com.br [fase 2]",
+     "lane": 0,
+     "start_s": 19.241,
+     "end_s": 27.089,
+     "ok": true,
+     "detail": "OK: 0 vagas de 8 paginas; 13 paginas restantes."
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.041,
+     "ms": 1055,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapia&limit=12&offset=0&type=vacancy_type_internship&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: fisioterapia [estagio] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 1.096,
+     "ms": 996,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapeuta&limit=12&offset=0&type=vacancy_type_internship&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: fisioterapeuta [estagio] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 0.044,
+     "ms": 2665,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Fisioterapia+Joinville&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6344
+    },
+    {
+     "t": 0.043,
+     "ms": 2671,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+est%C3%A1gio+Fisioterapia+Joinville&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6775
+    },
+    {
+     "t": 2.096,
+     "ms": 961,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapia&limit=12&offset=0&type=vacancy_type_internship",
+     "status": 200,
+     "bytes": 7921,
+     "como": "consulta ao portal Gupy: fisioterapia [estagio] [BR] p1",
+     "achou": {
+      "vagas": 3,
+      "amostra": [
+       "Estágio em Fisioterapia- Nova Iguaçu",
+       "Estagiário de Fisioterapia - Botafogo",
+       "Estagiário de Fisioterapia - Copacabana"
+      ]
+     }
+    },
+    {
+     "t": 2.73,
+     "ms": 746,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 3.096,
+     "ms": 1308,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapeuta&limit=12&offset=0&type=vacancy_type_internship",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: fisioterapeuta [estagio] [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 3.476,
+     "ms": 950,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/",
+     "status": 200,
+     "bytes": 32603,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE ESTAGIO FISIOTERAPIA EM Santa Catarina / SC",
+      "jsonld_vagas": 5,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 36,
+      "links": 70,
+      "amostra": [
+       "PESSOA MONITORA DE ESTÁGIO DE FISIOTERAPIA - SC/SAO JOSE",
+       "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA - SC/SAO JOSE",
+       "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA - SC/SAO JOSE",
+       "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA -SC/JARAGUA DO SUL"
+      ]
+     }
+    },
+    {
+     "t": 2.731,
+     "ms": 2505,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=estagio+fisioterapia+site%3Asc.gov.br&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7611
+    },
+    {
+     "t": 4.405,
+     "ms": 1030,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+musculos&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia musculos p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 2.732,
+     "ms": 2826,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=estagio+fisioterapia+Joinville+vagas&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6921
+    },
+    {
+     "t": 2.734,
+     "ms": 2873,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=programa+est%C3%A1gio+fisioterapia+Santa+Catarina&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7178
+    },
+    {
+     "t": 4.503,
+     "ms": 1244,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 5.625,
+     "ms": 1134,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/robots.txt",
+     "status": 200,
+     "bytes": 2006
+    },
+    {
+     "t": 5.436,
+     "ms": 1574,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+respiratorio&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia respiratorio p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 5.747,
+     "ms": 1420,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 6.76,
+     "ms": 1234,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/fisioterapia",
+     "status": 200,
+     "bytes": 143806,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Estágio em Fisioterapia | Vagas para Estudantes de Fisioterapia",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 62,
+      "links": 194,
+      "amostra": [
+       "327312",
+       "328677",
+       "328676"
+      ]
+     }
+    },
+    {
+     "t": 7.01,
+     "ms": 1592,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+neurologia&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia neurologia p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.293,
+     "ms": 972,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/sitemap.xml",
+     "status": 200,
+     "bytes": 257176
+    },
+    {
+     "t": 8.694,
+     "ms": 871,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vaga/327312",
+     "status": 200,
+     "bytes": 46175,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Estágio em FISIOTERAPIA em Paulínia - SP | Vaga 327312 | Super Estágios",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 10,
+      "links": 73,
+      "amostra": [
+       "Estágio em FISIOTERAPIA"
+      ]
+     }
+    },
+    {
+     "t": 8.601,
+     "ms": 1146,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+ortopedia&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia ortopedia p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.094,
+     "ms": 1050,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vaga/328677",
+     "status": 200,
+     "bytes": 47109,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Estágio em FISIOTERAPIA em Campinas - SP | Vaga 328677 | Super Estágios",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 10,
+      "links": 73,
+      "amostra": [
+       "Estágio em FISIOTERAPIA"
+      ]
+     }
+    },
+    {
+     "t": 9.494,
+     "ms": 812,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/index/vagasEstagio.php",
+     "status": 200,
+     "bytes": 49758,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Vagas de Estágio Abertas | Super Estágios – Candidate-se Já",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 14,
+      "links": 82,
+      "amostra": [
+       "sao-paulo",
+       "rio-de-janeiro",
+       "belo-horizonte"
+      ]
+     }
+    },
+    {
+     "t": 9.958,
+     "ms": 878,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/",
+     "status": 200,
+     "bytes": 192070,
+     "como": "vaga de amostra do sitemap",
+     "achou": {
+      "jsonld_vagas": 0,
+      "urls_de_vaga_no_sitemap": 1339
+     }
+    },
+    {
+     "t": 9.748,
+     "ms": 1285,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+cardiaca&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia cardiaca p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 10.557,
+     "ms": 807,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/index/vagasEstagio.php",
+     "status": 200,
+     "bytes": 49758,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.033,
+     "ms": 980,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+pediatrica&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia pediatrica p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.558,
+     "ms": 731,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/",
+     "status": 200,
+     "bytes": 192070,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 12.033,
+     "ms": 1005,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+musculos&limit=12&offset=0",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia musculos [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 12.558,
+     "ms": 798,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/acre",
+     "status": 200,
+     "bytes": 92651,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 13.039,
+     "ms": 1062,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+respiratorio&limit=12&offset=0",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia respiratorio [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 13.558,
+     "ms": 889,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/alagoas",
+     "status": 200,
+     "bytes": 82575,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 14.101,
+     "ms": 1056,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+neurologia&limit=12&offset=0",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia neurologia [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 14.558,
+     "ms": 761,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/amapa",
+     "status": 200,
+     "bytes": 79958,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 15.158,
+     "ms": 1033,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+ortopedia&limit=12&offset=0",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia ortopedia [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 15.558,
+     "ms": 840,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/amazonas",
+     "status": 200,
+     "bytes": 78060,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 16.191,
+     "ms": 985,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+cardiaca&limit=12&offset=0",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia cardiaca [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 16.558,
+     "ms": 804,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/bahia",
+     "status": 200,
+     "bytes": 152106,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 17.191,
+     "ms": 982,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+pediatrica&limit=12&offset=0",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia pediatrica [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 17.558,
+     "ms": 810,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/ceara",
+     "status": 200,
+     "bytes": 151832,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 19.242,
+     "ms": 800,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/distrito-federal",
+     "status": 200,
+     "bytes": 152720,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 20.242,
+     "ms": 791,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/espirito-santo",
+     "status": 200,
+     "bytes": 153581,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 21.242,
+     "ms": 917,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/goias",
+     "status": 200,
+     "bytes": 107789,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 22.242,
+     "ms": 772,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/maranhao",
+     "status": 200,
+     "bytes": 151491,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 23.242,
+     "ms": 789,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/mato-grosso",
+     "status": 200,
+     "bytes": 127396,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 24.242,
+     "ms": 762,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/mato-grosso-do-sul",
+     "status": 200,
+     "bytes": 152099,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 25.243,
+     "ms": 820,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/minas-gerais",
+     "status": 200,
+     "bytes": 152877,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 26.242,
+     "ms": 797,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/para",
+     "status": 200,
+     "bytes": 114345,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/"
+   },
+   "consultas": [
+    {
+     "query": "vagas estágio Fisioterapia Joinville",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://mariana-mg.curriculointerativo.com.br/",
+       "title": "Home - Emprega + Mariana 360",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-emprego",
+       "title": "Vagas de emprego para emprego | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-em-mariana-mg",
+       "title": "Vagas de emprego para mariana mg | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.bmvagas.com.br/",
+       "title": "Vagas Abertas · BM Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/",
+       "title": "Portal Gupy | Encontre Vagas de Emprego que Impulsionam sua Carreira",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/",
+       "title": "Vagas de Emprego: +1 Milhão de Oportunidades | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.netvagas.com.br/",
+       "title": "Vagas de empregos e candidatos para todo o Brasil - Netvagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://mariana-mg.curriculointerativo.com.br/vagas",
+       "title": "Vagas de Emprego - Emprega + Mariana 360",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://trabalheconosco.samarco.com/?locale=pt_BR",
+       "title": "Vagas Samarco",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Fisioterapia Joinville",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.farmaciasassociadasredelvd.com.br/",
+       "title": "Farmácias Associadas Rede LVD",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.farmaciasassociadasredelvd.com.br/apps.html",
+       "title": "Portal de Aplicativos | Rede LVD",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "http://www.farmaciasassociadasredelvd.com.br/loja4.html",
+       "title": "Rede LVD - Loja 04",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "http://www.farmaciasassociadasredelvd.com.br/loja14.html",
+       "title": "REDE LVD - LOJA 14",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.farmaciasassociadasredelvd.com.br/loja5.html",
+       "title": "Rede LVD - Loja 05",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "http://www.farmaciasassociadasredelvd.com.br/loja24.html",
+       "title": "Rede LVD - Loja 24",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "http://www.farmaciasassociadasredelvd.com.br/loja3.html",
+       "title": "Rede LVD - Loja 03",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.farmaciasassociadasredelvd.com.br/loja27.html",
+       "title": "Rede LVD - Loja 27",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.farmaciasassociadasredelvd.com.br/loja17.html",
+       "title": "Rede LVD - Loja 17",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "http://www.farmaciasassociadasredelvd.com.br/loja11.html",
+       "title": "Rede LVD - Loja 11",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "estagio fisioterapia site:sc.gov.br",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-est%C3%A1gio-fisioterapia",
+       "title": "Vagas de Estágio fisioterapia (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-fisioterapia-estagio-vagas.html?vjk=6f1ed4c88a3597ed",
+       "title": "Vagas de Fisioterapia Estagio | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/est%C3%A1gio-em-fisioterapia-vagas",
+       "title": "Vagas de Estágio Em Fisioterapia em Brasil (889 vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/estagio-em-fisioterapia/",
+       "title": "Vagas de emprego de Estagio em fisioterapia | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.superestagios.com.br/vagas/fisioterapia",
+       "title": "Estágio em Fisioterapia | Vagas para Estudantes de Fisioterapia",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=estagio%20fisioterapia",
+       "title": "Vagas de estagio fisioterapia | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/estagio-em-fisioterapia-vagas-SRCH_KO0,23.htm",
+       "title": "190 vaga(s) de Estagio em fisioterapia – Brasil | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/est%C3%A1gio-em-fisioterapia-vagas-s%C3%A3o-paulo",
+       "title": "Vagas de Estágio Em Fisioterapia em São Paulo, São Paulo, Brasil (192 ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/estagio-em-fisioterapia/sao-paulo-sp/",
+       "title": "Vagas de emprego de Estagio em fisioterapia em São Paulo, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-est%c3%a1gio-fisioterapia-vagas.html?vjk=7e467e0c2a711145",
+       "title": "Vagas de Estágio Fisioterapia - Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-est%C3%A1gio-fisioterapia-vagas.html?vjk=7e467e0c2a711145",
+       "title": "Vagas de Estágio Fisioterapia - Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "estagio fisioterapia Joinville vagas",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://portal.ciee.org.br/",
+       "title": "Estágios e Jovem Aprendiz | CIEE - Oportunidades para o Futuro - CIEE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.superestagios.com.br/index/",
+       "title": "Super Estágios | Contrate estagiários: recrutamento sem custo",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.ciadeestagios.com.br/",
+       "title": "Companhia de Estágios - Faz o amanhã",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/programa-de-est%C3%A1gio-vagas",
+       "title": "Vagas de Programa De Estágio em Brasil (11,000+ vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.ciee.org.br/quero-uma-vaga/estagio/",
+       "title": "Estágio - Encontre a vaga que completa você - CIEE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/estagio-vagas",
+       "title": "Vagas de Estagio em Brasil (10,000+ vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.estagiotrainee.com/vagas-programas-estagio",
+       "title": "Programas de Estágio profissional abertos agora",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.espro.org.br/categorias/estagio/",
+       "title": "Estágio | Portal Espro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/est%C3%A1gio-vagas-SRCH_KO0,7.htm",
+       "title": "36.535 vaga(s) de Estágio – Brasil | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-est%c3%a1gio-vagas.html",
+       "title": "Vagas de Estágio | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-est%C3%A1gio-vagas.html",
+       "title": "Vagas de Estágio | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "programa estágio fisioterapia Santa Catarina",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 9,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf",
+       "title": "Download do Programa de Imposto de Renda — Receita Federal",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.dicio.com.br/programa/",
+       "title": "Programa - Dicio, Dicionário Online de Português",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://programaleiloes.com/",
+       "title": "Programa Leilões | Leilões Rurais - Leilões de Gado",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://programa.design/",
+       "title": "Interior Design Project Management Software | Programa",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://pt.wikipedia.org/wiki/Programa_de_computador",
+       "title": "Programa de computador – Wikipédia, a enciclopédia livre",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://programamenu.com.br/",
+       "title": "Bradesco Programa Menu - Home",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portuguesaletra.com/duvidas/programa-ou-progama/",
+       "title": "Programa ou progama? - Português à Letra",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://support.microsoft.com/pt-br/windows/apps/uninstall-or-remove-apps-and-programs-in-windows",
+       "title": "Desinstalar ou remover aplicações e programas no Windows",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://learn.microsoft.com/pt-br/answers/questions/4039311/arquivo-program-na-aba-de-inicializar-do-gerenciad",
+       "title": "Arquivo \"program\" na aba de inicializar do Gerenciador de Tarefas?",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/mds/pt-br/acoes-e-programas",
+       "title": "Ações e programas — Ministério do Desenvolvimento e ... - gov",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "2 paginas de vaga lidas",
+      "total_na_fonte": 5,
+      "vagas": 5,
+      "start_s": 4.5,
+      "end_s": 7.167
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/",
+     "detalhe": "5 JobPosting em https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 2.729,
+     "e5_end_s": 4.499,
+     "fonte_valida": true
+    },
+    {
+     "key": "mariana-mg.curriculointerativo.com.br",
+     "host": "mariana-mg.curriculointerativo.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://mariana-mg.curriculointerativo.com.br/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-de-emprego",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia Joinville vagas",
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.bmvagas.com.br",
+     "host": "vagas.bmvagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.bmvagas.com.br/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.gupy.io",
+     "host": "portal.gupy.io",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.gupy.io/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "estagio fisioterapia site:sc.gov.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ja conectada (E3a: Gupy portal)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "netvagas.com.br",
+     "host": "netvagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.netvagas.com.br/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "trabalheconosco.samarco.com",
+     "host": "trabalheconosco.samarco.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://trabalheconosco.samarco.com/?locale=pt_BR",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "farmaciasassociadasredelvd.com.br",
+     "host": "farmaciasassociadasredelvd.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.farmaciasassociadasredelvd.com.br/",
+     "queries": [
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-est%C3%A1gio-fisioterapia",
+     "queries": [
+      "estagio fisioterapia site:sc.gov.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/est%C3%A1gio-em-fisioterapia-vagas",
+     "queries": [
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia Joinville vagas",
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/estagio-em-fisioterapia/",
+     "queries": [
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia site:sc.gov.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "superestagios.com.br",
+     "host": "superestagios.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.superestagios.com.br/vagas/fisioterapia",
+     "queries": [
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "8 paginas de vaga lidas",
+      "total_na_fonte": 2,
+      "vagas": 2,
+      "start_s": 10.554,
+      "end_s": 18.455
+     },
+     "guess_gupy": false,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.superestagios.com.br/vagas/fisioterapia",
+     "detalhe": "2 JobPosting em https://www.superestagios.com.br/vaga/328677",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 6,
+     "e5_start_s": 5.623,
+     "e5_end_s": 10.554,
+     "fonte_valida": true
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/estagio-em-fisioterapia-vagas-SRCH_KO0,23.htm",
+     "queries": [
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.ciee.org.br",
+     "host": "portal.ciee.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.ciee.org.br/",
+     "queries": [
+      "estagio fisioterapia Joinville vagas",
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ciadeestagios.com.br",
+     "host": "ciadeestagios.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.ciadeestagios.com.br/",
+     "queries": [
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "estagiotrainee.com",
+     "host": "estagiotrainee.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.estagiotrainee.com/vagas-programas-estagio",
+     "queries": [
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "espro.org.br",
+     "host": "espro.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.espro.org.br/categorias/estagio/",
+     "queries": [
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina",
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "dicio.com.br",
+     "host": "dicio.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.dicio.com.br/programa/",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 5,
+      "vence": "2027-01-10T08:25:13"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "programaleiloes.com",
+     "host": "programaleiloes.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://programaleiloes.com/",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "programa.design",
+     "host": "programa.design",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://programa.design/",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 8,
+      "vence": "2027-01-10T01:09:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "pt.wikipedia.org",
+     "host": "pt.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pt.wikipedia.org/wiki/Programa_de_computador",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "programamenu.com.br",
+     "host": "programamenu.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://programamenu.com.br/",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portuguesaletra.com",
+     "host": "portuguesaletra.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portuguesaletra.com/duvidas/programa-ou-progama/",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "support.microsoft.com",
+     "host": "support.microsoft.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://support.microsoft.com/pt-br/windows/apps/uninstall-or-remove-apps-and-programs-in-windows",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "learn.microsoft.com",
+     "host": "learn.microsoft.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://learn.microsoft.com/pt-br/answers/questions/4039311/arquivo-program-na-aba-de-inicializar-do-gerenciad",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Estágio em Fisioterapia- Nova Iguaçu",
+     "company": "UNIG Carreiras",
+     "location": "Nova Iguaçu, Rio de Janeiro",
+     "url": "https://vemserunig.gupy.io/job/eyJqb2JJZCI6MTMwMjYzMjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um(a) estagiário(a) de Fisioterapia para integrar nossa equipe, proporcionando suporte às atividades desenvolvidas na área e oportunidade de aprendizado prático, contribuindo para sua formação acadêmica e profissional. Responsabilidades e atribuiçõesAuxiliar os atendimentos real…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Nova Iguaçu",
+     "new_source": false,
+     "rank": 0,
+     "term": "fisioterapia",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 3.058,
+     "e7_end_s": 4.091,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estagiário de Fisioterapia - Botafogo",
+     "company": "Vitus",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://vitus.gupy.io/job/eyJqb2JJZCI6MTI5MzkwOTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos um Grupo formado por marcas que possuem mais de 45 anos de experiência na área da saúde, e estamos presentes nos estados do Rio de Janeiro e São Paulo realizando mais de 456 mil consultas anuais e cuidando da vida de mais de 100 mil pacientes. Nossa identidade foi construída equilibrando o fo…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 1,
+     "term": "fisioterapia",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 3.058,
+     "e7_end_s": 4.088,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estagiário de Fisioterapia - Copacabana",
+     "company": "Vitus",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://vitus.gupy.io/job/eyJqb2JJZCI6MTI5MDg3MzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos um Grupo formado por marcas que possuem mais de 45 anos de experiência na área da saúde, e estamos presentes nos estados do Rio de Janeiro e São Paulo realizando mais de 456 mil consultas anuais e cuidando da vida de mais de 100 mil pacientes. Nossa identidade foi construída equilibrando o fo…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 2,
+     "term": "fisioterapia",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 3.059,
+     "e7_end_s": 4.097,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "PESSOA MONITORA DE ESTÁGIO DE FISIOTERAPIA - SC/SAO JOSE",
+     "company": "Empresa Confidencial",
+     "location": "São José, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-de-estagio-de-fisioterapia-sc-sao-jose/sao-jose-sc/1359038/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA DE ESTÁGIO DE FISIOTERAPIA - SC/SAO JOSE em São José.",
+     "remote": false,
+     "uf": "SC",
+     "city": "São José",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 7.169,
+     "e7_end_s": 8.486,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA - SC/SAO JOSE",
+     "company": "Empresa Confidencial",
+     "location": "São José, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-de-estagio-fisioterapia-sc-sao-jose/sao-jose-sc/1136469/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA - SC/SAO JOSE em São José.",
+     "remote": false,
+     "uf": "SC",
+     "city": "São José",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 7.169,
+     "e7_end_s": 8.519,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA -SC/JARAGUA DO SUL",
+     "company": "Empresa Confidencial",
+     "location": "Jaraguá do Sul, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-de-estagio-fisioterapia-sc-jaragua-do-sul/jaragua-do-sul-sc/930662/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA -SC/JARAGUA DO SUL em Jaraguá do Sul.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Jaraguá do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 7.169,
+     "e7_end_s": 8.504,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA ESTAGIO - FISIOTERAPIA - JOINVILLE/SC",
+     "company": "Empresa Confidencial",
+     "location": "Joinville, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-estagio-fisioterapia-joinville-sc/joinville-sc/30970/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA ESTAGIO - FISIOTERAPIA - JOINVILLE/SC em Joinville.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Joinville",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 7.17,
+     "e7_end_s": 8.515,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em FISIOTERAPIA",
+     "company": "CONFIDENCIAL",
+     "location": "Paulínia, SP, BR",
+     "url": "https://www.superestagios.com.br/vaga/327312",
+     "source": "superestagios.com.br",
+     "snippet": "Vaga de estágio em FISIOTERAPIA disponível em Paulínia - SP. Auxiliar no atendimento de pacientes na área de fisioterapia, com foco em reabilitação neurológica; Acompanhar e apoiar a realização de exercícios terapêuticos, incluindo atividades em piscina (hidroterapia); Suporte com o desenvolvimento…",
+     "remote": false,
+     "uf": "SP",
+     "city": "Paulínia",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 18.455,
+     "e7_end_s": 19.239,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estágio em FISIOTERAPIA",
+     "company": "CONFIDENCIAL",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.superestagios.com.br/vaga/328677",
+     "source": "superestagios.com.br",
+     "snippet": "Vaga de estágio em FISIOTERAPIA disponível em Campinas - SP. Auxiliar no acolhimento e orientação dos membros durante a jornada de recuperação; apoiar a realização e o registro de avaliações (Recovery Map); prestar suporte na utilização de equipamentos e ambientes de recuperação, como botas de comp…",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 18.455,
+     "e7_end_s": 19.23,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 27,
+    "pos_filtro": 2,
+    "sondados": 2,
+    "em_espera": 0,
+    "aceitos": 2,
+    "aceitos_com_vagas": 2,
+    "vagas_e3a": 3,
+    "vagas_e6": 7,
+    "vagas_coletadas": 10,
+    "vagas_unicas": 9,
+    "classificadas": 9,
+    "relevantes": 9,
+    "borderline": 0,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 4,
+    "relevantes_incompativeis": 5,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 0,
+    "rebaixadas_patamar": 0,
+    "relevantes_fonte_nova": 6,
+    "duplicados": 44,
+    "ignorados_politica": 8,
+    "ignorados_ranking": 4,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "irrelevantes": 14,
+    "consultas_degradadas": 4,
+    "fontes_aprendidas": {
+     "usadas": 0,
+     "chaves": [],
+     "com_vagas": 0,
+     "relevantes": 0,
+     "compativeis": 0
+    },
+    "fontes_gravadas": [
+     "melhoresempregos.com",
+     "superestagios.com.br"
+    ],
+    "fase1": {
+     "fim_s": 19.239,
+     "fechou_por": "concluida",
+     "relevantes": 9,
+     "relevantes_compativeis": 4,
+     "usd": 0.000161,
+     "compativeis_fim_trabalho": 4,
+     "fim_trabalho_s": 19.239,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": true,
+     "meta": 10,
+     "rodadas": 1,
+     "paginas_gupy": 0,
+     "lotes_fontes": 1,
+     "parou_por": "sem_mais_paginas",
+     "fila_fase1": 0,
+     "lotes_inuteis": 1,
+     "vagas_novas": 0,
+     "classificadas": 0,
+     "compativeis_ganhas": 0,
+     "trocas_teto": 0,
+     "usd": 0.0,
+     "duracao_s": 7.85
+    },
+    "flex": {
+     "consultas": 0,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      4,
+      0,
+      0,
+      5,
+      0
+     ],
+     "total": 9,
+     "usd": 0.0,
+     "duracao_s": 0.0,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 3845,
+    "usd": 0.000161,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 2.729,
+    "primeira_fonte_aceita_s": 4.499,
+    "primeira_vaga_relevante_s": 4.088,
+    "fim_s": 19.239,
+    "fase2_fim_s": 27.099
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 16,
+     "E3b": 5,
+     "E5": 9,
+     "E6": 18
+    },
+    "total": 48
+   },
+   "alucinacao": {
+    "employers_plano": 0,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 0,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 961,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

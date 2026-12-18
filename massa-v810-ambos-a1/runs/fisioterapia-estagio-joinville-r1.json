@@ -1,0 +1,5046 @@
+{
+ "gerado_em": "2026-12-18T10:22:31",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": true,
+  "sem_prioridade_area": false,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b",
+  "semente_filtro_titulo": "estrito"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 60393,
+  "usd": 0.002537,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "fisioterapia-estagio-joinville#rodada 1",
+   "nicho": "fisioterapia-estagio-joinville",
+   "run": "rodada 1",
+   "titulo": "fisioterapia-estagio-joinville",
+   "profile": {
+    "area": "Fisioterapia",
+    "nivel": "ESTAGIO",
+    "modo": "PRESENCIAL",
+    "local": "Joinville, SC",
+    "uf": "SC",
+    "cidade": "Joinville",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "physical therapy internship",
+     "physiotherapy trainee"
+    ],
+    "web_queries": [
+     "estagio fisioterapia site:sc.gov.br",
+     "estagio fisioterapia Joinville vagas",
+     "programa estágio fisioterapia Santa Catarina"
+    ],
+    "employers": [],
+    "familias_adjacentes": [
+     "terapia ocupacional",
+     "enfermagem",
+     "psicologia"
+    ],
+    "source_types": [
+     "portais regionais de emprego",
+     "sites de hospitais",
+     "sites de universidades"
+    ],
+    "terms_pt": [
+     "fisioterapeuta",
+     "fisioterapia",
+     "estagio fisioterapia musculos",
+     "estagio fisioterapia respiratorio",
+     "estagio fisioterapia neurologia",
+     "estagio fisioterapia ortopedia",
+     "estagio fisioterapia cardiaca",
+     "estagio fisioterapia pediatrica",
+     "estagio fisioterapia esportiva",
+     "estagio fisioterapia traumatologia"
+    ],
+    "terms_pt_prioritarios": [
+     "fisioterapeuta",
+     "fisioterapia",
+     "estagio fisioterapia musculos",
+     "estagio fisioterapia respiratorio"
+    ],
+    "terms_pt_reserva": [
+     "estagio fisioterapia neurologia",
+     "estagio fisioterapia ortopedia",
+     "estagio fisioterapia cardiaca",
+     "estagio fisioterapia pediatrica",
+     "estagio fisioterapia esportiva",
+     "estagio fisioterapia traumatologia"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "fisioterapeuta",
+     "fisioterapia"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": true,
+    "teto_e3a": "tempo",
+    "gupy_consultas": 13,
+    "gupy_por_termo": {
+     "fisioterapia": {
+      "vagas": 3,
+      "relevantes": 3
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 9,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.095,
+     "end_s": 0.135,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 0 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapia [estagio] p1",
+     "lane": 0,
+     "start_s": 0.092,
+     "end_s": 1.13,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "fisioterapia",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapeuta [estagio] p1",
+     "lane": 0,
+     "start_s": 1.13,
+     "end_s": 2.107,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "fisioterapeuta",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapia [estagio] [BR] p1",
+     "lane": 0,
+     "start_s": 2.107,
+     "end_s": 3.155,
+     "ok": true,
+     "detail": "3 vagas (3 novas), total na API 3",
+     "filtros": {
+      "jobName": "fisioterapia",
+      "offset": 0,
+      "type": "vacancy_type_internship"
+     },
+     "total_api": 3,
+     "vagas": [
+      {
+       "t": "Estágio em Fisioterapia- Nova Iguaçu",
+       "e": "UNIG Carreiras",
+       "l": "Nova Iguaçu, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Estagiário de Fisioterapia - Botafogo",
+       "e": "Vitus",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Estagiário de Fisioterapia - Copacabana",
+       "e": "Vitus",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário de Fisioterapia - Copacabana",
+     "lane": 2,
+     "start_s": 3.157,
+     "end_s": 4.023,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Fisioterapia- Nova Iguaçu",
+     "lane": 0,
+     "start_s": 3.156,
+     "end_s": 4.029,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário de Fisioterapia - Botafogo",
+     "lane": 1,
+     "start_s": 3.156,
+     "end_s": 4.031,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapeuta [estagio] [BR] p1",
+     "lane": 0,
+     "start_s": 3.156,
+     "end_s": 4.204,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "fisioterapeuta",
+      "offset": 0,
+      "type": "vacancy_type_internship"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Fisioterapia Joinville",
+     "lane": 1,
+     "start_s": 0.1,
+     "end_s": 10.206,
+     "ok": true,
+     "detail": "17 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas estágio Fisioterapia Joinville",
+     "lane": 0,
+     "start_s": 0.098,
+     "end_s": 10.211,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 10.212,
+     "end_s": 10.225,
+     "ok": true,
+     "detail": "16 dominios brutos, 2 apos politica, 2 a sondar, 11 duplicados, 1 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 10.225,
+     "end_s": 10.229,
+     "ok": true,
+     "detail": "16 dominios brutos, 0 apos politica, 0 a sondar, 27 duplicados"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia musculos p1",
+     "lane": 0,
+     "start_s": 10.231,
+     "end_s": 11.29,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia musculos",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 10.229,
+     "end_s": 11.885,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 1,
+     "start_s": 10.23,
+     "end_s": 12.471,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia respiratorio p1",
+     "lane": 0,
+     "start_s": 11.29,
+     "end_s": 12.654,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia respiratorio",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia neurologia p1",
+     "lane": 0,
+     "start_s": 12.654,
+     "end_s": 13.623,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia neurologia",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 11.886,
+     "end_s": 13.855,
+     "ok": true,
+     "detail": "OK: 5 vagas. 2 paginas de vaga lidas"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia ortopedia p1",
+     "lane": 0,
+     "start_s": 13.624,
+     "end_s": 14.826,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia ortopedia",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA DE ESTÁGIO DE FISIOTERAPIA - SC/S…",
+     "lane": 0,
+     "start_s": 13.856,
+     "end_s": 14.846,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA - SC/SA…",
+     "lane": 1,
+     "start_s": 13.856,
+     "end_s": 14.853,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA ESTAGIO - FISIOTERAPIA - JOINVILL…",
+     "lane": 3,
+     "start_s": 13.857,
+     "end_s": 14.855,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA -SC/JAR…",
+     "lane": 2,
+     "start_s": 13.856,
+     "end_s": 14.857,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 1,
+     "start_s": 12.472,
+     "end_s": 15.323,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia cardiaca p1",
+     "lane": 0,
+     "start_s": 14.826,
+     "end_s": 15.891,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia cardiaca",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 1,
+     "start_s": 15.328,
+     "end_s": 16.588,
+     "ok": true,
+     "detail": "fit 0.23"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 2,
+     "start_s": 15.328,
+     "end_s": 16.613,
+     "ok": true,
+     "detail": "fit 0.45"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 3,
+     "start_s": 15.328,
+     "end_s": 16.621,
+     "ok": true,
+     "detail": "fit 0.35"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 4,
+     "start_s": 15.328,
+     "end_s": 16.638,
+     "ok": true,
+     "detail": "fit 0.56"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 5,
+     "start_s": 15.328,
+     "end_s": 16.732,
+     "ok": true,
+     "detail": "fit 0.33"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 6,
+     "start_s": 15.328,
+     "end_s": 16.769,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 0,
+     "start_s": 15.327,
+     "end_s": 16.797,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 7,
+     "start_s": 15.328,
+     "end_s": 16.837,
+     "ok": true,
+     "detail": "fit 0.60"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia pediatrica p1",
+     "lane": 0,
+     "start_s": 15.891,
+     "end_s": 17.349,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia pediatrica",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 2,
+     "start_s": 16.613,
+     "end_s": 17.769,
+     "ok": true,
+     "detail": "fit 0.33"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 3,
+     "start_s": 16.621,
+     "end_s": 17.774,
+     "ok": true,
+     "detail": "fit 0.37"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 4,
+     "start_s": 16.638,
+     "end_s": 17.777,
+     "ok": true,
+     "detail": "fit 0.27"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 1,
+     "start_s": 16.588,
+     "end_s": 17.787,
+     "ok": true,
+     "detail": "fit 0.35"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 5,
+     "start_s": 16.732,
+     "end_s": 17.908,
+     "ok": true,
+     "detail": "fit 0.51"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 6,
+     "start_s": 16.769,
+     "end_s": 17.934,
+     "ok": true,
+     "detail": "fit 0.64"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 0,
+     "start_s": 16.798,
+     "end_s": 17.963,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 7,
+     "start_s": 16.837,
+     "end_s": 17.998,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia musculos [BR] p1",
+     "lane": 0,
+     "start_s": 17.35,
+     "end_s": 18.617,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia musculos",
+      "offset": 0
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 2,
+     "start_s": 17.769,
+     "end_s": 19.011,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 4,
+     "start_s": 17.777,
+     "end_s": 19.024,
+     "ok": true,
+     "detail": "fit 0.21"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 1,
+     "start_s": 17.787,
+     "end_s": 19.096,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 3,
+     "start_s": 17.774,
+     "end_s": 19.155,
+     "ok": true,
+     "detail": "fit 0.39"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 6,
+     "start_s": 17.934,
+     "end_s": 19.206,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 5,
+     "start_s": 17.908,
+     "end_s": 19.219,
+     "ok": true,
+     "detail": "fit 0.24"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 0,
+     "start_s": 17.963,
+     "end_s": 19.237,
+     "ok": true,
+     "detail": "fit 0.46"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 7,
+     "start_s": 17.999,
+     "end_s": 19.295,
+     "ok": true,
+     "detail": "fit 0.51"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia respiratorio [BR] p1",
+     "lane": 0,
+     "start_s": 18.617,
+     "end_s": 19.82,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia respiratorio",
+      "offset": 0
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 2,
+     "start_s": 19.011,
+     "end_s": 20.133,
+     "ok": true,
+     "detail": "fit 0.24"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 4,
+     "start_s": 19.024,
+     "end_s": 20.137,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 3,
+     "start_s": 19.155,
+     "end_s": 20.328,
+     "ok": true,
+     "detail": "fit 0.27"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 6,
+     "start_s": 19.206,
+     "end_s": 20.359,
+     "ok": true,
+     "detail": "fit 0.32"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 5,
+     "start_s": 19.219,
+     "end_s": 20.386,
+     "ok": true,
+     "detail": "fit 0.34"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 0,
+     "start_s": 19.238,
+     "end_s": 20.392,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 7,
+     "start_s": 19.295,
+     "end_s": 20.446,
+     "ok": true,
+     "detail": "fit 0.16"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 1,
+     "start_s": 19.096,
+     "end_s": 20.489,
+     "ok": true,
+     "detail": "fit 0.40"
+    },
+    {
+     "stage": "E3b",
+     "item": "estagio fisioterapia Joinville vagas",
+     "lane": 1,
+     "start_s": 10.238,
+     "end_s": 20.491,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "estagio fisioterapia site:sc.gov.br",
+     "lane": 0,
+     "start_s": 10.234,
+     "end_s": 20.505,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "programa estágio fisioterapia Santa Catarina",
+     "lane": 2,
+     "start_s": 10.241,
+     "end_s": 20.512,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 20.513,
+     "end_s": 20.528,
+     "ok": true,
+     "detail": "20 dominios brutos, 1 apos politica, 1 a sondar, 16 duplicados, 1 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio fisioterapia neurologia [BR] p1",
+     "lane": 0,
+     "start_s": 19.82,
+     "end_s": 21.104,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "estagio fisioterapia neurologia",
+      "offset": 0
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 2,
+     "start_s": 20.133,
+     "end_s": 21.226,
+     "ok": true,
+     "detail": "fit 0.43"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 4,
+     "start_s": 20.137,
+     "end_s": 21.228,
+     "ok": true,
+     "detail": "fit 0.41"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 3,
+     "start_s": 20.328,
+     "end_s": 21.461,
+     "ok": true,
+     "detail": "fit 0.41"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 6,
+     "start_s": 20.359,
+     "end_s": 21.567,
+     "ok": true,
+     "detail": "fit 0.60"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 0,
+     "start_s": 20.393,
+     "end_s": 21.601,
+     "ok": true,
+     "detail": "fit 0.55"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 5,
+     "start_s": 20.386,
+     "end_s": 21.634,
+     "ok": true,
+     "detail": "fit 0.55"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 1,
+     "start_s": 20.489,
+     "end_s": 21.653,
+     "ok": true,
+     "detail": "fit 0.31"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 7,
+     "start_s": 20.446,
+     "end_s": 21.664,
+     "ok": true,
+     "detail": "fit 0.22"
+    },
+    {
+     "stage": "E5",
+     "item": "superestagios.com.br",
+     "lane": 0,
+     "start_s": 20.529,
+     "end_s": 24.889,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (6 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "superestagios.com.br",
+     "lane": 0,
+     "start_s": 24.89,
+     "end_s": 33.144,
+     "ok": true,
+     "detail": "OK: 2 vagas. 8 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em FISIOTERAPIA",
+     "lane": 0,
+     "start_s": 33.145,
+     "end_s": 33.939,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em FISIOTERAPIA",
+     "lane": 1,
+     "start_s": 33.145,
+     "end_s": 33.99,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br [fase 2]",
+     "lane": 0,
+     "start_s": 33.992,
+     "end_s": 34.966,
+     "ok": true,
+     "detail": "OK: 20 vagas de 1 paginas; 0 paginas restantes."
+    },
+    {
+     "stage": "E6",
+     "item": "superestagios.com.br [fase 2]",
+     "lane": 1,
+     "start_s": 33.993,
+     "end_s": 41.92,
+     "ok": true,
+     "detail": "OK: 0 vagas de 8 paginas; 13 paginas restantes."
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 7,
+     "start_s": 41.926,
+     "end_s": 43.04,
+     "ok": true,
+     "detail": "fit 0.12"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 1,
+     "start_s": 41.925,
+     "end_s": 43.045,
+     "ok": true,
+     "detail": "fit 0.36"
+    },
+    {
+     "stage": "E7",
+     "item": "FISIOTERAPEUTA – ORTOPEDIA 1014",
+     "lane": 2,
+     "start_s": 41.925,
+     "end_s": 43.051,
+     "ok": true,
+     "detail": "fit 0.33"
+    },
+    {
+     "stage": "E7",
+     "item": "FISIOTERAPEUTA - INSTRUTOR DE PILATES - 1014",
+     "lane": 0,
+     "start_s": 41.924,
+     "end_s": 43.059,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 3,
+     "start_s": 41.925,
+     "end_s": 43.064,
+     "ok": true,
+     "detail": "fit 0.48"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 4,
+     "start_s": 41.925,
+     "end_s": 43.081,
+     "ok": true,
+     "detail": "fit 0.26"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 5,
+     "start_s": 41.925,
+     "end_s": 43.084,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 6,
+     "start_s": 41.925,
+     "end_s": 43.104,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 7,
+     "start_s": 43.04,
+     "end_s": 44.139,
+     "ok": true,
+     "detail": "fit 0.26"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 0,
+     "start_s": 43.059,
+     "end_s": 44.174,
+     "ok": true,
+     "detail": "fit 0.32"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 1,
+     "start_s": 43.045,
+     "end_s": 44.18,
+     "ok": true,
+     "detail": "fit 0.30"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 2,
+     "start_s": 43.051,
+     "end_s": 44.191,
+     "ok": true,
+     "detail": "fit 0.41"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 4,
+     "start_s": 43.081,
+     "end_s": 44.204,
+     "ok": true,
+     "detail": "fit 0.35"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 3,
+     "start_s": 43.064,
+     "end_s": 44.208,
+     "ok": true,
+     "detail": "fit 0.43"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 5,
+     "start_s": 43.084,
+     "end_s": 44.227,
+     "ok": true,
+     "detail": "fit 0.28"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 6,
+     "start_s": 43.104,
+     "end_s": 44.265,
+     "ok": true,
+     "detail": "fit 0.33"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 7,
+     "start_s": 44.139,
+     "end_s": 44.945,
+     "ok": true,
+     "detail": "fit 0.41"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 0,
+     "start_s": 44.174,
+     "end_s": 44.957,
+     "ok": true,
+     "detail": "fit 0.40"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.092,
+     "ms": 1037,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapia&limit=12&offset=0&type=vacancy_type_internship&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: fisioterapia [estagio] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 1.13,
+     "ms": 978,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapeuta&limit=12&offset=0&type=vacancy_type_internship&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: fisioterapeuta [estagio] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 2.13,
+     "ms": 1024,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapia&limit=12&offset=0&type=vacancy_type_internship",
+     "status": 200,
+     "bytes": 7921,
+     "como": "consulta ao portal Gupy: fisioterapia [estagio] [BR] p1",
+     "achou": {
+      "vagas": 3,
+      "amostra": [
+       "Estágio em Fisioterapia- Nova Iguaçu",
+       "Estagiário de Fisioterapia - Botafogo",
+       "Estagiário de Fisioterapia - Copacabana"
+      ]
+     }
+    },
+    {
+     "t": 3.156,
+     "ms": 1048,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapeuta&limit=12&offset=0&type=vacancy_type_internship",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: fisioterapeuta [estagio] [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 0.1,
+     "ms": 10104,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Fisioterapia+Joinville&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 11910
+    },
+    {
+     "t": 0.098,
+     "ms": 10113,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+est%C3%A1gio+Fisioterapia+Joinville&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6782
+    },
+    {
+     "t": 10.23,
+     "ms": 692,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 10.232,
+     "ms": 749,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 10.231,
+     "ms": 1059,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+musculos&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia musculos p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 10.981,
+     "ms": 708,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-joinville-sc",
+     "status": 200,
+     "bytes": 495238,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Vagas de emprego para Fisioterapeuta em Joinville / SC",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 246,
+      "amostra": [
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta"
+      ]
+     }
+    },
+    {
+     "t": 10.922,
+     "ms": 871,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/",
+     "status": 200,
+     "bytes": 32603,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE ESTAGIO FISIOTERAPIA EM Santa Catarina / SC",
+      "jsonld_vagas": 5,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 36,
+      "links": 70,
+      "amostra": [
+       "PESSOA MONITORA DE ESTÁGIO DE FISIOTERAPIA - SC/SAO JOSE",
+       "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA - SC/SAO JOSE",
+       "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA - SC/SAO JOSE",
+       "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA -SC/JARAGUA DO SUL"
+      ]
+     }
+    },
+    {
+     "t": 11.29,
+     "ms": 1364,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+respiratorio&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia respiratorio p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.888,
+     "ms": 1170,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 12.483,
+     "ms": 701,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-joinville-sc?Page=2",
+     "status": 200,
+     "bytes": 495790,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta"
+      ]
+     }
+    },
+    {
+     "t": 12.654,
+     "ms": 969,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+neurologia&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia neurologia p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 13.058,
+     "ms": 797,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 13.483,
+     "ms": 779,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-joinville-sc?Page=3",
+     "status": 200,
+     "bytes": 493833,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta"
+      ]
+     }
+    },
+    {
+     "t": 13.655,
+     "ms": 1171,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+ortopedia&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia ortopedia p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 14.484,
+     "ms": 709,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-joinville-sc?Page=10",
+     "status": 200,
+     "bytes": 498160,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta"
+      ]
+     }
+    },
+    {
+     "t": 14.826,
+     "ms": 1065,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+cardiaca&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia cardiaca p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 15.891,
+     "ms": 1458,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+pediatrica&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia pediatrica p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 17.35,
+     "ms": 1267,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+musculos&limit=12&offset=0",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia musculos [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 18.617,
+     "ms": 1202,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+respiratorio&limit=12&offset=0",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia respiratorio [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 10.239,
+     "ms": 10252,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=estagio+fisioterapia+Joinville+vagas&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6928
+    },
+    {
+     "t": 10.234,
+     "ms": 10270,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=estagio+fisioterapia+site%3Asc.gov.br&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7618
+    },
+    {
+     "t": 10.241,
+     "ms": 10271,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=programa+est%C3%A1gio+fisioterapia+Santa+Catarina&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7185
+    },
+    {
+     "t": 19.82,
+     "ms": 1284,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+fisioterapia+neurologia&limit=12&offset=0",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: estagio fisioterapia neurologia [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 20.536,
+     "ms": 993,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/robots.txt",
+     "status": 200,
+     "bytes": 2006
+    },
+    {
+     "t": 21.529,
+     "ms": 755,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/fisioterapia",
+     "status": 200,
+     "bytes": 143806,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Estágio em Fisioterapia | Vagas para Estudantes de Fisioterapia",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 62,
+      "links": 194,
+      "amostra": [
+       "327312",
+       "328677",
+       "328676"
+      ]
+     }
+    },
+    {
+     "t": 22.492,
+     "ms": 849,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/sitemap.xml",
+     "status": 200,
+     "bytes": 257176
+    },
+    {
+     "t": 22.893,
+     "ms": 959,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vaga/327312",
+     "status": 200,
+     "bytes": 46175,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Estágio em FISIOTERAPIA em Paulínia - SP | Vaga 327312 | Super Estágios",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 10,
+      "links": 73,
+      "amostra": [
+       "Estágio em FISIOTERAPIA"
+      ]
+     }
+    },
+    {
+     "t": 23.292,
+     "ms": 859,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vaga/328677",
+     "status": 200,
+     "bytes": 47109,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Estágio em FISIOTERAPIA em Campinas - SP | Vaga 328677 | Super Estágios",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 10,
+      "links": 73,
+      "amostra": [
+       "Estágio em FISIOTERAPIA"
+      ]
+     }
+    },
+    {
+     "t": 23.693,
+     "ms": 1012,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/index/vagasEstagio.php",
+     "status": 200,
+     "bytes": 49758,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Vagas de Estágio Abertas | Super Estágios – Candidate-se Já",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 14,
+      "links": 82,
+      "amostra": [
+       "sao-paulo",
+       "rio-de-janeiro",
+       "belo-horizonte"
+      ]
+     }
+    },
+    {
+     "t": 24.093,
+     "ms": 805,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/",
+     "status": 200,
+     "bytes": 192070,
+     "como": "vaga de amostra do sitemap",
+     "achou": {
+      "jsonld_vagas": 0,
+      "urls_de_vaga_no_sitemap": 1339
+     }
+    },
+    {
+     "t": 24.892,
+     "ms": 731,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/index/vagasEstagio.php",
+     "status": 200,
+     "bytes": 49758,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 25.893,
+     "ms": 824,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/",
+     "status": 200,
+     "bytes": 192070,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 26.895,
+     "ms": 1082,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/acre",
+     "status": 200,
+     "bytes": 92651,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 28.039,
+     "ms": 1068,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/alagoas",
+     "status": 200,
+     "bytes": 83835,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 29.143,
+     "ms": 782,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/amapa",
+     "status": 200,
+     "bytes": 79958,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 30.143,
+     "ms": 1109,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/amazonas",
+     "status": 200,
+     "bytes": 78060,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 31.274,
+     "ms": 778,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/bahia",
+     "status": 200,
+     "bytes": 152106,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 32.274,
+     "ms": 793,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/ceara",
+     "status": 200,
+     "bytes": 151865,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 33.992,
+     "ms": 749,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta",
+     "status": 200,
+     "bytes": 498508,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "FISIOTERAPEUTA - INSTRUTOR DE PILATES - 1014",
+       "FISIOTERAPEUTA – ORTOPEDIA 1014",
+       "Fisioterapeuta",
+       "Fisioterapeuta"
+      ]
+     }
+    },
+    {
+     "t": 33.993,
+     "ms": 817,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/distrito-federal",
+     "status": 200,
+     "bytes": 152720,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 34.994,
+     "ms": 916,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/espirito-santo",
+     "status": 200,
+     "bytes": 153581,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 36.092,
+     "ms": 773,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/goias",
+     "status": 200,
+     "bytes": 107789,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 37.092,
+     "ms": 756,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/maranhao",
+     "status": 200,
+     "bytes": 151491,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 38.092,
+     "ms": 804,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/mato-grosso",
+     "status": 200,
+     "bytes": 127396,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 39.093,
+     "ms": 771,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/mato-grosso-do-sul",
+     "status": 200,
+     "bytes": 152099,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 40.092,
+     "ms": 837,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/minas-gerais",
+     "status": 200,
+     "bytes": 152859,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 41.092,
+     "ms": 784,
+     "etapa": "E6",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/estado/para",
+     "status": 200,
+     "bytes": 114345,
+     "como": "fase 2: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/"
+   },
+   "consultas": [
+    {
+     "query": "vagas estágio Fisioterapia Joinville",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://mariana-mg.curriculointerativo.com.br/",
+       "title": "Home - Emprega + Mariana 360",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-emprego",
+       "title": "Vagas de emprego para emprego | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-em-mariana-mg",
+       "title": "Vagas de emprego para mariana mg | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.bmvagas.com.br/",
+       "title": "Vagas Abertas · BM Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/",
+       "title": "Portal Gupy | Encontre Vagas de Emprego que Impulsionam sua Carreira",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/",
+       "title": "Vagas de Emprego: +1 Milhão de Oportunidades | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.netvagas.com.br/",
+       "title": "Vagas de empregos e candidatos para todo o Brasil - Netvagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://mariana-mg.curriculointerativo.com.br/vagas",
+       "title": "Vagas de Emprego - Emprega + Mariana 360",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://trabalheconosco.samarco.com/?locale=pt_BR",
+       "title": "Vagas Samarco",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Fisioterapia Joinville",
+     "status": "OK",
+     "n_resultados": 17,
+     "detalhe": "17 resultados",
+     "tentativas": 1,
+     "irrelevantes": 12,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.worldsurfleague.com/",
+       "title": "World Surf League - The global home of surfing",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-fisioterapia/Joinville%2C-SC",
+       "title": "Vagas de Fisioterapia em Joinville, SC (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.worldsurfleague.com/events/2026/ct/446/lexus-pipe-masters/main",
+       "title": "Lexus Pipe Masters 2026 | World Surf League",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/joinville-fisioterapeuta-joinville-vagas-SRCH_IL.0,9_IC4157599_KO10,34.htm",
+       "title": "10 vagas de fisioterapeuta joinville – Joinville | Glassdoor",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://origin.worldsurfleague.com/news",
+       "title": "Surfing News and Results | World Surf League",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.iot.com.br/trabalhe-conosco/",
+       "title": "Trabalhe Conosco – IOT",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://fantasy.worldsurfleague.com/",
+       "title": "World Surf League - WSL Fantasy: Build your Dream Team",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-para-fisioterapeuta/Joinville%2C-SC",
+       "title": "Vagas de Para fisioterapeuta em Joinville, SC (Urgente ...",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.worldsurfleague.com/events/2026/ct/445/meo-rip-curl-pro-portugal/main",
+       "title": "MEO Rip Curl Pro Portugal 2026 | World Surf League",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/joinville-fisioterapeuta-vagas-SRCH_IL.0,9_IC4157599_KO10,24.htm",
+       "title": "13 vagas de fisioterapeuta – Joinville | Glassdoor",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.worldsurfleague.com/events/2026/ct/543/philippines-pro/main",
+       "title": "Philippines Pro 2026 | World Surf League",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-joinville-sc",
+       "title": "Vagas de emprego para Fisioterapeuta em Joinville / SC - BNE",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.worldsurfleague.com/events/2026/lt/481/bioglan-bells-beach-longboard-classic/results",
+       "title": "Bioglan Bells Beach Longboard Classic - World Surf League",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www2.hapvida.com.br/trabalhe-conosco",
+       "title": "Trabalhe Conosco | Oportunidades de carreira | Hapvida",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.worldsurfleague.com/events/2026/qs/552/whitebuffalo-omaezaki-pro/main",
+       "title": "whitebuffalo OMAEZAKI PRO 2026 | World Surf League",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.worldsurfleague.com/events/2025/jun/452/wsl-world-junior-championships-philippines/main",
+       "title": "WSL World Junior Championships Philippines 2025",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.worldsurfleague.com/athletes/rankings",
+       "title": "WSL Rankings: Best Surfers on the 2026 Tour | World Surf League",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "estagio fisioterapia site:sc.gov.br",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-est%C3%A1gio-fisioterapia",
+       "title": "Vagas de Estágio fisioterapia (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-fisioterapia-estagio-vagas.html?vjk=6f1ed4c88a3597ed",
+       "title": "Vagas de Fisioterapia Estagio | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/est%C3%A1gio-em-fisioterapia-vagas",
+       "title": "Vagas de Estágio Em Fisioterapia em Brasil (889 vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/estagio-em-fisioterapia/",
+       "title": "Vagas de emprego de Estagio em fisioterapia | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.superestagios.com.br/vagas/fisioterapia",
+       "title": "Estágio em Fisioterapia | Vagas para Estudantes de Fisioterapia",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=estagio%20fisioterapia",
+       "title": "Vagas de estagio fisioterapia | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/estagio-em-fisioterapia-vagas-SRCH_KO0,23.htm",
+       "title": "190 vaga(s) de Estagio em fisioterapia – Brasil | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/est%C3%A1gio-em-fisioterapia-vagas-s%C3%A3o-paulo",
+       "title": "Vagas de Estágio Em Fisioterapia em São Paulo, São Paulo, Brasil (192 ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/estagio-em-fisioterapia/sao-paulo-sp/",
+       "title": "Vagas de emprego de Estagio em fisioterapia em São Paulo, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-est%c3%a1gio-fisioterapia-vagas.html?vjk=7e467e0c2a711145",
+       "title": "Vagas de Estágio Fisioterapia - Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-est%C3%A1gio-fisioterapia-vagas.html?vjk=7e467e0c2a711145",
+       "title": "Vagas de Estágio Fisioterapia - Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "estagio fisioterapia Joinville vagas",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://portal.ciee.org.br/",
+       "title": "Estágios e Jovem Aprendiz | CIEE - Oportunidades para o Futuro - CIEE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.superestagios.com.br/index/",
+       "title": "Super Estágios | Contrate estagiários: recrutamento sem custo",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.ciadeestagios.com.br/",
+       "title": "Companhia de Estágios - Faz o amanhã",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/programa-de-est%C3%A1gio-vagas",
+       "title": "Vagas de Programa De Estágio em Brasil (11,000+ vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.ciee.org.br/quero-uma-vaga/estagio/",
+       "title": "Estágio - Encontre a vaga que completa você - CIEE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/estagio-vagas",
+       "title": "Vagas de Estagio em Brasil (10,000+ vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.estagiotrainee.com/vagas-programas-estagio",
+       "title": "Programas de Estágio profissional abertos agora",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.espro.org.br/categorias/estagio/",
+       "title": "Estágio | Portal Espro",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/est%C3%A1gio-vagas-SRCH_KO0,7.htm",
+       "title": "36.535 vaga(s) de Estágio – Brasil | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-est%c3%a1gio-vagas.html",
+       "title": "Vagas de Estágio | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-est%C3%A1gio-vagas.html",
+       "title": "Vagas de Estágio | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "programa estágio fisioterapia Santa Catarina",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 9,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf",
+       "title": "Download do Programa de Imposto de Renda — Receita Federal",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.dicio.com.br/programa/",
+       "title": "Programa - Dicio, Dicionário Online de Português",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://programaleiloes.com/",
+       "title": "Programa Leilões | Leilões Rurais - Leilões de Gado",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://programa.design/",
+       "title": "Interior Design Project Management Software | Programa",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://pt.wikipedia.org/wiki/Programa_de_computador",
+       "title": "Programa de computador – Wikipédia, a enciclopédia livre",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://programamenu.com.br/",
+       "title": "Bradesco Programa Menu - Home",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portuguesaletra.com/duvidas/programa-ou-progama/",
+       "title": "Programa ou progama? - Português à Letra",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://support.microsoft.com/pt-br/windows/apps/uninstall-or-remove-apps-and-programs-in-windows",
+       "title": "Desinstalar ou remover aplicações e programas no Windows",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://learn.microsoft.com/pt-br/answers/questions/4039311/arquivo-program-na-aba-de-inicializar-do-gerenciad",
+       "title": "Arquivo \"program\" na aba de inicializar do Gerenciador de Tarefas?",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/mds/pt-br/acoes-e-programas",
+       "title": "Ações e programas — Ministério do Desenvolvimento e ... - gov",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "2 paginas de vaga lidas",
+      "total_na_fonte": 5,
+      "vagas": 5,
+      "start_s": 11.886,
+      "end_s": 13.855
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/",
+     "detalhe": "5 JobPosting em https://www.melhoresempregos.com/vagas-de-estagio-fisioterapia-em-sc/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.229,
+     "e5_end_s": 11.885,
+     "fonte_valida": true
+    },
+    {
+     "key": "mariana-mg.curriculointerativo.com.br",
+     "host": "mariana-mg.curriculointerativo.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://mariana-mg.curriculointerativo.com.br/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-de-emprego",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia Joinville vagas",
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.bmvagas.com.br",
+     "host": "vagas.bmvagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.bmvagas.com.br/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.gupy.io",
+     "host": "portal.gupy.io",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.gupy.io/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville",
+      "estagio fisioterapia site:sc.gov.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ja conectada (E3a: Gupy portal)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "netvagas.com.br",
+     "host": "netvagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.netvagas.com.br/",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "trabalheconosco.samarco.com",
+     "host": "trabalheconosco.samarco.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://trabalheconosco.samarco.com/?locale=pt_BR",
+     "queries": [
+      "vagas estágio Fisioterapia Joinville",
+      "vagas estágio Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "worldsurfleague.com",
+     "host": "worldsurfleague.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.worldsurfleague.com/",
+     "queries": [
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-fisioterapia/Joinville%2C-SC",
+     "queries": [
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "estagio fisioterapia site:sc.gov.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/joinville-fisioterapeuta-joinville-vagas-SRCH_IL.0,9_IC4157599_KO10,34.htm",
+     "queries": [
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville",
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "origin.worldsurfleague.com",
+     "host": "origin.worldsurfleague.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://origin.worldsurfleague.com/news",
+     "queries": [
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "iot.com.br",
+     "host": "iot.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.iot.com.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "fantasy.worldsurfleague.com",
+     "host": "fantasy.worldsurfleague.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://fantasy.worldsurfleague.com/",
+     "queries": [
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-joinville-sc",
+     "queries": [
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 80,
+      "vagas": 70,
+      "start_s": 12.472,
+      "end_s": 15.323
+     },
+     "guess_gupy": false,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-joinville-sc",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-joinville-sc",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.23,
+     "e5_end_s": 12.471,
+     "fonte_valida": true
+    },
+    {
+     "key": "www2.hapvida.com.br",
+     "host": "www2.hapvida.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www2.hapvida.com.br/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Fisioterapia Joinville",
+      "trabalhe conosco Fisioterapia Joinville"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/est%C3%A1gio-em-fisioterapia-vagas",
+     "queries": [
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia Joinville vagas",
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/estagio-em-fisioterapia/",
+     "queries": [
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia site:sc.gov.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "superestagios.com.br",
+     "host": "superestagios.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.superestagios.com.br/vagas/fisioterapia",
+     "queries": [
+      "estagio fisioterapia site:sc.gov.br",
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "8 paginas de vaga lidas",
+      "total_na_fonte": 2,
+      "vagas": 2,
+      "start_s": 24.89,
+      "end_s": 33.144
+     },
+     "guess_gupy": false,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.superestagios.com.br/vagas/fisioterapia",
+     "detalhe": "2 JobPosting em https://www.superestagios.com.br/vaga/328677",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 6,
+     "e5_start_s": 20.529,
+     "e5_end_s": 24.889,
+     "fonte_valida": true
+    },
+    {
+     "key": "portal.ciee.org.br",
+     "host": "portal.ciee.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.ciee.org.br/",
+     "queries": [
+      "estagio fisioterapia Joinville vagas",
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ciadeestagios.com.br",
+     "host": "ciadeestagios.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.ciadeestagios.com.br/",
+     "queries": [
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "estagiotrainee.com",
+     "host": "estagiotrainee.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.estagiotrainee.com/vagas-programas-estagio",
+     "queries": [
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "espro.org.br",
+     "host": "espro.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.espro.org.br/categorias/estagio/",
+     "queries": [
+      "estagio fisioterapia Joinville vagas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina",
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "dicio.com.br",
+     "host": "dicio.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.dicio.com.br/programa/",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 5,
+      "vence": "2027-01-10T08:25:13"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "programaleiloes.com",
+     "host": "programaleiloes.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://programaleiloes.com/",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "programa.design",
+     "host": "programa.design",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://programa.design/",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 8,
+      "vence": "2027-01-10T01:09:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "pt.wikipedia.org",
+     "host": "pt.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pt.wikipedia.org/wiki/Programa_de_computador",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "programamenu.com.br",
+     "host": "programamenu.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://programamenu.com.br/",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portuguesaletra.com",
+     "host": "portuguesaletra.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portuguesaletra.com/duvidas/programa-ou-progama/",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "support.microsoft.com",
+     "host": "support.microsoft.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://support.microsoft.com/pt-br/windows/apps/uninstall-or-remove-apps-and-programs-in-windows",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "learn.microsoft.com",
+     "host": "learn.microsoft.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://learn.microsoft.com/pt-br/answers/questions/4039311/arquivo-program-na-aba-de-inicializar-do-gerenciad",
+     "queries": [
+      "programa estágio fisioterapia Santa Catarina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Estágio em Fisioterapia- Nova Iguaçu",
+     "company": "UNIG Carreiras",
+     "location": "Nova Iguaçu, Rio de Janeiro",
+     "url": "https://vemserunig.gupy.io/job/eyJqb2JJZCI6MTMwMjYzMjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um(a) estagiário(a) de Fisioterapia para integrar nossa equipe, proporcionando suporte às atividades desenvolvidas na área e oportunidade de aprendizado prático, contribuindo para sua formação acadêmica e profissional. Responsabilidades e atribuiçõesAuxiliar os atendimentos real…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Nova Iguaçu",
+     "new_source": false,
+     "rank": 0,
+     "term": "fisioterapia",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 3.156,
+     "e7_end_s": 4.029,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estagiário de Fisioterapia - Botafogo",
+     "company": "Vitus",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://vitus.gupy.io/job/eyJqb2JJZCI6MTI5MzkwOTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos um Grupo formado por marcas que possuem mais de 45 anos de experiência na área da saúde, e estamos presentes nos estados do Rio de Janeiro e São Paulo realizando mais de 456 mil consultas anuais e cuidando da vida de mais de 100 mil pacientes. Nossa identidade foi construída equilibrando o fo…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 1,
+     "term": "fisioterapia",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 3.156,
+     "e7_end_s": 4.031,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estagiário de Fisioterapia - Copacabana",
+     "company": "Vitus",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://vitus.gupy.io/job/eyJqb2JJZCI6MTI5MDg3MzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos um Grupo formado por marcas que possuem mais de 45 anos de experiência na área da saúde, e estamos presentes nos estados do Rio de Janeiro e São Paulo realizando mais de 456 mil consultas anuais e cuidando da vida de mais de 100 mil pacientes. Nossa identidade foi construída equilibrando o fo…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 2,
+     "term": "fisioterapia",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 3.157,
+     "e7_end_s": 4.023,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "PESSOA MONITORA DE ESTÁGIO DE FISIOTERAPIA - SC/SAO JOSE",
+     "company": "Empresa Confidencial",
+     "location": "São José, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-de-estagio-de-fisioterapia-sc-sao-jose/sao-jose-sc/1359038/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA DE ESTÁGIO DE FISIOTERAPIA - SC/SAO JOSE em São José.",
+     "remote": false,
+     "uf": "SC",
+     "city": "São José",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 13.856,
+     "e7_end_s": 14.846,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA - SC/SAO JOSE",
+     "company": "Empresa Confidencial",
+     "location": "São José, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-de-estagio-fisioterapia-sc-sao-jose/sao-jose-sc/1136469/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA - SC/SAO JOSE em São José.",
+     "remote": false,
+     "uf": "SC",
+     "city": "São José",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 13.856,
+     "e7_end_s": 14.853,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA -SC/JARAGUA DO SUL",
+     "company": "Empresa Confidencial",
+     "location": "Jaraguá do Sul, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-de-estagio-fisioterapia-sc-jaragua-do-sul/jaragua-do-sul-sc/930662/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA DE ESTAGIO - FISIOTERAPIA -SC/JARAGUA DO SUL em Jaraguá do Sul.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Jaraguá do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 13.856,
+     "e7_end_s": 14.857,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA ESTAGIO - FISIOTERAPIA - JOINVILLE/SC",
+     "company": "Empresa Confidencial",
+     "location": "Joinville, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-estagio-fisioterapia-joinville-sc/joinville-sc/30970/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA ESTAGIO - FISIOTERAPIA - JOINVILLE/SC em Joinville.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Joinville",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 13.857,
+     "e7_end_s": 14.855,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Instituição Bethesda",
+     "location": "Joinville, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-joinville-sc/fisioterapeuta/6038736",
+     "source": "bne.com.br",
+     "snippet": "Venha fazer parte da nossa equipe! A instituição bethesda, localizada em pirabeiraba, joinville, está com diversas oportunidades de emprego abertas nas áreas hospitalar e residenci",
+     "remote": false,
+     "uf": "SC",
+     "city": "Joinville",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 15.327,
+     "e7_end_s": 16.797,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.89,
+     "fit_area_adjacente": 0.69,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Biophysis",
+     "location": "Joinville, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-joinville-sc/fisioterapeuta/5164499",
+     "source": "bne.com.br",
+     "snippet": "A biophysis está em busca de um fisioterapeuta para dar aulas de pilates. Requisitos: Ter no mínimo de experiência em pilates (aparelhos, solo e acessórios) disponibilidade no",
+     "remote": false,
+     "uf": "SC",
+     "city": "Joinville",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 15.328,
+     "e7_end_s": 16.769,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.57,
+     "fit_nivel_acima": 0.86,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Maislaser Joinville",
+     "location": "Joinville, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-joinville-sc/fisioterapeuta/5022778",
+     "source": "bne.com.br",
+     "snippet": "O trabalho da aplicadora de laser consiste especificamente em realizar os procedimentos de depilação a laser nos clientes e realizar revendas para os mesmo. Responsabilidades e",
+     "remote": false,
+     "uf": "SC",
+     "city": "Joinville",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.23,
+     "e7_start_s": 15.328,
+     "e7_end_s": 16.588,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.25,
+     "fit_nivel_acima": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Cooperativa Integra",
+     "location": "Porto União, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-porto-uniao-sc/fisioterapeuta/6272289",
+     "source": "bne.com.br",
+     "snippet": "Oportunidade para fisioterapeuta em Porto União/SC. Realização de visitas domiciliares de drenagem linfática em pacientes com câncer de pulmão em tratamento com a medicação lorbren Formação em fisioterapia. Experiência e/ou especialização em dermato funcional. Disponibilidade para atendimentos domi…",
+     "remote": false,
+     "uf": "SC",
+     "city": "Porto União",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.45,
+     "e7_start_s": 15.328,
+     "e7_end_s": 16.613,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.79,
+     "fit_area_adjacente": 0.37,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Ottimiza Rh Estratégico",
+     "location": "Criciúma, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-criciuma-sc/fisioterapeuta/6270979",
+     "source": "bne.com.br",
+     "snippet": "Atividades O Fisioterapeuta é responsável por promover a recuperação e a reabilitação física dos pacientes, utilizando técnicas e métodos adequados. As principais responsabilidades",
+     "remote": false,
+     "uf": "SC",
+     "city": "Criciúma",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.6,
+     "e7_start_s": 15.328,
+     "e7_end_s": 16.837,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.53,
+     "fit_nivel_acima": 0.79,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Bett Transportes Ltda",
+     "location": "Criciúma, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-criciuma-sc/fisioterapeuta/6209316",
+     "source": "bne.com.br",
+     "snippet": "Atendimentos fisioterapêuticos em uma clínica de terapias especializadas, com foco no tratamento da coluna vertebral. Suas responsabilidades incluem avaliar os pacientes, planejar",
+     "remote": false,
+     "uf": "SC",
+     "city": "Criciúma",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.56,
+     "e7_start_s": 15.328,
+     "e7_end_s": 16.638,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.81,
+     "fit_area_adjacente": 0.43,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "*******",
+     "location": "Brusque, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-brusque-sc/fisioterapeuta/6088579",
+     "source": "bne.com.br",
+     "snippet": "Atividades o fisioterapeuta é responsável por promover a recuperação e a reabilitação física dos pacientes, utilizando técnicas e métodos adequados. As principais responsabilidades Requisitos e qualificações graduação em fisioterapia registro no conselho regional de fisioterapia (crefito) habilidad…",
+     "remote": false,
+     "uf": "SC",
+     "city": "Brusque",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.33,
+     "e7_start_s": 15.328,
+     "e7_end_s": 16.732,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.17,
+     "fit_nivel_acima": 0.86,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Laser Dream",
+     "location": "Chapecó, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-chapeco-sc/fisioterapeuta/5935045",
+     "source": "bne.com.br",
+     "snippet": "Vaga para fisioterapeuta para tratamentos de depilação a laser. Requisitos: Formação completa em fisioterapia. experiência em estética e vendas de tratamentos estéticos será um dif",
+     "remote": false,
+     "uf": "SC",
+     "city": "Chapecó",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.35,
+     "e7_start_s": 15.328,
+     "e7_end_s": 16.621,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.16,
+     "fit_nivel_acima": 0.66,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "DOUTOR HÉRNIA",
+     "location": "Tubarão, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-tubarao-sc/fisioterapeuta/5714987",
+     "source": "bne.com.br",
+     "snippet": "Vaga para fisioterapeuta na empresa doutor hérnia, para mais informações entrar em contato através do e-Mail (Email Confidencial).",
+     "remote": false,
+     "uf": "SC",
+     "city": "Tubarão",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.35,
+     "e7_start_s": 16.588,
+     "e7_end_s": 17.787,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.25,
+     "fit_nivel_acima": 0.82,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Espaçolaser",
+     "location": "Araranguá, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-ararangua-sc/fisioterapeuta/6129103",
+     "source": "bne.com.br",
+     "snippet": "Venha ser uma especialista do laser com a gente! O que você precisa ter? - Fisioterapeuta, biomedica ou esteticista - Crefito, crnm ou cnpb ativo - Desejável pós-Graduação em derm",
+     "remote": false,
+     "uf": "SC",
+     "city": "Araranguá",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.33,
+     "e7_start_s": 16.613,
+     "e7_end_s": 17.769,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.78,
+     "fit_area_adjacente": 0.16,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "APAE de Guaramirim",
+     "location": "Guaramirim, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-guaramirim-sc/fisioterapeuta/5953870",
+     "source": "bne.com.br",
+     "snippet": "A apae de guaramirim contrata fisioterapeuta com carga horária de 28 horas semanais. , ou via (Informação Confidencial) descrevendo no campo assunto a vaga que quer se candidatar e",
+     "remote": false,
+     "uf": "SC",
+     "city": "Guaramirim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.37,
+     "e7_start_s": 16.621,
+     "e7_end_s": 17.774,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.27,
+     "fit_nivel_acima": 0.86,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "fisiovase",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-florianopolis-sc/fisioterapeuta/6067797",
+     "source": "bne.com.br",
+     "snippet": "Estamos contratando fisioterapeuta com formação em pilates. Requisitos: - Graduação em fisioterapia - Conselho ativo - Certificação em pilates - Disponibilidade manhã e tarde Perfi",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.27,
+     "e7_start_s": 16.638,
+     "e7_end_s": 17.777,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.8,
+     "fit_area_adjacente": 0.17,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "NAR - Núcleo Avançado de Reabilitação",
+     "location": "Painel, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-painel-sc/fisioterapeuta/5915734",
+     "source": "bne.com.br",
+     "snippet": "Estamos ampliando nossa equipe e buscamos um/a fisioterapeuta com os seguintes requisitos: Obrigatório ter especialização nas três áreas: rpg, terapia manual e pilates Se você pree",
+     "remote": false,
+     "uf": "SC",
+     "city": "Painel",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.51,
+     "e7_start_s": 16.732,
+     "e7_end_s": 17.908,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.73,
+     "fit_area_adjacente": 0.17,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Clínica de Fisioterapia Bela Vista Ltda",
+     "location": "São José, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-jose-sc/fisioterapeuta/5915493",
+     "source": "bne.com.br",
+     "snippet": "Fisioterapia em geral fisioterapia ortopédica e traumatológica, nerológica, pélvica.",
+     "remote": false,
+     "uf": "SC",
+     "city": "São José",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.64,
+     "e7_start_s": 16.769,
+     "e7_end_s": 17.934,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.88,
+     "fit_area_adjacente": 0.65,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Reequilíbrio do Corpo",
+     "location": "São José, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-jose-sc/fisioterapeuta/5883681",
+     "source": "bne.com.br",
+     "snippet": "Fisioterapia Geral, Ortopedia, traumato, pelvica, neurologicos, etc",
+     "remote": false,
+     "uf": "SC",
+     "city": "São José",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 16.798,
+     "e7_end_s": 17.963,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.52,
+     "fit_nivel_acima": 0.91,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Clinica de Autismo Pipo",
+     "location": "Blumenau, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-blumenau-sc/fisioterapeuta/5856424",
+     "source": "bne.com.br",
+     "snippet": "O profissional deverá aplicar técnicas baseadas em evidências, promovendo autonomia e qualidade de vida.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Blumenau",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 16.837,
+     "e7_end_s": 17.998,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Monteiro Consultoria e Soluções em Serviços Ltda.",
+     "location": "Bom Jesus, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-bom-jesus-sc/fisioterapeuta/5801506",
+     "source": "bne.com.br",
+     "snippet": "Execução de oficinas integradas de promoção da saúde, bem-estar e qualidade de vida dos idosos participantes do Projeto “Viver Bem 60+: Saúde Integrada para Idosos”.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Bom Jesus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 17.769,
+     "e7_end_s": 19.011,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "APAE",
+     "location": "Schroeder, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-schroeder-sc/fisioterapeuta/5742937",
+     "source": "bne.com.br",
+     "snippet": "Estamos selecionando currículos para área da saúde, as vagas são para fisioterapeuta, fonoaudiólogo, neurologista, psicólogo e terapeuta ocupacional, descrevendo no corpo do email",
+     "remote": false,
+     "uf": "SC",
+     "city": "Schroeder",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.39,
+     "e7_start_s": 17.774,
+     "e7_end_s": 19.155,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.47,
+     "fit_nivel_acima": 0.81,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Clinica Osteon",
+     "location": "Navegantes, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-navegantes-sc/fisioterapeuta/6170102",
+     "source": "bne.com.br",
+     "snippet": "Contrata-Se fisioterapeuta navegantes - Contrata-Se fisioterapeuta para período da tarde de segunda a sexta em clínica de vaga: meio período, efetivo/clt ou contrato terceirizadoho",
+     "remote": false,
+     "uf": "SC",
+     "city": "Navegantes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.21,
+     "e7_start_s": 17.777,
+     "e7_end_s": 19.024,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.89,
+     "fit_area_adjacente": 0.19,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Shéridan Coach",
+     "location": "Itajaí, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-itajai-sc/fisioterapeuta/5626783",
+     "source": "bne.com.br",
+     "snippet": "Fisioterapeuta cardiorespiratória itajai - Se você é fisioterapeuta e tem paixão por cuidar e evoluir, essa vaga é pra você! Estamos em busca de uma profissional formada, dedicada,",
+     "remote": false,
+     "uf": "SC",
+     "city": "Itajaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 17.787,
+     "e7_end_s": 19.096,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.15,
+     "fit_nivel_acima": 0.82,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Empresa confidencial",
+     "location": "Itajaí, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-itajai-sc/fisioterapeuta/5586055",
+     "source": "bne.com.br",
+     "snippet": "Fisioterapeuta cardiorespiratória itajai - se você é fisioterapeuta e tem paixão por cuidar e evoluir, essa vaga é pra você! Estamos em busca de uma profissional formada, dedicada,",
+     "remote": false,
+     "uf": "SC",
+     "city": "Itajaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.24,
+     "e7_start_s": 17.908,
+     "e7_end_s": 19.219,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.79,
+     "fit_area_adjacente": 0.15,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Confidencial",
+     "location": "Imbituba, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-imbituba-sc/fisioterapeuta/5531635",
+     "source": "bne.com.br",
+     "snippet": "Estamos recrutando profissionais para atendimento home care para paciente acamada com quadro de esclerose lateral amiotrófica (ela). Fisioterapeuta com especialização no método bo",
+     "remote": false,
+     "uf": "SC",
+     "city": "Imbituba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 17.934,
+     "e7_end_s": 19.206,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.83,
+     "fit_area_adjacente": 0.45,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Biofisio Centro de Reabilitação",
+     "location": "Balneário Camboriú, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-balneario-camboriu-sc/fisioterapeuta/5519476",
+     "source": "bne.com.br",
+     "snippet": "Clínica de fisioterapia no centro de bc está em processo de seleção para contratação de fisioterapeuta para atuação no período da manhã. Desejável: • experiência prévia em ate",
+     "remote": false,
+     "uf": "SC",
+     "city": "Balneário Camboriú",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.46,
+     "e7_start_s": 17.963,
+     "e7_end_s": 19.237,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.84,
+     "fit_area_adjacente": 0.25,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Cooperativa Integra",
+     "location": "Canoinhas, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-canoinhas-sc/fisioterapeuta/5501863",
+     "source": "bne.com.br",
+     "snippet": "Estimado(a) candidato(a), nós da integra cooperativa dos profissionais temos o prazer de estender uma oferta de emprego para o cargo de fisioterapeuta. Nosso time é composto po",
+     "remote": false,
+     "uf": "SC",
+     "city": "Canoinhas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.51,
+     "e7_start_s": 17.999,
+     "e7_end_s": 19.295,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.78,
+     "fit_area_adjacente": 0.58,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Solúvia",
+     "location": "Blumenau, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-blumenau-sc/fisioterapeuta/5375297",
+     "source": "bne.com.br",
+     "snippet": "A solúvia está com uma vaga para fisioterapeuta - instrutor(a) de pilates para trabalhar de forma próxima e personalizada com os alunos. Requisitos: Graduação em fisioterapia com",
+     "remote": false,
+     "uf": "SC",
+     "city": "Blumenau",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.24,
+     "e7_start_s": 19.011,
+     "e7_end_s": 20.133,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.2,
+     "fit_nivel_acima": 0.82,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Ottimiza Rh Estratégico",
+     "location": "Tijucas, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-tijucas-sc/fisioterapeuta/5331603",
+     "source": "bne.com.br",
+     "snippet": "Clínica especializada em coluna com de de atuação no mercado, especializada no tratamento de disfunções da coluna vertebral, está em busca de fisioterapeuta com ou sem experiênci",
+     "remote": false,
+     "uf": "SC",
+     "city": "Tijucas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 19.024,
+     "e7_end_s": 20.137,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.91,
+     "fit_area_adjacente": 0.56,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Clinica de Pilates",
+     "location": "Imbuia, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-imbuia-sc/fisioterapeuta/5321194",
+     "source": "bne.com.br",
+     "snippet": "Clinica de pilates no capão da imbuia contrata: Com fácil acesso ao bairro capão da imbuia (próx ao jd botânico) Com experiência anterior na área de instrutor de pilates, com cre",
+     "remote": false,
+     "uf": "SC",
+     "city": "Imbuia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.4,
+     "e7_start_s": 19.096,
+     "e7_end_s": 20.489,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.57,
+     "fit_area_adjacente": 0.35,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "APAE de Balneário Camboriú",
+     "location": "Balneário Camboriú, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-balneario-camboriu-sc/fisioterapeuta/5319673",
+     "source": "bne.com.br",
+     "snippet": "A apae de balneário camboriú busca fisioterapeuta para atuar 20h semanais. Nível superior concluído é requisito. Requisitos: - nível superior em fisioterapia concluído. Benefícios",
+     "remote": false,
+     "uf": "SC",
+     "city": "Balneário Camboriú",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.27,
+     "e7_start_s": 19.155,
+     "e7_end_s": 20.328,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.14,
+     "fit_nivel_acima": 0.86,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Abrigo Mão Amiga",
+     "location": "Cerro Negro, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-cerro-negro-sc/fisioterapeuta/5193788",
+     "source": "bne.com.br",
+     "snippet": "O abrigo mão amiga contrata fisioterapeuta. A vaga é para cerroituporanga - sc. Requisitos: Experiência como fisioterapeuta. Benefícios: Não informados. Salário: Não informado.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Cerro Negro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.32,
+     "e7_start_s": 19.206,
+     "e7_end_s": 20.359,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.22,
+     "fit_nivel_acima": 0.82,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Clínica Levittá",
+     "location": "Criciúma, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-criciuma-sc/fisioterapeuta/5173836",
+     "source": "bne.com.br",
+     "snippet": "A clínica levittá em criciúma/sc busca um fisioterapeuta para atuar com terapias manuais. Responsabilidades: Preencher prontuários e evoluções produzir vídeos informativos nas r",
+     "remote": false,
+     "uf": "SC",
+     "city": "Criciúma",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.34,
+     "e7_start_s": 19.219,
+     "e7_end_s": 20.386,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.46,
+     "fit_nivel_acima": 0.83,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Attitude pilates",
+     "location": "Itajaí, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-itajai-sc/fisioterapeuta/5158312",
+     "source": "bne.com.br",
+     "snippet": "Estamos com uma nova vaga para fisioterapeuta formada ou cursando os últimos períodos para atuar como instrutora de pilates em nosso estúdio na cidade de itajaí no período do dia",
+     "remote": false,
+     "uf": "SC",
+     "city": "Itajaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 19.238,
+     "e7_end_s": 20.392,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Complexo Muse",
+     "location": "Tubarão, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-tubarao-sc/fisioterapeuta/5140465",
+     "source": "bne.com.br",
+     "snippet": "Contrata-se fisioterapeuta com experiência em tubarão - sc.(informação confidencial)",
+     "remote": false,
+     "uf": "SC",
+     "city": "Tubarão",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.16,
+     "e7_start_s": 19.295,
+     "e7_end_s": 20.446,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.16,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Clínica Osteon",
+     "location": "Itapema, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-itapema-sc/fisioterapeuta/5129956",
+     "source": "bne.com.br",
+     "snippet": "Contrata-se fisioterapeuta na clinica osteon em itapema - meia praia horário de segunda a sexta - meio periodo salário a combinar entre em contato com clínica osteo",
+     "remote": false,
+     "uf": "SC",
+     "city": "Itapema",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.43,
+     "e7_start_s": 20.133,
+     "e7_end_s": 21.226,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.26,
+     "fit_nivel_acima": 0.83,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "JR CENTRO GERIATRICO",
+     "location": "Navegantes, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-navegantes-sc/fisioterapeuta/5115508",
+     "source": "bne.com.br",
+     "snippet": "Lar de idosos jr centro geriátrico esta em busca de profissional fisioterapeuta para realização de atividades em grupos e individuais . (email confidencial).",
+     "remote": false,
+     "uf": "SC",
+     "city": "Navegantes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.41,
+     "e7_start_s": 20.137,
+     "e7_end_s": 21.228,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.89,
+     "fit_area_adjacente": 0.37,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Ar Saude",
+     "location": "Blumenau, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-blumenau-sc/fisioterapeuta/5098402",
+     "source": "bne.com.br",
+     "snippet": "Profissional para atuar com ginástica laboral duas vezes por semana.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Blumenau",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.41,
+     "e7_start_s": 20.328,
+     "e7_end_s": 21.461,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.41,
+     "fit_nivel_acima": 0.87,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Empresa confidencial",
+     "location": "Palhoça, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-palhoca-sc/fisioterapeuta/5080253",
+     "source": "bne.com.br",
+     "snippet": "Estamos buscando profissionais de educação física e/ou fisioterapeutas para fazer parte do nosso time. A vaga requer profissionais capacitados e comprometidos com a área da saúde e",
+     "remote": false,
+     "uf": "SC",
+     "city": "Palhoça",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.6,
+     "e7_start_s": 20.359,
+     "e7_end_s": 21.567,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.81,
+     "fit_area_adjacente": 0.35,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Ar Saude",
+     "location": "São José, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-jose-sc/fisioterapeuta/5016032",
+     "source": "bne.com.br",
+     "snippet": "Profissional para atuar com ginástica laboral duas vezes por semana.",
+     "remote": false,
+     "uf": "SC",
+     "city": "São José",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.55,
+     "e7_start_s": 20.386,
+     "e7_end_s": 21.634,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.46,
+     "fit_nivel_acima": 0.88,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Garcia",
+     "location": "Blumenau, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-blumenau-sc/fisioterapeuta/4999261",
+     "source": "bne.com.br",
+     "snippet": "Você é apaixonado por cuidar das pessoas e promover qualidade de vida? Estamos em busca de um fisioterapeuta/instrutor de pilates comprometido, que enxergue na saúde uma missão e t",
+     "remote": false,
+     "uf": "SC",
+     "city": "Blumenau",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.55,
+     "e7_start_s": 20.393,
+     "e7_end_s": 21.601,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.41,
+     "fit_nivel_acima": 0.79,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Empresa confidencial",
+     "location": "Lages, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-lages-sc/fisioterapeuta/5551335",
+     "source": "bne.com.br",
+     "snippet": "Vaga para fisioterapeuta com formação completa em fisioterapia, crefito ativo, disponibilidade de horários e disponibilidade para trabalhar em lages ou palhoça.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Lages",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.22,
+     "e7_start_s": 20.446,
+     "e7_end_s": 21.664,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.81,
+     "fit_area_adjacente": 0.11,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Dr Hérnia",
+     "location": "Campos Novos, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-campos-novos-sc/fisioterapeuta/4971868",
+     "source": "bne.com.br",
+     "snippet": "Fisioterapeuta 30 horas semanais salário r$2.700,00 + 500,00 ajuda de custo+ premiação por produtividade seguir um protocolo da franquia e ter habilidade para vendas",
+     "remote": false,
+     "uf": "SC",
+     "city": "Campos Novos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.31,
+     "e7_start_s": 20.489,
+     "e7_end_s": 21.653,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.24,
+     "fit_nivel_acima": 0.86,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Estágio em FISIOTERAPIA",
+     "company": "CONFIDENCIAL",
+     "location": "Paulínia, SP, BR",
+     "url": "https://www.superestagios.com.br/vaga/327312",
+     "source": "superestagios.com.br",
+     "snippet": "Vaga de estágio em FISIOTERAPIA disponível em Paulínia - SP. Auxiliar no atendimento de pacientes na área de fisioterapia, com foco em reabilitação neurológica; Acompanhar e apoiar a realização de exercícios terapêuticos, incluindo atividades em piscina (hidroterapia); Suporte com o desenvolvimento…",
+     "remote": false,
+     "uf": "SP",
+     "city": "Paulínia",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 33.145,
+     "e7_end_s": 33.939,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estágio em FISIOTERAPIA",
+     "company": "CONFIDENCIAL",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.superestagios.com.br/vaga/328677",
+     "source": "superestagios.com.br",
+     "snippet": "Vaga de estágio em FISIOTERAPIA disponível em Campinas - SP. Auxiliar no acolhimento e orientação dos membros durante a jornada de recuperação; apoiar a realização e o registro de avaliações (Recovery Map); prestar suporte na utilização de equipamentos e ambientes de recuperação, como botas de comp…",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 33.145,
+     "e7_end_s": 33.99,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "FISIOTERAPEUTA - INSTRUTOR DE PILATES - 1014",
+     "company": "RH FRANQUIA ASSESSORIA EM RECURSOS HUMANOS EIRELI - ME",
+     "location": "São José dos Pinhais, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-jose-dos-pinhais-pr/fisioterapeuta/6281037",
+     "source": "bne.com.br",
+     "snippet": "Responsabilidades: Ministrar aulas de pilates de acordo com a metodologia do espaço; orientar os alunos quanto à execução correta dos exercícios, postura, respiração e movimentos;",
+     "remote": false,
+     "uf": "PR",
+     "city": "São José dos Pinhais",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 41.924,
+     "e7_end_s": 43.059,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "FISIOTERAPEUTA – ORTOPEDIA 1014",
+     "company": "RH FRANQUIA ASSESSORIA EM RECURSOS HUMANOS EIRELI - ME",
+     "location": "São José dos Pinhais, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-jose-dos-pinhais-pr/fisioterapeuta/6275330",
+     "source": "bne.com.br",
+     "snippet": "Realizar avaliações físicas e funcionais dos pacientes; executar atendimentos de fisioterapia na área de ortopedia; desenvolver e aplicar planos de tratamento e reabilitação; reali",
+     "remote": false,
+     "uf": "PR",
+     "city": "São José dos Pinhais",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.33,
+     "e7_start_s": 41.925,
+     "e7_end_s": 43.051,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Plus Health",
+     "location": "Santo André, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-santo-andre-sp/fisioterapeuta/6292490",
+     "source": "bne.com.br",
+     "snippet": "Resumo da Vaga Estamos em busca de uma pessoa Fisioterapeuta com especialização em Ergonomia para integrar nossa equipe em Santo André/SP. Se você é apaixonado(a) por promover o be",
+     "remote": false,
+     "uf": "SP",
+     "city": "Santo André",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.48,
+     "e7_start_s": 41.925,
+     "e7_end_s": 43.064,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Empresa confidencial",
+     "location": "Teresina, PI, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-teresina-pi/fisioterapeuta/6289621",
+     "source": "bne.com.br",
+     "snippet": "Vaga para fisioterapeuta com formação em fisioterapia e habilitação para atuação em estética. Requisitos: Habilidade para esclarecer dúvidas, conduzir uma avaliação detalhada, acom",
+     "remote": false,
+     "uf": "PI",
+     "city": "Teresina",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 41.925,
+     "e7_end_s": 43.104,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Estética Só para Homens",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-porto-alegre-rs/fisioterapeuta/6286841",
+     "source": "bne.com.br",
+     "snippet": "Vaga para Fisioterapeuta — Estética Só para bairro Auxiliadora, Porto Alegre/RS (presencial). Estamos ampliando a equipe e buscamos uma Fisioterapeuta comprometida, responsável, or",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.26,
+     "e7_start_s": 41.925,
+     "e7_end_s": 43.081,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Pelvclinic",
+     "location": "Santana, AP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-santana-ap/fisioterapeuta/6225281",
+     "source": "bne.com.br",
+     "snippet": "A pelvclinic está buscando uma profissional comprometida, ética e apaixonada pelo cuidado com as pacientes para fazer parte da equipe. Principais atividades: realizar avaliações e",
+     "remote": false,
+     "uf": "AP",
+     "city": "Santana",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 41.925,
+     "e7_end_s": 43.084,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Empresa confidencial",
+     "location": "Igarassu, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-igarassu-pe/fisioterapeuta/6279849",
+     "source": "bne.com.br",
+     "snippet": "Vagas disponíveis para: Musicoterapeuta Terapeuta ocupacional (is) Fonoaudióloga Psicologo tcc Psicomotricista Fisioterapeuta Psicopedagogo Nutricionista currículo atualizado por e",
+     "remote": false,
+     "uf": "PE",
+     "city": "Igarassu",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.36,
+     "e7_start_s": 41.925,
+     "e7_end_s": 43.045,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "UNITE recrutamento e seleção",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/fisioterapeuta/6277933",
+     "source": "bne.com.br",
+     "snippet": "Atuação no atendimento consultivo de pacientes, com foco em equipamentos como cpap e bipap, para o tratamento da apneia do sono. Requisitos Graduação completa em fisioterapia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.12,
+     "e7_start_s": 41.926,
+     "e7_end_s": 43.04,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Empresa confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-goiania-go/fisioterapeuta/6277912",
+     "source": "bne.com.br",
+     "snippet": "Oportunidade para fisioterapeuta com interesse em unir conhecimento técnico, relacionamento com pacientes e atuação comercial. Local: setor marista, goiânia/go. Remuneração média m",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.26,
+     "e7_start_s": 43.04,
+     "e7_end_s": 44.139,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "ABRAE",
+     "location": "São Gonçalo, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-goncalo-rj/fisioterapeuta/6276752",
+     "source": "bne.com.br",
+     "snippet": "Vaga para fisioterapeuta em são gonçalo. Envio de.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "São Gonçalo",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.3,
+     "e7_start_s": 43.045,
+     "e7_end_s": 44.18,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Empresa confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-porto-alegre-rs/fisioterapeuta/6272507",
+     "source": "bne.com.br",
+     "snippet": "Atribuições: Realizar avaliações e atendimentos em fisioterapia pélvica Elaborar planos terapêuticos e acompanhar a evolução das pacientes Manter prontuários e registros atualizado",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.41,
+     "e7_start_s": 43.051,
+     "e7_end_s": 44.191,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Cooperativa Integra",
+     "location": "Cabedelo, PB, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-cabedelo-pb/fisioterapeuta/6272288",
+     "source": "bne.com.br",
+     "snippet": "??Oportunidade para fisioterapeuta em cabedelo/pb estamos em busca de fisioterapeuta para realização de visitas domiciliares de drenagem linfática em pacientes com câncer de pulmão",
+     "remote": false,
+     "uf": "PB",
+     "city": "Cabedelo",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.32,
+     "e7_start_s": 43.059,
+     "e7_end_s": 44.174,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Cooperativa Integra",
+     "location": "Resende, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-resende-rj/fisioterapeuta/6272157",
+     "source": "bne.com.br",
+     "snippet": "Oportunidade para Fisioterapeuta em Resende/RJ. Estamos em busca de Fisioterapeuta para realização de visitas domiciliares de Drenagem Linfática em pacientes com câncer de pulmão e Formação em Fisioterapia. Experiência e/ou especialização em Dermato Funcional. Disponibilidade para atendimentos domi…",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Resende",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.43,
+     "e7_start_s": 43.064,
+     "e7_end_s": 44.208,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Cooperativa Integra",
+     "location": "São José do Egito, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-jose-do-egito-pe/fisioterapeuta/6272131",
+     "source": "bne.com.br",
+     "snippet": "??Oportunidade para fisioterapeuta em são josé do egito/pe estamos em busca de fisioterapeuta para realização de visitas domiciliares de drenagem linfática em pacientes com câncer",
+     "remote": false,
+     "uf": "PE",
+     "city": "São José do Egito",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.35,
+     "e7_start_s": 43.081,
+     "e7_end_s": 44.204,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Cooperativa Integra",
+     "location": "Santa Rita de Caldas, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-santa-rita-de-caldas-mg/fisioterapeuta/6272132",
+     "source": "bne.com.br",
+     "snippet": "??Oportunidade para fisioterapeuta em santa rita de caldas/mg estamos em busca de fisioterapeuta para realização de visitas domiciliares de drenagem linfática em pacientes com cânc",
+     "remote": false,
+     "uf": "MG",
+     "city": "Santa Rita de Caldas",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.28,
+     "e7_start_s": 43.084,
+     "e7_end_s": 44.227,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Cooperativa Integra",
+     "location": "Araxá, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-araxa-mg/fisioterapeuta/6272094",
+     "source": "bne.com.br",
+     "snippet": "??Oportunidade para Fisioterapeuta em Araxá/MG Estamos em busca de Fisioterapeuta para realização de visitas domiciliares de Drenagem Linfática em pacientes com câncer de pulmão em",
+     "remote": false,
+     "uf": "MG",
+     "city": "Araxá",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.33,
+     "e7_start_s": 43.104,
+     "e7_end_s": 44.265,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Cooperativa Integra",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-belo-horizonte-mg/fisioterapeuta/6272093",
+     "source": "bne.com.br",
+     "snippet": "Oportunidade para Fisioterapeuta em Belo Horizonte/MG. Estamos em busca de Fisioterapeuta para realização de visitas domiciliares de Drenagem Linfática em pacientes com câncer de p Formação em Fisioterapia. Experiência e/ou especialização em Dermato Funcional. Disponibilidade para atendimentos domi…",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.41,
+     "e7_start_s": 44.139,
+     "e7_end_s": 44.945,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Axl Centro de Saude Ltda",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-fortaleza-ce/fisioterapeuta/6270627",
+     "source": "bne.com.br",
+     "snippet": "Axl clínica | Banco de talentos para fisioterapeutas a axl clínica será uma clínica premium de reabilitação e saúde musculoesquelética no bairro aldeota, em fortaleza, com previsão",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.4,
+     "e7_start_s": 44.174,
+     "e7_end_s": 44.957,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 32,
+    "pos_filtro": 3,
+    "sondados": 3,
+    "em_espera": 0,
+    "aceitos": 3,
+    "aceitos_com_vagas": 3,
+    "vagas_e3a": 3,
+    "vagas_e6": 57,
+    "vagas_coletadas": 80,
+    "vagas_unicas": 67,
+    "classificadas": 67,
+    "relevantes": 12,
+    "borderline": 15,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 7,
+    "relevantes_incompativeis": 5,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 0,
+    "rebaixadas_patamar": 0,
+    "relevantes_fonte_nova": 9,
+    "duplicados": 52,
+    "ignorados_politica": 8,
+    "ignorados_ranking": 4,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 18,
+    "consultas_degradadas": 4,
+    "fontes_aprendidas": {
+     "usadas": 0,
+     "chaves": [],
+     "com_vagas": 0,
+     "relevantes": 0,
+     "compativeis": 0
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "melhoresempregos.com",
+     "superestagios.com.br"
+    ],
+    "fase1": {
+     "fim_s": 33.991,
+     "fechou_por": "concluida",
+     "relevantes": 12,
+     "relevantes_compativeis": 7,
+     "usd": 0.00084,
+     "compativeis_fim_trabalho": 7,
+     "fim_trabalho_s": 33.991,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": true,
+     "meta": 10,
+     "rodadas": 1,
+     "paginas_gupy": 0,
+     "lotes_fontes": 2,
+     "parou_por": "sem_mais_paginas",
+     "fila_fase1": 0,
+     "lotes_inuteis": 1,
+     "vagas_novas": 18,
+     "classificadas": 18,
+     "compativeis_ganhas": 0,
+     "trocas_teto": 0,
+     "usd": 0.000312,
+     "duracao_s": 10.97
+    },
+    "flex": {
+     "consultas": 73,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      7,
+      0,
+      34,
+      7,
+      0
+     ],
+     "total": 48,
+     "usd": 0.001384,
+     "duracao_s": 10.91,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 60393,
+    "usd": 0.002537,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 10.229,
+    "primeira_fonte_aceita_s": 11.885,
+    "primeira_vaga_relevante_s": 4.023,
+    "fim_s": 33.991,
+    "fase2_fim_s": 55.872
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 13,
+     "E3b": 5,
+     "E5": 11,
+     "E6": 22
+    },
+    "total": 51
+   },
+   "alucinacao": {
+    "employers_plano": 0,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 0,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 854.0,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}
