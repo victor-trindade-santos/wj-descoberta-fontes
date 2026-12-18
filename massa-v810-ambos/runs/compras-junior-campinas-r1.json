@@ -1,0 +1,5957 @@
+{
+ "gerado_em": "2026-12-17T16:37:53",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": true,
+  "sem_prioridade_area": false,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b",
+  "semente_filtro_titulo": "estrito"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 69555,
+  "usd": 0.002921,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "compras-junior-campinas#rodada 1",
+   "nicho": "compras-junior-campinas",
+   "run": "rodada 1",
+   "titulo": "compras-junior-campinas",
+   "profile": {
+    "area": "Compras",
+    "nivel": "JUNIOR",
+    "modo": "PRESENCIAL_OU_HIBRIDO",
+    "local": "Campinas, SP",
+    "uf": "SP",
+    "cidade": "Campinas",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "buyer junior",
+     "procurement junior"
+    ],
+    "web_queries": [
+     "site:vagas.com.br comprador junior Campinas SP",
+     "site:catho.com.br comprador junior São Paulo",
+     "site:empregos.com.br comprador junior SP"
+    ],
+    "employers": [
+     {
+      "name": "Grupo Pão de Açúcar",
+      "domain_hint": "gpa.com.br"
+     },
+     {
+      "name": "Embraer",
+      "domain_hint": "embraer.com.br"
+     },
+     {
+      "name": "Ambev",
+      "domain_hint": "ambev.com.br"
+     },
+     {
+      "name": "3M Brasil",
+      "domain_hint": "3m.com"
+     },
+     {
+      "name": "Whirlpool Corporation",
+      "domain_hint": "whirlpoolcorp.com"
+     }
+    ],
+    "familias_adjacentes": [
+     "Logística",
+     "Suprimentos",
+     "Controle de Estoque"
+    ],
+    "source_types": [
+     "portais de empregos especializados em compras",
+     "sites corporativos de empresas grandes",
+     "agências de recrutamento especializadas em supply chain"
+    ],
+    "terms_pt": [
+     "compras",
+     "comprador",
+     "comprador junior",
+     "comprador serviços",
+     "comprador materiais",
+     "comprador contratos",
+     "comprador compras",
+     "comprador estoque",
+     "comprador importacao",
+     "comprador planejamento"
+    ],
+    "terms_pt_prioritarios": [
+     "compras",
+     "comprador",
+     "comprador junior",
+     "comprador serviços"
+    ],
+    "terms_pt_reserva": [
+     "comprador materiais",
+     "comprador contratos",
+     "comprador compras",
+     "comprador estoque",
+     "comprador importacao",
+     "comprador planejamento"
+    ],
+    "terms_cache": [
+     "comprador junior",
+     "comprador serviços"
+    ],
+    "terms_curados": [
+     "compras",
+     "comprador"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 3,
+    "gupy_por_termo": {
+     "compras": {
+      "vagas": 24,
+      "relevantes": 9
+     },
+     "comprador": {
+      "vagas": 24,
+      "relevantes": 10
+     },
+     "comprador servicos": {
+      "vagas": 1,
+      "relevantes": 1
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 0,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.053,
+     "end_s": 0.067,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 5 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "compras p1",
+     "lane": 0,
+     "start_s": 0.051,
+     "end_s": 1.125,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 99",
+     "filtros": {
+      "jobName": "compras",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 99,
+     "vagas": [
+      {
+       "t": "Analista de Suprimentos Sênior (Inglês Avançado ou Fluente) – Compras Aeronáuti…",
+       "e": "GOL Linhas Aéreas",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "ANALISTA ENGENHARIA COMPRAS JR",
+       "e": "Honda",
+       "l": "Sumaré, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Coordenador Compras | Diretos",
+       "e": "Gestão de Talentos Confidencial",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Supervisor de Compras Indiretas",
+       "e": "Ajinomoto do Brasil",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Analista de Suprimentos Pleno – Compras Aeronáuticas - Acessível também para Pe…",
+       "e": "GOL Linhas Aéreas",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Especialista de Compras",
+       "e": "Jobcenter do Brasil",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estagio em Suprimentos (Compras SPOT de Materiais MRO)",
+       "e": "CSN - Companhia Siderúrgica Nacional",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em Suprimentos (Compras de Materiais Indiretos)",
+       "e": "CSN - Companhia Siderúrgica Nacional",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Analista de Inteligência de Compras Sênior",
+       "e": "CAIXA Vida e Previdência",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de Compras",
+       "e": "Spani Atacadista",
+       "l": "Taubaté, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Assistente de Compras - Produto Acabado (Moda)",
+       "e": "Shoulder",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Analista de Compras Sênior - São Paulo/SP",
+       "e": "EuroChem",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3a",
+     "item": "compras p2",
+     "lane": 0,
+     "start_s": 1.125,
+     "end_s": 2.125,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 99",
+     "filtros": {
+      "jobName": "compras",
+      "offset": 12,
+      "state": "São Paulo"
+     },
+     "total_api": 99,
+     "vagas": [
+      {
+       "t": "Assistente de Compras",
+       "e": "Incentivar",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Analista de Compras Pleno - Temporário",
+       "e": "Alupar",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Analista de Compras Pleno",
+       "e": "Claranet Technology S.A.",
+       "l": "Barueri, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Gerente de Compras",
+       "e": "MTO Administração de Franquias | O Matu…",
+       "l": "Campinas, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Analista de Planejamento de Compras Jr / Hospital Care",
+       "e": "Venha fazer parte do Corporativo da Hos…",
+       "l": "Campinas, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em Compras",
+       "e": "Nube - Vagas",
+       "l": "Vinhedo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Especialista Compras | Matéria - Prima",
+       "e": "Cimed",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Assistente de Compras",
+       "e": "MCassab Distribuição",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "ASSISTENTE DE COMPRAS",
+       "e": "Rede Ápice",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Assistente de Compras Pl - São Paulo",
+       "e": "Trabalhe Conosco",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Analista de Compras Jr I Fornecedores & Suprimentos",
+       "e": "Level Group",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "ESTAGIÁRIO(A) DE COMPRAS",
+       "e": "B. GROB do Brasil S.A.",
+       "l": "São Bernardo do Campo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Especialista de Compras",
+     "lane": 2,
+     "start_s": 2.13,
+     "end_s": 3.553,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "Coordenador Compras | Diretos",
+     "lane": 3,
+     "start_s": 2.13,
+     "end_s": 3.56,
+     "ok": true,
+     "detail": "fit 0.29"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagio em Suprimentos (Compras SPOT de Materiais…",
+     "lane": 4,
+     "start_s": 2.13,
+     "end_s": 3.565,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "ANALISTA ENGENHARIA COMPRAS JR",
+     "lane": 0,
+     "start_s": 2.129,
+     "end_s": 3.568,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Suprimentos (Compras de Materiais Indi…",
+     "lane": 7,
+     "start_s": 2.131,
+     "end_s": 3.575,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Suprimentos Sênior (Inglês Avançado o…",
+     "lane": 1,
+     "start_s": 2.129,
+     "end_s": 3.583,
+     "ok": true,
+     "detail": "fit 0.08"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Suprimentos Pleno – Compras Aeronáuti…",
+     "lane": 5,
+     "start_s": 2.13,
+     "end_s": 3.59,
+     "ok": true,
+     "detail": "fit 0.32"
+    },
+    {
+     "stage": "E7",
+     "item": "Supervisor de Compras Indiretas",
+     "lane": 6,
+     "start_s": 2.13,
+     "end_s": 3.615,
+     "ok": true,
+     "detail": "fit 0.17"
+    },
+    {
+     "stage": "E3a",
+     "item": "comprador p1",
+     "lane": 0,
+     "start_s": 2.129,
+     "end_s": 3.738,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 66",
+     "filtros": {
+      "jobName": "comprador",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 66,
+     "vagas": [
+      {
+       "t": "Comprador Pleno (Construção Civil)",
+       "e": "VERTIN ENGENHARIA",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador Não Revenda Sênior - (RH)",
+       "e": "GrupoSC Distribuidora de Medicamentos",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "COMPRADOR PL - RIBEIRÃO PRETO",
+       "e": "Premix",
+       "l": "Ribeirão Preto, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador Pleno",
+       "e": "Böllhoff Brasil",
+       "l": "Jundiaí, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador | São Bernardo do Campo | SP",
+       "e": "Tecnogera Geradores",
+       "l": "São Bernardo do Campo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador de Livros",
+       "e": "Livraria da Vila",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "COMPRADOR PL- MOGI DAS CRUZES SP",
+       "e": "Movida Aluguel de Carros",
+       "l": "Mogi das Cruzes, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "COMPRADOR SR-MOGI DAS CRUZES SP",
+       "e": "Movida Aluguel de Carros",
+       "l": "Mogi das Cruzes, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador Pleno",
+       "e": "Empresa confidencial do ramo de varejo",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "COMPRADOR JR- MOGI DAS CURZES",
+       "e": "Movida Aluguel de Carros",
+       "l": "Mogi das Cruzes, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador Sr",
+       "e": "Unimed CNU",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "COMPRADOR(A) SÊNIOR",
+       "e": "B. GROB do Brasil S.A.",
+       "l": "São Bernardo do Campo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Compras",
+     "lane": 7,
+     "start_s": 3.575,
+     "end_s": 4.809,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Compras Pleno - Temporário",
+     "lane": 1,
+     "start_s": 3.584,
+     "end_s": 4.82,
+     "ok": true,
+     "detail": "fit 0.22"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Compras Sênior - São Paulo/SP",
+     "lane": 0,
+     "start_s": 3.568,
+     "end_s": 4.834,
+     "ok": true,
+     "detail": "fit 0.07"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Compras",
+     "lane": 3,
+     "start_s": 3.56,
+     "end_s": 4.843,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.91)"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Inteligência de Compras Sênior",
+     "lane": 2,
+     "start_s": 3.553,
+     "end_s": 4.852,
+     "ok": true,
+     "detail": "fit 0.09"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Compras - Produto Acabado (Moda)",
+     "lane": 4,
+     "start_s": 3.565,
+     "end_s": 4.859,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Gerente de Compras",
+     "lane": 6,
+     "start_s": 3.615,
+     "end_s": 4.863,
+     "ok": true,
+     "detail": "fit 0.17"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Compras Pleno",
+     "lane": 5,
+     "start_s": 3.59,
+     "end_s": 4.909,
+     "ok": true,
+     "detail": "fit 0.21"
+    },
+    {
+     "stage": "E3a",
+     "item": "comprador p2",
+     "lane": 0,
+     "start_s": 3.738,
+     "end_s": 5.113,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 66",
+     "filtros": {
+      "jobName": "comprador",
+      "offset": 12,
+      "state": "São Paulo"
+     },
+     "total_api": 66,
+     "vagas": [
+      {
+       "t": "Comprador Junior",
+       "e": "Empresa Confidencial",
+       "l": "Sumaré, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador Pleno",
+       "e": "MTO Administração de Franquias | O Matu…",
+       "l": "Campinas, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador (a) PL",
+       "e": "Villares Metals",
+       "l": "Sumaré, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador Líder de Categorias",
+       "e": "Modular Data Centers",
+       "l": "Santana de Parnaíba, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador Pleno",
+       "e": "GL events Brasil",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "COMPRADOR",
+       "e": "VINCI Energies e suas marcas de atuação…",
+       "l": "Cubatão, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador Pl.",
+       "e": "UOL",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador Jr.",
+       "e": "UOL",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "PESSOA COMPRADORA JR",
+       "e": "Hospital Alemão Oswaldo Cruz",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "COMPRADOR (A) PL",
+       "e": "Stefanini Group",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador(a) de Categoria Pleno - RH e Serviços - Jardim Paulista (586846)",
+       "e": "GPA",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Comprador(a) de Categoria Pleno - Tecnologia - Jardim Paulista (586844)",
+       "e": "GPA",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Compras",
+     "lane": 1,
+     "start_s": 4.82,
+     "end_s": 5.938,
+     "ok": true,
+     "detail": "fit 0.64"
+    },
+    {
+     "stage": "E7",
+     "item": "ASSISTENTE DE COMPRAS",
+     "lane": 2,
+     "start_s": 4.853,
+     "end_s": 5.981,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Especialista Compras | Matéria - Prima",
+     "lane": 0,
+     "start_s": 4.834,
+     "end_s": 5.987,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Planejamento de Compras Jr / Hospital…",
+     "lane": 7,
+     "start_s": 4.809,
+     "end_s": 6.029,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Compras",
+     "lane": 3,
+     "start_s": 4.843,
+     "end_s": 6.06,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIÁRIO(A) DE COMPRAS",
+     "lane": 5,
+     "start_s": 4.909,
+     "end_s": 6.086,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Compras Pl - São Paulo",
+     "lane": 4,
+     "start_s": 4.859,
+     "end_s": 6.088,
+     "ok": true,
+     "detail": "fit 0.60"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Compras Jr I Fornecedores & Supriment…",
+     "lane": 6,
+     "start_s": 4.863,
+     "end_s": 6.092,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Pleno (Construção Civil)",
+     "lane": 1,
+     "start_s": 5.938,
+     "end_s": 7.017,
+     "ok": true,
+     "detail": "fit 0.24"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Não Revenda Sênior - (RH)",
+     "lane": 2,
+     "start_s": 5.981,
+     "end_s": 7.097,
+     "ok": true,
+     "detail": "fit 0.13"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR PL - RIBEIRÃO PRETO",
+     "lane": 0,
+     "start_s": 5.987,
+     "end_s": 7.101,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Pleno",
+     "lane": 7,
+     "start_s": 6.029,
+     "end_s": 7.182,
+     "ok": true,
+     "detail": "fit 0.18"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador de Livros",
+     "lane": 5,
+     "start_s": 6.086,
+     "end_s": 7.201,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador | São Bernardo do Campo | SP",
+     "lane": 3,
+     "start_s": 6.06,
+     "end_s": 7.203,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR PL- MOGI DAS CRUZES SP",
+     "lane": 4,
+     "start_s": 6.088,
+     "end_s": 7.211,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR SR-MOGI DAS CRUZES SP",
+     "lane": 6,
+     "start_s": 6.092,
+     "end_s": 7.22,
+     "ok": true,
+     "detail": "fit 0.10"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Pleno",
+     "lane": 1,
+     "start_s": 7.017,
+     "end_s": 8.261,
+     "ok": true,
+     "detail": "fit 0.23"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR JR- MOGI DAS CURZES",
+     "lane": 2,
+     "start_s": 7.098,
+     "end_s": 8.37,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Sr",
+     "lane": 0,
+     "start_s": 7.101,
+     "end_s": 8.4,
+     "ok": true,
+     "detail": "fit 0.08"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Junior",
+     "lane": 5,
+     "start_s": 7.201,
+     "end_s": 8.548,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR(A) SÊNIOR",
+     "lane": 7,
+     "start_s": 7.182,
+     "end_s": 8.597,
+     "ok": true,
+     "detail": "fit 0.06"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador (a) PL",
+     "lane": 4,
+     "start_s": 7.212,
+     "end_s": 8.605,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Líder de Categorias",
+     "lane": 6,
+     "start_s": 7.22,
+     "end_s": 8.61,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Pleno",
+     "lane": 3,
+     "start_s": 7.204,
+     "end_s": 8.643,
+     "ok": true,
+     "detail": "fit 0.19"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Pleno",
+     "lane": 1,
+     "start_s": 8.261,
+     "end_s": 9.284,
+     "ok": true,
+     "detail": "fit 0.18"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR",
+     "lane": 2,
+     "start_s": 8.37,
+     "end_s": 9.393,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Pl.",
+     "lane": 0,
+     "start_s": 8.401,
+     "end_s": 9.443,
+     "ok": true,
+     "detail": "fit 0.46"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Jr.",
+     "lane": 5,
+     "start_s": 8.548,
+     "end_s": 9.629,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA COMPRADORA JR",
+     "lane": 7,
+     "start_s": 8.597,
+     "end_s": 9.667,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR (A) PL",
+     "lane": 4,
+     "start_s": 8.605,
+     "end_s": 9.668,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador(a) de Categoria Pleno - Tecnologia - Ja…",
+     "lane": 3,
+     "start_s": 8.643,
+     "end_s": 9.679,
+     "ok": true,
+     "detail": "fit 0.31"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador(a) de Categoria Pleno - RH e Serviços -…",
+     "lane": 6,
+     "start_s": 8.61,
+     "end_s": 9.687,
+     "ok": true,
+     "detail": "fit 0.23"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas júnior Compras Campinas",
+     "lane": 0,
+     "start_s": 0.054,
+     "end_s": 10.132,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Compras Campinas",
+     "lane": 1,
+     "start_s": 0.059,
+     "end_s": 10.135,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 10.136,
+     "end_s": 10.147,
+     "ok": true,
+     "detail": "9 dominios brutos, 4 apos politica, 4 a sondar, 18 duplicados"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 10.148,
+     "end_s": 10.151,
+     "ok": true,
+     "detail": "9 dominios brutos, 0 apos politica, 0 a sondar, 20 duplicados"
+    },
+    {
+     "stage": "E3a",
+     "item": "comprador servicos p1",
+     "lane": 0,
+     "start_s": 10.154,
+     "end_s": 11.292,
+     "ok": true,
+     "detail": "1 vagas (1 novas), total na API 1",
+     "filtros": {
+      "jobName": "comprador servicos",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "Comprador de Serviços | São Bernardo do Campo | SP",
+       "e": "Página de Carreiras - Confidencial",
+       "l": "São Bernardo do Campo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 10.153,
+     "end_s": 12.01,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador de Serviços | São Bernardo do Campo | SP",
+     "lane": 0,
+     "start_s": 11.293,
+     "end_s": 12.201,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 10.152,
+     "end_s": 13.33,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 2,
+     "start_s": 10.153,
+     "end_s": 13.72,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 2,
+     "start_s": 13.721,
+     "end_s": 13.721,
+     "ok": true,
+     "detail": "OK: 4 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 3,
+     "start_s": 10.153,
+     "end_s": 14.55,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Pleno",
+     "lane": 0,
+     "start_s": 13.722,
+     "end_s": 14.734,
+     "ok": true,
+     "detail": "fit 0.15"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Técnico",
+     "lane": 2,
+     "start_s": 13.723,
+     "end_s": 14.748,
+     "ok": true,
+     "detail": "fit 0.18"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador(a)",
+     "lane": 1,
+     "start_s": 13.722,
+     "end_s": 14.826,
+     "ok": true,
+     "detail": "fit 0.60"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 12.01,
+     "end_s": 15.712,
+     "ok": true,
+     "detail": "OK: 40 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Júnior",
+     "lane": 4,
+     "start_s": 15.727,
+     "end_s": 16.993,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador(a) de Categoria Pleno - RH e Serviços -…",
+     "lane": 5,
+     "start_s": 15.727,
+     "end_s": 17.0,
+     "ok": true,
+     "detail": "fit 0.34"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Pleno",
+     "lane": 6,
+     "start_s": 15.727,
+     "end_s": 17.025,
+     "ok": true,
+     "detail": "fit 0.15"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR SR-MOGI DAS CRUZES SP",
+     "lane": 7,
+     "start_s": 15.728,
+     "end_s": 17.105,
+     "ok": true,
+     "detail": "fit 0.11"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR JUNIOR- HCLPM",
+     "lane": 0,
+     "start_s": 15.716,
+     "end_s": 17.147,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR JÚNIOR",
+     "lane": 1,
+     "start_s": 15.716,
+     "end_s": 17.175,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Pleno - Compras Diretas",
+     "lane": 2,
+     "start_s": 15.716,
+     "end_s": 17.202,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR JUNIOR - Temporário",
+     "lane": 3,
+     "start_s": 15.716,
+     "end_s": 17.209,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR PL- MOGI DAS CRUZES SP",
+     "lane": 4,
+     "start_s": 16.993,
+     "end_s": 18.084,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador - Cubatão e Guarujá/SP",
+     "lane": 5,
+     "start_s": 17.0,
+     "end_s": 18.107,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador de Livros",
+     "lane": 6,
+     "start_s": 17.025,
+     "end_s": 18.17,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR JR- MOGI DAS CURZES",
+     "lane": 7,
+     "start_s": 17.105,
+     "end_s": 18.259,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR(A) SÊNIOR",
+     "lane": 0,
+     "start_s": 17.147,
+     "end_s": 18.323,
+     "ok": true,
+     "detail": "fit 0.07"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Sr",
+     "lane": 1,
+     "start_s": 17.175,
+     "end_s": 18.388,
+     "ok": true,
+     "detail": "fit 0.08"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador JR (Não Revenda) - Embalagens",
+     "lane": 2,
+     "start_s": 17.202,
+     "end_s": 18.44,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador (a) PL",
+     "lane": 3,
+     "start_s": 17.209,
+     "end_s": 18.446,
+     "ok": true,
+     "detail": "fit 0.55"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR (A) PL",
+     "lane": 4,
+     "start_s": 18.084,
+     "end_s": 19.155,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR (A) - SEDE",
+     "lane": 5,
+     "start_s": 18.107,
+     "end_s": 19.227,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR",
+     "lane": 6,
+     "start_s": 18.17,
+     "end_s": 19.272,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 2,
+     "start_s": 14.551,
+     "end_s": 19.384,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador(a) Sr.",
+     "lane": 7,
+     "start_s": 18.259,
+     "end_s": 19.396,
+     "ok": true,
+     "detail": "fit 0.08"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Líder de Categorias",
+     "lane": 0,
+     "start_s": 18.323,
+     "end_s": 19.639,
+     "ok": true,
+     "detail": "fit 0.26"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador(a) – Nazaré Paulista/SP",
+     "lane": 1,
+     "start_s": 18.388,
+     "end_s": 19.711,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Sênior (Ribeirão Preto) - Grupo EBEG",
+     "lane": 3,
+     "start_s": 18.446,
+     "end_s": 19.757,
+     "ok": true,
+     "detail": "fit 0.08"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Sr. - Matéria Prima",
+     "lane": 2,
+     "start_s": 18.441,
+     "end_s": 19.768,
+     "ok": true,
+     "detail": "fit 0.09"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:vagas.com.br comprador junior Campinas SP",
+     "lane": 0,
+     "start_s": 10.156,
+     "end_s": 20.225,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:catho.com.br comprador junior São Paulo",
+     "lane": 1,
+     "start_s": 10.161,
+     "end_s": 20.228,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:empregos.com.br comprador junior SP",
+     "lane": 2,
+     "start_s": 10.163,
+     "end_s": 20.238,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 20.239,
+     "end_s": 20.249,
+     "ok": true,
+     "detail": "13 dominios brutos, 2 apos politica, 2 a sondar, 20 duplicados, 3 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador de Logística Pleno",
+     "lane": 4,
+     "start_s": 19.155,
+     "end_s": 20.315,
+     "ok": true,
+     "detail": "fit 0.30"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR",
+     "lane": 5,
+     "start_s": 19.227,
+     "end_s": 20.398,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR JR",
+     "lane": 6,
+     "start_s": 19.272,
+     "end_s": 20.5,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador(a) Sênior",
+     "lane": 7,
+     "start_s": 19.396,
+     "end_s": 20.556,
+     "ok": true,
+     "detail": "fit 0.08"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Internacional",
+     "lane": 0,
+     "start_s": 19.639,
+     "end_s": 20.965,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 1,
+     "start_s": 13.33,
+     "end_s": 21.121,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador(a) de Categoria Pleno - Tecnologia - Ja…",
+     "lane": 3,
+     "start_s": 19.757,
+     "end_s": 21.133,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR JR",
+     "lane": 1,
+     "start_s": 19.711,
+     "end_s": 21.149,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador(a) de Categoria Pleno - Facilities - Ja…",
+     "lane": 2,
+     "start_s": 19.768,
+     "end_s": 21.166,
+     "ok": true,
+     "detail": "fit 0.31"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Pl.",
+     "lane": 4,
+     "start_s": 20.315,
+     "end_s": 21.573,
+     "ok": true,
+     "detail": "fit 0.24"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Jr.",
+     "lane": 5,
+     "start_s": 20.399,
+     "end_s": 21.673,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "COMPRADOR INTERNACIONAL - Hortolândia/SP",
+     "lane": 6,
+     "start_s": 20.501,
+     "end_s": 21.764,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador Jr. - Mogi das Cruzes",
+     "lane": 7,
+     "start_s": 20.556,
+     "end_s": 21.844,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador",
+     "lane": 0,
+     "start_s": 20.966,
+     "end_s": 22.602,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador",
+     "lane": 2,
+     "start_s": 21.166,
+     "end_s": 22.836,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador",
+     "lane": 3,
+     "start_s": 21.133,
+     "end_s": 22.852,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador",
+     "lane": 1,
+     "start_s": 21.149,
+     "end_s": 22.858,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador",
+     "lane": 4,
+     "start_s": 21.573,
+     "end_s": 23.36,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador",
+     "lane": 5,
+     "start_s": 21.673,
+     "end_s": 23.363,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador",
+     "lane": 6,
+     "start_s": 21.764,
+     "end_s": 23.63,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador",
+     "lane": 7,
+     "start_s": 21.844,
+     "end_s": 23.635,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador",
+     "lane": 2,
+     "start_s": 22.836,
+     "end_s": 23.883,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "10 Vagas de Comprador",
+     "lane": 0,
+     "start_s": 22.602,
+     "end_s": 23.887,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Comprador",
+     "lane": 3,
+     "start_s": 22.853,
+     "end_s": 23.889,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E5",
+     "item": "mg.gov.br",
+     "lane": 1,
+     "start_s": 20.251,
+     "end_s": 24.579,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "empregos.com.br",
+     "lane": 0,
+     "start_s": 20.25,
+     "end_s": 28.257,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (7 pag.)"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.051,
+     "ms": 1070,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=compras&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 40506,
+     "como": "consulta ao portal Gupy: compras p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Analista de Suprimentos Sênior (Inglês Avançado ou Fluente) – Compras…",
+       "ANALISTA ENGENHARIA COMPRAS JR",
+       "Coordenador Compras | Diretos",
+       "Supervisor de Compras Indiretas"
+      ]
+     }
+    },
+    {
+     "t": 1.125,
+     "ms": 997,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=compras&limit=12&offset=12&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 34950,
+     "como": "consulta ao portal Gupy: compras p2",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Assistente de Compras",
+       "Analista de Compras Pleno - Temporário",
+       "Analista de Compras Pleno",
+       "Gerente de Compras "
+      ]
+     }
+    },
+    {
+     "t": 2.129,
+     "ms": 1594,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=comprador&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 47155,
+     "como": "consulta ao portal Gupy: comprador p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Comprador Pleno (Construção Civil)",
+       "Comprador Não Revenda Sênior - (RH)  ",
+       "COMPRADOR PL - RIBEIRÃO PRETO",
+       "Comprador Pleno"
+      ]
+     }
+    },
+    {
+     "t": 3.738,
+     "ms": 1367,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=comprador&limit=12&offset=12&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 39918,
+     "como": "consulta ao portal Gupy: comprador p2",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Comprador Junior",
+       "Comprador Pleno",
+       "Comprador (a) PL",
+       "Comprador Líder de Categorias"
+      ]
+     }
+    },
+    {
+     "t": 0.054,
+     "ms": 10077,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+j%C3%BAnior+Compras+Campinas&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8269
+    },
+    {
+     "t": 0.059,
+     "ms": 10076,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Compras+Campinas&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8740
+    },
+    {
+     "t": 10.153,
+     "ms": 750,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 10.152,
+     "ms": 775,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 10.153,
+     "ms": 796,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 10.153,
+     "ms": 923,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 10.154,
+     "ms": 1138,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=comprador+servicos&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 2795,
+     "como": "consulta ao portal Gupy: comprador servicos p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Comprador de Serviços | São Bernardo do Campo | SP "
+      ]
+     }
+    },
+    {
+     "t": 10.903,
+     "ms": 970,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-comprador-em-sp/",
+     "status": 200,
+     "bytes": 68042,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE COMPRADOR EM São Paulo / SP",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 60,
+      "links": 161,
+      "amostra": [
+       "Comprador Pleno",
+       "COMPRADOR SR-MOGI DAS CRUZES SP",
+       "COMPRADOR PL- MOGI DAS CRUZES SP",
+       "Comprador - Cubatão e Guarujá/SP"
+      ]
+     }
+    },
+    {
+     "t": 10.928,
+     "ms": 1700,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-comprador-em-campinas-sp",
+     "status": 200,
+     "bytes": 496470,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Comprador em Campinas / SP",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 246,
+      "amostra": [
+       "Comprador",
+       "Comprador",
+       "Comprador",
+       "Comprador"
+      ]
+     }
+    },
+    {
+     "t": 12.013,
+     "ms": 1331,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-comprador-em-sp/2/",
+     "status": 200,
+     "bytes": 68537,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Comprador(a) – Nazaré Paulista/SP",
+       "Comprador Sr. - Matéria Prima",
+       "Comprador Pleno",
+       "Comprador Sênior (Ribeirão Preto) - Grupo EBEG"
+      ]
+     }
+    },
+    {
+     "t": 10.95,
+     "ms": 2397,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/comprador",
+     "status": 200,
+     "bytes": 351856,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Comprador em Campinas | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 16,
+      "links": 50,
+      "amostra": [
+       "Comprador",
+       "Comprador",
+       "Comprador",
+       "Comprador"
+      ]
+     }
+    },
+    {
+     "t": 11.077,
+     "ms": 2359,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/comprador/campinas-sp",
+     "status": 200,
+     "bytes": 125526,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de comprador em Campinas - SP | Sólides Vagas",
+      "jsonld_vagas": 4,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "Comprador Pleno",
+       "Comprador(a)",
+       "COMPRADOR(A)",
+       "Comprador Técnico"
+      ]
+     }
+    },
+    {
+     "t": 13.48,
+     "ms": 1440,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-comprador-em-sp/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 14.551,
+     "ms": 912,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/comprador?Pagina=2",
+     "status": 200,
+     "bytes": 350038,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Comprador",
+       "Comprador",
+       "Comprador",
+       "Comprador"
+      ]
+     }
+    },
+    {
+     "t": 13.338,
+     "ms": 2222,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-comprador-em-campinas-sp?Page=2",
+     "status": 200,
+     "bytes": 497445,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Comprador",
+       "Comprador",
+       "Comprador",
+       "Comprador"
+      ]
+     }
+    },
+    {
+     "t": 14.92,
+     "ms": 790,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-comprador-em-sp/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 15.591,
+     "ms": 1731,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/comprador?Pagina=3",
+     "status": 200,
+     "bytes": 351851,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Comprador",
+       "Comprador",
+       "Comprador",
+       "Comprador"
+      ]
+     }
+    },
+    {
+     "t": 15.706,
+     "ms": 2428,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-comprador-em-campinas-sp?Page=3",
+     "status": 200,
+     "bytes": 497477,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Comprador",
+       "Comprador",
+       "Comprador",
+       "Comprador"
+      ]
+     }
+    },
+    {
+     "t": 17.528,
+     "ms": 1612,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/comprador-internacional",
+     "status": 200,
+     "bytes": 372719,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Comprador",
+       "10 Vagas de Comprador",
+       "Comprador",
+       "Comprador"
+      ]
+     }
+    },
+    {
+     "t": 10.157,
+     "ms": 10068,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Avagas.com.br+comprador+junior+Campinas+SP&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6622
+    },
+    {
+     "t": 10.161,
+     "ms": 10067,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Acatho.com.br+comprador+junior+S%C3%A3o+Paulo&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7021
+    },
+    {
+     "t": 10.163,
+     "ms": 10074,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Aempregos.com.br+comprador+junior+SP&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7012
+    },
+    {
+     "t": 18.377,
+     "ms": 2490,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-comprador-em-campinas-sp?Page=10",
+     "status": 200,
+     "bytes": 497223,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Comprador",
+       "Comprador",
+       "Comprador",
+       "Comprador"
+      ]
+     }
+    },
+    {
+     "t": 20.254,
+     "ms": 1153,
+     "etapa": "E5",
+     "fonte": "mg.gov.br",
+     "url": "https://www.mg.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 2027
+    },
+    {
+     "t": 20.252,
+     "ms": 1252,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/robots.txt",
+     "status": 200,
+     "bytes": 900
+    },
+    {
+     "t": 21.408,
+     "ms": 1456,
+     "etapa": "E5",
+     "fonte": "mg.gov.br",
+     "url": "https://www.mg.gov.br/servico/transferir-propriedade-de-veiculo-comprador",
+     "status": 200,
+     "bytes": 171305,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Transferir propriedade de veículo (comprador) | Portal MG",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 127,
+      "amostra": []
+     }
+    },
+    {
+     "t": 21.505,
+     "ms": 1886,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/profissao/comprador",
+     "status": 200,
+     "bytes": 84263,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "O que faz o Comprador? | Empregos.com.br",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 48,
+      "links": 70,
+      "amostra": [
+       "assistente-de-compras",
+       "coordenador-de-compras",
+       "gerente-de-compras"
+      ]
+     }
+    },
+    {
+     "t": 21.907,
+     "ms": 1503,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/",
+     "status": 200,
+     "bytes": 73048,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Site de Empregos e Vagas de trabalho | Empregos.com.br",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 89,
+      "links": 165,
+      "amostra": [
+       "comercial-e-vendas",
+       "administrativo-escritorio",
+       "servicos-gerais-e-domiciliares"
+      ]
+     }
+    },
+    {
+     "t": 21.809,
+     "ms": 1831,
+     "etapa": "E5",
+     "fonte": "mg.gov.br",
+     "url": "https://www.mg.gov.br/",
+     "status": 200,
+     "bytes": 137480,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Portal MG",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 104,
+      "amostra": []
+     }
+    },
+    {
+     "t": 23.627,
+     "ms": 250,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "http://www.empregos.com.br/sitemap-index.xml",
+     "status": 301,
+     "bytes": 194,
+     "para": "https://www.empregos.com.br/sitemap-index.xml"
+    },
+    {
+     "t": 23.882,
+     "ms": 692,
+     "etapa": "E5",
+     "fonte": "mg.gov.br",
+     "url": "https://www.mg.gov.br/sitemap.xml",
+     "status": 200,
+     "bytes": 1367
+    },
+    {
+     "t": 24.028,
+     "ms": 1470,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/assistente-de-compras",
+     "status": 200,
+     "bytes": 474366,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "23.313 vagas de emprego para Assistente De Compras em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 53,
+      "links": 481,
+      "amostra": [
+       "assistente-de-compras-em-bauru-sp",
+       "assistente-de-compras-em-maracanau-ce",
+       "assistente-de-compras-em-sao-caetano-do-sul-sp"
+      ]
+     }
+    },
+    {
+     "t": 24.428,
+     "ms": 1202,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/coordenador-de-compras",
+     "status": 200,
+     "bytes": 492126,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "17.569 vagas de emprego para Coordenador De Compras em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 49,
+      "links": 470,
+      "amostra": [
+       "coordenador-de-compras-em-curitiba-pr",
+       "coordenador-de-compras-em-presidente-prudente-sp",
+       "coordenador-de-compras-em-uberlandia-mg"
+      ]
+     }
+    },
+    {
+     "t": 25.228,
+     "ms": 777,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/sitemap-index.xml",
+     "status": 404,
+     "bytes": 16995
+    },
+    {
+     "t": 24.828,
+     "ms": 1425,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/comprador",
+     "status": 200,
+     "bytes": 475844,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "1.066 vagas de emprego para Comprador em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 54,
+      "links": 485,
+      "amostra": [
+       "comprador-em-palotina-pr",
+       "comprador-em-florianopolis-sc",
+       "comprador-em-sao-paulo-sp"
+      ]
+     }
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-comprador-em-campinas-sp",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/comprador",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-comprador-em-sp/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/comprador/campinas-sp"
+   },
+   "consultas": [
+    {
+     "query": "vagas júnior Compras Campinas",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-itabirito-mg",
+       "title": "Vagas de emprego para itabirito mg | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-emprego",
+       "title": "Vagas de emprego para emprego | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-itabirito,-mg-l-itabirito,-mg-vagas.html?vjk=ec75cf6d91985f9c",
+       "title": "Vagas de Itabirito, Mg em Itabirito, MG | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-itabirito,-mg-vagas.html?vjk=321af498fd107d19",
+       "title": "Vagas em Itabirito, MG | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://itabirito.mg.gov.br/sine/vagas/",
+       "title": "Prefeitura de Itabirito | Vagas de Emprego",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/mg/itabirito/",
+       "title": "Vagas de emprego em Itabirito, MG | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-em-itabirito-mg",
+       "title": "Vagas de emprego em Itabirito / MG - BNE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-itabirito-mg/",
+       "title": "Vagas de Emprego em ITABIRITO - MG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/",
+       "title": "Vagas de Emprego 2026 | +65 mil Oportunidades | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-em-itabirito,-mg.aspx",
+       "title": "Vagas de Emprego em Itabirito - MG | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Compras Campinas",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.agenciakombi.com.br/boleto/204957",
+       "title": "www.agenciakombi.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/fale-conosco",
+       "title": "Agência de Publicidade e Marketing Digital Kombi – Contato",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/blog/websites-e-recursos",
+       "title": "Websites e recursos | Blog da Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/solucoes",
+       "title": "Serviços de Agência de Publicidade e Marketing Digital – Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/sobre",
+       "title": "Kombi Agência Digital, marketing e web – Quem Somos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/solucoes/captacao-e-edicao-de-fotos-e-videos",
+       "title": "Agência de Captação e edição de Fotos e Vídeos é com a Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.agenciakombi.com.br/blog/o-que-um-site-b2b-precisa-ter-para-gerar-pedidos-de-orcamento",
+       "title": "O que um site B2B precisa ter para gerar pedidos de orçamento?",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/orcamento",
+       "title": "Solicite um orçamento - Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/blog/17-anos-de-kombi-uma-trajetria-construda-por-muitas-mos",
+       "title": "17 anos de Kombi: uma trajetória construída por muitas mãos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/politicas/politica-de-privacidade",
+       "title": "Política de Privacidade - Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "site:vagas.com.br comprador junior Campinas SP",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-de-comprador",
+       "title": "Vagas de emprego para comprador | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-comprador-junior",
+       "title": "Vagas de emprego para comprador junior | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://api.vagas.com.br/vagas/v2844230/comprador",
+       "title": "Vaga Comprador - Campinas 2844230 | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://trabalheconosco.vagas.com.br/cbmm/oportunidade/comprador/2837646",
+       "title": "Comprador - Campinas/ SP - Vaga - CBMM",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://site.vagas.com.br/v2802633?cd=1",
+       "title": "Comprador Júnior - Júnior/Trainee (v2802633) - site.vagas.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://api.vagas.com.br/vagas/v2845598/comprador",
+       "title": "Vaga Comprador - Campinas - Korn Ferry 2845598 | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://trabalheconosco.vagas.com.br/ageo/oportunidade/comprador-junior/2841072",
+       "title": "Comprador Junior - São Paulo/ SP - Vaga - TERMINAIS AGEO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://nossasvagas.vagas.com.br/vagas/v2841072/comprador-junior",
+       "title": "Vaga Comprador Junior - São Paulo - AGEO Terminais e Armazéns Gerais ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://site.vagas.com.br/v2739013",
+       "title": "SERES - R&S - Vaga de emprego - Comprador Junior (Compras Públicas)",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://nossasvagas.vagas.com.br/vagas/v2623691/comprador-flv-campinas",
+       "title": "Vaga Comprador Flv - Campinas - Frubana 2623691 | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "site:catho.com.br comprador junior São Paulo",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.catho.com.br/profissoes/comprador/",
+       "title": "Comprador - O que faz, Salário, Carreira | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://en.m.wikipedia.org/wiki/Comprador",
+       "title": "Comprador - Wikipedia",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://querobolsa.com.br/carreiras-e-profissoes/comprador",
+       "title": "COMPRADOR - O que faz, formação, salários | Quero Bolsa",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.mg.gov.br/servico/transferir-propriedade-de-veiculo-comprador",
+       "title": "Transferir propriedade de veículo (comprador) | Portal MG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/como-se-tornar-comprador",
+       "title": "Como se tornar comprador (com salário e habilidades) - Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-comprador-vagas.html",
+       "title": "Vagas de Comprador | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/comprador/",
+       "title": "Vagas de emprego de Comprador | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.dicio.com.br/comprador/",
+       "title": "Comprador - Dicio, Dicionário Online de Português",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/profissao/comprador",
+       "title": "O que faz o Comprador? | Empregos.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.salario.com.br/profissao/comprador-cbo-354205/",
+       "title": "Comprador: salário e piso salarial (dez/2026) - Salario.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "site:empregos.com.br comprador junior SP",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.catho.com.br/profissoes/comprador/",
+       "title": "Comprador - O que faz, Salário, Carreira | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://en.m.wikipedia.org/wiki/Comprador",
+       "title": "Comprador - Wikipedia",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://querobolsa.com.br/carreiras-e-profissoes/comprador",
+       "title": "COMPRADOR - O que faz, formação, salários | Quero Bolsa",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.mg.gov.br/servico/transferir-propriedade-de-veiculo-comprador",
+       "title": "Transferir propriedade de veículo (comprador) | Portal MG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/como-se-tornar-comprador",
+       "title": "Como se tornar comprador (com salário e habilidades) - Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-comprador-vagas.html",
+       "title": "Vagas de Comprador | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/comprador/",
+       "title": "Vagas de emprego de Comprador | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.dicio.com.br/comprador/",
+       "title": "Comprador - Dicio, Dicionário Online de Português",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/profissao/comprador",
+       "title": "O que faz o Comprador? | Empregos.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.salario.com.br/profissao/comprador-cbo-354205/",
+       "title": "Comprador: salário e piso salarial (dez/2026) - Salario.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-comprador-em-campinas-sp",
+     "queries": [
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 80,
+      "vagas": 50,
+      "start_s": 13.33,
+      "end_s": 21.121
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-comprador-em-campinas-sp",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-comprador-em-campinas-sp",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.152,
+     "e5_end_s": 13.33,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/comprador",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 14.551,
+      "end_s": 19.384
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/comprador",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/comprador",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.153,
+     "e5_end_s": 14.55,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-comprador-em-sp/",
+     "queries": [
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 12.01,
+      "end_s": 15.712
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-comprador-em-sp/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-comprador-em-sp/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.153,
+     "e5_end_s": 12.01,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/comprador/campinas-sp",
+     "queries": [
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 4,
+      "vagas": 4,
+      "start_s": 13.721,
+      "end_s": 13.721
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/comprador/campinas-sp",
+     "detalhe": "4 JobPosting em https://vagas.solides.com.br/vagas/comprador/campinas-sp",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.153,
+     "e5_end_s": 13.72,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-em-itabirito-mg",
+     "queries": [
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas",
+      "site:vagas.com.br comprador junior Campinas SP",
+      "site:vagas.com.br comprador junior Campinas SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/q-itabirito,-mg-l-itabirito,-mg-vagas.html?vjk=ec75cf6d91985f9c",
+     "queries": [
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas",
+      "site:catho.com.br comprador junior São Paulo",
+      "site:catho.com.br comprador junior São Paulo",
+      "site:empregos.com.br comprador junior SP",
+      "site:empregos.com.br comprador junior SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "itabirito.mg.gov.br",
+     "host": "itabirito.mg.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://itabirito.mg.gov.br/sine/vagas/",
+     "queries": [
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/mg/itabirito/",
+     "queries": [
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas",
+      "site:catho.com.br comprador junior São Paulo",
+      "site:catho.com.br comprador junior São Paulo",
+      "site:empregos.com.br comprador junior SP",
+      "site:empregos.com.br comprador junior SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/empregos-em-itabirito,-mg.aspx",
+     "queries": [
+      "vagas júnior Compras Campinas",
+      "vagas júnior Compras Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "agenciakombi.com.br",
+     "host": "agenciakombi.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.agenciakombi.com.br/boleto/204957",
+     "queries": [
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas",
+      "trabalhe conosco Compras Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "api.vagas.com.br",
+     "host": "api.vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://api.vagas.com.br/vagas/v2844230/comprador",
+     "queries": [
+      "site:vagas.com.br comprador junior Campinas SP",
+      "site:vagas.com.br comprador junior Campinas SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "trabalheconosco.vagas.com.br",
+     "host": "trabalheconosco.vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://trabalheconosco.vagas.com.br/cbmm/oportunidade/comprador/2837646",
+     "queries": [
+      "site:vagas.com.br comprador junior Campinas SP",
+      "site:vagas.com.br comprador junior Campinas SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "site.vagas.com.br",
+     "host": "site.vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://site.vagas.com.br/v2802633?cd=1",
+     "queries": [
+      "site:vagas.com.br comprador junior Campinas SP",
+      "site:vagas.com.br comprador junior Campinas SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "nossasvagas.vagas.com.br",
+     "host": "nossasvagas.vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://nossasvagas.vagas.com.br/vagas/v2841072/comprador-junior",
+     "queries": [
+      "site:vagas.com.br comprador junior Campinas SP",
+      "site:vagas.com.br comprador junior Campinas SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "en.m.wikipedia.org",
+     "host": "en.m.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://en.m.wikipedia.org/wiki/Comprador",
+     "queries": [
+      "site:catho.com.br comprador junior São Paulo",
+      "site:empregos.com.br comprador junior SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "querobolsa.com.br",
+     "host": "querobolsa.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://querobolsa.com.br/carreiras-e-profissoes/comprador",
+     "queries": [
+      "site:catho.com.br comprador junior São Paulo",
+      "site:empregos.com.br comprador junior SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 29,
+      "vence": "2027-01-10T09:04:13",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "mg.gov.br",
+     "host": "mg.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.mg.gov.br/servico/transferir-propriedade-de-veiculo-comprador",
+     "queries": [
+      "site:catho.com.br comprador junior São Paulo",
+      "site:empregos.com.br comprador junior SP"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 6,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.mg.gov.br/servico/transferir-propriedade-de-veiculo-comprador",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 20.251,
+     "e5_end_s": 24.579,
+     "fonte_valida": false
+    },
+    {
+     "key": "dicio.com.br",
+     "host": "dicio.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.dicio.com.br/comprador/",
+     "queries": [
+      "site:catho.com.br comprador junior São Paulo",
+      "site:empregos.com.br comprador junior SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 5,
+      "vence": "2027-01-10T08:25:13",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/profissao/comprador",
+     "queries": [
+      "site:catho.com.br comprador junior São Paulo",
+      "site:empregos.com.br comprador junior SP"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.empregos.com.br/profissao/comprador",
+     "detalhe": "5 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "promissora": true,
+     "paginas_lidas": 5,
+     "requisicoes_e5": 7,
+     "e5_start_s": 20.25,
+     "e5_end_s": 28.257,
+     "fonte_valida": false
+    },
+    {
+     "key": "salario.com.br",
+     "host": "salario.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.salario.com.br/profissao/comprador-cbo-354205/",
+     "queries": [
+      "site:catho.com.br comprador junior São Paulo",
+      "site:empregos.com.br comprador junior SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 7,
+      "vence": "2027-01-10T08:55:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Analista de Suprimentos Sênior (Inglês Avançado ou Fluente) – Compras Aeronáuticas - Acessível também para Pessoas com Deficiência",
+     "company": "GOL Linhas Aéreas",
+     "location": "São Paulo, São Paulo",
+     "url": "https://golcarreiras.gupy.io/job/eyJqb2JJZCI6MTMwNDQyMzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais com experiência em Suprimentos - Planejamento e Materiais da Frota para integrar nosso Time de Águias. Se você busca desafios e um ambiente inclusivo, diverso e estimulante, essa é a oportunidade certa para decolar na sua carreira!Responsabilidades e atribuiçõesOs …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 0,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.08,
+     "e7_start_s": 2.129,
+     "e7_end_s": 3.584,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ANALISTA ENGENHARIA COMPRAS JR",
+     "company": "Honda",
+     "location": "Sumaré, São Paulo",
+     "url": "https://honda.gupy.io/job/eyJqb2JJZCI6MTMwMzA1NDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Dedicamo-nos a oferecer soluções de mobilidade que proporcionem experiências únicas por meio de nossos produtos e serviços. E isso só é possível porque temos uma equipe incrível, com brilho nos olhos e vontade de realizar!É assim que fazemos acontecer! Inspirados pelo Poder dos Sonhos e movidos pel…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Sumaré",
+     "new_source": false,
+     "rank": 1,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 2.129,
+     "e7_end_s": 3.568,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Coordenador Compras | Diretos",
+     "company": "Gestão de Talentos Confidencial",
+     "location": "São Paulo, São Paulo",
+     "url": "https://gestaotalentosconfidencial.gupy.io/job/eyJqb2JJZCI6MTMwMzU5OTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um(a) Coordenador(a) de Compras para atuar em uma indústria de grande porte, com foco em compras estratégicas de matérias-primas, negociações nacionais e internacionais e gestão de equipe. Responsabilidades e atribuiçõesCoordenar e desenvolver a equipe de compras, garantindo efi…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 2,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.29,
+     "e7_start_s": 2.13,
+     "e7_end_s": 3.56,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.23,
+     "fit_nivel_acima": 0.46,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Supervisor de Compras Indiretas",
+     "company": "Ajinomoto do Brasil",
+     "location": "São Paulo, São Paulo",
+     "url": "https://ajinomotoabr.gupy.io/job/eyJqb2JJZCI6MTI5NjcxOTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Garantir a eficiência e os resultados da área de Compras Indiretas, por meio de uma gestão estratégica de pessoas, processos, fornecedores, contratos e recursos financeiros.A Ajinomoto encoraja candidaturas provenientes de uma ampla gama de experiências e perspectivas, abraçando a diversidade em to…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 3,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.17,
+     "e7_start_s": 2.13,
+     "e7_end_s": 3.615,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.23,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista de Suprimentos Pleno – Compras Aeronáuticas - Acessível também para Pessoas com Deficiência",
+     "company": "GOL Linhas Aéreas",
+     "location": "São Paulo, São Paulo",
+     "url": "https://golcarreiras.gupy.io/job/eyJqb2JJZCI6MTMwMjc5MDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais com experiência em Suprimentos - Planejamento e Materiais da Frota para integrar nosso Time de Águias. Se você busca desafios e um ambiente inclusivo, diverso e estimulante, essa é a oportunidade certa para decolar na sua carreira!Responsabilidades e atribuiçõesOs …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 4,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.32,
+     "e7_start_s": 2.13,
+     "e7_end_s": 3.59,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.29,
+     "fit_nivel_acima": 0.8,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Especialista de Compras",
+     "company": "Jobcenter do Brasil",
+     "location": "São Paulo, São Paulo",
+     "url": "https://jobcenterbrasil.gupy.io/job/eyJqb2JJZCI6MTMwMjg4OTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Jobcenter do Brasil, referência nacional no fornecimento de profissionais temporários e terceirizados, está em busca de um(a) Especialista de Compras para integrar sua equipe. A oportunidade é voltada a profissionais que desejam desenvolver seus conhecimentos, ampliar suas experiências e construi…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 5,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 2.13,
+     "e7_end_s": 3.553,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.78,
+     "fit_area_adjacente": 0.7,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Estagio em Suprimentos (Compras SPOT de Materiais MRO)",
+     "company": "CSN - Companhia Siderúrgica Nacional",
+     "location": "São Paulo, São Paulo",
+     "url": "https://csn.gupy.io/job/eyJqb2JJZCI6MTI4MjUwMDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "JUNTE-SE À CSN!A Companhia Siderúrgica Nacional busca atrair e desenvolver profissionais que se identifiquem com a sua cultura, valorizando sempre a diversidade. Venha você também fazer parte da história do maior complexo siderúrgico da América Latina, um grupo que tem como essência “fazer bem, faz…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 6,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 2.13,
+     "e7_end_s": 3.565,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Suprimentos (Compras de Materiais Indiretos)",
+     "company": "CSN - Companhia Siderúrgica Nacional",
+     "location": "São Paulo, São Paulo",
+     "url": "https://csn.gupy.io/job/eyJqb2JJZCI6MTI4OTU5MzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "JUNTE-SE À CSN! A Companhia Siderúrgica Nacional busca atrair e desenvolver profissionais que se identifiquem com a sua cultura, valorizando sempre a diversidade. Venha você também fazer parte da história do maior complexo siderúrgico da América Latina, um grupo que tem como essência “fazer bem, fa…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 7,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 2.131,
+     "e7_end_s": 3.575,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.08,
+     "fit_area_adjacente": 0.66,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Analista de Inteligência de Compras Sênior",
+     "company": "CAIXA Vida e Previdência",
+     "location": "São Paulo, São Paulo",
+     "url": "https://caixavidaeprevidencia.gupy.io/job/eyJqb2JJZCI6MTMwMTQ2MTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Caixa Vida e Previdência tem uma grande variedade de seguros de vida, planos de previdência e prestamista. Por aqui, trabalhamos com soluções de todos os tipos e custos para atender diferentes perfis de clientes. Afinal, o nosso propósito é cuidar das famílias brasileiras. Diariamente, olhamos pa…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 8,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.09,
+     "e7_start_s": 3.553,
+     "e7_end_s": 4.852,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.07,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar de Compras",
+     "company": "Spani Atacadista",
+     "location": "Taubaté, São Paulo",
+     "url": "https://spani.gupy.io/job/eyJqb2JJZCI6MTMwMjAzNDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você tem paixão por desafios e quer fazer parte do nosso crescimento, seu lugar é aqui.Somos uma empresa de atacarejo em plena expansão, com matriz em Taubaté / SP.Buscamos colaboradores que:Tenham paixão pelo que fazem;Tenham foco no atendimento aos nossos clientes;Busquem melhorias;E queiram a…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Taubaté",
+     "new_source": false,
+     "rank": 9,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.91,
+     "e7_start_s": 3.56,
+     "e7_end_s": 4.843,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Assistente de Compras - Produto Acabado (Moda)",
+     "company": "Shoulder",
+     "location": "São Paulo, São Paulo",
+     "url": "https://shoulder.gupy.io/job/eyJqb2JJZCI6MTMwMTYyMzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Shoulder está em busca de um(a) Assistente para integrar a equipe de compras de Produto Acabado, que irá exercer atividades com foco em produto, fornecedores e análise de indicadores garantindo o bom andamento do fluxo e cumprimento dos prazos da área.Responsabilidades e atribuiçõesCadastro de pr…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 10,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 3.565,
+     "e7_end_s": 4.859,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Analista de Compras Sênior - São Paulo/SP",
+     "company": "EuroChem",
+     "location": "São Paulo, São Paulo",
+     "url": "https://carreiras.gupy.io/job/eyJqb2JJZCI6MTI5Nzc3NzQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de uma pessoa com energia vibrante e em sintonia com nosso DNA de crescimento. Buscamos alguém para atuar no grupo EuroChem e colaborar com nosso propósito de prover fertilizantes para a cadeia de alimentos mundial, com muitas oportunidades de aprendizados e desenvolvimento pessoal…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 11,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.07,
+     "e7_start_s": 3.568,
+     "e7_end_s": 4.834,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Assistente de Compras",
+     "company": "Incentivar",
+     "location": "São Paulo, São Paulo",
+     "url": "https://incentivar.gupy.io/job/eyJqb2JJZCI6MTMwMDk1OTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Na Incentivar, ajudamos empresas a reconhecer e premiar seus colaboradores. A área de Compras viabiliza tudo o que o cliente deseja oferecer, garantindo que cada prêmio chegue certo e no prazo. Também cuidamos das compras internas, atendendo todas as áreas da empresa.Buscamos uma pessoa para atuar …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 12,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 3.575,
+     "e7_end_s": 4.809,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Analista de Compras Pleno - Temporário",
+     "company": "Alupar",
+     "location": "São Paulo, São Paulo",
+     "url": "https://alupar.gupy.io/job/eyJqb2JJZCI6MTMwMTE4MTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Alupar é uma companhia brasileira multinacional referência no setor elétrico, atuando em frentes como geração, transmissão e comercialização de energia. Levamos confiabilidade e desenvolvimento por meio de nossos ativos que mantêm o sistema elétrico em constante movimento. Desenvolvemos nossos ne…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 13,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.22,
+     "e7_start_s": 3.584,
+     "e7_end_s": 4.82,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.92,
+     "fit_area_adjacente": 0.22,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Analista de Compras Pleno",
+     "company": "Claranet Technology S.A.",
+     "location": "Barueri, São Paulo",
+     "url": "https://claranet.gupy.io/job/eyJqb2JJZCI6MTMwMTA0NzQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O Analista de Compras será responsável por conduzir e otimizar os processos de aquisição de bens e serviços na Claranet, assegurando que todas as negociações sejam realizadas de forma estratégica, eficiente e em conformidade com as políticas e procedimentos estabelecidos e gestão de todo o fluxo da…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Barueri",
+     "new_source": false,
+     "rank": 14,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.21,
+     "e7_start_s": 3.59,
+     "e7_end_s": 4.909,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.95,
+     "fit_area_adjacente": 0.17,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Gerente de Compras",
+     "company": "MTO Administração de Franquias | O Matuto",
+     "location": "Campinas, São Paulo",
+     "url": "https://omatuto.gupy.io/job/eyJqb2JJZCI6MTMwMTE1MTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "🔥 Sobre nós:Somos a MTO, empresa responsável pela administração das unidades O Matuto Fogo & Mar e O Matuto Expressa.Atualmente administramos 20 unidades no Estado de São Paulo — sendo 4 Fogo & Mar em Campinas e 16 Expressas espalhadas pela região e capital.A MTO é apaixonada por comer bem e motiva…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Campinas",
+     "new_source": false,
+     "rank": 15,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.17,
+     "e7_start_s": 3.615,
+     "e7_end_s": 4.863,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.13,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista de Planejamento de Compras Jr / Hospital Care",
+     "company": "Venha fazer parte do Corporativo da Hospital Care",
+     "location": "Campinas, São Paulo",
+     "url": "https://hospitalcare.gupy.io/job/eyJqb2JJZCI6MTI5NjE3ODQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Em 2017, fundamos a Hospital Care com o objetivo claro de transformar o cenário da saúde suplementar no Brasil.Nosso foco é estabelecer redes abrangentes de serviços de saúde, começando pela aquisição de hospitais privados de alta complexidade e expandindo de maneira orgânica. Essas redes, que cham…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Campinas",
+     "new_source": false,
+     "rank": 16,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 4.809,
+     "e7_end_s": 6.029,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Compras",
+     "company": "Nube - Vagas",
+     "location": "Vinhedo, São Paulo",
+     "url": "https://nubevagasefetivas.gupy.io/job/eyJqb2JJZCI6MTMwMTA5NDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O time atua no suporte operacional e tático às rotinas de compras diretas, desenvolvimento e gestão de parcerias sustentáveis e de longo prazo com fornecedores, condução de negociações, acompanhamento de prazos de entrega, volumes e custos, atualização e análise de KPIs da área, além da liderança d…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Vinhedo",
+     "new_source": false,
+     "rank": 17,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.64,
+     "e7_start_s": 4.82,
+     "e7_end_s": 5.938,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.71,
+     "fit_nivel_acima": 0.09,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Especialista Compras | Matéria - Prima",
+     "company": "Cimed",
+     "location": "São Paulo, São Paulo",
+     "url": "https://cimed.gupy.io/job/eyJqb2JJZCI6MTMwMDY5NTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Quer fazer parte de umas das maiores indústrias farmacêuticas do Brasil, ser desafiado, aprender e vivenciar uma rotina com times cheios de vontade de fazer acontecer? Com a oportunidade de Especialista Compras vamos proporcionar cada vez mais saúde e bem-estar para todo o Brasil! Vem ser Cimed! Re…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 18,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 4.834,
+     "e7_end_s": 5.987,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.57,
+     "fit_nivel_acima": 0.77,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Assistente de Compras",
+     "company": "MCassab Distribuição",
+     "location": "São Paulo, São Paulo",
+     "url": "https://mcassabdistribuicao.gupy.io/job/eyJqb2JJZCI6MTMwMDcwMDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Atuar de forma integrada nas áreas de Produtos e Administrativo de Vendas, oferecendo suporte operacional e administrativo aos processos de abastecimento, gestão de produtos e atendimento à equipe comercial, clientes e fornecedores. Responsabilidades e atribuiçõesApoiar o planejamento de reposição …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 19,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 4.843,
+     "e7_end_s": 6.06,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ASSISTENTE DE COMPRAS",
+     "company": "Rede Ápice",
+     "location": "São Paulo, São Paulo",
+     "url": "https://redeapice.gupy.io/job/eyJqb2JJZCI6MTMwMDY3MDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um(a) profissional para atuar na área de Compras de Obras, contribuindo para a eficiência dos processos de aquisição, negociação com fornecedores e controle de materiais e serviços necessários à execução dos projetos.Responsabilidades e atribuiçõesRealizar cotações, negociações …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 20,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 4.853,
+     "e7_end_s": 5.981,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Assistente de Compras Pl - São Paulo",
+     "company": "Trabalhe Conosco",
+     "location": "São Paulo, São Paulo",
+     "url": "https://konicaminolta.gupy.io/job/eyJqb2JJZCI6MTMwMDYwOTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Na Konica Minolta nossa prioridade é o foco no cliente e para isso prezamos pela transparência, responsabilidade e paixão pelo o que fazemos.Se você acredita em nossos valores, venha fazer parte do nosso time! Estamos com uma posição de Assistente Pl para a área de Compras.Responsabilidades e atrib…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 21,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.6,
+     "e7_start_s": 4.859,
+     "e7_end_s": 6.088,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.89,
+     "fit_area_adjacente": 0.37,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Analista de Compras Jr I Fornecedores & Suprimentos",
+     "company": "Level Group",
+     "location": "São Paulo, São Paulo",
+     "url": "https://levelgroup.gupy.io/job/eyJqb2JJZCI6MTMwMDM5MDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Principais responsabilidades:Apoiar processos de compras e contratações de serviços de baixa complexidade, incluindo solicitação e análise de cotações;Realizar emissão de pedidos de compra por meio do sistema SAP;Organizar propostas comerciais, comparativos de preços e documentos de contratação;Apo…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 22,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 4.863,
+     "e7_end_s": 6.092,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTAGIÁRIO(A) DE COMPRAS",
+     "company": "B. GROB do Brasil S.A.",
+     "location": "São Bernardo do Campo, São Paulo",
+     "url": "https://carreiragrob.gupy.io/job/eyJqb2JJZCI6MTI5OTkyMjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "É assim que somos GROB!Desenvolver produtos e processos de qualidade excepcional é a nossa paixão. 💙 Como uma empresa familiar, nossos colaboradores são muito importantes para nós: segurança, independência e nossa contribuição conjunta para a sustentabilidade são nossa maior prioridade. 🌱 Nossa fil…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Bernardo do Campo",
+     "new_source": false,
+     "rank": 23,
+     "term": "compras",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 4.909,
+     "e7_end_s": 6.086,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador Pleno (Construção Civil)",
+     "company": "VERTIN ENGENHARIA",
+     "location": "São Paulo, São Paulo",
+     "url": "https://vertin.gupy.io/job/eyJqb2JJZCI6MTMwNDk3MDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Vertin é uma empresa de engenharia especializada no desenvolvimento e execução de projetos de alta complexidade para o mercado privado. Unimos expertise técnica, tecnologia, agilidade e excelência operacional para entregar soluções de engenharia com segurança, qualidade e eficiência. Atuamos nos …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 0,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.24,
+     "e7_start_s": 5.938,
+     "e7_end_s": 7.017,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.24,
+     "fit_nivel_acima": 0.91,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Comprador Não Revenda Sênior - (RH)",
+     "company": "GrupoSC Distribuidora de Medicamentos",
+     "location": "São Paulo, São Paulo",
+     "url": "https://gruposc.gupy.io/job/eyJqb2JJZCI6MTMwNDg0MDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Buscamos pessoas que nos ajudem à cumprir o nosso propósito de levar mais saúde para mais pessoas. Se você é um profissional pró ativo, flexível à mudanças e disposto a se comprometer com a busca pela melhoria contínua, junte-se a nós!Todas as nossas vagas estão abertas para pessoas com deficiência…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 1,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.13,
+     "e7_start_s": 5.981,
+     "e7_end_s": 7.097,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.09,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "COMPRADOR PL - RIBEIRÃO PRETO",
+     "company": "Premix",
+     "location": "Ribeirão Preto, São Paulo",
+     "url": "https://premix.gupy.io/job/eyJqb2JJZCI6MTMwNDU4NTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Sobre Nós:A Premix atua há mais de 48 anos no mercado, oferecendo soluções em nutrição integradas para a pecuária nacional.O propósito da empresa é nutrir a cadeia produtiva do agronegócio de forma sustentável e inovadora, criando prosperidade e respeitando o planeta em que vivemos, por meio de ino…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Ribeirão Preto",
+     "new_source": false,
+     "rank": 2,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 5.987,
+     "e7_end_s": 7.101,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador Pleno",
+     "company": "Böllhoff Brasil",
+     "location": "Jundiaí, São Paulo",
+     "url": "https://bollhoffbrasil.gupy.io/job/eyJqb2JJZCI6MTMwNDM1OTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Böllhoff é líder global em tecnologia de fixação 360°, oferecendo soluções inovadoras, sustentáveis e econômicas desde 1877. Com presença em diversos países e sede no Brasil desde 1964, atua com um portfólio completo de fixadores e serviços especializados. Além disso, destaca-se pelo compromisso …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Jundiaí",
+     "new_source": false,
+     "rank": 3,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.18,
+     "e7_start_s": 6.029,
+     "e7_end_s": 7.182,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.19,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador | São Bernardo do Campo | SP",
+     "company": "Tecnogera Geradores",
+     "location": "São Bernardo do Campo, São Paulo",
+     "url": "https://tecnogera.gupy.io/job/eyJqb2JJZCI6MTI5NTY4NjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Realizar a aquisição das demandas de compras de materiais / serviços, visando o melhor preço e a qualidade, bem como desenvolver fontes alternativas de suprimentos.Responsabilidades e atribuições Atender Solicitações de Compras, envio de cotações, emitir o pedido de compras através do ERP. Acompanh…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Bernardo do Campo",
+     "new_source": false,
+     "rank": 4,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 6.06,
+     "e7_end_s": 7.203,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador de Livros",
+     "company": "Livraria da Vila",
+     "location": "São Paulo, São Paulo",
+     "url": "https://livrariadavila.gupy.io/job/eyJqb2JJZCI6MTMwMjQ1MzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Livraria da Vila tem como objetivo proporcionar uma boa experiência para o cliente.Simpatia, acolhimento, disponibilidade e muita leitura fazem parte do nosso jeito de ser.Se você gosta de livros e de interagir com pessoas, seu lugar é aqui!Para a vaga de Comprador de Livros, buscamos pessoas que…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 5,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 6.086,
+     "e7_end_s": 7.201,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COMPRADOR PL- MOGI DAS CRUZES SP",
+     "company": "Movida Aluguel de Carros",
+     "location": "Mogi das Cruzes, São Paulo",
+     "url": "https://movida.gupy.io/job/eyJqb2JJZCI6MTI5ODU3MjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Movida é uma empresa de soluções inovadoras em mobilidade urbana e modelo de negócios com forte direcionamento para desenvolvimento socioambiental. Desde 2006 no mercado, conta hoje com a frota mais nova do Brasil e dispõe de lojas nas principais cidades e aeroportos do país. A companhia é reconh…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Mogi das Cruzes",
+     "new_source": false,
+     "rank": 6,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 6.088,
+     "e7_end_s": 7.211,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COMPRADOR SR-MOGI DAS CRUZES SP",
+     "company": "Movida Aluguel de Carros",
+     "location": "Mogi das Cruzes, São Paulo",
+     "url": "https://movida.gupy.io/job/eyJqb2JJZCI6MTI5ODU3MjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Movida é uma empresa de soluções inovadoras em mobilidade urbana e modelo de negócios com forte direcionamento para desenvolvimento socioambiental. Desde 2006 no mercado, conta hoje com a frota mais nova do Brasil e dispõe de lojas nas principais cidades e aeroportos do país. A companhia é reconh…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Mogi das Cruzes",
+     "new_source": false,
+     "rank": 7,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.1,
+     "e7_start_s": 6.092,
+     "e7_end_s": 7.22,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador Pleno",
+     "company": "Empresa confidencial do ramo de varejo",
+     "location": "São Paulo, São Paulo",
+     "url": "https://vagasespeciais.gupy.io/job/eyJqb2JJZCI6MTI5Mjc5MDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Empresa de Grande Porte.Todas as nossas oportunidades estão disponíveis também para pessoas com deficiência (PCD). Responsabilidades e atribuiçõesRealizar as negociações e contratações corporativas e gestão dos contratos.Atender todo o corporativo e filiais nas demandas de Marketing , TI e RhNegoci…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 8,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.23,
+     "e7_start_s": 7.017,
+     "e7_end_s": 8.261,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.23,
+     "fit_nivel_acima": 0.94,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "COMPRADOR JR- MOGI DAS CURZES",
+     "company": "Movida Aluguel de Carros",
+     "location": "Mogi das Cruzes, São Paulo",
+     "url": "https://movida.gupy.io/job/eyJqb2JJZCI6MTI5ODU3MzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Movida é uma empresa de soluções inovadoras em mobilidade urbana e modelo de negócios com forte direcionamento para desenvolvimento socioambiental. Desde 2006 no mercado, conta hoje com a frota mais nova do Brasil e dispõe de lojas nas principais cidades e aeroportos do país. A companhia é reconh…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Mogi das Cruzes",
+     "new_source": false,
+     "rank": 9,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 7.098,
+     "e7_end_s": 8.37,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador Sr",
+     "company": "Unimed CNU",
+     "location": "São Paulo, São Paulo",
+     "url": "https://unimedcnu.gupy.io/job/eyJqb2JJZCI6MTMwMDc1MDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Realizar compras de bens, materiais e contratação de serviços de média e alta complexidade, valores e volumes, com acompanhamento end-to-end do processo e aplicando a metodologia de Strategic Sourcing no mapeamento, desenvolvimento e suporte à qualificação de fornecedores, visando atender às necess…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 10,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.08,
+     "e7_start_s": 7.101,
+     "e7_end_s": 8.401,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.07,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "COMPRADOR(A) SÊNIOR",
+     "company": "B. GROB do Brasil S.A.",
+     "location": "São Bernardo do Campo, São Paulo",
+     "url": "https://carreiragrob.gupy.io/job/eyJqb2JJZCI6MTI5OTgyNTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "É assim que somos GROB!Desenvolver produtos e processos de qualidade excepcional é a nossa paixão. 💙 Como uma empresa familiar, nossos colaboradores são muito importantes para nós: segurança, independência e nossa contribuição conjunta para a sustentabilidade são nossa maior prioridade. 🌱 Nossa fil…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Bernardo do Campo",
+     "new_source": false,
+     "rank": 11,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.06,
+     "e7_start_s": 7.182,
+     "e7_end_s": 8.597,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador Junior",
+     "company": "Empresa Confidencial",
+     "location": "Sumaré, São Paulo",
+     "url": "https://vaga-ja.com/vagas/c/8DWCNC5WC7",
+     "source": "gupy-portal",
+     "snippet": "Faixa salarial: R$ 3.000,00 a R$ 3.500,00 Sobre a oportunidade A empresa busca uma pessoa organizada e negociadora para atuar no suporte às rotinas de compras, contribuindo para a aquisição de produtos e serviços com boas condições de custo, qualidade e prazo. Principais responsabilidades Identific…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Sumaré",
+     "new_source": false,
+     "rank": 12,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 7.201,
+     "e7_end_s": 8.548,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador Pleno",
+     "company": "MTO Administração de Franquias | O Matuto",
+     "location": "Campinas, São Paulo",
+     "url": "https://omatuto.gupy.io/job/eyJqb2JJZCI6MTI5OTQ5MzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "🔥 Sobre nós:Somos a MTO, empresa responsável pela administração das unidades O Matuto Fogo & Mar e O Matuto Expressa.Atualmente administramos 20 unidades no Estado de São Paulo — sendo 4 Fogo & Mar em Campinas e 16 Expressas espalhadas pela região e capital.A MTO é apaixonada por comer bem e motiva…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Campinas",
+     "new_source": false,
+     "rank": 13,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.19,
+     "e7_start_s": 7.204,
+     "e7_end_s": 8.643,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.21,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador (a) PL",
+     "company": "Villares Metals",
+     "location": "Sumaré, São Paulo",
+     "url": "https://villaresmetals.gupy.io/job/eyJqb2JJZCI6MTI5ODE0NDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Quer ter em sua carreira a oportunidade de atuar na única siderúrgica de alta liga no hemisfério sul, que compete no mercado global e é reconhecida nacionalmente pelo alto know-how metalúrgico, aproveite a oportunidade. Venha fazer parte do nosso #TimedeAÇO.Responsabilidades e atribuiçõesFazer a ge…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Sumaré",
+     "new_source": false,
+     "rank": 14,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 7.212,
+     "e7_end_s": 8.605,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.9,
+     "fit_area_adjacente": 0.53,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Comprador Líder de Categorias",
+     "company": "Modular Data Centers",
+     "location": "Santana de Parnaíba, São Paulo",
+     "url": "https://modulardtc.gupy.io/job/eyJqb2JJZCI6MTI5Mzk4NDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Buscamos um(a) profissional para atuar como Comprador Líder de Categorias, com foco em Strategic Sourcing, gestão estratégica de categorias, negociação de contratos e desenvolvimento de parcerias comerciais.Se você possui experiência sólida em Compras Estratégicas, capacidade de negociação, visão d…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Santana de Parnaíba",
+     "new_source": false,
+     "rank": 15,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 7.22,
+     "e7_end_s": 8.61,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.45,
+     "fit_area_adjacente": 0.17,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador Pleno",
+     "company": "GL events Brasil",
+     "location": "São Paulo, São Paulo",
+     "url": "https://gleventsbrasilcarreiras.gupy.io/job/eyJqb2JJZCI6MTI5NDM4MzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um(a) Comprador(a) Pleno para integrar nosso time da GL events Live! Procuramos um profissional com experiência em compras, negociação e gestão de fornecedores, que tenha perfil analítico, visão estratégica e foco na otimização de custos. Responsabilidades e atribuições Conduzir…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 16,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.18,
+     "e7_start_s": 8.261,
+     "e7_end_s": 9.284,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.18,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "COMPRADOR",
+     "company": "VINCI Energies e suas marcas de atuação: Actemium, Axians e Omexom",
+     "location": "Cubatão, São Paulo",
+     "url": "https://vinci-energies.gupy.io/job/eyJqb2JJZCI6MTI5Njg2NzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Realizar os processos de compras da empresa, emitir pedidos de compras, efetuar o acompanhamento da entrega e cumprir as condições negociadas, pesquisar o mercado fornecedor de produtos e serviços, visando garantir o atendimento às demandas, assegurando a qualidade, pontualidade e economia, seguind…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Cubatão",
+     "new_source": false,
+     "rank": 17,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 8.37,
+     "e7_end_s": 9.393,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador Pl.",
+     "company": "UOL",
+     "location": "São Paulo, São Paulo",
+     "url": "https://uol.gupy.io/job/eyJqb2JJZCI6MTI5MTMwODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O UOL Conteúdo e Serviços é muito mais do que a maior empresa de conteúdo, serviços e produtos digitais da América Latina. Já são 25 anos inovando e fazendo acontecer, afinal, para quem foi responsável por conectar a primeira pessoa do Brasil à internet, é essencial continuar criando conteúdo e, ma…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 18,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.46,
+     "e7_start_s": 8.401,
+     "e7_end_s": 9.443,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.88,
+     "fit_area_adjacente": 0.55,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Comprador Jr.",
+     "company": "UOL",
+     "location": "São Paulo, São Paulo",
+     "url": "https://uol.gupy.io/job/eyJqb2JJZCI6MTI5MTMwODYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O UOL Conteúdo e Serviços é muito mais do que a maior empresa de conteúdo, serviços e produtos digitais da América Latina. Já são 25 anos inovando e fazendo acontecer, afinal, para quem foi responsável por conectar a primeira pessoa do Brasil à internet, é essencial continuar criando conteúdo e, ma…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 19,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 8.548,
+     "e7_end_s": 9.629,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA COMPRADORA JR",
+     "company": "Hospital Alemão Oswaldo Cruz",
+     "location": "São Paulo, São Paulo",
+     "url": "https://hospitaloswaldocruz.gupy.io/job/eyJqb2JJZCI6MTI5NjIxNzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Todos os dias, nos dedicamos a garantir a melhor experiência e resultado em saúde aos nossos pacientes, com um time de mais de 3.000 colaboradores que acredita no cuidado pleno às pessoas e atua com qualidade, precisão e comprometimento.Estamos comprometidos em proporcionar igualdade de oportunidad…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 20,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 8.597,
+     "e7_end_s": 9.667,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COMPRADOR (A) PL",
+     "company": "Stefanini Group",
+     "location": "São Paulo, São Paulo",
+     "url": "https://stefanini.gupy.io/job/eyJqb2JJZCI6MTI5NTY3NTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "No Grupo Stefanini, acreditamos no poder da colaboração. Co-criamos soluções inovadoras em parceria com nossos clientes, combinando tecnologia de ponta, inteligência artificial e a criatividade humana. Estamos na vanguarda da resolução de problemas de negócios, proporcionando impacto real em escala…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 21,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 8.605,
+     "e7_end_s": 9.668,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador(a) de Categoria Pleno - RH e Serviços - Jardim Paulista (586846)",
+     "company": "GPA",
+     "location": "São Paulo, São Paulo",
+     "url": "https://corporacaogpa.gupy.io/job/eyJqb2JJZCI6MTI5MTM2NTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Quer somar o seu talento em uma operação gigantesca e ajudar a Alimentar Sonhos e Vidas?Buscamos um(a) Comprador(a) Pleno para impulsionar a eficiência e a governança das nossas compras no varejo, negociando com competitividade, gerando economia e construindo boas parcerias com fornecedores. No GPA…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 22,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.23,
+     "e7_start_s": 8.61,
+     "e7_end_s": 9.687,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.84,
+     "fit_area_adjacente": 0.23,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Comprador(a) de Categoria Pleno - Tecnologia - Jardim Paulista (586844)",
+     "company": "GPA",
+     "location": "São Paulo, São Paulo",
+     "url": "https://corporacaogpa.gupy.io/job/eyJqb2JJZCI6MTI5NTE1MjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Quer somar o seu talento em uma operação gigantesca e ajudar a Alimentar Sonhos e Vidas?Buscamos um(a) Comprador(a) Pleno para impulsionar a eficiência e a governança das nossas compras em Tecnologia no varejo, negociando com competitividade, gerando economia e construindo boas parcerias com fornec…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 23,
+     "term": "comprador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.31,
+     "e7_start_s": 8.643,
+     "e7_end_s": 9.68,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.22,
+     "fit_nivel_acima": 0.88,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Comprador de Serviços | São Bernardo do Campo | SP",
+     "company": "Página de Carreiras - Confidencial",
+     "location": "São Bernardo do Campo, São Paulo",
+     "url": "https://confidencial16.gupy.io/job/eyJqb2JJZCI6MTI2NzA5MTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Responsável pela gestão estratégica e operacional dos processos de aquisição e contratação de serviços, assegurando as melhores condições comerciais, técnicas e contratuais, com foco em redução de custos, qualidade, cumprimento de prazos e desenvolvimento de fornecedores. Atuará especialmente na co…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Bernardo do Campo",
+     "new_source": false,
+     "rank": 0,
+     "term": "comprador servicos",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 11.293,
+     "e7_end_s": 12.201,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador Pleno",
+     "company": "Empresa confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://vagas.solides.com.br/vaga/908772",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Pleno",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.15,
+     "e7_start_s": 13.722,
+     "e7_end_s": 14.734,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.17,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador(a)",
+     "company": "Comercial Furtuoso Ltda",
+     "location": "Campinas, SP, BR",
+     "url": "https://ciganabeleza.vagas.solides.com.br/vaga/V4eQIjQhh3",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estamos em busca de uma profissional experiente para atuar como Compradora, com foco em produtos de maquiagem e itens correlatos do universo da beleza. ¿ Principais responsabilidades: Realizar negociações com fornecedores, garantindo melhores condições comerciais Desenvolver e manter re…",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.6,
+     "e7_start_s": 13.722,
+     "e7_end_s": 14.826,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.89,
+     "fit_area_adjacente": 0.56,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Comprador Técnico",
+     "company": "PARSEC ENGENHARIA LTDA",
+     "location": "Campinas, SP, BR",
+     "url": "https://parsecengenharia.vagas.solides.com.br/vaga/786035",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Pleno",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.18,
+     "e7_start_s": 13.723,
+     "e7_end_s": 14.748,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.17,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "COMPRADOR JUNIOR- HCLPM",
+     "company": "Empresa Confidencial",
+     "location": "Mogi das Cruzes, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-junior-hclpm/mogi-das-cruzes-sp/1506482/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR JUNIOR- HCLPM em Mogi das Cruzes.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Mogi das Cruzes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 15.716,
+     "e7_end_s": 17.147,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador Pleno - Compras Diretas",
+     "company": "Empresa Confidencial",
+     "location": "Ribeirão Preto, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-pleno-compras-diretas/ribeirao-preto-sp/1506168/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador Pleno - Compras Diretas em Ribeirão Preto.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 15.716,
+     "e7_end_s": 17.202,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.94,
+     "fit_area_adjacente": 0.23,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "COMPRADOR JÚNIOR",
+     "company": "Empresa Confidencial",
+     "location": "Guarulhos, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-junior/guarulhos-sp/1494087/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR JÚNIOR em Guarulhos.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Guarulhos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 15.716,
+     "e7_end_s": 17.175,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COMPRADOR JUNIOR - Temporário",
+     "company": "Empresa Confidencial",
+     "location": "Guarulhos, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-junior-temporario/guarulhos-sp/1492349/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR JUNIOR - Temporário em Guarulhos.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Guarulhos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 15.716,
+     "e7_end_s": 17.209,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador(a) de Categoria Pleno - RH e Serviços - Jardim Paulista (586846)",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-a-de-categoria-pleno-rh-e-servicos-jardim-paulista-586846/sao-paulo-sp/1486194/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador(a) de Categoria Pleno - RH e Serviços - Jardim Paulista (586846) em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.34,
+     "e7_start_s": 15.727,
+     "e7_end_s": 17.0,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.79,
+     "fit_area_adjacente": 0.29,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Comprador Júnior",
+     "company": "Empresa Confidencial",
+     "location": "Monte Mor, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-junior/monte-mor-sp/1483061/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador Júnior em Monte Mor.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Monte Mor",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 15.727,
+     "e7_end_s": 16.993,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador Pleno",
+     "company": "Empresa Confidencial",
+     "location": "Jundiaí, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-pleno/jundiai-sp/1520634/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador Pleno em Jundiaí.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Jundiaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.15,
+     "e7_start_s": 15.727,
+     "e7_end_s": 17.025,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.18,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "COMPRADOR SR-MOGI DAS CRUZES SP",
+     "company": "Empresa Confidencial",
+     "location": "Mogi das Cruzes, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-sr-mogi-das-cruzes-sp/mogi-das-cruzes-sp/1517750/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR SR-MOGI DAS CRUZES SP em Mogi das Cruzes.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Mogi das Cruzes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.11,
+     "e7_start_s": 15.728,
+     "e7_end_s": 17.105,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.07,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "COMPRADOR PL- MOGI DAS CRUZES SP",
+     "company": "Empresa Confidencial",
+     "location": "Mogi das Cruzes, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-pl-mogi-das-cruzes-sp/mogi-das-cruzes-sp/1517749/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR PL- MOGI DAS CRUZES SP em Mogi das Cruzes.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Mogi das Cruzes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 16.993,
+     "e7_end_s": 18.084,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador - Cubatão e Guarujá/SP",
+     "company": "Empresa Confidencial",
+     "location": "Cubatão, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-cubatao-e-guaruja-sp/cubatao-sp/1515634/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador - Cubatão e Guarujá/SP em Cubatão.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Cubatão",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 17.0,
+     "e7_end_s": 18.107,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador de Livros",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-de-livros/sao-paulo-sp/1515353/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador de Livros em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 17.025,
+     "e7_end_s": 18.17,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COMPRADOR JR- MOGI DAS CURZES",
+     "company": "Empresa Confidencial",
+     "location": "Mogi das Cruzes, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-jr-mogi-das-curzes/mogi-das-cruzes-sp/1512163/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR JR- MOGI DAS CURZES em Mogi das Cruzes.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Mogi das Cruzes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 17.105,
+     "e7_end_s": 18.259,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COMPRADOR(A) SÊNIOR",
+     "company": "Empresa Confidencial",
+     "location": "São Bernardo do Campo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-a-senior/sao-bernardo-do-campo-sp/1508962/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR(A) SÊNIOR em São Bernardo do Campo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Bernardo do Campo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.07,
+     "e7_start_s": 17.147,
+     "e7_end_s": 18.323,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador Sr",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-sr/sao-paulo-sp/1506396/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador Sr em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.08,
+     "e7_start_s": 17.175,
+     "e7_end_s": 18.388,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador JR (Não Revenda) - Embalagens",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-jr-nao-revenda-embalagens/sao-paulo-sp/1504374/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador JR (Não Revenda) - Embalagens em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 17.202,
+     "e7_end_s": 18.44,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador (a) PL",
+     "company": "Empresa Confidencial",
+     "location": "Sumaré, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-a-pl/sumare-sp/1503455/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador (a) PL em Sumaré.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Sumaré",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.55,
+     "e7_start_s": 17.209,
+     "e7_end_s": 18.446,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.93,
+     "fit_area_adjacente": 0.52,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "COMPRADOR (A) PL",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-a-pl/sao-paulo-sp/1501312/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR (A) PL em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 18.084,
+     "e7_end_s": 19.155,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COMPRADOR (A) - SEDE",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-a-sede/sao-paulo-sp/1496181/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR (A) - SEDE em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 18.107,
+     "e7_end_s": 19.227,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COMPRADOR",
+     "company": "Empresa Confidencial",
+     "location": "Cubatão, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador/cubatao-sp/1494583/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR em Cubatão.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Cubatão",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 18.17,
+     "e7_end_s": 19.272,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador(a) Sr.",
+     "company": "Empresa Confidencial",
+     "location": "Suzano, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-a-sr/suzano-sp/1493285/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador(a) Sr. em Suzano.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Suzano",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.08,
+     "e7_start_s": 18.259,
+     "e7_end_s": 19.396,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador Líder de Categorias",
+     "company": "Empresa Confidencial",
+     "location": "Santana de Parnaíba, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-lider-de-categorias/santana-de-parnaiba-sp/1493220/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador Líder de Categorias em Santana de Parnaíba.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Santana de Parnaíba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.26,
+     "e7_start_s": 18.323,
+     "e7_end_s": 19.639,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.32,
+     "fit_nivel_acima": 0.49,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador(a) – Nazaré Paulista/SP",
+     "company": "Empresa Confidencial",
+     "location": "Nazaré Paulista, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-a-nazare-paulista-sp/nazare-paulista-sp/1491622/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador(a) – Nazaré Paulista/SP em Nazaré Paulista.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Nazaré Paulista",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 18.388,
+     "e7_end_s": 19.711,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador Sr. - Matéria Prima",
+     "company": "Empresa Confidencial",
+     "location": "Atibaia, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-sr-materia-prima/atibaia-sp/1491576/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador Sr. - Matéria Prima em Atibaia.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Atibaia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.09,
+     "e7_start_s": 18.441,
+     "e7_end_s": 19.768,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.07,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador Sênior (Ribeirão Preto) - Grupo EBEG",
+     "company": "Empresa Confidencial",
+     "location": "Ribeirão Preto, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-senior-ribeirao-preto-grupo-ebeg/ribeirao-preto-sp/1491312/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador Sênior (Ribeirão Preto) - Grupo EBEG em Ribeirão Preto.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.08,
+     "e7_start_s": 18.446,
+     "e7_end_s": 19.757,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador de Logística Pleno",
+     "company": "Empresa Confidencial",
+     "location": "Guarulhos, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-de-logistica-pleno/guarulhos-sp/1489955/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador de Logística Pleno em Guarulhos.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Guarulhos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.3,
+     "e7_start_s": 19.155,
+     "e7_end_s": 20.315,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.21,
+     "fit_nivel_acima": 0.81,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "COMPRADOR",
+     "company": "Empresa Confidencial",
+     "location": "Salto de Pirapora, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador/salto-de-pirapora-sp/1488315/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR em Salto de Pirapora.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Salto de Pirapora",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 19.227,
+     "e7_end_s": 20.398,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COMPRADOR JR",
+     "company": "Empresa Confidencial",
+     "location": "Mogi das Cruzes, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-jr/mogi-das-cruzes-sp/1487926/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR JR em Mogi das Cruzes.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Mogi das Cruzes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 19.272,
+     "e7_end_s": 20.501,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador(a) Sênior",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-a-senior/sao-paulo-sp/1487836/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador(a) Sênior em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.08,
+     "e7_start_s": 19.396,
+     "e7_end_s": 20.556,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comprador Internacional",
+     "company": "Empresa Confidencial",
+     "location": "Atibaia, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-internacional/atibaia-sp/1487419/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador Internacional em Atibaia.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Atibaia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 19.639,
+     "e7_end_s": 20.965,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COMPRADOR JR",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-jr/sao-paulo-sp/1486894/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR JR em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 19.711,
+     "e7_end_s": 21.149,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador(a) de Categoria Pleno - Tecnologia - Jardim Paulista (586844)",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-a-de-categoria-pleno-tecnologia-jardim-paulista-586844/sao-paulo-sp/1486195/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador(a) de Categoria Pleno - Tecnologia - Jardim Paulista (586844) em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 19.757,
+     "e7_end_s": 21.133,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.86,
+     "fit_area_adjacente": 0.23,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Comprador(a) de Categoria Pleno - Facilities - Jardim Paulista",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-a-de-categoria-pleno-facilities-jardim-paulista/sao-paulo-sp/1486193/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador(a) de Categoria Pleno - Facilities - Jardim Paulista em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.31,
+     "e7_start_s": 19.768,
+     "e7_end_s": 21.166,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.28,
+     "fit_nivel_acima": 0.79,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Comprador Pl.",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-pl/sao-paulo-sp/1485725/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador Pl. em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.24,
+     "e7_start_s": 20.315,
+     "e7_end_s": 21.573,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.95,
+     "fit_area_adjacente": 0.23,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Comprador Jr.",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-jr/sao-paulo-sp/1485724/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador Jr. em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 20.399,
+     "e7_end_s": 21.673,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COMPRADOR INTERNACIONAL - Hortolândia/SP",
+     "company": "Empresa Confidencial",
+     "location": "Hortolândia, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-internacional-hortolandia-sp/hortolandia-sp/1483625/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COMPRADOR INTERNACIONAL - Hortolândia/SP em Hortolândia.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Hortolândia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 20.501,
+     "e7_end_s": 21.764,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador Jr. - Mogi das Cruzes",
+     "company": "Empresa Confidencial",
+     "location": "Mogi das Cruzes, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador-jr-mogi-das-cruzes/mogi-das-cruzes-sp/1481387/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador Jr. - Mogi das Cruzes em Mogi das Cruzes.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Mogi das Cruzes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 20.556,
+     "e7_end_s": 21.844,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador",
+     "company": "Empresa Confidencial",
+     "location": "Embu das Artes, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/comprador/embu-das-artes-sp/1479713/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Comprador em Embu das Artes.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Embu das Artes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 20.966,
+     "e7_end_s": 22.602,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador",
+     "company": "Empresa Confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/comprador/13812383",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 21.133,
+     "e7_end_s": 22.852,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador",
+     "company": "An Compras",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/comprador/13800300",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 21.149,
+     "e7_end_s": 22.858,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador",
+     "company": "Mobiliário De Cozinha Industriais",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/comprador/13625907",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 21.166,
+     "e7_end_s": 22.836,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador",
+     "company": "Grupo Rota Oeste",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/comprador/13609477",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 21.573,
+     "e7_end_s": 23.36,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador",
+     "company": "Authen",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-sao-paulo-sp/comprador/12015706",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 21.673,
+     "e7_end_s": 23.363,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Comprador",
+     "company": "Employer Rh Joinville",
+     "location": "Jaraguá do Sul, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-jaragua-do-sul-sc/comprador/13752590",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT +1",
+     "remote": false,
+     "uf": "SC",
+     "city": "Jaraguá do Sul",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 21.844,
+     "e7_end_s": 23.635,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "10 Vagas de Comprador",
+     "company": "Shop Do Pao",
+     "location": "Itaperuna, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-itaperuna-rj/comprador/13705014",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Itaperuna",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 22.602,
+     "e7_end_s": 23.887,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Comprador",
+     "company": "Cooperativa Agrovale",
+     "location": "Quirinópolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-quirinopolis-go/comprador/13366572",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Quirinópolis",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 22.836,
+     "e7_end_s": 23.883,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Comprador",
+     "company": "Chiller Refrigeracao",
+     "location": "Itabuna, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-itabuna-ba/comprador/13280960",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Itabuna",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 22.853,
+     "e7_end_s": 23.889,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Comprador",
+     "company": "Grupo Actual",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-campinas-sp/comprador/6084857",
+     "source": "bne.com.br",
+     "snippet": "Grupo actual em parceria com rede de supermercados esta selecionando está com 2 vaga(s) em aberto para campinas. Responsabilidades: estabelecer e manter um bom relacionamento com f",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 21.764,
+     "e7_end_s": 23.63,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 19,
+    "pos_filtro": 6,
+    "sondados": 6,
+    "em_espera": 0,
+    "aceitos": 4,
+    "aceitos_com_vagas": 4,
+    "vagas_e3a": 49,
+    "vagas_e6": 144,
+    "vagas_coletadas": 193,
+    "vagas_unicas": 99,
+    "classificadas": 99,
+    "relevantes": 51,
+    "borderline": 9,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 47,
+    "relevantes_incompativeis": 4,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 2,
+    "rebaixadas_patamar": 1,
+    "relevantes_fonte_nova": 31,
+    "duplicados": 54,
+    "ignorados_politica": 9,
+    "ignorados_ranking": 3,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 2,
+    "consultas_degradadas": 2,
+    "fontes_aprendidas": {
+     "usadas": 4,
+     "chaves": [
+      "bne.com.br",
+      "trabalhabrasil.com.br",
+      "melhoresempregos.com",
+      "vagas.solides.com.br"
+     ],
+     "com_vagas": 4,
+     "relevantes": 31,
+     "compativeis": 27
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br"
+    ],
+    "fase1": {
+     "fim_s": 7.101,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000496,
+     "compativeis_fim_trabalho": 47,
+     "fim_trabalho_s": 28.261,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 65,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      47,
+      0,
+      20,
+      4,
+      2
+     ],
+     "total": 73,
+     "usd": 0.001226,
+     "duracao_s": 9.61,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 69555,
+    "usd": 0.002921,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 10.152,
+    "primeira_fonte_aceita_s": 12.01,
+    "primeira_vaga_relevante_s": 3.565,
+    "fim_s": 7.101,
+    "fase2_fim_s": 37.888
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 5,
+     "E3b": 5,
+     "E5": 20,
+     "E6": 9
+    },
+    "total": 39
+   },
+   "alucinacao": {
+    "employers_plano": 5,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 5,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1349.0,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

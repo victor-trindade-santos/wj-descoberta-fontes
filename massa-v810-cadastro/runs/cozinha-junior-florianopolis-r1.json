@@ -1,0 +1,6264 @@
+{
+ "gerado_em": "2026-12-17T10:00:20",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": false,
+  "sem_prioridade_area": true,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 41956,
+  "usd": 0.001762,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "cozinha-junior-florianopolis#rodada 1",
+   "nicho": "cozinha-junior-florianopolis",
+   "run": "rodada 1",
+   "titulo": "cozinha-junior-florianopolis",
+   "profile": {
+    "area": "Cozinha",
+    "nivel": "JUNIOR",
+    "modo": "PRESENCIAL",
+    "local": "Florianópolis, SC",
+    "uf": "SC",
+    "cidade": "Florianópolis",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "cook junior",
+     "kitchen assistant"
+    ],
+    "web_queries": [
+     "vagas cozinheiro junior Uberlândia MG",
+     "empresas contratar cozinheiro MG",
+     "cursos gastronomia Uberlândia"
+    ],
+    "employers": [
+     {
+      "name": "Unilever Brasil",
+      "domain_hint": "unilever.com.br"
+     },
+     {
+      "name": "Sapore",
+      "domain_hint": "sapore.com.br"
+     },
+     {
+      "name": "Outback Steakhouse",
+      "domain_hint": "outback.com.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "Garçom",
+     "Barman",
+     "Auxiliar de cozinha",
+     "Padeiro",
+     "Churrasqueiro"
+    ],
+    "source_types": [
+     "sites de CV gastronomia",
+     "portais de restaurantes",
+     "sites de cursos culinarios"
+    ],
+    "terms_pt": [
+     "cozinheiro",
+     "chefe cozinha",
+     "ajudante cozinha",
+     "meio oficial cozinha",
+     "cozinha",
+     "cozinheiro junior",
+     "cozinheiro confeiteiro",
+     "cozinheiro industrial",
+     "cozinheiro gastronomia",
+     "cozinheiro restaurante"
+    ],
+    "terms_pt_prioritarios": [
+     "cozinheiro",
+     "chefe cozinha",
+     "ajudante cozinha",
+     "meio oficial cozinha"
+    ],
+    "terms_pt_reserva": [
+     "cozinha",
+     "cozinheiro junior",
+     "cozinheiro confeiteiro",
+     "cozinheiro industrial",
+     "cozinheiro gastronomia",
+     "cozinheiro restaurante"
+    ],
+    "terms_cache": [
+     "cozinheiro junior"
+    ],
+    "terms_curados": [
+     "cozinheiro",
+     "chefe cozinha",
+     "ajudante cozinha",
+     "meio oficial cozinha",
+     "cozinha"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 2,
+    "gupy_por_termo": {
+     "cozinha": {
+      "vagas": 7,
+      "relevantes": 6
+     },
+     "cozinheiro": {
+      "vagas": 6,
+      "relevantes": 6
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 6,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.054,
+     "end_s": 0.067,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 5 curados), 3 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "cozinha p1",
+     "lane": 0,
+     "start_s": 0.052,
+     "end_s": 1.213,
+     "ok": true,
+     "detail": "7 vagas (7 novas), total na API 7",
+     "filtros": {
+      "jobName": "cozinha",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 7,
+     "vagas": [
+      {
+       "t": "Auxiliar de Cozinha - Coco Bambu Florianópolis",
+       "e": "Coco Bambu",
+       "l": "Florianópolis, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de Cozinha (DINO/FLN)",
+       "e": "Grupo FIT - Oportunidades",
+       "l": "Florianópolis, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de Cozinha (DINO/FLN)",
+       "e": "Grupo FIT - Oportunidades",
+       "l": "Florianópolis, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "Ajudante de Cozinha | Itajaí/SC",
+       "e": "JBS",
+       "l": "Itajaí, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de Cozinha - Coco Bambu Itaguaçu",
+       "e": "Coco Bambu",
+       "l": "São José, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de cozinha (IGU / Living HNK Embarque/ Noite)",
+       "e": "Grupo FIT - Oportunidades",
+       "l": "Foz do Iguaçu, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de Cozinha | São José - SC",
+       "e": "ViV",
+       "l": "São José, Santa Catarina",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de cozinha (IGU / Living HNK Embarque/ N…",
+     "lane": 1,
+     "start_s": 1.215,
+     "end_s": 2.432,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Cozinha | São José - SC",
+     "lane": 2,
+     "start_s": 1.215,
+     "end_s": 2.453,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Cozinha (DINO/FLN)",
+     "lane": 3,
+     "start_s": 1.215,
+     "end_s": 2.477,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Cozinha - Coco Bambu Florianópolis",
+     "lane": 0,
+     "start_s": 1.214,
+     "end_s": 2.498,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Ajudante de Cozinha | Itajaí/SC",
+     "lane": 4,
+     "start_s": 1.215,
+     "end_s": 2.518,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Cozinha - Coco Bambu Itaguaçu",
+     "lane": 5,
+     "start_s": 1.215,
+     "end_s": 2.6,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E3a",
+     "item": "cozinheiro p1",
+     "lane": 0,
+     "start_s": 1.214,
+     "end_s": 2.662,
+     "ok": true,
+     "detail": "6 vagas (6 novas), total na API 6",
+     "filtros": {
+      "jobName": "cozinheiro",
+      "offset": 0,
+      "state": "Santa Catarina"
+     },
+     "total_api": 6,
+     "vagas": [
+      {
+       "t": "Cozinheiro",
+       "e": "Aurora Coop",
+       "l": "Chapecó, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "Cozinheiro(a) Hospitalar - Hospital Baía Sul",
+       "e": "Baía Sul Hospital",
+       "l": "Florianópolis, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "Cozinheiro(a) Marítimo (Temporário) | Rebocadores - São Francisco do Sul (SC)",
+       "e": "Wilson Sons",
+       "l": "São Francisco do Sul, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "Cozinheiro(a) - Coco Bambu Itaguaçu",
+       "e": "Coco Bambu",
+       "l": "São José, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "Cozinheiro - Coco Bambu Florianópolis",
+       "e": "Coco Bambu",
+       "l": "Florianópolis, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "Cozinheira(o) | São José/SC - Seara",
+       "e": "JBS",
+       "l": "São José, Santa Catarina",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro - Coco Bambu Florianópolis",
+     "lane": 4,
+     "start_s": 2.664,
+     "end_s": 3.73,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) Marítimo (Temporário) | Rebocadores…",
+     "lane": 0,
+     "start_s": 2.663,
+     "end_s": 3.746,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) - Coco Bambu Itaguaçu",
+     "lane": 1,
+     "start_s": 2.663,
+     "end_s": 3.776,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira(o) | São José/SC - Seara",
+     "lane": 5,
+     "start_s": 2.664,
+     "end_s": 3.78,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 2,
+     "start_s": 2.663,
+     "end_s": 3.813,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) Hospitalar - Hospital Baía Sul",
+     "lane": 3,
+     "start_s": 2.663,
+     "end_s": 3.873,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Cozinha Florianópolis",
+     "lane": 1,
+     "start_s": 0.06,
+     "end_s": 10.159,
+     "ok": true,
+     "detail": "12 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas júnior Cozinha Florianópolis",
+     "lane": 0,
+     "start_s": 0.054,
+     "end_s": 10.162,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 10.163,
+     "end_s": 10.174,
+     "ok": true,
+     "detail": "13 dominios brutos, 5 apos politica, 5 a sondar, 13 duplicados, 2 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 10.175,
+     "end_s": 10.177,
+     "ok": true,
+     "detail": "13 dominios brutos, 0 apos politica, 0 a sondar, 23 duplicados"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 10.177,
+     "end_s": 13.355,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 10.179,
+     "end_s": 13.565,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 2,
+     "start_s": 10.179,
+     "end_s": 14.68,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 10.18,
+     "end_s": 14.92,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 14.921,
+     "end_s": 14.921,
+     "ok": true,
+     "detail": "OK: 4 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de cozinha - Casa de Retiros Vila Fátima",
+     "lane": 0,
+     "start_s": 14.922,
+     "end_s": 16.056,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) - Casa de Retiros Vila Fátima",
+     "lane": 1,
+     "start_s": 14.922,
+     "end_s": 16.13,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Chef de Cozinha",
+     "lane": 2,
+     "start_s": 14.923,
+     "end_s": 16.177,
+     "ok": true,
+     "detail": "fit 0.26"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 2,
+     "start_s": 14.681,
+     "end_s": 18.935,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E3b",
+     "item": "cursos gastronomia Uberlândia",
+     "lane": 2,
+     "start_s": 10.192,
+     "end_s": 20.273,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas cozinheiro junior Uberlândia MG",
+     "lane": 0,
+     "start_s": 10.185,
+     "end_s": 20.282,
+     "ok": true,
+     "detail": "12 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "empresas contratar cozinheiro MG",
+     "lane": 1,
+     "start_s": 10.19,
+     "end_s": 20.289,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 20.293,
+     "end_s": 20.308,
+     "ok": true,
+     "detail": "25 dominios brutos, 4 apos politica, 4 a sondar, 15 duplicados, 4 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 13.356,
+     "end_s": 20.38,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 0,
+     "start_s": 18.94,
+     "end_s": 20.428,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 1,
+     "start_s": 18.94,
+     "end_s": 20.447,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 2,
+     "start_s": 18.94,
+     "end_s": 20.456,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 4,
+     "start_s": 18.941,
+     "end_s": 20.497,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 5,
+     "start_s": 18.941,
+     "end_s": 20.651,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 6,
+     "start_s": 18.941,
+     "end_s": 20.748,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 7,
+     "start_s": 18.941,
+     "end_s": 20.8,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 3,
+     "start_s": 18.94,
+     "end_s": 20.809,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 0,
+     "start_s": 20.428,
+     "end_s": 22.543,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 2,
+     "start_s": 20.456,
+     "end_s": 22.552,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 1,
+     "start_s": 20.447,
+     "end_s": 22.561,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E5",
+     "item": "vagasfloripa.com.br",
+     "lane": 4,
+     "start_s": 10.18,
+     "end_s": 22.586,
+     "ok": true,
+     "detail": "ACEITO FEED (8 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagasfloripa.com.br",
+     "lane": 0,
+     "start_s": 22.587,
+     "end_s": 22.59,
+     "ok": true,
+     "detail": "OK: 10 vagas."
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 4,
+     "start_s": 20.497,
+     "end_s": 22.643,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 13.566,
+     "end_s": 22.674,
+     "ok": true,
+     "detail": "OK: 40 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 5,
+     "start_s": 20.651,
+     "end_s": 23.398,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 3,
+     "start_s": 20.809,
+     "end_s": 23.506,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 6,
+     "start_s": 20.748,
+     "end_s": 23.533,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 7,
+     "start_s": 20.8,
+     "end_s": 23.606,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 0,
+     "start_s": 22.543,
+     "end_s": 24.806,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 1,
+     "start_s": 22.561,
+     "end_s": 24.866,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 2,
+     "start_s": 22.552,
+     "end_s": 24.872,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira",
+     "lane": 4,
+     "start_s": 22.644,
+     "end_s": 25.133,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira",
+     "lane": 5,
+     "start_s": 23.398,
+     "end_s": 27.0,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira",
+     "lane": 1,
+     "start_s": 24.866,
+     "end_s": 27.054,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira",
+     "lane": 2,
+     "start_s": 24.872,
+     "end_s": 27.074,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira",
+     "lane": 3,
+     "start_s": 23.506,
+     "end_s": 27.084,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira",
+     "lane": 7,
+     "start_s": 23.606,
+     "end_s": 27.121,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira",
+     "lane": 0,
+     "start_s": 24.806,
+     "end_s": 27.124,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira",
+     "lane": 6,
+     "start_s": 23.534,
+     "end_s": 27.158,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira",
+     "lane": 4,
+     "start_s": 25.133,
+     "end_s": 27.75,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira",
+     "lane": 5,
+     "start_s": 27.0,
+     "end_s": 28.906,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 7,
+     "start_s": 27.121,
+     "end_s": 28.916,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 3,
+     "start_s": 27.085,
+     "end_s": 28.935,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a)",
+     "lane": 6,
+     "start_s": 27.158,
+     "end_s": 28.945,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 0,
+     "start_s": 27.124,
+     "end_s": 29.884,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheira",
+     "lane": 1,
+     "start_s": 27.054,
+     "end_s": 29.89,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "2 Vagas de Cozinheira",
+     "lane": 2,
+     "start_s": 27.074,
+     "end_s": 29.954,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E5",
+     "item": "maryhelp.com.br",
+     "lane": 1,
+     "start_s": 20.311,
+     "end_s": 30.325,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "famyle.com",
+     "lane": 2,
+     "start_s": 20.311,
+     "end_s": 30.326,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (5 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 4,
+     "start_s": 27.751,
+     "end_s": 30.453,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 7,
+     "start_s": 28.916,
+     "end_s": 31.016,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 5,
+     "start_s": 28.906,
+     "end_s": 31.03,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) - Jurerê",
+     "lane": 6,
+     "start_s": 28.945,
+     "end_s": 31.041,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 3,
+     "start_s": 28.935,
+     "end_s": 31.144,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E5",
+     "item": "empregos.com.br",
+     "lane": 0,
+     "start_s": 20.31,
+     "end_s": 32.729,
+     "ok": false,
+     "detail": "REJEITADO timeout (8 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 4,
+     "start_s": 30.453,
+     "end_s": 32.916,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 5,
+     "start_s": 31.03,
+     "end_s": 32.924,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 0,
+     "start_s": 29.884,
+     "end_s": 32.926,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 1,
+     "start_s": 29.89,
+     "end_s": 32.932,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 3,
+     "start_s": 31.145,
+     "end_s": 32.937,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 7,
+     "start_s": 31.016,
+     "end_s": 32.948,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro de Restaurante de Indústria",
+     "lane": 6,
+     "start_s": 31.041,
+     "end_s": 32.956,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 2,
+     "start_s": 29.955,
+     "end_s": 33.166,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E5",
+     "item": "regalloeventos.com.br",
+     "lane": 3,
+     "start_s": 20.311,
+     "end_s": 33.186,
+     "ok": false,
+     "detail": "REJEITADO timeout (2 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro - Coco Bambu Florianópolis",
+     "lane": 4,
+     "start_s": 32.916,
+     "end_s": 34.235,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) Hospitalar - Hospital Baía Sul",
+     "lane": 0,
+     "start_s": 32.926,
+     "end_s": 34.275,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) Marítimo (Temporário) | Rebocadores…",
+     "lane": 1,
+     "start_s": 32.932,
+     "end_s": 34.282,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) Jr. | Fraiburgo/SC",
+     "lane": 6,
+     "start_s": 32.956,
+     "end_s": 34.346,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro (a)",
+     "lane": 7,
+     "start_s": 32.948,
+     "end_s": 34.352,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO - Centro (Inclusiva Rh)",
+     "lane": 2,
+     "start_s": 33.167,
+     "end_s": 34.382,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) - Coco Bambu Itaguaçu",
+     "lane": 5,
+     "start_s": 32.924,
+     "end_s": 34.386,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro - Fábrica de Ração - São Miguel do Oes…",
+     "lane": 3,
+     "start_s": 32.937,
+     "end_s": 34.404,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) Sênior | Fraiburgo/SC",
+     "lane": 4,
+     "start_s": 34.235,
+     "end_s": 35.374,
+     "ok": true,
+     "detail": "fit 0.08"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO I",
+     "lane": 0,
+     "start_s": 34.275,
+     "end_s": 35.44,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) Hospitalar",
+     "lane": 1,
+     "start_s": 34.283,
+     "end_s": 35.463,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro (FLN / Living HNK / Tarde)",
+     "lane": 2,
+     "start_s": 34.382,
+     "end_s": 35.539,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro I - 02102/2026",
+     "lane": 6,
+     "start_s": 34.346,
+     "end_s": 35.696,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 7,
+     "start_s": 34.353,
+     "end_s": 35.713,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO - Itaum",
+     "lane": 3,
+     "start_s": 34.404,
+     "end_s": 35.721,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 5,
+     "start_s": 34.386,
+     "end_s": 35.742,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 4,
+     "start_s": 35.374,
+     "end_s": 36.502,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO (Bistek Supermercados)",
+     "lane": 0,
+     "start_s": 35.44,
+     "end_s": 36.659,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro - Hospital de Caridade",
+     "lane": 1,
+     "start_s": 35.463,
+     "end_s": 36.667,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO (Innovare Cursos Humanos)",
+     "lane": 2,
+     "start_s": 35.539,
+     "end_s": 36.798,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a)",
+     "lane": 5,
+     "start_s": 35.742,
+     "end_s": 37.271,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO (Redesc Org)",
+     "lane": 3,
+     "start_s": 35.721,
+     "end_s": 37.277,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO (Contar Market)",
+     "lane": 7,
+     "start_s": 35.714,
+     "end_s": 37.286,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro Turno Noturno",
+     "lane": 6,
+     "start_s": 35.696,
+     "end_s": 37.346,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO(A)",
+     "lane": 1,
+     "start_s": 36.668,
+     "end_s": 37.796,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro Líder DIA/NOITE",
+     "lane": 4,
+     "start_s": 36.502,
+     "end_s": 37.896,
+     "ok": true,
+     "detail": "fit 0.36"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO - Glória - Sem experiência",
+     "lane": 2,
+     "start_s": 36.798,
+     "end_s": 37.921,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro (a) - São Joaquim/SC",
+     "lane": 0,
+     "start_s": 36.659,
+     "end_s": 37.968,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "cozinheiro",
+     "lane": 5,
+     "start_s": 37.271,
+     "end_s": 38.553,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro(a) Técnico",
+     "lane": 7,
+     "start_s": 37.286,
+     "end_s": 38.568,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO",
+     "lane": 3,
+     "start_s": 37.277,
+     "end_s": 38.586,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO (NG Restaurantes)",
+     "lane": 6,
+     "start_s": 37.346,
+     "end_s": 38.649,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "COZINHEIRO - São Judas",
+     "lane": 1,
+     "start_s": 37.796,
+     "end_s": 38.962,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro II - 01472/2026",
+     "lane": 4,
+     "start_s": 37.896,
+     "end_s": 39.003,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 0,
+     "start_s": 37.968,
+     "end_s": 39.115,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Cozinheiro",
+     "lane": 2,
+     "start_s": 37.921,
+     "end_s": 39.123,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente Administrativo Comercial",
+     "lane": 5,
+     "start_s": 38.553,
+     "end_s": 39.367,
+     "ok": true,
+     "detail": "fit 0.03"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.052,
+     "ms": 1158,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=cozinha&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 20617,
+     "como": "consulta ao portal Gupy: cozinha p1",
+     "achou": {
+      "vagas": 7,
+      "amostra": [
+       "Auxiliar de Cozinha - Coco Bambu Florianópolis",
+       "Auxiliar de Cozinha (DINO/FLN)",
+       "Auxiliar de Cozinha (DINO/FLN)",
+       "Ajudante de Cozinha | Itajaí/SC "
+      ]
+     }
+    },
+    {
+     "t": 1.214,
+     "ms": 1446,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=cozinheiro&limit=12&offset=0&state=Santa+Catarina",
+     "status": 200,
+     "bytes": 15111,
+     "como": "consulta ao portal Gupy: cozinheiro p1",
+     "achou": {
+      "vagas": 6,
+      "amostra": [
+       "Cozinheiro",
+       "Cozinheiro(a) Hospitalar - Hospital Baía Sul",
+       "Cozinheiro(a) Marítimo (Temporário) | Rebocadores - São Francisco do …",
+       "Cozinheiro(a) - Coco Bambu Itaguaçu"
+      ]
+     }
+    },
+    {
+     "t": 0.06,
+     "ms": 10098,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Cozinha+Florian%C3%B3polis&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8581
+    },
+    {
+     "t": 0.054,
+     "ms": 10107,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+j%C3%BAnior+Cozinha+Florian%C3%B3polis&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7705
+    },
+    {
+     "t": 10.183,
+     "ms": 1247,
+     "etapa": "E5",
+     "fonte": "vagasfloripa.com.br",
+     "url": "https://www.vagasfloripa.com.br/robots.txt",
+     "status": 200,
+     "bytes": 211
+    },
+    {
+     "t": 10.179,
+     "ms": 1257,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 10.178,
+     "ms": 1324,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 10.179,
+     "ms": 1370,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 10.18,
+     "ms": 1448,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 11.503,
+     "ms": 1038,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-cozinheiro-em-florianopolis-sc",
+     "status": 200,
+     "bytes": 495433,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Cozinheiro em Florianópolis / SC",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 246,
+      "amostra": [
+       "Cozinheiro",
+       "Cozinheiro",
+       "Cozinheiro",
+       "Cozinheiro"
+      ]
+     }
+    },
+    {
+     "t": 11.437,
+     "ms": 1287,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-cozinheiro-em-sc/",
+     "status": 200,
+     "bytes": 67848,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE COZINHEIRO EM Santa Catarina / SC",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 59,
+      "links": 151,
+      "amostra": [
+       "Cozinheiro",
+       "Cozinheiro - Coco Bambu Florianópolis",
+       "Cozinheiro(a) - Coco Bambu Itaguaçu",
+       "Cozinheiro(a) Hospitalar - Hospital Baía Sul"
+      ]
+     }
+    },
+    {
+     "t": 11.549,
+     "ms": 1820,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro",
+     "status": 200,
+     "bytes": 374931,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Cozinheiro em Florianópolis | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 18,
+      "links": 53,
+      "amostra": [
+       "Cozinheiro",
+       "Cozinheiro",
+       "Cozinheira",
+       "Cozinheiro"
+      ]
+     }
+    },
+    {
+     "t": 11.431,
+     "ms": 1955,
+     "etapa": "E5",
+     "fonte": "vagasfloripa.com.br",
+     "url": "https://www.vagasfloripa.com.br/vagas/auxiliar-de-cozinha-dino-fln/",
+     "status": 200,
+     "bytes": 222572,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Auxiliar de Cozinha (Dino/Fln) em Florianópolis — encerrada | Vagas Floripa",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 3,
+      "links_de_vaga": 0,
+      "links": 47,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.628,
+     "ms": 3058,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/cozinheiro/florianopolis-sc",
+     "status": 200,
+     "bytes": 139213,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de cozinheiro em Florianópolis - SC | Sólides Vagas",
+      "jsonld_vagas": 4,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "Cozinheiro(a) - Casa de Retiros Vila Fátima",
+       "Cozinheiro(a) - Casa de Retiros Vila Fátima",
+       "Auxiliar de cozinha - Casa de Retiros Vila Fátima",
+       "Chef de Cozinha"
+      ]
+     }
+    },
+    {
+     "t": 13.365,
+     "ms": 1569,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-cozinheiro-em-florianopolis-sc?Page=2",
+     "status": 200,
+     "bytes": 498853,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Cozinheiro",
+       "Cozinheiro",
+       "Cozinheiro",
+       "Cozinheiro"
+      ]
+     }
+    },
+    {
+     "t": 14.002,
+     "ms": 1088,
+     "etapa": "E5",
+     "fonte": "vagasfloripa.com.br",
+     "url": "https://www.vagasfloripa.com.br/sobre-o-vagas-florianopolis/",
+     "status": 200,
+     "bytes": 432337,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Vagas Floripa - Quem somos?",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 3,
+      "links_de_vaga": 6,
+      "links": 47,
+      "amostra": [
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "t": 14.682,
+     "ms": 1319,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro?Pagina=2",
+     "status": 200,
+     "bytes": 364020,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Cozinheira",
+       "Cozinheiro",
+       "Cozinheiro",
+       "Cozinheiro"
+      ]
+     }
+    },
+    {
+     "t": 14.441,
+     "ms": 1878,
+     "etapa": "E5",
+     "fonte": "vagasfloripa.com.br",
+     "url": "https://www.vagasfloripa.com.br/sitemap_index.xml",
+     "status": 200,
+     "bytes": 1093
+    },
+    {
+     "t": 14.815,
+     "ms": 1632,
+     "etapa": "E5",
+     "fonte": "vagasfloripa.com.br",
+     "url": "https://www.vagasfloripa.com.br/vagas-florianopolis-como-enviar-curriculo/",
+     "status": 200,
+     "bytes": 238078,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Como enviar currículo - Vagas Floripa",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 3,
+      "links_de_vaga": 5,
+      "links": 50,
+      "amostra": [
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "t": 15.182,
+     "ms": 1794,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-cozinheiro-em-florianopolis-sc?Page=3",
+     "status": 200,
+     "bytes": 496799,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Cozinheiro",
+       "Cozinheiro",
+       "Cozinheiro",
+       "Cozinheiro"
+      ]
+     }
+    },
+    {
+     "t": 16.121,
+     "ms": 1358,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro?Pagina=3",
+     "status": 200,
+     "bytes": 367798,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Cozinheira",
+       "Cozinheiro",
+       "Cozinheiro",
+       "Cozinheiro"
+      ]
+     }
+    },
+    {
+     "t": 16.326,
+     "ms": 1896,
+     "etapa": "E5",
+     "fonte": "vagasfloripa.com.br",
+     "url": "https://www.vagasfloripa.com.br/job_listing-sitemap.xml",
+     "status": 200,
+     "bytes": 118415
+    },
+    {
+     "t": 17.666,
+     "ms": 1113,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/ajudante-da-preparacao-de-pescados",
+     "status": 200,
+     "bytes": 409273,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Cozinheiro",
+       "Cozinheira",
+       "Cozinheira",
+       "Cozinheira"
+      ]
+     }
+    },
+    {
+     "t": 13.569,
+     "ms": 5386,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-cozinheiro-em-sc/2/",
+     "status": 200,
+     "bytes": 66646,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "COZINHEIRO (Bistek Supermercados)",
+       "Cozinheiro - Hospital de Caridade",
+       "COZINHEIRO (Innovare Cursos Humanos)",
+       "Cozinheiro Turno Noturno"
+      ]
+     }
+    },
+    {
+     "t": 17.367,
+     "ms": 1721,
+     "etapa": "E5",
+     "fonte": "vagasfloripa.com.br",
+     "url": "https://www.vagasfloripa.com.br/vagas-de-emprego-em-florianopolis-sc/",
+     "status": 200,
+     "bytes": 250023,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Vagas de emprego em Florianópolis - Vagas Floripa | Florianópolis",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 3,
+      "links_de_vaga": 13,
+      "links": 67,
+      "amostra": [
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "t": 17.537,
+     "ms": 1562,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-cozinheiro-em-florianopolis-sc?Page=10",
+     "status": 200,
+     "bytes": 494618,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Cozinheiro",
+       "Cozinheiro",
+       "Cozinheiro",
+       "Cozinheiro"
+      ]
+     }
+    },
+    {
+     "t": 18.369,
+     "ms": 1582,
+     "etapa": "E5",
+     "fonte": "vagasfloripa.com.br",
+     "url": "https://www.vagasfloripa.com.br/vagas/",
+     "status": 200,
+     "bytes": 341764,
+     "como": "vaga de amostra do sitemap",
+     "achou": {
+      "jsonld_vagas": 0,
+      "urls_de_vaga_no_sitemap": 749
+     }
+    },
+    {
+     "t": 10.192,
+     "ms": 10080,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=cursos+gastronomia+Uberl%C3%A2ndia&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6241
+    },
+    {
+     "t": 10.186,
+     "ms": 10096,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+cozinheiro+junior+Uberl%C3%A2ndia+MG&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8619
+    },
+    {
+     "t": 10.19,
+     "ms": 10099,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=empresas+contratar+cozinheiro+MG&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7008
+    },
+    {
+     "t": 19.08,
+     "ms": 1490,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-cozinheiro-em-sc/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 20.314,
+     "ms": 1915,
+     "etapa": "E5",
+     "fonte": "maryhelp.com.br",
+     "url": "https://www.maryhelp.com.br/robots.txt",
+     "status": 200,
+     "bytes": 62
+    },
+    {
+     "t": 20.317,
+     "ms": 1995,
+     "etapa": "E5",
+     "fonte": "famyle.com",
+     "url": "https://famyle.com/robots.txt",
+     "status": 200,
+     "bytes": 564
+    },
+    {
+     "t": 19.937,
+     "ms": 2600,
+     "etapa": "E5",
+     "fonte": "vagasfloripa.com.br",
+     "url": "https://www.vagasfloripa.com.br/feed/",
+     "status": 200,
+     "bytes": 12637,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 10,
+      "itens_de_vaga": 10,
+      "amostra": [
+       "Auxiliar de Manutenção",
+       "Atendente de Farmácia",
+       "Professor de Educação Básica II – EJA – Ciências Humanas e suas Tecno…",
+       "Professor de Educação Básica II – EJA – Ciências da Natureza e suas T…"
+      ]
+     }
+    },
+    {
+     "t": 20.32,
+     "ms": 2305,
+     "etapa": "E5",
+     "fonte": "regalloeventos.com.br",
+     "url": "https://regalloeventos.com.br/robots.txt",
+     "status": 200,
+     "bytes": 1276
+    },
+    {
+     "t": 20.57,
+     "ms": 2097,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-cozinheiro-em-sc/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 20.311,
+     "ms": 2394,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/robots.txt",
+     "status": 200,
+     "bytes": 900
+    },
+    {
+     "t": 22.23,
+     "ms": 1913,
+     "etapa": "E5",
+     "fonte": "maryhelp.com.br",
+     "url": "https://www.maryhelp.com.br/unidade/bh-centro/cozinheira",
+     "status": 200,
+     "bytes": 97629,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Cozinheira Perto de Mim Diarista Contratar em Belo Horizonte MG - Mary Help Bh C",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 163,
+      "amostra": []
+     }
+    },
+    {
+     "t": 22.314,
+     "ms": 2218,
+     "etapa": "E5",
+     "fonte": "famyle.com",
+     "url": "https://famyle.com/cozinheira/mg/belo-horizonte",
+     "status": 200,
+     "bytes": 124759,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Cozinheira em Belo Horizonte (MG) | Famyle",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 42,
+      "amostra": []
+     }
+    },
+    {
+     "t": 22.717,
+     "ms": 2216,
+     "etapa": "E5",
+     "fonte": "famyle.com",
+     "url": "https://famyle.com/",
+     "status": 200,
+     "bytes": 98980,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Contratar Babás, Empregadas Domésticas e Muito Mais - Famyle",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 29,
+      "amostra": []
+     }
+    },
+    {
+     "t": 23.029,
+     "ms": 2033,
+     "etapa": "E5",
+     "fonte": "regalloeventos.com.br",
+     "url": "https://regalloeventos.com.br/",
+     "status": 200,
+     "bytes": 543494,
+     "como": "home do site"
+    },
+    {
+     "t": 22.631,
+     "ms": 3529,
+     "etapa": "E5",
+     "fonte": "maryhelp.com.br",
+     "url": "https://www.maryhelp.com.br/",
+     "status": 200,
+     "bytes": 120913,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Mary Help Faxineiras, Diaristas, Empresa de LImpeza Residencial e Comercial",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 212,
+      "amostra": []
+     }
+    },
+    {
+     "t": 22.706,
+     "ms": 4238,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vaga/11558663/cozinheiro-jr-cod-4552-em-uberlandia-mg",
+     "status": 410,
+     "bytes": 50969,
+     "como": "URL do resultado da busca"
+    },
+    {
+     "t": 26.946,
+     "ms": 225,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "http://www.empregos.com.br/sitemap-index.xml",
+     "status": 301,
+     "bytes": 194,
+     "para": "https://www.empregos.com.br/sitemap-index.xml"
+    },
+    {
+     "t": 25.129,
+     "ms": 2297,
+     "etapa": "E5",
+     "fonte": "famyle.com",
+     "url": "https://famyle.com/vagas",
+     "status": 200,
+     "bytes": 95915,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Vagas para empregadas domésticas em todo Brasil | Famyle",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 3,
+      "links": 27,
+      "amostra": [
+       "empregada-domestica",
+       "pet-sitter",
+       "cuidador-de-idosos"
+      ]
+     }
+    },
+    {
+     "t": 25.53,
+     "ms": 2559,
+     "etapa": "E5",
+     "fonte": "famyle.com",
+     "url": "https://famyle.com/sitemap.xml",
+     "status": 200,
+     "bytes": 33786
+    },
+    {
+     "t": 26.819,
+     "ms": 2919,
+     "etapa": "E5",
+     "fonte": "maryhelp.com.br",
+     "url": "https://www.maryhelp.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 327662
+    },
+    {
+     "t": 28.15,
+     "ms": 2158,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas",
+     "status": 200,
+     "bytes": 650312,
+     "como": "caminho comum (chute)",
+     "achou": {
+      "titulo": "281.906 vagas de emprego em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 415,
+      "amostra": [
+       "soldador-em-mogi-das-cruzes-sp",
+       "vendedora-em-araguainha-mt",
+       "estoquista-em-araguainha-mt"
+      ]
+     }
+    },
+    {
+     "t": 28.55,
+     "ms": 2187,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/sitemap-index.xml",
+     "status": 404,
+     "bytes": 16995
+    },
+    {
+     "t": 27.348,
+     "ms": 3393,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/carreiras",
+     "status": 404,
+     "bytes": 16971,
+     "como": "caminho comum (chute)"
+    },
+    {
+     "t": 28.338,
+     "ms": 2463,
+     "etapa": "E5",
+     "fonte": "famyle.com",
+     "url": "https://famyle.com/busca/vagas",
+     "status": 200,
+     "bytes": 43638,
+     "como": "vaga de amostra do sitemap",
+     "achou": {
+      "jsonld_vagas": 0,
+      "urls_de_vaga_no_sitemap": 8
+     }
+    },
+    {
+     "t": 27.751,
+     "ms": 3190,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/trabalhe-conosco",
+     "status": 404,
+     "bytes": 16992,
+     "como": "caminho comum (chute)"
+    },
+    {
+     "t": 22.625,
+     "ms": 10561,
+     "etapa": "E5",
+     "fonte": "regalloeventos.com.br",
+     "url": "https://regalloeventos.com.br/anuncios/cozinheira/belo-horizonte-mg/",
+     "status": null,
+     "bytes": 0,
+     "erro": "timeout"
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-cozinheiro-em-florianopolis-sc",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-cozinheiro-em-sc/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/cozinheiro/florianopolis-sc"
+   },
+   "consultas": [
+    {
+     "query": "vagas júnior Cozinha Florianópolis",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-goiania",
+       "title": "Vagas de emprego para goiania | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/go/goiania",
+       "title": "Vagas de emprego em Goiania, GO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+       "title": "+ de 4.000 vagas de Vagas em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+       "title": "2.750 vagas de emprego em Goiânia, GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+       "title": "Vagas de Emprego em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+       "title": "Vagas em Goiânia - GO | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%c3%a2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%C3%A2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Cozinha Florianópolis",
+     "status": "OK",
+     "n_resultados": 12,
+     "detalhe": "12 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-chefe-cozinha/Florian%C3%B3polis%2C-SC",
+       "title": "Vagas de emprego Chefe cozinha Florianópolis, SC - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-cozinha-l-florian%c3%b3polis,-sc-vagas.html?vjk=34cbf8d73f464d8f",
+       "title": "Vagas de Cozinha em Florianópolis, SC | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/florian%C3%B3polis/cozinheiro",
+       "title": "Florianópolis - 34 vagas para cozinheiro | Novembro 2026 | Adzuna.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-cozinha-l-florian%C3%B3polis,-sc-vagas.html?vjk=34cbf8d73f464d8f",
+       "title": "Vagas de Cozinha em Florianópolis, SC | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/florian%C3%B3polis-cozinheiros-vagas-SRCH_IL.0,13_IC2425124_KO14,25.htm",
+       "title": "153 vagas de cozinheiros – Florianópolis, SC | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagasfloripa.com.br/vagas/auxiliar-de-cozinha-dino-fln/",
+       "title": "Auxiliar de Cozinha (Dino/Fln) - Vagas Floripa | Florianópolis",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-em-florianopolis-sc/Cozinheira",
+       "title": "Vagas de emprego - Cozinheira em Florianópolis/SC | BNE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-cozinheiro-l-florian%c3%b3polis,-sc-vagas.html?vjk=f25588332a258857",
+       "title": "Vagas de Cozinheiro em Florianópolis, SC | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagasfloripa.com.br/vagas/auxiliar-de-cozinha-499/",
+       "title": "Auxiliar de cozinha em Florianópolis — vaga 735118 | Vagas Floripa",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-cozinheiro-l-florian%C3%B3polis,-sc-vagas.html?vjk=f25588332a258857",
+       "title": "Vagas de Cozinheiro em Florianópolis, SC | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-para-cozinheiro-em-florianopolis-sc",
+       "title": "Vagas de emprego para Cozinheiro em Florianópolis / SC",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-cozinheiro-em-florianopolis,-sc.aspx",
+       "title": "Vagas de Emprego de Cozinheiro em Florianópolis - SC - Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "vagas cozinheiro junior Uberlândia MG",
+     "status": "OK",
+     "n_resultados": 12,
+     "detalhe": "12 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.indeed.com/q-cozinheira-l-uberl%C3%A2ndia,-mg-vagas.html",
+       "title": "Vagas de Cozinheira em Uberlândia, MG | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-cozinheiro/Uberl%C3%A2ndia%2C-MG",
+       "title": "Vagas de emprego Cozinheiro Uberlândia, MG - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-cozinheiro-l-uberl%c3%a2ndia,-mg-vagas.html",
+       "title": "Vagas de Cozinheiro em Uberlândia, MG | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-cozinheiro-cozinha/Uberl%C3%A2ndia%2C-MG",
+       "title": "Vagas de emprego Cozinheiro cozinha Uberlândia, MG - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-cozinheiro-l-uberl%C3%A2ndia,-mg-vagas.html",
+       "title": "Vagas de Cozinheiro em Uberlândia, MG | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-cozinheiro-em-uberlandia,-mg.aspx",
+       "title": "Vagas de Emprego de Cozinheiro em Uberlândia - MG - Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-de-cozinheiro-em-uberlandia-mg/",
+       "title": "Vagas de Emprego de COZINHEIRO em UBERLANDIA - MG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vaga/11558663/cozinheiro-jr-cod-4552-em-uberlandia-mg",
+       "title": "Cozinheiro Jr. (Cód. 4552) na Atrio Hotel Management - Uberlândia, MG ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-para-cozinheiro-em-uberlandia-mg",
+       "title": "Vagas de emprego para Cozinheiro em Uberlândia / MG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/cozinheiro-em-uberl%C3%A2ndia-vagas",
+       "title": "Vagas de Cozinheiro Em Uberlândia em Brasil (4,000+ vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/uberlândia-cozinheira-vagas-SRCH_IL.0,10_IC2508060_KO11,21.htm",
+       "title": "65 vagas de cozinheira – Uberlândia | Glassdoor",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/uberl%C3%A2ndia-cozinheira-vagas-SRCH_IL.0,10_IC2508060_KO11,21.htm",
+       "title": "65 vagas de cozinheira – Uberlândia | Glassdoor",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "empresas contratar cozinheiro MG",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.maryhelp.com.br/unidade/bh-centro/cozinheira",
+       "title": "Cozinheira Perto de Mim Diarista Contratar em Belo Horizonte MG - Mary ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://famyle.com/cozinheira/mg/belo-horizonte",
+       "title": "Cozinheira em Belo Horizonte (MG) | Famyle",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://famyle.com/cozinheira",
+       "title": "Contratar Cozinheira em Todo o Brasil - Famyle",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://regalloeventos.com.br/anuncios/cozinheira/belo-horizonte-mg/",
+       "title": "Cozinheiro (a) em Belo Horizonte - MG | Regallo Eventos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.getninjas.com.br/categoria/familia/cozinheira",
+       "title": "Contratar Cozinheira Perto de Você | GetNinjas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.cronoshare.com.br/servicos/cozinheiros/minas-gerais/belo-horizonte",
+       "title": "Cozinheiras em domicilio em Belo Horizonte | Variedade e Sabor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.getninjas.com.br/categoria/familia/cozinheira/mg",
+       "title": "10 Melhores Cozinheiras em Minas Gerais | GetNinjas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.organizandoeventos.com.br/MG/cozinheira.htm",
+       "title": "Cozinheiro para Eventos em Minas Gerais - Organizando Eventos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.maryhelp.com.br/servico/cozinheira",
+       "title": "Cozinheira Diarista para Eventos Perto de Mim e Cozinheira a Domicílio ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.meuemprego.com.br/buscar-candidatos/Cozinheiro-em-Belo-Horizonte-MG",
+       "title": "Contratar Cozinheiro em Belo Horizonte MG Agora! | Meu Emprego",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "cursos gastronomia Uberlândia",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.rj.senac.br/cursos",
+       "title": "Cursos - Senac RJ",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.ead.senac.br/",
+       "title": "Cursos online - Livres, Técnicos, Graduação, Pós e Extensão",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.fgv.br/especiais/cursos-gratuitos",
+       "title": "Cursos Gratuitos - Portal FGV",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.santanderopenacademy.com/pt_br/sites/courses.html",
+       "title": "Cursos Grátis Online com Certificado",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://loja.sebrae.com.br/cursos/cursos-online",
+       "title": "Cursos EAD - Capacitações online - Sebrae",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cursosbrasil.com.br/",
+       "title": "Cursos Brasil: cursos online com certificado",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.escolavirtual.gov.br/",
+       "title": "Escola Virtual de Governo (EV.G) / ENAP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cursosgratuitos.fgv.br/",
+       "title": "Cursos Gratuitos Online | FGV",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ifrs.edu.br/ensino/ead/cursosead/",
+       "title": "Cursos On-line - Instituto Federal do Rio Grande do Sul",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/pt-br/@@search?origem=keyword&SearchableText=Cursos%20gratuitos",
+       "title": "Cursos gratuitos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-cozinheiro-em-florianopolis-sc",
+     "queries": [
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "vagas cozinheiro junior Uberlândia MG"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 80,
+      "vagas": 50,
+      "start_s": 13.356,
+      "end_s": 20.38
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "url_busca": "https://www.bne.com.br/vagas-de-emprego-em-florianopolis-sc/Cozinheira",
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-cozinheiro-em-florianopolis-sc",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-cozinheiro-em-florianopolis-sc",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.177,
+     "e5_end_s": 13.355,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 14.681,
+      "end_s": 18.935
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.179,
+     "e5_end_s": 14.68,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-cozinheiro-em-sc/",
+     "queries": [
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis",
+      "vagas cozinheiro junior Uberlândia MG"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 13.566,
+      "end_s": 22.674
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-cozinheiro-em-sc/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-cozinheiro-em-sc/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.179,
+     "e5_end_s": 13.565,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/cozinheiro/florianopolis-sc",
+     "queries": [
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 4,
+      "vagas": 4,
+      "start_s": 14.921,
+      "end_s": 14.921
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/cozinheiro/florianopolis-sc",
+     "detalhe": "4 JobPosting em https://vagas.solides.com.br/vagas/cozinheiro/florianopolis-sc",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.18,
+     "e5_end_s": 14.92,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-em-goiania",
+     "queries": [
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/go/goiania",
+     "queries": [
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/",
+     "queries": [
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "vagas cozinheiro junior Uberlândia MG",
+      "vagas cozinheiro junior Uberlândia MG",
+      "vagas cozinheiro junior Uberlândia MG"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+     "queries": [
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis",
+      "vagas cozinheiro junior Uberlândia MG"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/vaga/11558663/cozinheiro-jr-cod-4552-em-uberlandia-mg",
+     "queries": [
+      "vagas júnior Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis",
+      "vagas cozinheiro junior Uberlândia MG"
+     ],
+     "status": "REJEITADO",
+     "motivo": "timeout",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 6,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.empregos.com.br/vaga/11558663/cozinheiro-jr-cod-4552-em-uberlandia-mg",
+     "detalhe": "prazo de 10.0 s apos 1 pag.",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 8,
+     "e5_start_s": 20.31,
+     "e5_end_s": 32.729,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+     "queries": [
+      "vagas júnior Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "vagas júnior Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "vagas cozinheiro junior Uberlândia MG"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-chefe-cozinha/Florian%C3%B3polis%2C-SC",
+     "queries": [
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "vagas cozinheiro junior Uberlândia MG",
+      "vagas cozinheiro junior Uberlândia MG"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "adzuna.com.br",
+     "host": "adzuna.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.adzuna.com.br/florian%C3%B3polis/cozinheiro",
+     "queries": [
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 160,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/florian%C3%B3polis-cozinheiros-vagas-SRCH_IL.0,13_IC2425124_KO14,25.htm",
+     "queries": [
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "vagas cozinheiro junior Uberlândia MG",
+      "vagas cozinheiro junior Uberlândia MG"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagasfloripa.com.br",
+     "host": "vagasfloripa.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagasfloripa.com.br/vagas/auxiliar-de-cozinha-dino-fln/",
+     "queries": [
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis",
+      "trabalhe conosco Cozinha Florianópolis"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "FEED",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "10 vagas",
+      "total_na_fonte": 10,
+      "vagas": 10,
+      "start_s": 22.587,
+      "end_s": 22.59
+     },
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.vagasfloripa.com.br/vagas/auxiliar-de-cozinha-dino-fln/",
+     "detalhe": "feed com 10 itens, 10 com cara de vaga",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 8,
+     "e5_start_s": 10.18,
+     "e5_end_s": 22.586,
+     "fonte_valida": true
+    },
+    {
+     "key": "maryhelp.com.br",
+     "host": "maryhelp.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.maryhelp.com.br/unidade/bh-centro/cozinheira",
+     "queries": [
+      "empresas contratar cozinheiro MG",
+      "empresas contratar cozinheiro MG"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 7,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.maryhelp.com.br/unidade/bh-centro/cozinheira",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 20.311,
+     "e5_end_s": 30.325,
+     "fonte_valida": false
+    },
+    {
+     "key": "famyle.com",
+     "host": "famyle.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://famyle.com/cozinheira/mg/belo-horizonte",
+     "queries": [
+      "empresas contratar cozinheiro MG",
+      "empresas contratar cozinheiro MG"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 8,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://famyle.com/cozinheira/mg/belo-horizonte",
+     "detalhe": "3 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "promissora": true,
+     "paginas_lidas": 3,
+     "requisicoes_e5": 5,
+     "e5_start_s": 20.311,
+     "e5_end_s": 30.326,
+     "fonte_valida": false
+    },
+    {
+     "key": "regalloeventos.com.br",
+     "host": "regalloeventos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://regalloeventos.com.br/anuncios/cozinheira/belo-horizonte-mg/",
+     "queries": [
+      "empresas contratar cozinheiro MG"
+     ],
+     "status": "REJEITADO",
+     "motivo": "timeout",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 9,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://regalloeventos.com.br/anuncios/cozinheira/belo-horizonte-mg/",
+     "detalhe": "prazo de 10.0 s apos 0 pag.",
+     "paginas_lidas": 0,
+     "requisicoes_e5": 2,
+     "e5_start_s": 20.311,
+     "e5_end_s": 33.186,
+     "fonte_valida": false
+    },
+    {
+     "key": "getninjas.com.br",
+     "host": "getninjas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.getninjas.com.br/categoria/familia/cozinheira",
+     "queries": [
+      "empresas contratar cozinheiro MG",
+      "empresas contratar cozinheiro MG"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 4,
+      "vence": "2027-01-10T08:31:26",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "cronoshare.com.br",
+     "host": "cronoshare.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.cronoshare.com.br/servicos/cozinheiros/minas-gerais/belo-horizonte",
+     "queries": [
+      "empresas contratar cozinheiro MG"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 6,
+      "vence": "2027-01-10T09:00:52",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "organizandoeventos.com.br",
+     "host": "organizandoeventos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.organizandoeventos.com.br/MG/cozinheira.htm",
+     "queries": [
+      "empresas contratar cozinheiro MG"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 4,
+      "vence": "2027-01-10T01:15:01",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "meuemprego.com.br",
+     "host": "meuemprego.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.meuemprego.com.br/buscar-candidatos/Cozinheiro-em-Belo-Horizonte-MG",
+     "queries": [
+      "empresas contratar cozinheiro MG"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 13,
+      "vence": "2027-01-10T08:56:29",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "rj.senac.br",
+     "host": "rj.senac.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.rj.senac.br/cursos",
+     "queries": [
+      "cursos gastronomia Uberlândia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ead.senac.br",
+     "host": "ead.senac.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.ead.senac.br/",
+     "queries": [
+      "cursos gastronomia Uberlândia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.fgv.br",
+     "host": "portal.fgv.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.fgv.br/especiais/cursos-gratuitos",
+     "queries": [
+      "cursos gastronomia Uberlândia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "santanderopenacademy.com",
+     "host": "santanderopenacademy.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.santanderopenacademy.com/pt_br/sites/courses.html",
+     "queries": [
+      "cursos gastronomia Uberlândia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "loja.sebrae.com.br",
+     "host": "loja.sebrae.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://loja.sebrae.com.br/cursos/cursos-online",
+     "queries": [
+      "cursos gastronomia Uberlândia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "cursosbrasil.com.br",
+     "host": "cursosbrasil.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cursosbrasil.com.br/",
+     "queries": [
+      "cursos gastronomia Uberlândia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "escolavirtual.gov.br",
+     "host": "escolavirtual.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.escolavirtual.gov.br/",
+     "queries": [
+      "cursos gastronomia Uberlândia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "cursosgratuitos.fgv.br",
+     "host": "cursosgratuitos.fgv.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cursosgratuitos.fgv.br/",
+     "queries": [
+      "cursos gastronomia Uberlândia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ifrs.edu.br",
+     "host": "ifrs.edu.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ifrs.edu.br/ensino/ead/cursosead/",
+     "queries": [
+      "cursos gastronomia Uberlândia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 5,
+      "vence": "2027-01-10T09:02:40"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/pt-br/@@search?origem=keyword&SearchableText=Cursos%20gratuitos",
+     "queries": [
+      "cursos gastronomia Uberlândia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Auxiliar de Cozinha - Coco Bambu Florianópolis",
+     "company": "Coco Bambu",
+     "location": "Florianópolis, Santa Catarina",
+     "url": "https://cocobambu.gupy.io/job/eyJqb2JJZCI6MTI5ODk1ODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Nosso time de cozinha, conta com a importante função do Auxiliar de Cozinha. O mesmo tem papel fundamental no setor, visto que é responsável pela execução de atividades para o bom funcionamento da operação, prestando suporte aos gerentes, diretores da loja e ao chefe de cozinha.Buscamos pessoas que…",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "Florianópolis",
+     "new_source": false,
+     "rank": 0,
+     "term": "cozinha",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 1.214,
+     "e7_end_s": 2.498,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar de Cozinha (DINO/FLN)",
+     "company": "Grupo FIT - Oportunidades",
+     "location": "Florianópolis, Santa Catarina",
+     "url": "https://vagasgrupofit.gupy.io/job/eyJqb2JJZCI6MTI5NDk5NTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Pronto para assumir o controle da nossa cozinha e pilotar sabores com excelência? Venha ser o motor da nossa operação gastronômica!Com mais de 20 anos de mercado e operações nos principais aeroportos do Brasil, o Grupo FIT é uma potência do segmento de foodservice que move marcas de grande relevânc…",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "Florianópolis",
+     "new_source": false,
+     "rank": 1,
+     "term": "cozinha",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 1.215,
+     "e7_end_s": 2.477,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Ajudante de Cozinha | Itajaí/SC",
+     "company": "JBS",
+     "location": "Itajaí, Santa Catarina",
+     "url": "https://grupojbs.gupy.io/job/eyJqb2JJZCI6MTI4NzM2MzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "🍳 VAGA | AJUDANTE DE COZINHA 📍 SEARA ALIMENTOS | JBS Responsabilidades e atribuições Auxiliar os cozinheiros nas preparações dos alimentos, incluindo higienizar alimentos, cortar e temperar conforme orientação dos cozinheiros ou chefs;Separar e organizar utensílios, equipamentos e matérias-primas p…",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "Itajaí",
+     "new_source": false,
+     "rank": 3,
+     "term": "cozinha",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 1.215,
+     "e7_end_s": 2.518,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar de Cozinha - Coco Bambu Itaguaçu",
+     "company": "Coco Bambu",
+     "location": "São José, Santa Catarina",
+     "url": "https://cocobambu.gupy.io/job/eyJqb2JJZCI6MTI4MzExNTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Nosso time de cozinha, conta com a importante função do Auxiliar de Cozinha. O mesmo tem papel fundamental no setor, visto que é responsável pela execução de atividades para o bom funcionamento da operação, prestando suporte aos gerentes, diretores da loja e ao chefe de cozinha.Buscamos pessoas que…",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "São José",
+     "new_source": false,
+     "rank": 4,
+     "term": "cozinha",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 1.215,
+     "e7_end_s": 2.6,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar de cozinha (IGU / Living HNK Embarque/ Noite)",
+     "company": "Grupo FIT - Oportunidades",
+     "location": "Foz do Iguaçu, Santa Catarina",
+     "url": "https://vagasgrupofit.gupy.io/job/eyJqb2JJZCI6MTI2Njk5NDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Dê a largada na sua carreira e acelere na nossa cozinha!Com mais de 20 anos de mercado e operações nos principais aeroportos do Brasil, o Grupo FIT é uma potência do foodservice que move marcas gigantes como Forneria Ouro Preto, Garoto, Heineken, Kopenhagen, Mister Bay, Qualycon e Rokkon. Somos um …",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "Foz do Iguaçu",
+     "new_source": false,
+     "rank": 5,
+     "term": "cozinha",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 1.215,
+     "e7_end_s": 2.432,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar de Cozinha | São José - SC",
+     "company": "ViV",
+     "location": "São José, Santa Catarina",
+     "url": "https://vivsaude.gupy.io/job/eyJqb2JJZCI6MTEwMTgwNzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A missão do ajudante de cozinha é garantir a qualidade e segurança alimentar dos pacientes e funcionários.Responsabilidades e atribuiçõesPreparar os alimentos de acordo com as orientações do nutricionista, garantindo a qualidade e segurança alimentar;Auxiliar na higienização e organização da cozinh…",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "São José",
+     "new_source": false,
+     "rank": 6,
+     "term": "cozinha",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 1.215,
+     "e7_end_s": 2.453,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Aurora Coop",
+     "location": "Chapecó, Santa Catarina",
+     "url": "https://auroracoop.gupy.io/job/eyJqb2JJZCI6MTMwMDY4MDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O Cozinheiro irá preparar as refeições de acordo com o cardápio, coordenando e orientando os auxiliares de cozinha quanto a preparação dos alimentos.Requisitos e qualificaçõesEnsino Fundamental completo;Disponibilidade para atuar no turno B, das 13h às 22h42, de segunda-feira a sábado. Informações …",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "Chapecó",
+     "new_source": false,
+     "rank": 0,
+     "term": "cozinheiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 2.663,
+     "e7_end_s": 3.813,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) Hospitalar - Hospital Baía Sul",
+     "company": "Baía Sul Hospital",
+     "location": "Florianópolis, Santa Catarina",
+     "url": "https://baiasulhospital.gupy.io/job/eyJqb2JJZCI6MTI5NDExNDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O Hospital Baía Sul é o mais completo, integrado e sinérgico serviço de atendimento à saúde de Florianópolis. Representa excelência e alto padrão de atendimento para os usuários. Surgiu como uma oportunidade de consolidação dos conceitos de prestação de serviços de saúde garantindo comodidade, agil…",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "Florianópolis",
+     "new_source": false,
+     "rank": 1,
+     "term": "cozinheiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 2.663,
+     "e7_end_s": 3.873,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) Marítimo (Temporário) | Rebocadores - São Francisco do Sul (SC)",
+     "company": "Wilson Sons",
+     "location": "São Francisco do Sul, Santa Catarina",
+     "url": "https://wilsonsons.gupy.io/job/eyJqb2JJZCI6MTI5NDcyNTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Juntos transformamos realidades.Somos a Wilson Sons, há mais de 188 anos conectamos o Brasil ao mundo através de operações portuárias e marítimas. Muito além da logística, somos movidos por pessoas que aceitam o desafio de movimentar e transformar o país todos os dias.A Wilson Sons - Unidade de Neg…",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "São Francisco do Sul",
+     "new_source": false,
+     "rank": 2,
+     "term": "cozinheiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 2.663,
+     "e7_end_s": 3.746,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) - Coco Bambu Itaguaçu",
+     "company": "Coco Bambu",
+     "location": "São José, Santa Catarina",
+     "url": "https://cocobambu.gupy.io/job/eyJqb2JJZCI6MTI5NDU3ODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Nosso time da cozinha conta com a importante função dos cozinheiros! Tendo papel fundamental no restaurante, é o responsável por seguir os procedimentos na elaboração e manipulação de alimentos, garantindo a qualidade e o sabor excelente da nossa alta gastronomia.Buscamos pessoas que compartilhem d…",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "São José",
+     "new_source": false,
+     "rank": 3,
+     "term": "cozinheiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 2.663,
+     "e7_end_s": 3.776,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro - Coco Bambu Florianópolis",
+     "company": "Coco Bambu",
+     "location": "Florianópolis, Santa Catarina",
+     "url": "https://cocobambu.gupy.io/job/eyJqb2JJZCI6MTI5MTcyNzksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Nosso time da cozinha conta com a importante função dos cozinheiros! Tendo papel fundamental no restaurante, é o responsável por seguir os procedimentos na elaboração e manipulação de alimentos, garantindo a qualidade e o sabor excelente da nossa alta gastronomia.Buscamos pessoas que compartilhem d…",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "Florianópolis",
+     "new_source": false,
+     "rank": 4,
+     "term": "cozinheiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 2.664,
+     "e7_end_s": 3.73,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira(o) | São José/SC - Seara",
+     "company": "JBS",
+     "location": "São José, Santa Catarina",
+     "url": "https://grupojbs.gupy.io/job/eyJqb2JJZCI6MTI4Nzc3OTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Contamos com um time que trabalha com disciplina, determinação e humildade e que reconhece seu papel como agente de transformação para gerar as mudanças que o mundo precisa, movidos pelo propósito de alimentar o mundo com o que há de melhor.Conheça mais sobre a Seara:A Seara atua com mais de 95 mil…",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "São José",
+     "new_source": false,
+     "rank": 5,
+     "term": "cozinheiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 2.664,
+     "e7_end_s": 3.78,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) - Casa de Retiros Vila Fátima",
+     "company": "Colégio Catarinense",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://colegiocatarinense.vagas.solides.com.br/vaga/949853",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 14.922,
+     "e7_end_s": 16.13,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar de cozinha - Casa de Retiros Vila Fátima",
+     "company": "Colégio Catarinense",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://colegiocatarinense.vagas.solides.com.br/vaga/917397",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 14.922,
+     "e7_end_s": 16.056,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Chef de Cozinha",
+     "company": "CW SOLUCOES ALIMENTICIAS LTDA",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://cwpacksolucoesalimenticias.vagas.solides.com.br/vaga/868667",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Especialista",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.26,
+     "e7_start_s": 14.923,
+     "e7_end_s": 16.177,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.56,
+     "fit_area_adjacente": 0.15,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Garapuvu Cafe E Bistro",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/13787466",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 18.94,
+     "e7_end_s": 20.428,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Empório K Jurere",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/11450195",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 18.94,
+     "e7_end_s": 20.447,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Empório Dos Kongelados",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/10490770",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 18.94,
+     "e7_end_s": 20.456,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Moochacho",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/10167857",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 18.94,
+     "e7_end_s": 20.809,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Alice´S Bar",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/9852735",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 18.941,
+     "e7_end_s": 20.651,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Sobrallia",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/9282176",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 18.941,
+     "e7_end_s": 20.497,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Restaurante Santé",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/8261452",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 18.941,
+     "e7_end_s": 20.748,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Scz Talentos",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/13746183",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 18.941,
+     "e7_end_s": 20.8,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Japex",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/13273051",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 20.428,
+     "e7_end_s": 22.543,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Aebas",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/13118957",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 20.447,
+     "e7_end_s": 22.561,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Empresa Confidencial",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/12934164",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 20.456,
+     "e7_end_s": 22.552,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Hoteis Porto Sol",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/12735223",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 20.497,
+     "e7_end_s": 22.643,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Emporium",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/12711643",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 20.651,
+     "e7_end_s": 23.398,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Hospital Henrique Lage",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/12682081",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 20.748,
+     "e7_end_s": 23.533,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Lanchonete",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/12681742",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 20.8,
+     "e7_end_s": 23.606,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Lighthouse Gastrobar",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/12583901",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 20.809,
+     "e7_end_s": 23.506,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Hipermercado Condor",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/12365084",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 22.543,
+     "e7_end_s": 24.806,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Armazém 3",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/12149156",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 22.552,
+     "e7_end_s": 24.872,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Tratto Restaurante",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheiro/12023368",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 22.561,
+     "e7_end_s": 24.866,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira",
+     "company": "Crux Raw Cake",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheira/11362886",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 22.644,
+     "e7_end_s": 25.133,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira",
+     "company": "Di Mazzini Massas Artesanais",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheira/8462337",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 23.398,
+     "e7_end_s": 27.0,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira",
+     "company": "Restaurante Santé",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheira/8256582",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 23.506,
+     "e7_end_s": 27.084,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira",
+     "company": "Empresa Confidencial",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheira/13615223",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Temporário",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 23.534,
+     "e7_end_s": 27.158,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira",
+     "company": "Barriga Verde Churrascaria & Restaurante",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheira/13473052",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 23.606,
+     "e7_end_s": 27.121,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira",
+     "company": "Leãozinho Jardim De Infância",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheira/12793561",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 24.806,
+     "e7_end_s": 27.124,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira",
+     "company": "Nova Geração Centro De Educação Infantil",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheira/12663043",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 24.866,
+     "e7_end_s": 27.054,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira",
+     "company": "Amor_Debaba",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheira/12547760",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 24.872,
+     "e7_end_s": 27.074,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira",
+     "company": "Escola Tempo Feliz",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheira/12308628",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 25.133,
+     "e7_end_s": 27.75,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira",
+     "company": "Rhi Gestão De Pessoas",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/cozinheira/12154314",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 27.0,
+     "e7_end_s": 28.906,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheira",
+     "company": "Employer Rh Joinville",
+     "location": "Jaraguá do Sul, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-jaragua-do-sul-sc/cozinheira/13790942",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT +1",
+     "remote": false,
+     "uf": "SC",
+     "city": "Jaraguá do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 27.054,
+     "e7_end_s": 29.89,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "2 Vagas de Cozinheira",
+     "company": "Employer Rh Joinville",
+     "location": "Rio do Sul, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-do-sul-sc/cozinheira/13745875",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT +1",
+     "remote": false,
+     "uf": "SC",
+     "city": "Rio do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 27.074,
+     "e7_end_s": 29.954,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Restaurante Quentinho",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/cozinheiro/13822920",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 37.921,
+     "e7_end_s": 39.123,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Airfood Catering Service",
+     "location": "Lauro de Freitas, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-lauro-de-freitas-ba/cozinheiro/13814615",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT +1",
+     "remote": false,
+     "uf": "BA",
+     "city": "Lauro de Freitas",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 37.968,
+     "e7_end_s": 39.115,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Broddo",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/6276690",
+     "source": "bne.com.br",
+     "snippet": "O broddo está em busca de profissionais apaixonados pela gastronomia, comprometidos com a qualidade e que tenham prazer em fazer parte de uma cozinha organizada, criativa e de alto Experiência em cozinha profissional, Organização e agilidade na execução, Conhecimento em boas práticas de manipulação…",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 27.085,
+     "e7_end_s": 28.935,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Raiza Ai",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/6240317",
+     "source": "bne.com.br",
+     "snippet": "Atuar na preparação e organização dos pratos, mantendo o padrão de qualidade da casa.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 27.121,
+     "e7_end_s": 28.916,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Casa Carbone",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/5806911",
+     "source": "bne.com.br",
+     "snippet": "Vaga para cozinheiro. Florianópolis, Centro.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 27.124,
+     "e7_end_s": 29.884,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a)",
+     "company": "BDR - Desenvolvimento Organizacional",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/5201838",
+     "source": "bne.com.br",
+     "snippet": "Preparar os alimentos de acordo com a ficha técnica, garantindo sabor, qualidade e padronização; receber e conferir os insumos, realizando o controle de estoque e assegurando a cor",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 27.158,
+     "e7_end_s": 28.945,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "El Señor",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/5189663",
+     "source": "bne.com.br",
+     "snippet": "O restaurante el señor está contratando um cozinheiro(a) e um auxiliar de cozinha. experiência não é obrigatória. O trabalho é em turnos diurno e noturno. Faça parte de uma equipe",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 27.751,
+     "e7_end_s": 30.453,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Mamma Veg",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/5136527",
+     "source": "bne.com.br",
+     "snippet": "?? Tem paixão pela cozinha e quer fazer parte de um restaurante com propósito? O mamma veg está com uma vaga aberta para cozinheiro(a) e queremos alguém que se junte a nós na miss",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 28.906,
+     "e7_end_s": 31.03,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Hiper Condor Joinville Itaum",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/5122470",
+     "source": "bne.com.br",
+     "snippet": "O hiper condor joinville itaum busca cozinheiros(as) para compor seu time! Benefícios: - alimentação no local - bônus de assiduidade - bônus aos domingos - clube de descontos - co",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 28.916,
+     "e7_end_s": 31.016,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Orbenk",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/5033253",
+     "source": "bne.com.br",
+     "snippet": "Preparar alimentos através de receitas estabelecidas garantir a qualidade e dos pratos zelar, higienizar e manter organizados os materiais. Requisitos: Ensino fundamental experiênc",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 28.935,
+     "e7_end_s": 31.144,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) - Jurerê",
+     "company": "BDR - Desenvolvimento Organizacional",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/4939019",
+     "source": "bne.com.br",
+     "snippet": "Preparar os alimentos de acordo com a ficha técnica, garantindo sabor, qualidade e padronização; receber e conferir os insumos, realizando o controle de estoque e assegurando a cor",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 28.945,
+     "e7_end_s": 31.041,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Trattoristorante",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/4905487",
+     "source": "bne.com.br",
+     "snippet": "O trattoristorante está contratando cozinheiros(as) para compor sua equipe. Responsabilidades: - Preparo de alimentos de acordo com as receitas do restaurante. - Manutenção da hig",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 29.884,
+     "e7_end_s": 32.926,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Favorita Hotéis",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/4896716",
+     "source": "bne.com.br",
+     "snippet": "A favorita hotéis está contratando auxiliar de cozinha e cozinheiro. Requisitos: Experiência anterior em cozinha, preferencialmente em restaurantes ou hotéis. Conhecimento em difer",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 29.89,
+     "e7_end_s": 32.932,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "La Cave",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/4860629",
+     "source": "bne.com.br",
+     "snippet": "Contrata cozinheiro para o período tarde - noite (15:30 as 00:48). Procuramos pessoas responsáveis, com vontade de aprender e se aprimorar, pró ativa e que procure um emprego está",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 29.955,
+     "e7_end_s": 33.166,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Didge",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/4824692",
+     "source": "bne.com.br",
+     "snippet": "Vaga para cozinheiro(a) na unidade de florianópolis, localizada no centro (beira mar norte). O período da vaga é noturno. Entre em contato para mais informações.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 30.453,
+     "e7_end_s": 32.916,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Le Rose Restaurante e Café",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/4822331",
+     "source": "bne.com.br",
+     "snippet": "Procura-se pessoas com experiência no cargo de cozinheiro. Importante que seja morador da região central de florianópolis ou bairros próximos.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 31.016,
+     "e7_end_s": 32.948,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Coco Bambu",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-florianopolis-sc/cozinheiro/4732204",
+     "source": "bne.com.br",
+     "snippet": "Vaga para cozinheiro, todas as vagas também disponíveis para pcd. Interessados devem currículo para o contato: (email confidencial).",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 31.03,
+     "e7_end_s": 32.924,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar de Manutenção",
+     "company": "vagasfloripa.com.br",
+     "location": "",
+     "url": "https://www.vagasfloripa.com.br/vagas/auxiliar-de-manutencao-61/",
+     "source": "vagasfloripa.com.br",
+     "snippet": "Estamos com oportunidade para Auxiliar de Manutenção na empresa Cedrus Consultoria Empresarial. Nível: AuxiliarEscolaridade: Ensino fundamental – CompletoTipo de contrato: CLTJornada de trabalho: De segunda à sexta das 08h às 18h. Benefícios: Prêmio Assiduidade de R$ 150,00, Vale refeição de R$ 670…",
+     "remote": null,
+     "uf": null,
+     "city": null,
+     "new_source": true,
+     "local_ok": null,
+     "city_match": null,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "desconhecido",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia",
+     "company": "vagasfloripa.com.br",
+     "location": "",
+     "url": "https://www.vagasfloripa.com.br/vagas/atendente-de-farmacia-22/",
+     "source": "vagasfloripa.com.br",
+     "snippet": "Estamos com oportunidade para Atendente de Farmácia na empresa CLAMED Lojas. Sobre a vaga 💊 Construa sua carreira em uma empresa com mais de 100 anos de história! Aqui na CLAMED, acreditamos que cada atendimento faz a diferença na vida de alguém. Somos referência no setor farmacêutico, com mais de …",
+     "remote": null,
+     "uf": null,
+     "city": null,
+     "new_source": true,
+     "local_ok": null,
+     "city_match": null,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "desconhecido",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Professor de Educação Básica II – EJA – Ciências Humanas e suas Tecnologias",
+     "company": "vagasfloripa.com.br",
+     "location": "",
+     "url": "https://www.vagasfloripa.com.br/vagas/professor-de-educacao-basica-ii-eja-ciencias-humanas-e-suas-tecnologias/",
+     "source": "vagasfloripa.com.br",
+     "snippet": "Estamos com oportunidade para Professor de Educação Básica II – EJA – Ciências Humanas e suas Tecnologias na empresa FIESC. 03267/2026 Professor de Educação Básica II EJA Ciências Humanas e suas Tecnologias pt 03267/2026 Professor de Educação Básica II EJA Ciências Humanas e suas Tecnologias Analis…",
+     "remote": null,
+     "uf": null,
+     "city": null,
+     "new_source": true,
+     "local_ok": null,
+     "city_match": null,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "desconhecido",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Professor de Educação Básica II – EJA – Ciências da Natureza e suas Tecnologias",
+     "company": "vagasfloripa.com.br",
+     "location": "",
+     "url": "https://www.vagasfloripa.com.br/vagas/professor-de-educacao-basica-ii-eja-ciencias-da-natureza-e-suas-tecnologias/",
+     "source": "vagasfloripa.com.br",
+     "snippet": "Estamos com oportunidade para Professor de Educação Básica II – EJA – Ciências da Natureza e suas Tecnologias na empresa FIESC. 03268/2026 Professor de Educação Básica II EJA Ciências da Natureza e suas Tecnologias pt 03268/2026 Professor de Educação Básica II EJA Ciências da Natureza e suas Tecnol…",
+     "remote": null,
+     "uf": null,
+     "city": null,
+     "new_source": true,
+     "local_ok": null,
+     "city_match": null,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "desconhecido",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista Financeiro | Pleno",
+     "company": "vagasfloripa.com.br",
+     "location": "",
+     "url": "https://www.vagasfloripa.com.br/vagas/analista-financeiro-pleno-10/",
+     "source": "vagasfloripa.com.br",
+     "snippet": "Estamos com oportunidade para Analista Financeiro | Pleno na empresa NF Talentos. Nível: AnalistaCursos de: AdministraçãoEscolaridade: Graduação – Administração – CursandoTipo de contrato: CLTJornada de trabalho: 40 horas semanais, de segunda a sexta-feira. Responsabilidades da posição: A NF Talent…",
+     "remote": null,
+     "uf": null,
+     "city": null,
+     "new_source": true,
+     "local_ok": null,
+     "city_match": null,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "desconhecido",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista Comercial",
+     "company": "vagasfloripa.com.br",
+     "location": "",
+     "url": "https://www.vagasfloripa.com.br/vagas/analista-comercial-25/",
+     "source": "vagasfloripa.com.br",
+     "snippet": "Estamos com oportunidade para Analista Comercial na empresa Grupo RV – Rede Vistorias. Nível: AssistenteCursos de: Gestão Empresarial ,(Administrativo),(Administração Organizacional/ Administração Financeira / Comunicação / Ética e Cidadania / Prevenção e Saúde / Inclusão Digital (Pacote Office) / …",
+     "remote": null,
+     "uf": null,
+     "city": null,
+     "new_source": true,
+     "local_ok": null,
+     "city_match": null,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "desconhecido",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Vendedor",
+     "company": "vagasfloripa.com.br",
+     "location": "",
+     "url": "https://www.vagasfloripa.com.br/vagas/vendedor-443/",
+     "source": "vagasfloripa.com.br",
+     "snippet": "Estamos com oportunidade para Vendedor na empresa CJD RH CONSULT. Nível: ConsultorEscolaridade: Ensino médio – CompletoTipo de contrato: CLTJornada de trabalho: De segunda a Sexta-feira das 08h às 18h Benefícios: 💰 Comissão, Vale Transporte ou Auxílio Combustível Responsabilidades da posição: Vende…",
+     "remote": null,
+     "uf": null,
+     "city": null,
+     "new_source": true,
+     "local_ok": null,
+     "city_match": null,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "desconhecido",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Assistente Administrativo Comercial",
+     "company": "vagasfloripa.com.br",
+     "location": "",
+     "url": "https://www.vagasfloripa.com.br/vagas/assistente-administrativo-comercial-22/",
+     "source": "vagasfloripa.com.br",
+     "snippet": "Estamos com oportunidade para Assistente Administrativo Comercial na empresa CJD RH CONSULT. Nível: AssistenteEscolaridade: Ensino médio – CompletoTipo de contrato: CLTJornada de trabalho: Das 8h – 12H e das 13:12h às 18h Benefícios: Vale transporte Responsabilidades da posição: O Assistente Admini…",
+     "remote": null,
+     "uf": null,
+     "city": null,
+     "new_source": true,
+     "local_ok": null,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.03,
+     "e7_start_s": 38.553,
+     "e7_end_s": 39.367,
+     "classificada": true,
+     "modo_local": "desconhecido",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estagio Engenharia Civil (Operações)",
+     "company": "vagasfloripa.com.br",
+     "location": "",
+     "url": "https://www.vagasfloripa.com.br/vagas/estagio-engenharia-civil-operacoes/",
+     "source": "vagasfloripa.com.br",
+     "snippet": "Estamos com oportunidade para Estagio Engenharia Civil (Operações) na empresa Grupo RV – Rede Vistorias. Nível: EstagiárioCursos de: Engenharia Civil ,Engenharia de Produção CivilEscolaridade: Graduação – Engenharia Civil ,Engenharia de Produção Civil – CursandoTipo de contrato: EstagiárioJornada d…",
+     "remote": null,
+     "uf": null,
+     "city": null,
+     "new_source": true,
+     "local_ok": null,
+     "city_match": null,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "desconhecido",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista de Controladoria Jurídica",
+     "company": "vagasfloripa.com.br",
+     "location": "",
+     "url": "https://www.vagasfloripa.com.br/vagas/analista-de-controladoria-juridica-3/",
+     "source": "vagasfloripa.com.br",
+     "snippet": "Estamos com oportunidade para Analista de Controladoria Jurídica na empresa Neo Pessoas. Nível: AnalistaCursos de: DireitoEscolaridade: Graduação – Direito – CompletoTipo de contrato: CLTJornada de trabalho: Segunda à sexta das 9h às 19h Benefícios: Vale transporte, Vale alimentação Responsabilidad…",
+     "remote": null,
+     "uf": null,
+     "city": null,
+     "new_source": true,
+     "local_ok": null,
+     "city_match": null,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "desconhecido",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Cozinheiro de Restaurante de Indústria",
+     "company": "Empresa Confidencial",
+     "location": "Araquari, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-de-restaurante-de-industria/araquari-sc/905142/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro de Restaurante de Indústria em Araquari.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Araquari",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 31.041,
+     "e7_end_s": 32.956,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Empresa Confidencial",
+     "location": "Chapecó, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro/chapeco-sc/1513868/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro em Chapecó.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Chapecó",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 31.145,
+     "e7_end_s": 32.937,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro - Coco Bambu Florianópolis",
+     "company": "Empresa Confidencial",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-coco-bambu-florianopolis/florianopolis-sc/1489595/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro - Coco Bambu Florianópolis em Florianópolis.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 32.916,
+     "e7_end_s": 34.235,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) - Coco Bambu Itaguaçu",
+     "company": "Empresa Confidencial",
+     "location": "São José, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-a-coco-bambu-itaguacu/sao-jose-sc/1489594/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro(a) - Coco Bambu Itaguaçu em São José.",
+     "remote": false,
+     "uf": "SC",
+     "city": "São José",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 32.924,
+     "e7_end_s": 34.386,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) Hospitalar - Hospital Baía Sul",
+     "company": "Empresa Confidencial",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-a-hospitalar-hospital-baia-sul/florianopolis-sc/1489568/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro(a) Hospitalar - Hospital Baía Sul em Florianópolis.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 32.926,
+     "e7_end_s": 34.275,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) Marítimo (Temporário) | Rebocadores - São Francisco do Sul (SC)",
+     "company": "Empresa Confidencial",
+     "location": "São Francisco do Sul, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-a-maritimo-temporario-rebocadores-sao-francisco-do-sul-sc/sao-francisco-do-sul-sc/1486140/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro(a) Marítimo (Temporário) | Rebocadores - São Francisco do Sul (SC) em São Francisco do Sul.",
+     "remote": false,
+     "uf": "SC",
+     "city": "São Francisco do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 32.932,
+     "e7_end_s": 34.282,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro - Fábrica de Ração - São Miguel do Oeste",
+     "company": "Empresa Confidencial",
+     "location": "São Miguel do Oeste, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-fabrica-de-racao-sao-miguel-do-oeste/sao-miguel-do-oeste-sc/1427037/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro - Fábrica de Ração - São Miguel do Oeste em São Miguel do Oeste.",
+     "remote": false,
+     "uf": "SC",
+     "city": "São Miguel do Oeste",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 32.937,
+     "e7_end_s": 34.404,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro (a)",
+     "company": "Empresa Confidencial",
+     "location": "Itajaí, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-a/itajai-sc/1361002/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro (a) em Itajaí.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Itajaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 32.948,
+     "e7_end_s": 34.352,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) Jr. | Fraiburgo/SC",
+     "company": "Empresa Confidencial",
+     "location": "Fraiburgo, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-a-jr-fraiburgo-sc/fraiburgo-sc/1352283/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro(a) Jr. | Fraiburgo/SC em Fraiburgo.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Fraiburgo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 32.956,
+     "e7_end_s": 34.346,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COZINHEIRO - Centro (Inclusiva Rh)",
+     "company": "Empresa Confidencial",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-centro-inclusiva-rh/florianopolis-sc/1340855/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO - Centro (Inclusiva Rh) em Florianópolis.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 33.167,
+     "e7_end_s": 34.382,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) Sênior | Fraiburgo/SC",
+     "company": "Empresa Confidencial",
+     "location": "Fraiburgo, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-a-senior-fraiburgo-sc/fraiburgo-sc/1336131/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro(a) Sênior | Fraiburgo/SC em Fraiburgo.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Fraiburgo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.08,
+     "e7_start_s": 34.235,
+     "e7_end_s": 35.374,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.07,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "COZINHEIRO I",
+     "company": "Empresa Confidencial",
+     "location": "Fraiburgo, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-i/fraiburgo-sc/1328967/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO I em Fraiburgo.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Fraiburgo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 34.275,
+     "e7_end_s": 35.44,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) Hospitalar",
+     "company": "Empresa Confidencial",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-a-hospitalar/florianopolis-sc/1289273/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro(a) Hospitalar em Florianópolis.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 34.283,
+     "e7_end_s": 35.463,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro I - 02102/2026",
+     "company": "Empresa Confidencial",
+     "location": "Içara, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-i-02102-2026/icara-sc/1281545/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro I - 02102/2026 em Içara.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Içara",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 34.346,
+     "e7_end_s": 35.696,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Empresa Confidencial",
+     "location": "Abelardo Luz, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro/abelardo-luz-sc/1279574/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro em Abelardo Luz.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Abelardo Luz",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 34.353,
+     "e7_end_s": 35.714,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro (FLN / Living HNK / Tarde)",
+     "company": "Empresa Confidencial",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-fln-living-hnk-tarde/florianopolis-sc/1241915/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro (FLN / Living HNK / Tarde) em Florianópolis.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 34.382,
+     "e7_end_s": 35.539,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Empresa Confidencial",
+     "location": "São José, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro/sao-jose-sc/1240368/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro em São José.",
+     "remote": false,
+     "uf": "SC",
+     "city": "São José",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 34.386,
+     "e7_end_s": 35.742,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COZINHEIRO - Itaum",
+     "company": "Empresa Confidencial",
+     "location": "Joinville, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-itaum/joinville-sc/1233370/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO - Itaum em Joinville.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Joinville",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 34.404,
+     "e7_end_s": 35.721,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro",
+     "company": "Empresa Confidencial",
+     "location": "Joinville, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro/joinville-sc/1229445/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro em Joinville.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Joinville",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 35.374,
+     "e7_end_s": 36.502,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COZINHEIRO (Bistek Supermercados)",
+     "company": "Empresa Confidencial",
+     "location": "Itajaí, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-bistek-supermercados/itajai-sc/1190114/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO (Bistek Supermercados) em Itajaí.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Itajaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 35.44,
+     "e7_end_s": 36.659,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro - Hospital de Caridade",
+     "company": "Empresa Confidencial",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-hospital-de-caridade/florianopolis-sc/1188573/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro - Hospital de Caridade em Florianópolis.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 35.463,
+     "e7_end_s": 36.667,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COZINHEIRO (Innovare Cursos Humanos)",
+     "company": "Empresa Confidencial",
+     "location": "Tangará, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-innovare-cursos-humanos/tangara-sc/1179549/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO (Innovare Cursos Humanos) em Tangará.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Tangará",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 35.539,
+     "e7_end_s": 36.798,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro Turno Noturno",
+     "company": "Empresa Confidencial",
+     "location": "Itajaí, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-turno-noturno/itajai-sc/1168545/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro Turno Noturno em Itajaí.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Itajaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 35.696,
+     "e7_end_s": 37.346,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COZINHEIRO (Contar Market)",
+     "company": "Empresa Confidencial",
+     "location": "Joinville, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-contar-market/joinville-sc/1168143/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO (Contar Market) em Joinville.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Joinville",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 35.714,
+     "e7_end_s": 37.286,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COZINHEIRO (Redesc Org)",
+     "company": "Empresa Confidencial",
+     "location": "Tubarão, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-redesc-org/tubarao-sc/928979/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO (Redesc Org) em Tubarão.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Tubarão",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 35.721,
+     "e7_end_s": 37.277,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a)",
+     "company": "Empresa Confidencial",
+     "location": "Blumenau, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-a/blumenau-sc/868215/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro(a) em Blumenau.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Blumenau",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 35.742,
+     "e7_end_s": 37.271,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro Líder DIA/NOITE",
+     "company": "Empresa Confidencial",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-lider-dia-noite/florianopolis-sc/811028/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro Líder DIA/NOITE em Florianópolis.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.36,
+     "e7_start_s": 36.502,
+     "e7_end_s": 37.896,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.73,
+     "fit_area_adjacente": 0.33,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Cozinheiro (a) - São Joaquim/SC",
+     "company": "Empresa Confidencial",
+     "location": "São Joaquim, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-a-sao-joaquim-sc/sao-joaquim-sc/1154829/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro (a) - São Joaquim/SC em São Joaquim.",
+     "remote": false,
+     "uf": "SC",
+     "city": "São Joaquim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 36.659,
+     "e7_end_s": 37.968,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COZINHEIRO(A)",
+     "company": "Empresa Confidencial",
+     "location": "Itajaí, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-a/itajai-sc/1154711/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO(A) em Itajaí.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Itajaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 36.668,
+     "e7_end_s": 37.796,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COZINHEIRO - Glória - Sem experiência",
+     "company": "Empresa Confidencial",
+     "location": "Joinville, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-gloria-sem-experiencia/joinville-sc/1152848/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO - Glória - Sem experiência em Joinville.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Joinville",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 36.798,
+     "e7_end_s": 37.921,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "cozinheiro",
+     "company": "Empresa Confidencial",
+     "location": "Brusque, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro/brusque-sc/1149646/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para cozinheiro em Brusque.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Brusque",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 37.271,
+     "e7_end_s": 38.553,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COZINHEIRO",
+     "company": "Empresa Confidencial",
+     "location": "Cocal do Sul, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro/cocal-do-sul-sc/1147887/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO em Cocal do Sul.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Cocal do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 37.277,
+     "e7_end_s": 38.586,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro(a) Técnico",
+     "company": "Empresa Confidencial",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-a-tecnico/florianopolis-sc/933270/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro(a) Técnico em Florianópolis.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 37.286,
+     "e7_end_s": 38.568,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COZINHEIRO (NG Restaurantes)",
+     "company": "Empresa Confidencial",
+     "location": "Biguaçu, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-ng-restaurantes/biguacu-sc/1139360/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO (NG Restaurantes) em Biguaçu.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Biguaçu",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 37.346,
+     "e7_end_s": 38.649,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "COZINHEIRO - São Judas",
+     "company": "Empresa Confidencial",
+     "location": "Itajaí, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-sao-judas/itajai-sc/1138993/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para COZINHEIRO - São Judas em Itajaí.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Itajaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 37.796,
+     "e7_end_s": 38.962,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Cozinheiro II - 01472/2026",
+     "company": "Empresa Confidencial",
+     "location": "Herval d'Oeste, SC, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cozinheiro-ii-01472-2026/herval-d-oeste-sc/1127459/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Cozinheiro II - 01472/2026 em Herval d'Oeste.",
+     "remote": false,
+     "uf": "SC",
+     "city": "Herval d'Oeste",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 37.896,
+     "e7_end_s": 39.003,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.75,
+     "fit_area_adjacente": 0.43,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 30,
+    "pos_filtro": 9,
+    "sondados": 9,
+    "em_espera": 0,
+    "aceitos": 5,
+    "aceitos_com_vagas": 5,
+    "vagas_e3a": 13,
+    "vagas_e6": 154,
+    "vagas_coletadas": 167,
+    "vagas_unicas": 109,
+    "classificadas": 100,
+    "relevantes": 95,
+    "borderline": 1,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 93,
+    "relevantes_incompativeis": 2,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 9,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 9,
+    "rebaixadas_patamar": 0,
+    "relevantes_fonte_nova": 83,
+    "duplicados": 46,
+    "ignorados_politica": 6,
+    "ignorados_ranking": 8,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 8,
+    "consultas_degradadas": 2,
+    "fontes_aprendidas": {
+     "usadas": 0,
+     "chaves": [],
+     "com_vagas": 0,
+     "relevantes": 0,
+     "compativeis": 0
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 3.78,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000185,
+     "compativeis_fim_trabalho": 93,
+     "fim_trabalho_s": 39.367,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 7,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      93,
+      0,
+      2,
+      2,
+      0
+     ],
+     "total": 97,
+     "usd": 0.000127,
+     "duracao_s": 1.23,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 41956,
+    "usd": 0.001762,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 10.177,
+    "primeira_fonte_aceita_s": 13.355,
+    "primeira_vaga_relevante_s": 2.432,
+    "fim_s": 3.78,
+    "fase2_fim_s": 40.608
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 2,
+     "E3b": 5,
+     "E5": 37,
+     "E6": 9
+    },
+    "total": 53
+   },
+   "alucinacao": {
+    "employers_plano": 3,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 3,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1896,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

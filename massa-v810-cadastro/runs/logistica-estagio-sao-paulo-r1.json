@@ -1,0 +1,4506 @@
+{
+ "gerado_em": "2026-12-17T09:43:33",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": false,
+  "sem_prioridade_area": true,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 34876,
+  "usd": 0.001465,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "logistica-estagio-sao-paulo#rodada 1",
+   "nicho": "logistica-estagio-sao-paulo",
+   "run": "rodada 1",
+   "titulo": "logistica-estagio-sao-paulo",
+   "profile": {
+    "area": "Logística",
+    "nivel": "ESTAGIO",
+    "modo": "PRESENCIAL_OU_HIBRIDO",
+    "local": "São Paulo, SP",
+    "uf": "SP",
+    "cidade": "São Paulo",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "logistics internship",
+     "inventory internship"
+    ],
+    "web_queries": [
+     "site:vagas.com.br estagio logistic",
+     "site:ceviu.com.br estagio transporte",
+     "site:trabalheconosco.com estagio cadeia logistica"
+    ],
+    "employers": [
+     {
+      "name": "Natura",
+      "domain_hint": "natura.com"
+     },
+     {
+      "name": "Ambev",
+      "domain_hint": "ambev.com.br"
+     },
+     {
+      "name": "Magalu",
+      "domain_hint": "magazineluiza.com.br"
+     },
+     {
+      "name": "DHL",
+      "domain_hint": "dhl.com"
+     },
+     {
+      "name": "Bunge Brasil",
+      "domain_hint": "bunge.com"
+     }
+    ],
+    "familias_adjacentes": [
+     "compras",
+     "suprimentos"
+    ],
+    "source_types": [
+     "portais setor logistica",
+     "sites carreiras empresas logisticos",
+     "programas estagio logistica"
+    ],
+    "terms_pt": [
+     "logistica",
+     "coordenador operacoes logisticas",
+     "estagio estoque",
+     "estagio transporte",
+     "estagio almoxarifado",
+     "estagio logistica",
+     "estagio expedição",
+     "estagio cadeia",
+     "estagio distribuição",
+     "estagio armazém"
+    ],
+    "terms_pt_prioritarios": [
+     "logistica",
+     "coordenador operacoes logisticas",
+     "estagio estoque",
+     "estagio transporte"
+    ],
+    "terms_pt_reserva": [
+     "estagio almoxarifado",
+     "estagio logistica",
+     "estagio expedição",
+     "estagio cadeia",
+     "estagio distribuição",
+     "estagio armazém"
+    ],
+    "terms_cache": [
+     "estagio estoque",
+     "estagio transporte"
+    ],
+    "terms_curados": [
+     "logistica",
+     "coordenador operacoes logisticas"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 5,
+    "gupy_por_termo": {
+     "logistica": {
+      "vagas": 12,
+      "relevantes": 12
+     },
+     "estagio estoque": {
+      "vagas": 1,
+      "relevantes": 1
+     },
+     "estagio transporte": {
+      "vagas": 1,
+      "relevantes": 1
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 0,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.073,
+     "end_s": 0.112,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 5 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "logistica [estagio] p1",
+     "lane": 0,
+     "start_s": 0.07,
+     "end_s": 1.238,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 12",
+     "filtros": {
+      "jobName": "logistica",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "São Paulo"
+     },
+     "total_api": 12,
+     "vagas": [
+      {
+       "t": "Estagio em Logística de Viagens e Frota Veicular",
+       "e": "CSN - Companhia Siderúrgica Nacional",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍSTICA, RELAÇÕES INTERNACIONAIS…",
+       "e": "Via de Acesso",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estagiário - Custos e Projetos | Diretoria Logística",
+       "e": "Programa Super Talentos",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estagiário - Shipping Container | Diretoria Logistica",
+       "e": "Programa Super Talentos",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍSTICA, RELAÇÕES INTERNACIONAIS…",
+       "e": "Via de Acesso",
+       "l": "Santos, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em Logística - São Carlos/SP",
+       "e": "Baterias Moura",
+       "l": "São Carlos, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em Logística",
+       "e": "Ambar Tech",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Programa de Estágio Ambev 2027 (Logística e Financeiro) | CSC Jaguariúna",
+       "e": "Ambev",
+       "l": "Jaguariúna, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em Administração | Compras e Logística",
+       "e": "ELETRONET S.A",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "CAIO BARRA BONITA - Programa de Estágio 2027 / Áreas LOGÍSTICA, MÉTODOS E PROCE…",
+       "e": "Grupo Caio",
+       "l": "Barra Bonita, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "GRUPO CAIO (BOTUCATU) - Programa de Estágio 2027 / Áreas LOGÍSTICA, PATRIMONIAL…",
+       "e": "Grupo Caio",
+       "l": "Botucatu, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "ESTAGIARIO NIVEL SUPERIOR - LOGISTICA INTERNACIONAL",
+       "e": "CSN - Companhia Siderúrgica Nacional",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Logística - São Carlos/SP",
+     "lane": 3,
+     "start_s": 1.241,
+     "end_s": 2.809,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍ…",
+     "lane": 0,
+     "start_s": 1.24,
+     "end_s": 2.85,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍ…",
+     "lane": 4,
+     "start_s": 1.241,
+     "end_s": 2.942,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Logística",
+     "lane": 5,
+     "start_s": 1.241,
+     "end_s": 2.955,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário - Shipping Container | Diretoria Logis…",
+     "lane": 6,
+     "start_s": 1.241,
+     "end_s": 3.017,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E3a",
+     "item": "coordenador operacoes logisticas [estagio] p1",
+     "lane": 0,
+     "start_s": 1.24,
+     "end_s": 3.029,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "coordenador operacoes logisticas",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "São Paulo"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E7",
+     "item": "Programa de Estágio Ambev 2027 (Logística e Finan…",
+     "lane": 7,
+     "start_s": 1.241,
+     "end_s": 3.035,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagio em Logística de Viagens e Frota Veicular",
+     "lane": 1,
+     "start_s": 1.24,
+     "end_s": 3.04,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário - Custos e Projetos | Diretoria Logíst…",
+     "lane": 2,
+     "start_s": 1.24,
+     "end_s": 3.069,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "CAIO BARRA BONITA - Programa de Estágio 2027 / Ár…",
+     "lane": 0,
+     "start_s": 2.85,
+     "end_s": 4.507,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Administração | Compras e Logística",
+     "lane": 3,
+     "start_s": 2.809,
+     "end_s": 4.528,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIARIO NIVEL SUPERIOR - LOGISTICA INTERNACION…",
+     "lane": 5,
+     "start_s": 2.955,
+     "end_s": 4.659,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "GRUPO CAIO (BOTUCATU) - Programa de Estágio 2027 …",
+     "lane": 4,
+     "start_s": 2.942,
+     "end_s": 4.73,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E3a",
+     "item": "coordenador operacoes [estagio] p1",
+     "lane": 0,
+     "start_s": 3.029,
+     "end_s": 5.108,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "coordenador operacoes",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "São Paulo"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas estágio Logística São Paulo",
+     "lane": 0,
+     "start_s": 0.073,
+     "end_s": 10.186,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Logística São Paulo",
+     "lane": 1,
+     "start_s": 0.075,
+     "end_s": 10.196,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 10.197,
+     "end_s": 10.208,
+     "ok": true,
+     "detail": "15 dominios brutos, 4 apos politica, 4 a sondar, 8 duplicados"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 10.209,
+     "end_s": 10.212,
+     "ok": true,
+     "detail": "15 dominios brutos, 0 apos politica, 0 a sondar, 22 duplicados"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio estoque p1",
+     "lane": 0,
+     "start_s": 10.215,
+     "end_s": 11.46,
+     "ok": true,
+     "detail": "1 vagas (1 novas), total na API 1",
+     "filtros": {
+      "jobName": "estagio estoque",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "Estágio Estoque - Nov26",
+       "e": "Pavoni Tratorpeças",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E5",
+     "item": "ativalog.com.br",
+     "lane": 2,
+     "start_s": 10.214,
+     "end_s": 12.412,
+     "ok": true,
+     "detail": "ACEITO ATS_API (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Estoque - Nov26",
+     "lane": 0,
+     "start_s": 11.461,
+     "end_s": 12.605,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio transporte p1",
+     "lane": 0,
+     "start_s": 11.461,
+     "end_s": 12.776,
+     "ok": true,
+     "detail": "1 vagas (1 novas), total na API 1",
+     "filtros": {
+      "jobName": "estagio transporte",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "Estágio em Supply Chain (Transportes) - Vaga Afirmativa p/pessoas pretas, parda…",
+       "e": "BAT Brasil",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.shopee.com.br",
+     "lane": 3,
+     "start_s": 10.214,
+     "end_s": 13.362,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Supply Chain (Transportes) - Vaga Afir…",
+     "lane": 0,
+     "start_s": 12.777,
+     "end_s": 13.82,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E6",
+     "item": "ativalog.com.br",
+     "lane": 0,
+     "start_s": 12.413,
+     "end_s": 15.014,
+     "ok": true,
+     "detail": "OK: 11 vagas. 9 vagas de outro local descartadas"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Monitoramento",
+     "lane": 3,
+     "start_s": 15.016,
+     "end_s": 16.594,
+     "ok": true,
+     "detail": "fit 0.54"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio de Compras",
+     "lane": 0,
+     "start_s": 15.015,
+     "end_s": 16.609,
+     "ok": true,
+     "detail": "fit 0.42"
+    },
+    {
+     "stage": "E7",
+     "item": "Manobrista Carreta",
+     "lane": 4,
+     "start_s": 15.016,
+     "end_s": 16.62,
+     "ok": true,
+     "detail": "fit 0.27"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista Fiscal",
+     "lane": 1,
+     "start_s": 15.015,
+     "end_s": 16.637,
+     "ok": true,
+     "detail": "fit 0.11"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Carreteiro",
+     "lane": 5,
+     "start_s": 15.016,
+     "end_s": 16.655,
+     "ok": true,
+     "detail": "fit 0.28"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Frota",
+     "lane": 6,
+     "start_s": 15.016,
+     "end_s": 16.661,
+     "ok": true,
+     "detail": "fit 0.52"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Agendamento",
+     "lane": 7,
+     "start_s": 15.017,
+     "end_s": 16.675,
+     "ok": true,
+     "detail": "fit 0.54"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio de Qualidade",
+     "lane": 2,
+     "start_s": 15.015,
+     "end_s": 16.697,
+     "ok": true,
+     "detail": "fit 0.10"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 0,
+     "start_s": 10.212,
+     "end_s": 17.181,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 0,
+     "start_s": 17.182,
+     "end_s": 17.182,
+     "ok": true,
+     "detail": "OK: 11 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Ajudante Geral",
+     "lane": 4,
+     "start_s": 16.62,
+     "end_s": 17.577,
+     "ok": true,
+     "detail": "fit 0.33"
+    },
+    {
+     "stage": "E7",
+     "item": "Conferente",
+     "lane": 0,
+     "start_s": 16.609,
+     "end_s": 17.613,
+     "ok": true,
+     "detail": "fit 0.36"
+    },
+    {
+     "stage": "E7",
+     "item": "Ajudante Geral",
+     "lane": 3,
+     "start_s": 16.594,
+     "end_s": 17.629,
+     "ok": true,
+     "detail": "fit 0.46"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Técnico de Produtos | Fábrica Digital",
+     "lane": 3,
+     "start_s": 17.629,
+     "end_s": 18.991,
+     "ok": true,
+     "detail": "fit 0.10"
+    },
+    {
+     "stage": "E7",
+     "item": "Trainee de Operações - Tecnologia",
+     "lane": 5,
+     "start_s": 17.186,
+     "end_s": 19.183,
+     "ok": true,
+     "detail": "fit 0.16"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário de Operações",
+     "lane": 6,
+     "start_s": 17.186,
+     "end_s": 19.185,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagio Administrativo de Logistica",
+     "lane": 1,
+     "start_s": 17.185,
+     "end_s": 19.188,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Comércio Exterior [Banco de Talentos 2…",
+     "lane": 0,
+     "start_s": 17.613,
+     "end_s": 19.189,
+     "ok": true,
+     "detail": "fit 0.24"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário Operacional",
+     "lane": 4,
+     "start_s": 17.577,
+     "end_s": 19.191,
+     "ok": true,
+     "detail": "fit 0.61"
+    },
+    {
+     "stage": "E7",
+     "item": "[ VAGA ABERTA ] - Estágio em Produto & Inovação p…",
+     "lane": 2,
+     "start_s": 17.185,
+     "end_s": 19.193,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário - Operacional (Departamento Aéreo)",
+     "lane": 7,
+     "start_s": 17.186,
+     "end_s": 19.25,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 1,
+     "start_s": 10.213,
+     "end_s": 19.638,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (8 pag.)"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:vagas.com.br estagio logistic",
+     "lane": 0,
+     "start_s": 10.219,
+     "end_s": 20.439,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:trabalheconosco.com estagio cadeia logistica",
+     "lane": 2,
+     "start_s": 10.231,
+     "end_s": 20.443,
+     "ok": true,
+     "detail": "1 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:ceviu.com.br estagio transporte",
+     "lane": 1,
+     "start_s": 10.23,
+     "end_s": 20.448,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 20.449,
+     "end_s": 20.454,
+     "ok": true,
+     "detail": "6 dominios brutos, 1 apos politica, 1 a sondar, 16 duplicados"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em eventos B2B",
+     "lane": 5,
+     "start_s": 19.183,
+     "end_s": 20.485,
+     "ok": true,
+     "detail": "fit 0.08"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio de compras",
+     "lane": 3,
+     "start_s": 18.991,
+     "end_s": 20.492,
+     "ok": true,
+     "detail": "fit 0.21"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário São Paulo",
+     "lane": 6,
+     "start_s": 19.185,
+     "end_s": 20.646,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 19.639,
+     "end_s": 21.507,
+     "ok": true,
+     "detail": "OK: 50 vagas. 1 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar Operacional",
+     "lane": 0,
+     "start_s": 21.514,
+     "end_s": 22.886,
+     "ok": true,
+     "detail": "fit 0.51"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Logística",
+     "lane": 3,
+     "start_s": 21.515,
+     "end_s": 22.916,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Advogado(a) Trabalhista",
+     "lane": 1,
+     "start_s": 21.514,
+     "end_s": 22.924,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "Oficial de Cozinha l",
+     "lane": 4,
+     "start_s": 21.515,
+     "end_s": 22.933,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de expedição",
+     "lane": 5,
+     "start_s": 21.515,
+     "end_s": 23.037,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "Conferente de Mercadorias",
+     "lane": 6,
+     "start_s": 21.515,
+     "end_s": 23.04,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Logística - Shopee",
+     "lane": 2,
+     "start_s": 21.514,
+     "end_s": 23.059,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Logistica",
+     "lane": 7,
+     "start_s": 21.516,
+     "end_s": 23.068,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Expedição",
+     "lane": 1,
+     "start_s": 22.924,
+     "end_s": 24.057,
+     "ok": true,
+     "detail": "fit 0.66"
+    },
+    {
+     "stage": "E7",
+     "item": "Almoxarifado de Fios",
+     "lane": 4,
+     "start_s": 22.933,
+     "end_s": 24.067,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Expedição",
+     "lane": 3,
+     "start_s": 22.916,
+     "end_s": 24.081,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "Operador de Logistica",
+     "lane": 0,
+     "start_s": 22.886,
+     "end_s": 24.145,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E7",
+     "item": "Operador de Empilhadeira",
+     "lane": 5,
+     "start_s": 23.037,
+     "end_s": 24.153,
+     "ok": true,
+     "detail": "fit 0.49"
+    },
+    {
+     "stage": "E7",
+     "item": "Operador de Caldeira",
+     "lane": 6,
+     "start_s": 23.04,
+     "end_s": 24.159,
+     "ok": true,
+     "detail": "fit 0.06"
+    },
+    {
+     "stage": "E5",
+     "item": "ceviu.com.br",
+     "lane": 0,
+     "start_s": 20.454,
+     "end_s": 27.714,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (6 pag.)"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.071,
+     "ms": 1164,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=logistica&limit=12&offset=0&type=vacancy_type_internship&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 33838,
+     "como": "consulta ao portal Gupy: logistica [estagio] p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Estagio em Logística de Viagens e Frota Veicular",
+       "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍSTICA, RELAÇÕES INTE…",
+       "Estagiário - Custos e Projetos | Diretoria Logística",
+       "Estagiário -  Shipping Container | Diretoria Logistica"
+      ]
+     }
+    },
+    {
+     "t": 1.24,
+     "ms": 1788,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=coordenador+operacoes+logisticas&limit=12&offset=0&type=vacancy_type_internship&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: coordenador operacoes logisticas [estagio] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 3.029,
+     "ms": 2079,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=coordenador+operacoes&limit=12&offset=0&type=vacancy_type_internship&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: coordenador operacoes [estagio] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 0.073,
+     "ms": 10112,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+est%C3%A1gio+Log%C3%ADstica+S%C3%A3o+Paulo&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7709
+    },
+    {
+     "t": 0.075,
+     "ms": 10121,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Log%C3%ADstica+S%C3%A3o+Paulo&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7659
+    },
+    {
+     "t": 10.216,
+     "ms": 892,
+     "etapa": "E5",
+     "fonte": "vagas.shopee.com.br",
+     "url": "https://vagas.shopee.com.br/robots.txt",
+     "status": 404,
+     "bytes": 13495
+    },
+    {
+     "t": 10.213,
+     "ms": 939,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://bne.com.br/robots.txt",
+     "status": 301,
+     "bytes": 166,
+     "para": "https://www.bne.com.br/robots.txt"
+    },
+    {
+     "t": 10.218,
+     "ms": 973,
+     "etapa": "E5",
+     "fonte": "ativalog.com.br",
+     "url": "https://ativalog.com.br/robots.txt",
+     "status": 200,
+     "bytes": 485
+    },
+    {
+     "t": 10.213,
+     "ms": 1017,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 10.215,
+     "ms": 1245,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+estoque&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 2947,
+     "como": "consulta ao portal Gupy: estagio estoque p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Estágio Estoque - Nov26"
+      ]
+     }
+    },
+    {
+     "t": 11.109,
+     "ms": 857,
+     "etapa": "E5",
+     "fonte": "vagas.shopee.com.br",
+     "url": "https://vagas.shopee.com.br/",
+     "status": 200,
+     "bytes": 70309,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Trabalhe na logística da Shopee",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 3,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.192,
+     "ms": 951,
+     "etapa": "E5",
+     "fonte": "ativalog.com.br",
+     "url": "https://ativalog.com.br/trabalhe-conosco/",
+     "status": 200,
+     "bytes": 160091,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Trabalhe conosco | Ativa Logística",
+      "jsonld_vagas": 0,
+      "ats": "pandape",
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 71,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.152,
+     "ms": 1003,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 11.51,
+     "ms": 951,
+     "etapa": "E5",
+     "fonte": "vagas.shopee.com.br",
+     "url": "https://vagas.shopee.com.br/",
+     "status": 200,
+     "bytes": 70309,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Trabalhe na logística da Shopee",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 3,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.461,
+     "ms": 1315,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+transporte&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 2605,
+     "como": "consulta ao portal Gupy: estagio transporte p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Estágio em Supply Chain (Transportes) - Vaga Afirmativa p/pessoas pre…"
+      ]
+     }
+    },
+    {
+     "t": 12.156,
+     "ms": 727,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://bne.com.br/",
+     "status": 301,
+     "bytes": 166,
+     "para": "https://www.bne.com.br/"
+    },
+    {
+     "t": 12.579,
+     "ms": 783,
+     "etapa": "E5",
+     "fonte": "vagas.shopee.com.br",
+     "url": "https://vagas.shopee.com.br/sitemap.xml",
+     "status": 404,
+     "bytes": 13495
+    },
+    {
+     "t": 12.413,
+     "ms": 1160,
+     "etapa": "E6",
+     "fonte": "ativalogistica.pandape.infojobs.com.br",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/robots.txt",
+     "status": 200,
+     "bytes": 141
+    },
+    {
+     "t": 12.884,
+     "ms": 726,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/",
+     "status": 200,
+     "bytes": 139970,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Vagas de emprego e Oportunidades de trabalho em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 140,
+      "links": 211,
+      "amostra": [
+       "vagas-de-emprego",
+       "vagas-de-emprego-em-curitiba-pr",
+       "vagas-de-emprego-em-belo-horizonte-mg"
+      ]
+     }
+    },
+    {
+     "t": 13.821,
+     "ms": 789,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas/sitemapListaVagasCidades.xml",
+     "status": 200,
+     "bytes": 236
+    },
+    {
+     "t": 13.573,
+     "ms": 1369,
+     "etapa": "E6",
+     "fonte": "ativalogistica.pandape.infojobs.com.br",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/",
+     "status": 200,
+     "bytes": 106636
+    },
+    {
+     "t": 14.221,
+     "ms": 1775,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego",
+     "status": 200,
+     "bytes": 502095,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Veja vagas de emprego novas cadastradas todos os dias!",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 160,
+      "links": 246,
+      "amostra": [
+       "Operador de Empilhadeira",
+       "Analista Comercial",
+       "Divulgador",
+       "Vistoriador Cautelar - 1014"
+      ]
+     }
+    },
+    {
+     "t": 14.632,
+     "ms": 1726,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-em-curitiba-pr",
+     "status": 200,
+     "bytes": 505692,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Vagas de emprego em Curitiba / PR",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 247,
+      "amostra": [
+       "Advogado(a) Prvidenciário",
+       "Advogado(a) da Família e Imbiliário",
+       "Pintor de serralheria",
+       "Ajudante de serralheiro"
+      ]
+     }
+    },
+    {
+     "t": 11.23,
+     "ms": 5486,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/estagio-logistica/sao-paulo-sp",
+     "status": 200,
+     "bytes": 209078,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de estagio logistica em São Paulo - SP | Sólides Vagas",
+      "jsonld_vagas": 11,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "Estagio Administrativo de Logistica",
+       "Estágio em Comércio Exterior [Banco de Talentos 2027]",
+       "Estágio Técnico de Produtos | Fábrica Digital",
+       "Estágio de compras"
+      ]
+     }
+    },
+    {
+     "t": 15.022,
+     "ms": 1704,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/cia/pagina-de-carreiras",
+     "status": 200,
+     "bytes": 46377,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Crie um site Trabalhe Conosco para sua empresa | BNE para sua empresa",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 43,
+      "amostra": []
+     }
+    },
+    {
+     "t": 15.421,
+     "ms": 1728,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas/sitemapListaVagasCidades1.xml",
+     "status": 200,
+     "bytes": 144061
+    },
+    {
+     "t": 10.22,
+     "ms": 10219,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Avagas.com.br+estagio+logistic&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6755
+    },
+    {
+     "t": 10.231,
+     "ms": 10212,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Atrabalheconosco.com+estagio+cadeia+logistica&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 668
+    },
+    {
+     "t": 10.23,
+     "ms": 10218,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Aceviu.com.br+estagio+transporte&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 9658
+    },
+    {
+     "t": 20.455,
+     "ms": 690,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/robots.txt",
+     "status": 200,
+     "bytes": 6176
+    },
+    {
+     "t": 19.647,
+     "ms": 1710,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-na-area-de-logistica",
+     "status": 200,
+     "bytes": 504530,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Operador de Empilhadeira",
+       "OPERADOR DE EMPILHADEIRA - 1014",
+       "Almoxarife - 1014",
+       "Auxiliar de expedição"
+      ]
+     }
+    },
+    {
+     "t": 21.147,
+     "ms": 965,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/newsletter/ceviu-web-dev/fish-audio-s3-pro-e-transcribe-2-pro-ja-estao-disponiveis-de-graca-no-ai-gateway",
+     "status": 200,
+     "bytes": 169104,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Fish Audio S3 Pro e Transcribe 2 Pro chegam ao AI Gateway",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 35,
+      "amostra": []
+     }
+    },
+    {
+     "t": 21.548,
+     "ms": 1448,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/",
+     "status": 200,
+     "bytes": 324469,
+     "como": "home do site",
+     "achou": {
+      "titulo": "CEVIU | Notícias de Tecnologia, Vagas de TI e Concursos",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 89,
+      "amostra": []
+     }
+    },
+    {
+     "t": 17.79,
+     "ms": 5882,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-em-jordao-ac",
+     "status": null,
+     "bytes": 0,
+     "erro": "erro de conexao"
+    },
+    {
+     "t": 23.851,
+     "ms": 729,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 1523411
+    },
+    {
+     "t": 24.252,
+     "ms": 778,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/vagas",
+     "status": 200,
+     "bytes": 142271,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Vagas de TI e tecnologia no Brasil | CEVIU",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 12,
+      "links": 31,
+      "amostra": [
+       "analista-devops-foco-bi-home-office-13496",
+       "especialista-em-cyber-security-hibrido-bh-13494",
+       "consultor-a-de-dados-data-lake-governanca-de-dados-13493"
+      ]
+     }
+    },
+    {
+     "t": 24.652,
+     "ms": 791,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/newsletter/ceviu-web-dev/a-ia-prometeu-menos-trabalho-mas-nunca-trabalhei-tanto",
+     "status": 200,
+     "bytes": 163314,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "A IA prometeu menos trabalho, mas o autor nunca trabalhou",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 35,
+      "amostra": []
+     }
+    },
+    {
+     "t": 27.02,
+     "ms": 668,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/vagas",
+     "status": 200,
+     "bytes": 142271,
+     "como": "vaga de amostra do sitemap",
+     "achou": {
+      "jsonld_vagas": 0,
+      "urls_de_vaga_no_sitemap": 3
+     }
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/estagio-logistica/sao-paulo-sp"
+   },
+   "consultas": [
+    {
+     "query": "vagas estágio Logística São Paulo",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-goiania",
+       "title": "Vagas de emprego para goiania | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/go/goiania",
+       "title": "Vagas de emprego em Goiania, GO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+       "title": "+ de 4.000 vagas de Vagas em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+       "title": "2.750 vagas de emprego em Goiânia, GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+       "title": "Vagas de Emprego em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+       "title": "Vagas em Goiânia - GO | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%c3%a2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%C3%A2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Logística São Paulo",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 4,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://vagas.shopee.com.br/",
+       "title": "Trabalhe na logística da Shopee",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/logistica/sao-paulo-sp/",
+       "title": "Vagas de emprego de Logistica em São Paulo, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-logistica-trabalhe-conosco-l-s%c3%a3o-paulo,-sp-vagas.html?vjk=3aa4538293f4c507",
+       "title": "Vagas: logistica trabalhe conosco - São Paulo, SP",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.mslogistica.com/trabalhe",
+       "title": "TRABALHE CONOSCO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-logistica-trabalhe-conosco-l-s%C3%A3o-paulo,-sp-vagas.html?vjk=3aa4538293f4c507",
+       "title": "Vagas: logistica trabalhe conosco - São Paulo, SP",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://careers.dhl.com/amer/pt/home",
+       "title": "VAGAS NA DHL - oportunidades de carreira na DHL Group",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/s%C3%A3o-paulo-sp-log%C3%ADstica-vagas-SRCH_IL.0,12_IC2479061_KO13,22.htm",
+       "title": "4.311 vagas de logística – São Paulo, SP | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/log%C3%ADstica-vagas-s%C3%A3o-paulo",
+       "title": "Vagas de Logística em São Paulo, São Paulo, Brasil (5,000+ vagas ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://tuflogistica.com.br/trabalhe-conosco/",
+       "title": "Trabalhe Conosco – TUF",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ativalog.com.br/trabalhe-conosco/",
+       "title": "Trabalhe conosco | Ativa Logística",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://jsl.com.br/trabalhe-conosco/",
+       "title": "Trabalhe Conosco - JSL",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "site:vagas.com.br estagio logistic",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-de-estagio-em-logistica",
+       "title": "Vagas de emprego para estagio em logistica | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-estagiario-em-logistica",
+       "title": "Vagas de emprego para estagiario em logistica | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://trabalheconosco.vagas.com.br/programaestagio2024grupoprumo",
+       "title": "Vagas de estágio - Trabalhe conosco - Prumo Logística",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://api.vagas.com.br/vagas/v2676094/estagio-superior-em-transporte-logistica",
+       "title": "Vaga Estágio Superior em Transporte/ Logística - CSN CIMENTOS 2676094 ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://api.vagas.com.br/vagas/v2615040/estagio-logistica-sao-paulo",
+       "title": "Vaga Estágio Logística - São Paulo - BR Talent 2615040 | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://cf-www.vagas.com.br/vagas/v2637289/estagio-logistica",
+       "title": "Vaga Estágio Logística - Guarulhos - LEGRAND BRASIL LTDA 2637289 ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-logistica-estagio",
+       "title": "Vagas de emprego para logistica estagio | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-estagio-logistica-em-sao-paulo",
+       "title": "10 vagas de emprego para estagio logistica",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-logistica",
+       "title": "Vagas de emprego para logistica | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-estagi%C3%A1rio-na-%C3%A1rea-de-log%C3%ADstica",
+       "title": "25 vagas de emprego para estagiário na área de logística",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "site:ceviu.com.br estagio transporte",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 8,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://ceviu.com.br/",
+       "title": "CEVIU | Notícias de Tecnologia, Vagas de TI e Concursos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/editions/ceviu-gestao-de-produtos-2026-12-11",
+       "title": "CEVIU News - CEVIU Gestão de Produtos - 11 de dezembro de 2026",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-marketing/como-marcas-estao-usando-a-embalagem-para-inovar-no-mercado",
+       "title": "Embalagens Inovadoras: Como o Design Funcional Vira",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-gestao-de-produtos/entender-o-contexto-real-antes-de-aplicar-metodos-de-produto",
+       "title": "Antes de aplicar métodos de produto, times precisam",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-mobilidade-eletrica/proper-voltage-lanca-gabinete-ups-de-ion-sodio-para-data-centers-de-ia",
+       "title": "Proper Voltage lança gabinete UPS de íon-sódio para data",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-dados/frontierharness-eval-revela-grande-variacao-de-custo-em-agent-harnesses-de-ia-para-codificacao",
+       "title": "Estudo Revela Disparidade de Custos em Agent Harnesses",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-ia/nvidia-kumo-relational-supera-machine-learning-supervisionado-em-dados-relacionais-sem-precisar-de-treinamento",
+       "title": "NVIDIA Kumo Relational prevê direto no banco de dados",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-gestao-de-produtos/por-que-a-precificacao-e-o-empacotamento-da-ia-sao-tao-complicados",
+       "title": "A Complexidade da Precificação em Produtos de IA: Desafios",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-web-dev/fish-audio-s3-pro-e-transcribe-2-pro-ja-estao-disponiveis-de-graca-no-ai-gateway",
+       "title": "Fish Audio S3 Pro e Transcribe 2 Pro chegam ao AI Gateway",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-ia/por-que-a-stripe-comprou-a-openrouter-o-segredo-esta-nos-dados-de-transacao-entre-redes",
+       "title": "Stripe Adquire OpenRouter para Fortalecer Segurança de IA",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "site:trabalheconosco.com estagio cadeia logistica",
+     "status": "OK",
+     "n_resultados": 1,
+     "detalhe": "1 resultados",
+     "tentativas": 1,
+     "irrelevantes": 1,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://trabalheconosco.com/cadastre-se",
+       "title": "trabalheconosco.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/estagio-logistica/sao-paulo-sp",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 11,
+      "vagas": 11,
+      "start_s": 17.182,
+      "end_s": 17.182
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/estagio-logistica/sao-paulo-sp",
+     "detalhe": "11 JobPosting em https://vagas.solides.com.br/vagas/estagio-logistica/sao-paulo-sp",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.212,
+     "e5_end_s": 17.181,
+     "fonte_valida": true
+    },
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": null,
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "1 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 19.639,
+      "end_s": 21.507
+     },
+     "guess_gupy": false,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": null,
+     "detalhe": "40 JobPosting em https://www.bne.com.br/vagas-de-emprego-em-curitiba-pr",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 8,
+     "e5_start_s": 10.213,
+     "e5_end_s": 19.638,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-em-goiania",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/go/goiania",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.shopee.com.br",
+     "host": "vagas.shopee.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.shopee.com.br/",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.shopee.com.br/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 10.214,
+     "e5_end_s": 13.362,
+     "fonte_valida": false
+    },
+    {
+     "key": "mslogistica.com",
+     "host": "mslogistica.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.mslogistica.com/trabalhe",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "careers.dhl.com",
+     "host": "careers.dhl.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://careers.dhl.com/amer/pt/home",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/s%C3%A3o-paulo-sp-log%C3%ADstica-vagas-SRCH_IL.0,12_IC2479061_KO13,22.htm",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "tuflogistica.com.br",
+     "host": "tuflogistica.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://tuflogistica.com.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ativalog.com.br",
+     "host": "ativalog.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ativalog.com.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "ATS_API",
+     "ats": "pandape",
+     "slug": "ativalogistica",
+     "e6": {
+      "status": "OK",
+      "detalhe": "9 vagas de outro local descartadas",
+      "total_na_fonte": 20,
+      "vagas": 11,
+      "start_s": 12.413,
+      "end_s": 15.014,
+      "descartadas_local": 9
+     },
+     "guess_gupy": false,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://ativalog.com.br/trabalhe-conosco/",
+     "detalhe": "ATS pandape slug ativalogistica",
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.214,
+     "e5_end_s": 12.412,
+     "fonte_valida": true
+    },
+    {
+     "key": "jsl.com.br",
+     "host": "jsl.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://jsl.com.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 7,
+      "vence": "2027-01-10T08:48:26"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "trabalheconosco.vagas.com.br",
+     "host": "trabalheconosco.vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://trabalheconosco.vagas.com.br/programaestagio2024grupoprumo",
+     "queries": [
+      "site:vagas.com.br estagio logistic"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "api.vagas.com.br",
+     "host": "api.vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://api.vagas.com.br/vagas/v2676094/estagio-superior-em-transporte-logistica",
+     "queries": [
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "cf-www.vagas.com.br",
+     "host": "cf-www.vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cf-www.vagas.com.br/vagas/v2637289/estagio-logistica",
+     "queries": [
+      "site:vagas.com.br estagio logistic"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ceviu.com.br",
+     "host": "ceviu.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ceviu.com.br/newsletter/ceviu-web-dev/fish-audio-s3-pro-e-transcribe-2-pro-ja-estao-disponiveis-de-graca-no-ai-gateway",
+     "queries": [
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://ceviu.com.br/newsletter/ceviu-web-dev/fish-audio-s3-pro-e-transcribe-2-pro-ja-estao-disponiveis-de-graca-no-ai-gateway",
+     "detalhe": "4 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 6,
+     "e5_start_s": 20.454,
+     "e5_end_s": 27.714,
+     "fonte_valida": false
+    },
+    {
+     "key": "trabalheconosco.com",
+     "host": "trabalheconosco.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://trabalheconosco.com/cadastre-se",
+     "queries": [
+      "site:trabalheconosco.com estagio cadeia logistica"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Estagio em Logística de Viagens e Frota Veicular",
+     "company": "CSN - Companhia Siderúrgica Nacional",
+     "location": "São Paulo, São Paulo",
+     "url": "https://csn.gupy.io/job/eyJqb2JJZCI6MTMwNDI3MDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "JUNTE-SE À CSN!A Companhia Siderúrgica Nacional busca atrair e desenvolver profissionais que se identifiquem com a sua cultura, valorizando sempre a diversidade. Venha você também fazer parte da história do maior complexo siderúrgico da América Latina, um grupo que tem como essência “fazer bem, faz…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 0,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 1.24,
+     "e7_end_s": 3.04,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍSTICA, RELAÇÕES INTERNACIONAIS - MSC",
+     "company": "Via de Acesso",
+     "location": "São Paulo, São Paulo",
+     "url": "https://viadeacesso.gupy.io/job/eyJqb2JJZCI6MTMwNDA3MjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Assessoramos a MSC Mediterranean Shipping do Brasil, empresa com origem ítalo-suíça, fundada em 1970, e que hoje atua em mais de 150 países. A MSC Brasil conta atualmente com mais de 1000 colaboradores em 18 escritórios distribuídos no país. Localizados estrategicamente, tem o intuito de efetuar op…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 1,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 1.24,
+     "e7_end_s": 2.85,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagiário - Custos e Projetos | Diretoria Logística",
+     "company": "Programa Super Talentos",
+     "location": "São Paulo, São Paulo",
+     "url": "https://supertalentoseldorado.gupy.io/job/eyJqb2JJZCI6MTMwMzc4NDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "ANALISTA RESPONSÁVEL: Camila Magalhães dos SantosÁREA: Custos e Projetos LogísticosTemos um mundo de possibilidades à espera do seu talento!Venha aqui conferir com a gente!Somos a mais moderna e sustentável empresa de celulose do mundo. Investimentos no Brasil para fazer a diferença no mundo. Produ…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 2,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 1.24,
+     "e7_end_s": 3.069,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagiário - Shipping Container | Diretoria Logistica",
+     "company": "Programa Super Talentos",
+     "location": "São Paulo, São Paulo",
+     "url": "https://supertalentoseldorado.gupy.io/job/eyJqb2JJZCI6MTMwMzc2OTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "ANALISTA RESPONSÁVEL: Camila Magalhães dos SantosÁREA: Shipping ContainerTemos um mundo de possibilidades à espera do seu talento!Venha aqui conferir com a gente!Somos a mais moderna e sustentável empresa de celulose do mundo. Investimentos no Brasil para fazer a diferença no mundo. Produzimos celu…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 3,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 1.241,
+     "e7_end_s": 3.017,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍSTICA, RELAÇÕES INTERNACIONAIS - MSC SANTOS",
+     "company": "Via de Acesso",
+     "location": "Santos, São Paulo",
+     "url": "https://viadeacesso.gupy.io/job/eyJqb2JJZCI6MTMwMDQ3MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Assessoramos a MSC Mediterranean Shipping do Brasil, empresa com origem ítalo-suíça, fundada em 1970, e que hoje atua em mais de 150 países. A MSC Brasil conta atualmente com mais de 1000 colaboradores em 18 escritórios distribuídos no país. Localizados estrategicamente, tem o intuito de efetuar op…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Santos",
+     "new_source": false,
+     "rank": 4,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 1.241,
+     "e7_end_s": 2.942,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Logística - São Carlos/SP",
+     "company": "Baterias Moura",
+     "location": "São Carlos, São Paulo",
+     "url": "https://redemoura.gupy.io/job/eyJqb2JJZCI6MTI5NjYxMTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Há mais de 65 anos a Moura contribuí com novas ideias e tecnologias para termos as melhores soluções em energia e mover o futuro.Aqui, respeitamos e incentivamos a diversidade, acreditando nas pessoas e em sua capacidade de realização e desenvolvimento.Se você se identifica com um clima inovador qu…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Carlos",
+     "new_source": false,
+     "rank": 5,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 1.241,
+     "e7_end_s": 2.809,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Logística",
+     "company": "Ambar Tech",
+     "location": "São Paulo, São Paulo",
+     "url": "https://ambartech.gupy.io/job/eyJqb2JJZCI6MTI5NjYyNDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "🚀 Programa de Estágio AmbarJá imaginou estagiar em uma empresa que respira inovação e está construindo o futuro da construção civil?A sua chance é agora! O Programa de Estágio da Ambar está com inscrições abertas e te convida para uma jornada incrível na maior Construtech da América Latina, onde vo…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 6,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 1.241,
+     "e7_end_s": 2.955,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Programa de Estágio Ambev 2027 (Logística e Financeiro) | CSC Jaguariúna",
+     "company": "Ambev",
+     "location": "Jaguariúna, São Paulo",
+     "url": "https://ambev.gupy.io/job/eyJqb2JJZCI6MTI5NTY0MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O Programa de Estágio Ambev é para quem tem Sede de Crescer. Garra pra Fazer. Desde o primeiro dia, você assume desafios reais, aprende com quem faz acontecer e participa de projetos que geram impacto para o negócio. Aqui, o desenvolvimento acontece na prática, em uma cultura que incentiva protagon…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Jaguariúna",
+     "new_source": false,
+     "rank": 7,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 1.241,
+     "e7_end_s": 3.035,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Administração | Compras e Logística",
+     "company": "ELETRONET S.A",
+     "location": "São Paulo, São Paulo",
+     "url": "https://eletronet.gupy.io/job/eyJqb2JJZCI6MTI4Nzg3NjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Você conhece a Eletronet?Somos uma empresa de telecomunicações que conecta o Brasil com uma das maiores redes de fibra óptica do país, com tecnologia, agilidade e muita qualidade!Aqui no Time Eletronet, valorizamos pessoas que se envolvem, aprendem e fazem acontecer. Se você busca um ambiente dinâm…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 8,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 2.809,
+     "e7_end_s": 4.528,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "CAIO BARRA BONITA - Programa de Estágio 2027 / Áreas LOGÍSTICA, MÉTODOS E PROCESSOS, PCM",
+     "company": "Grupo Caio",
+     "location": "Barra Bonita, São Paulo",
+     "url": "https://grupocaio.gupy.io/job/eyJqb2JJZCI6MTI3Nzc0NjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "CAIO - BARRA BONITAColaboradores da Caio, podem usufruir de inúmeros benefícios. São eles:BENEFÍCIOS INTERNOS:Refeitório, Atendimento médico/ambulatorial, farmácia na empresa, atendimento psicológico, serviço social, estrutura de lazer (sala de jogos, salas de TV masculina e feminina, espaço exclus…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Barra Bonita",
+     "new_source": false,
+     "rank": 9,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 2.85,
+     "e7_end_s": 4.507,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "GRUPO CAIO (BOTUCATU) - Programa de Estágio 2027 / Áreas LOGÍSTICA, PATRIMONIAL, RH, SEGURANÇA DO TRABALHO, ENDOMARKETING",
+     "company": "Grupo Caio",
+     "location": "Botucatu, São Paulo",
+     "url": "https://grupocaio.gupy.io/job/eyJqb2JJZCI6MTI3NzQyODAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "GRUPO CAIO - BOTUCATUColaboradores da Caio, podem usufruir de inúmeros benefícios. São eles:BENEFÍCIOS INTERNOS:Refeitório, Atendimento médico/ambulatorial, farmácia na empresa, atendimento psicológico, serviço social, estrutura de lazer (sala de jogos, salas de TV masculina e feminina, espaço excl…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Botucatu",
+     "new_source": false,
+     "rank": 10,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 2.942,
+     "e7_end_s": 4.73,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTAGIARIO NIVEL SUPERIOR - LOGISTICA INTERNACIONAL",
+     "company": "CSN - Companhia Siderúrgica Nacional",
+     "location": "São Paulo, São Paulo",
+     "url": "https://csn.gupy.io/job/eyJqb2JJZCI6MTIyODMwNDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "JUNTE-SE À CSN!A Companhia Siderúrgica Nacional busca atrair e desenvolver profissionais que se identifiquem com a sua cultura, valorizando sempre a diversidade. Venha você também fazer parte da história do maior complexo siderúrgico da América Latina, um grupo que tem como essência “fazer bem, faz…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 11,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 2.955,
+     "e7_end_s": 4.659,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio Estoque - Nov26",
+     "company": "Pavoni Tratorpeças",
+     "location": "São Paulo, São Paulo",
+     "url": "https://pavoni.gupy.io/job/eyJqb2JJZCI6MTI5MDM4NjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos à procura de um(a) Estagiário(a) de Estoque para fazer parte da nossa equipe e desenvolver seus conhecimentos na área de logística e gestão de materiais no mercado de tratores e peças.Nesta vaga, você terá a oportunidade de aprender na prática sobre as rotinas de estoque, organização e arma…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 0,
+     "term": "estagio estoque",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 11.461,
+     "e7_end_s": 12.605,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Supply Chain (Transportes) - Vaga Afirmativa p/pessoas pretas, pardas e/ou indígenas",
+     "company": "BAT Brasil",
+     "location": "São Paulo, São Paulo",
+     "url": "https://bat.gupy.io/job/eyJqb2JJZCI6MTI3NzYyNTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A BAT é um grupo global em plena transformação. Com uma trajetória consolidada pela liderança no mercado de tabaco, o grupo amplia sua atuação para outras frentes de negócio, guiado pelo propósito de construir Um Amanhã Melhor (A Better Tomorrow).Responsabilidades e atribuiçõesApoiar as rotinas e p…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 0,
+     "term": "estagio transporte",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 12.777,
+     "e7_end_s": 13.82,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio de Qualidade",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969910",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.1,
+     "e7_start_s": 15.015,
+     "e7_end_s": 16.697,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.09,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio de Compras",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969892",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.42,
+     "e7_start_s": 15.015,
+     "e7_end_s": 16.609,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.18,
+     "fit_area_adjacente": 0.96,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Analista Fiscal",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/4034818",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT | R$ 6.000,00 - R$ 6.290,00",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.11,
+     "e7_start_s": 15.015,
+     "e7_end_s": 16.637,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.05,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Manobrista Carreta",
+     "company": "ativalogistica",
+     "location": "Barueri - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/4028769",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 2 Posições | Efetivo – CLT | R$ 3.700,00 - R$ 3.746,00",
+     "remote": false,
+     "uf": "SP",
+     "city": "Barueri",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.27,
+     "e7_start_s": 15.016,
+     "e7_end_s": 16.62,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.07,
+     "fit_nivel_acima": 0.46,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar de Monitoramento",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969861",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.54,
+     "e7_start_s": 15.016,
+     "e7_end_s": 16.594,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.63,
+     "fit_area_adjacente": 0.27,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Motorista Carreteiro",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969924",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.28,
+     "e7_start_s": 15.016,
+     "e7_end_s": 16.655,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.05,
+     "fit_nivel_acima": 0.43,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Assistente de Frota",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969849",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.52,
+     "e7_start_s": 15.016,
+     "e7_end_s": 16.661,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.78,
+     "fit_area_adjacente": 0.3,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Assistente de Agendamento",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969840",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.54,
+     "e7_start_s": 15.017,
+     "e7_end_s": 16.675,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.74,
+     "fit_area_adjacente": 0.28,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Ajudante Geral",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969780",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.46,
+     "e7_start_s": 16.594,
+     "e7_end_s": 17.629,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.61,
+     "fit_area_adjacente": 0.17,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Conferente",
+     "company": "ativalogistica",
+     "location": "Ribeirão Preto - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3867110",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Parcial tardes | 10 Posições | Efetivo – CLT | R$ 2.000,00 - R$ 2.350,00",
+     "remote": false,
+     "uf": "SP",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.36,
+     "e7_start_s": 16.609,
+     "e7_end_s": 17.613,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.83,
+     "fit_area_adjacente": 0.28,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Ajudante Geral",
+     "company": "ativalogistica",
+     "location": "Ribeirão Preto - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3867079",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 3 Posições | Efetivo – CLT | R$ 1.700,00 - R$ 1.875,00",
+     "remote": false,
+     "uf": "SP",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.33,
+     "e7_start_s": 16.62,
+     "e7_end_s": 17.577,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.13,
+     "fit_nivel_acima": 0.58,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estagio Administrativo de Logistica",
+     "company": "EBRAM PRODUTOS LABORATORIAIS LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://ebram.vagas.solides.com.br/vaga/960206",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário; Atribuições da Vaga: Rotinas operacionais e administrativa de logística sendo estes: Recebimento, separação, conferência, armazenamento, organização e movimentação de mercadorias e materiais, conferência de documentos fiscais e de embarque, controle e baixa de estoque, reali…",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 17.185,
+     "e7_end_s": 19.188,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "[ VAGA ABERTA ] - Estágio em Produto & Inovação para Logística",
+     "company": "LANDAPP TECHNOLOGY LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://landapp.vagas.solides.com.br/vaga/879553",
+     "source": "vagas.solides.com.br",
+     "snippet": "hibrido; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 17.185,
+     "e7_end_s": 19.193,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Comércio Exterior [Banco de Talentos 2027]",
+     "company": "ABOISSA REPRESENTACOES LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://aboissa.vagas.solides.com.br/vaga/957755",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.24,
+     "e7_start_s": 17.613,
+     "e7_end_s": 19.189,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.23,
+     "fit_nivel_acima": 0.23,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio Técnico de Produtos | Fábrica Digital",
+     "company": "NTI BRASIL SOLUÇÕES DIGITAIS LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://ntibrasil.vagas.solides.com.br/vaga/953747",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.1,
+     "e7_start_s": 17.629,
+     "e7_end_s": 18.991,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.17,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio de compras",
+     "company": "Empresa confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://vagas.solides.com.br/vaga/950283",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.21,
+     "e7_start_s": 18.991,
+     "e7_end_s": 20.492,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.17,
+     "fit_area_adjacente": 0.96,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Estágio em eventos B2B",
+     "company": "CAMARA DE COM E IND BRASIL ALEMANHA SAO PAULO",
+     "location": "São Paulo, SP, BR",
+     "url": "https://ahkbrasil.vagas.solides.com.br/vaga/935063",
+     "source": "vagas.solides.com.br",
+     "snippet": "hibrido; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.08,
+     "e7_start_s": 19.183,
+     "e7_end_s": 20.485,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.06,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Trainee de Operações - Tecnologia",
+     "company": "INFORMATICA MAIS TECNOLOGIA LIMITADA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://server-on.vagas.solides.com.br/vaga/868850",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Junior, Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.16,
+     "e7_start_s": 17.186,
+     "e7_end_s": 19.183,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.11,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estagiário de Operações",
+     "company": "Empresa confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://vagas.solides.com.br/vaga/864865",
+     "source": "vagas.solides.com.br",
+     "snippet": "hibrido; -> Utilização do sistema (abertura de processo, cadastro de itens, lançamento de dados para formação de NF de entrada, remessa); -> Organização e elaboração dos dossiês de cada processo (pasta física); Conferência de documentos; Cotação de fretes; Confecção de relatórios e apresentações; -…",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 17.186,
+     "e7_end_s": 19.185,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagiário São Paulo",
+     "company": "ILS CARGO TRANSPORTES INTERNACIONAIS LTDA.",
+     "location": "São Paulo, SP, BR",
+     "url": "https://ilscargo.vagas.solides.com.br/vaga/936849",
+     "source": "vagas.solides.com.br",
+     "snippet": "hibrido; Estagiário; A ILS Cargo é uma empresa especializada em Logística Internacional com mais de 26 anos de histórias de sucesso em seu segmento. Sempre em busca de novos talentos para compor nossa equipe de especialistas, estamos com oportunidades de estágio. Se você é estudante das áreas de Co…",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.84,
+     "e7_start_s": 19.185,
+     "e7_end_s": 20.646,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagiário - Operacional (Departamento Aéreo)",
+     "company": "HAND LINE TRANSPORTES INTERNACIONAIS LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://handline.vagas.solides.com.br/vaga/806952",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 17.186,
+     "e7_end_s": 19.25,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagiário Operacional",
+     "company": "Empresa confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://vagas.solides.com.br/vaga/523176",
+     "source": "vagas.solides.com.br",
+     "snippet": "hibrido; Estagiário; Oportunidade de estágio.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.61,
+     "e7_start_s": 17.577,
+     "e7_end_s": 19.191,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.57,
+     "fit_nivel_acima": 0.64,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Auxiliar de Logística - Shopee",
+     "company": "EMPLOYER SÃO PAULO",
+     "location": "São José do Rio Preto, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-sao-jose-do-rio-preto-sp/auxiliar-de-logistica/6275264",
+     "source": "bne.com.br",
+     "snippet": "Executar operações como recebimento, movimentação, conferência e expedição de produtos. Realizar separação e etiquetagem de pacotes, coleta de dados de pedidos e movimentação de me",
+     "remote": false,
+     "uf": "SP",
+     "city": "São José do Rio Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 21.514,
+     "e7_end_s": 23.059,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Advogado(a) Trabalhista",
+     "company": "*******",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-juridico-em-sao-paulo-sp/advogado-trabalhista/6290507",
+     "source": "bne.com.br",
+     "snippet": "Vaga – advogado(a) trabalhista júnior | escritório de advocacia local: Alphaville, são paulosp modalidade: Híbrida – 2 a 3 dias presenciais por semana, conforme agenda de audiênc",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 21.514,
+     "e7_end_s": 22.924,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.01,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Oficial de Cozinha l",
+     "company": "EMPLOYER SÃO PAULO",
+     "location": "São Bernardo do Campo, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-alimentos-em-sao-bernardo-do-campo-sp/meio-oficial-de-cozinha/6289627",
+     "source": "bne.com.br",
+     "snippet": "- preparo de saladas; - corte de frutas; - distribuição de alimentos; - limpeza de restaurante; - preenchimento de planilhas.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Bernardo do Campo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 21.515,
+     "e7_end_s": 22.933,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.03,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar Operacional",
+     "company": "EMPLOYER SÃO PAULO",
+     "location": "Cajamar, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-cajamar-sp/auxiliar-operacional/6285566",
+     "source": "bne.com.br",
+     "snippet": "-triagem e separação de resíduos; -apoio na destinação correta dos materiais; -organização e limpeza da área; -carregamento, descarregamento e movimentação de materiais; -apoio às",
+     "remote": false,
+     "uf": "SP",
+     "city": "Cajamar",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.51,
+     "e7_start_s": 21.514,
+     "e7_end_s": 22.886,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.48,
+     "fit_area_adjacente": 0.14,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Conferente de Mercadorias",
+     "company": "Otimiza Soluções em Recursos Humanos",
+     "location": "Itapevi, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-itapevi-sp/conferente-de-mercadoria/6278941",
+     "source": "bne.com.br",
+     "snippet": "Realizar a conferência de mercadorias no recebimento e na expedição; verificar quantidades, códigos, descrições e condições dos produtos; comparar mercadorias recebidas com notas f",
+     "remote": false,
+     "uf": "SP",
+     "city": "Itapevi",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.82,
+     "e7_start_s": 21.515,
+     "e7_end_s": 23.04,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar de expedição",
+     "company": "ECKISIL FREIOS SISTEMAS AUTOMOTIVOS",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-curitiba-pr/auxiliar-de-logistica/6286332",
+     "source": "bne.com.br",
+     "snippet": "• recebimento e conferência: Apoiar na descarga de veículos, conferir mercadorias e notas fiscais e organizar os itens recebidos. • armazenagem e estoque: Guardar produtos, movimen • escolaridade: Ensino médio completo (cursos em logística, administração ou operação de empilhadeira costumam ser dif…",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 21.515,
+     "e7_end_s": 23.037,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Auxiliar de Logística",
+     "company": "BUONA VITA",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-curitiba-pr/auxiliar-de-logistica/6283448",
+     "source": "bne.com.br",
+     "snippet": "• auxiliar no recebimento e na conferência de mercadorias, verificando quantidades, condições físicas e documentação. • realizar a separação de produtos conforme pedidos de venda. • ensino médio completo. • conhecimento básico de informática. • conhecimento em controle e organização de estoque. • n…",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 21.515,
+     "e7_end_s": 22.916,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Auxiliar de Logistica",
+     "company": "Bplog Treinamento e Movimentacão de Cargas Ltda",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-curitiba-pr/auxiliar-de-logistica/6282249",
+     "source": "bne.com.br",
+     "snippet": "Retirar material no almoxarifado, amarração de carga, etiquetar embalagens, organização e limpeza, estreche de paletes, carga e descarga de caminhões. Atendimento a produção, destr",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 21.516,
+     "e7_end_s": 23.068,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Operador de Logistica",
+     "company": "Bplog Treinamento e Movimentacão de Cargas Ltda",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-curitiba-pr/operador-de-logistica/6281872",
+     "source": "bne.com.br",
+     "snippet": "Retirar material no almoxarifado, amarração de carga, etiquetar embalagens, organização e limpeza, estreche de paletes, carga e descarga de caminhões. Atendimento a produção, destr Cnh e nr 11 atualizado",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 22.886,
+     "e7_end_s": 24.145,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Auxiliar de Expedição",
+     "company": "Employer Jaraguá do Sul",
+     "location": "Corupá, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-corupa-sc/auxiliar-de-expedicao/6283412",
+     "source": "bne.com.br",
+     "snippet": "Auxiliar na separação, embalagem, organização dos materiais, conforme os pedidos produzidos e destinados para a expedição. Juntamente com o expedidor e operador de máquinas, utiliz",
+     "remote": false,
+     "uf": "SC",
+     "city": "Corupá",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 22.916,
+     "e7_end_s": 24.081,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Auxiliar de Expedição",
+     "company": "Employer Jaraguá do Sul",
+     "location": "Jaraguá do Sul, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-jaragua-do-sul-sc/auxiliar-de-expedicao/6283359",
+     "source": "bne.com.br",
+     "snippet": "Separar as mercadorias conforme pedidos. Auxiliar na conferência e identificação dos pedidos a serem enviados aos clientes. Abastecer as prateleiras para facilitar a movimentação d",
+     "remote": false,
+     "uf": "SC",
+     "city": "Jaraguá do Sul",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.66,
+     "e7_start_s": 22.924,
+     "e7_end_s": 24.057,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Almoxarifado de Fios",
+     "company": "Employer Jaraguá do Sul",
+     "location": "Jaraguá do Sul, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-jaragua-do-sul-sc/auxiliar-de-almoxarifado/6282326",
+     "source": "bne.com.br",
+     "snippet": "Apoiar nos processos de recebimento, conferência e armazenagem de matérias-primas e insumos têxteis. Zelar pela organização, identificação e conservação dos materiais em estoque, s",
+     "remote": false,
+     "uf": "SC",
+     "city": "Jaraguá do Sul",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 22.933,
+     "e7_end_s": 24.067,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Operador de Empilhadeira",
+     "company": "Employer Londrina",
+     "location": "Cambé, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-cambe-pr/operador-de-empilhadeira/6290702",
+     "source": "bne.com.br",
+     "snippet": "Operar empilhadeira com devida formação obrigatória para a movimentação de produtos, matérias-primas e outros, no envio e retirada das áreas, recepção de materiais, armazenamento d ; ensino médio completo. Curso operador de empilhadeira (caso precise, faremos reciclagem) cnh categoria b.",
+     "remote": false,
+     "uf": "PR",
+     "city": "Cambé",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.49,
+     "e7_start_s": 23.037,
+     "e7_end_s": 24.153,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista Comercial",
+     "company": "RH FRANQUIA ASSESSORIA EM RECURSOS HUMANOS EIRELI - ME",
+     "location": "Rio Negrinho, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-rio-negrinho-sc/analista-comercial/6290687",
+     "source": "bne.com.br",
+     "snippet": "Prestar suporte aos vendedores técnicos, acompanhando atividades, resultados e desempenho comercial; analisar indicadores de vendas, orçamentos, oportunidades e prospecção de novo",
+     "remote": false,
+     "uf": "SC",
+     "city": "Rio Negrinho",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Divulgador",
+     "company": "Empresa confidencial",
+     "location": "Colombo, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-colombo-pr/divulgador/6290629",
+     "source": "bne.com.br",
+     "snippet": "Principais atividades: - realizar ações de divulgação externa e interna da empresa; - distribuir materiais promocionais; - prospectar novos pontos de divulgação e parcerias; - re - ensino médio completo - cnh a (com ear) - experiência com divulgação, promoção de vendas ou atendimento ao cliente - d…",
+     "remote": false,
+     "uf": "PR",
+     "city": "Colombo",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Vistoriador Cautelar - 1014",
+     "company": "RH FRANQUIA ASSESSORIA EM RECURSOS HUMANOS EIRELI - ME",
+     "location": "Pinhais, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-financeiro-em-pinhais-pr/vistoriador-veicular/6290598",
+     "source": "bne.com.br",
+     "snippet": "Realização de serviços externos e internos, com foco em inspeções técnicas de veículos; execução de testes, como vistoria cautelar e inspeção veicular, conforme os procedimentos té",
+     "remote": false,
+     "uf": "PR",
+     "city": "Pinhais",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Mecanico",
+     "company": "TOOLMAKERS SERVICE BRAZIL",
+     "location": "Betim, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-mecanico-em-betim-mg/afinador-mecanico/6290520",
+     "source": "bne.com.br",
+     "snippet": "Manutenção preventiva e preditiva: Realizar inspeções periódicas, ajustes, lubrificação e acompanhamento de equipamentos para garantir o bom funcionamento e evitar paradas não prog Manutenção preventiva e preditiva: Realizar inspeções periódicas, ajustes, lubrificação e acompanhamento de equipament…",
+     "remote": false,
+     "uf": "MG",
+     "city": "Betim",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Advogado(a) Imobiliário",
+     "company": "*******",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-juridico-em-belo-horizonte-mg/advogado/6290483",
+     "source": "bne.com.br",
+     "snippet": "Vaga – advogado(a) | direito imobiliário, contratual e empresarial local: Santa efigênia – belo horizonte/mg modalidade: Presencial regime de contratação: Advogado(a) associado(",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Assessor(a) Jurídico",
+     "company": "*******",
+     "location": "Águia Branca, ES, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-aguia-branca-es/estagiario/6290479",
+     "source": "bne.com.br",
+     "snippet": "Vaga – estagiário(a) de direito | escritório de advocacia trabalhista local: Alípio de melo/castelo – belo horizonte/mg modalidade: Presencial regime de contratação: Estágio ho",
+     "remote": false,
+     "uf": "ES",
+     "city": "Águia Branca",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Vendedor(a) Closer",
+     "company": "*******",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-belo-horizonte-mg/vendedor/6290472",
+     "source": "bne.com.br",
+     "snippet": "Vaga – vendedor(a) closer | empresa de treinamentos e consultoria para advogados local: Estoril – belo horizonte/mg modalidade: Presencial regime de contratação: Pj horário: Se",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estagiário(a) de Educação Física",
+     "company": "*******",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-fortaleza-ce/estagiario/6290471",
+     "source": "bne.com.br",
+     "snippet": "Vaga – estagiário(a) de educação física | academia local: Bairro montese – fortaleza/ce modalidade: Presencial regime de contratação: Estágio horário: Segunda a sexta-feira, da",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Advogado(a) Prvidenciário",
+     "company": "*******",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-juridico-em-curitiba-pr/advogado-previdenciario/6290470",
+     "source": "bne.com.br",
+     "snippet": "Vaga – advogado(a) júnior | direito previdenciário local: Centro cívico, curitiba/pr modalidade: Presencial regime de contratação: Advogado(a) associado(a) horário: Segunda a s",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Advogado(a) da Família e Imbiliário",
+     "company": "*******",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-juridico-em-curitiba-pr/advogado-civilista/6290469",
+     "source": "bne.com.br",
+     "snippet": "Vaga – advogado(a) júnior | direito de família e imobiliário local: Centro cívico, curitiba/pr modalidade: Presencial regime de contratação: Advogado(a) associado(a) horário: S",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Camareiro(a)",
+     "company": "*******",
+     "location": "Governador Valadares, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-hotelaria-e-turismo-em-governador-valadares-mg/camareira-de-hotel/6290466",
+     "source": "bne.com.br",
+     "snippet": "Vaga – camareiro(a) | hotel local: Governador valadares/mg modalidade: Presencial regime de contratação: Clt jornada: 42 horas semanais, distribuídas em 5 dias de trabalho, com",
+     "remote": false,
+     "uf": "MG",
+     "city": "Governador Valadares",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Vendedor(a) SDR",
+     "company": "*******",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-belo-horizonte-mg/vendedor/6290449",
+     "source": "bne.com.br",
+     "snippet": "Vaga – vendedor(a) sdr | prospecção ativa digital e telefônica – escritório de advocacia local: Todo o brasil – contratação em nível nacional modalidade: Home office (100% remoto",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico(a) Processos Jr",
+     "company": "Randstad Brasil Recursos Humanos Ltda",
+     "location": "Antônio Carlos, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-producao-em-antonio-carlos-sc/analista-de-processos/6290389",
+     "source": "bne.com.br",
+     "snippet": "?? O que o nosso(a) técnico(a) processos jr faz? Será responsável por monitoras os parâmetros de produção e registros de turno para garantir a padronização e a continuidade operaci Requisitos: Ensino técnico em manutenção mecânica, eletrotécnica ou áreas correlatadas conhecimento em produção/manufa…",
+     "remote": false,
+     "uf": "SC",
+     "city": "Antônio Carlos",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Operador de Caldeira",
+     "company": "Employer Londrina",
+     "location": "Cambé, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-metal-mecanico-em-cambe-pr/operador-de-caldeira/6289468",
+     "source": "bne.com.br",
+     "snippet": "Operar os equipamentos da caldeira, verificando o nível de água, temperatura, pressão e a alimentação da caldeira com biomassa; controlar o nível da água, temperatura, pressão, des",
+     "remote": false,
+     "uf": "PR",
+     "city": "Cambé",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.06,
+     "e7_start_s": 23.04,
+     "e7_end_s": 24.16,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar de Produção",
+     "company": "Employer Londrina",
+     "location": "Cambé, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-producao-em-cambe-pr/auxiliar-de-producao/6289459",
+     "source": "bne.com.br",
+     "snippet": "Limpar pátio, silos e túneis; abastecer a caldeira com lenha; carregar e descarregar produtos; limpeza e pré limpeza de máquinas; limpeza de poços, elevadores, moega.",
+     "remote": false,
+     "uf": "PR",
+     "city": "Cambé",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Designer Gráfico",
+     "company": "RH FRANQUIA ASSESSORIA EM RECURSOS HUMANOS EIRELI - ME",
+     "location": "Blumenau, SC, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-grafica-em-blumenau-sc/designer-grafico/6289456",
+     "source": "bne.com.br",
+     "snippet": "Principais atividades: Desenvolver peças gráficas para campanhas, catálogos, lookbooks, e-commerce, redes sociais e materiais de ponto de venda (pdv); desenvolver conceitos criati",
+     "remote": false,
+     "uf": "SC",
+     "city": "Blumenau",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar Administrativo-Financeiro",
+     "company": "Employer Ponta Grossa",
+     "location": "Ponta Grossa, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-ponta-grossa-pr/auxiliar-administrativo-financeiro/6289454",
+     "source": "bne.com.br",
+     "snippet": "Horário das 7:30 às 17:00 salário R$ 2.800,00 benefícios: Alimentação no local atividades: - controle de contas a pagar e a receber. - apoio ao fluxo de caixa e à conciliação ban Requisitos: - ensino médio completo. - conhecimento em excel (planilhas, fórmulas e filtros). - curso técnico ou superio…",
+     "remote": false,
+     "uf": "PR",
+     "city": "Ponta Grossa",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Pintor de serralheria",
+     "company": "IRON ART",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-producao-em-curitiba-pr/pintor-industrial/6287712",
+     "source": "bne.com.br",
+     "snippet": "Pintor de serralheria com pistola e acabamento final p/ pintura.",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Ajudante de serralheiro",
+     "company": "IRON ART",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-metal-mecanico-em-curitiba-pr/ajudante-de-serralheiro/6287680",
+     "source": "bne.com.br",
+     "snippet": "Contrata-se ajudante de serralheiro com experiência em lixamento, corte e preparação p/ pintura.",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AGENTE DE REGISTRO",
+     "company": "H.RIBEIRO CONSULTORES",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-curitiba-pr/agente-de-registro/6286794",
+     "source": "bne.com.br",
+     "snippet": "Agente de registro (agr) – atendimento por videoconferência | certificação digital sobre a função o agr confirma a identidade de quem pede um certificado digital (e-cpf, e-cnpj, Requisitos desejáveis - boa comunicação e cordialidade no atendimento ao público. - familiaridade com ferramentas digitai…",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar de Serviços Gerais",
+     "company": "BUONA VITA",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-limpeza-em-curitiba-pr/auxiliar-de-servicos-gerais/6286574",
+     "source": "bne.com.br",
+     "snippet": "Executar trabalhos de limpeza e conservação em geral nas dependências internas, das salas da clinica, fazer higienie nas banheiras, servir café, e externas; efetuar a limpeza e con Experiência na função de auxiliar de serviços gerais, limpeza.",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Comercio Exterior Assistêncial",
+     "company": "ECKISIL FREIOS SISTEMAS AUTOMOTIVOS",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-curitiba-pr/assistente-de-comercio-exterior/6286326",
+     "source": "bne.com.br",
+     "snippet": "Importação e exportação: Acompanhar processos de importação e exportação, monitorando pedidos internacionais, prazos, custos, embarques e fluxo da carga, desde a origem até a entre Cursos e habilidades: Idiomas: Inglês (no mínimo leitura, para de documentos e troca de e-mails com agentes e forneced…",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista de PCP",
+     "company": "ECKISIL FREIOS SISTEMAS AUTOMOTIVOS",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-producao-em-curitiba-pr/analista-de-pcp/6285798",
+     "source": "bne.com.br",
+     "snippet": "Elaborar e acompanhar a programação da produção, incluindo sequenciamento de ordens e análise de capacidade de máquinas e recursos. • emitir e monitorar ordens de produção (ops), a",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista Fiscal",
+     "company": "CONFIALTIVA",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-contabilidade-em-curitiba-pr/analista-fiscal/6282054",
+     "source": "bne.com.br",
+     "snippet": "- executar e analisar os processos fiscais diários para múltiplos clientes. - realizar a apuração de impostos diretos e indiretos (icms, pis/confins, iss e ipi). - elaborar relatór - entendimento da legislação fiscal e politicas vigentes. - experiência na área fiscal. Diferencial: - conhecimento em…",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar de Produção",
+     "company": "MONCLOA CHA & FRANQUIAS LTDA",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-producao-em-curitiba-pr/auxiliar-de-producao/6281100",
+     "source": "bne.com.br",
+     "snippet": "Buscamos um profissional para atuar nos processos de produção, preparação, embalagem e finalização de chás e kits da marca moncloa. Principais atividades: • separação, pesagem, pre • ensino médio completo; • organização, agilidade e atenção aos detalhes; • responsabilidade e comprometimento; • faci…",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Sales Development Representative | SDR",
+     "company": "Empresa confidencial",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-curitiba-pr/sdr---representante-de-desenvolvimento-de-vendas/6281075",
+     "source": "bne.com.br",
+     "snippet": "Será responsável por gerar novas oportunidades comerciais, identificar potenciais clientes e estabelecer o primeiro contato com empresas e parceiros que tenham potencial de negócio O que buscamos boa comunicação verbal e escrita. Perfil proativo, persuasivo e com iniciativa. Facilidade para iniciar…",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Executivo de Vendas Pleno B2B",
+     "company": "MONCLOA CHA & FRANQUIAS LTDA",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-curitiba-pr/executivo-de-vendas/6281065",
+     "source": "bne.com.br",
+     "snippet": "Sua missão será transformar oportunidades comerciais em vendas, desenvolver relacionamentos com clientes e contribuir para o crescimento do faturamento e da carteira de negócios. V O que buscamos experiência com vendas internas e negociação. Vivência em vendas b2b e relacionamento comercial. Perfil…",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "SDR COMERCIAL | PROSPECÇÃO ATIVA | FIXO + COMISSÕES",
+     "company": "MACEDO & OTTOBELLI TECNOLOGIA EM GESTÃO",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-curitiba-pr/sdr---representante-de-desenvolvimento-de-vendas/6281010",
+     "source": "bne.com.br",
+     "snippet": "Principais atividades prospecção ativa de potenciais clientes por telefone, whatsapp e redes sociais. Abordagem e apresentação dos serviços jurídicos do escritório. Identificaçã",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Caixa/Vendedor - 1014",
+     "company": "RH FRANQUIA ASSESSORIA EM RECURSOS HUMANOS EIRELI - ME",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-financeiro-em-curitiba-pr/caixa/6276772",
+     "source": "bne.com.br",
+     "snippet": "Atendimento aos clientes; realização de vendas e apresentação dos produtos; operação do caixa e recebimento de pagamentos; registro dos pedidos no sistema; organização do ambiente",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista de DP",
+     "company": "********",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-recursos-humanos-em-curitiba-pr/analista-de-departamento-pessoal/6273490",
+     "source": "bne.com.br",
+     "snippet": "?? Diferenciais valorizados: Experiência anterior em escritório de contabilidade, atendendo carteiras com múltiplos cnpjs. Conhecimento específico de rotinas de dp na construção ci",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Vendedor Externo",
+     "company": "Otimiza Soluções em Recursos Humanos",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-curitiba-pr/vendedor-externo/6273334",
+     "source": "bne.com.br",
+     "snippet": "Prospecção e abordagem de novos clientes; apresentação e venda de produtos e serviços; negociação e fechamento de vendas; cadastro e acompanhamento de clientes; cumprimento de meta",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 20,
+    "pos_filtro": 5,
+    "sondados": 5,
+    "em_espera": 0,
+    "aceitos": 3,
+    "aceitos_com_vagas": 3,
+    "vagas_e3a": 14,
+    "vagas_e6": 72,
+    "vagas_coletadas": 86,
+    "vagas_unicas": 80,
+    "classificadas": 50,
+    "relevantes": 24,
+    "borderline": 9,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 21,
+    "relevantes_incompativeis": 3,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 30,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 0,
+    "rebaixadas_patamar": 0,
+    "relevantes_fonte_nova": 10,
+    "duplicados": 42,
+    "ignorados_politica": 9,
+    "ignorados_ranking": 1,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 6,
+    "consultas_degradadas": 2,
+    "fontes_aprendidas": {
+     "usadas": 1,
+     "chaves": [
+      "bne.com.br"
+     ],
+     "com_vagas": 1,
+     "relevantes": 5,
+     "compativeis": 2
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 4.528,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000192,
+     "compativeis_fim_trabalho": 21,
+     "fim_trabalho_s": 27.716,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 33,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      21,
+      0,
+      6,
+      7,
+      2
+     ],
+     "total": 36,
+     "usd": 0.00058,
+     "duracao_s": 5.57,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 34876,
+    "usd": 0.001465,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 10.212,
+    "primeira_fonte_aceita_s": 12.412,
+    "primeira_vaga_relevante_s": 2.809,
+    "fim_s": 4.528,
+    "fase2_fim_s": 33.295
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 5,
+     "E3b": 5,
+     "E5": 25,
+     "E6": 3
+    },
+    "total": 38
+   },
+   "alucinacao": {
+    "employers_plano": 5,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 5,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 988.0,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

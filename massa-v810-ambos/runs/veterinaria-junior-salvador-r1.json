@@ -1,0 +1,5278 @@
+{
+ "gerado_em": "2026-12-17T16:42:11",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": true,
+  "sem_prioridade_area": false,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b",
+  "semente_filtro_titulo": "estrito"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 51883,
+  "usd": 0.002179,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "veterinaria-junior-salvador#rodada 1",
+   "nicho": "veterinaria-junior-salvador",
+   "run": "rodada 1",
+   "titulo": "veterinaria-junior-salvador",
+   "profile": {
+    "area": "Veterinária",
+    "nivel": "JUNIOR",
+    "modo": "PRESENCIAL",
+    "local": "Salvador, BA",
+    "uf": "BA",
+    "cidade": "Salvador",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "veterinarian surgery",
+     "veterinarian pathology"
+    ],
+    "web_queries": [
+     "vagas para veterinario junior em Salvador BA",
+     "empresas que contratam veterinarios em Bahia",
+     "oportunidades para veterinarios clinicos em Salvador"
+    ],
+    "employers": [
+     {
+      "name": "Zoetis",
+      "domain_hint": "zoetis.com"
+     },
+     {
+      "name": "Ceva Saúde Animal",
+      "domain_hint": "ceva.com"
+     },
+     {
+      "name": "Bayer Saúde Animal",
+      "domain_hint": "bayer.com"
+     },
+     {
+      "name": "BR Vet",
+      "domain_hint": "brvet.com.br"
+     },
+     {
+      "name": "Vetnil",
+      "domain_hint": "vetnil.com.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "Agronomia",
+     "Medicina Veterinária Equina",
+     "Zootecnia"
+    ],
+    "source_types": [
+     "sites de clínicas veterinárias",
+     "portais de emprego especializados em saúde animal",
+     "sites de sindicatos e associações veterinárias"
+    ],
+    "terms_pt": [
+     "medico veterinario",
+     "veterinario",
+     "veterinario clinico",
+     "veterinario sanidade",
+     "veterinario producao",
+     "veterinario hospital",
+     "veterinario emergencia",
+     "veterinario cirurgia",
+     "veterinario patologista",
+     "veterinario radiologia"
+    ],
+    "terms_pt_prioritarios": [
+     "medico veterinario",
+     "veterinario",
+     "veterinario clinico",
+     "veterinario sanidade"
+    ],
+    "terms_pt_reserva": [
+     "veterinario producao",
+     "veterinario hospital",
+     "veterinario emergencia",
+     "veterinario cirurgia",
+     "veterinario patologista",
+     "veterinario radiologia"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "medico veterinario",
+     "veterinario"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 4,
+    "gupy_por_termo": {
+     "veterinaria": {
+      "vagas": 1,
+      "relevantes": 0
+     },
+     "medico": {
+      "vagas": 24,
+      "relevantes": 0
+     },
+     "veterinario": {
+      "vagas": 1,
+      "relevantes": 0
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 2,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.074,
+     "end_s": 0.093,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 5 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "veterinaria p1",
+     "lane": 0,
+     "start_s": 0.072,
+     "end_s": 1.27,
+     "ok": true,
+     "detail": "1 vagas (1 novas), total na API 1",
+     "filtros": {
+      "jobName": "veterinaria",
+      "offset": 0,
+      "state": "Bahia"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "ESTAGIÁRIO ADMINISTRATIVO (CLÍNICA VETERINÁRIA) - ITABUNA/BA",
+       "e": "Cogna Educação",
+       "l": "Itabuna, Bahia",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIÁRIO ADMINISTRATIVO (CLÍNICA VETERINÁRIA) -…",
+     "lane": 0,
+     "start_s": 1.271,
+     "end_s": 2.193,
+     "ok": true,
+     "detail": "fit 0.06"
+    },
+    {
+     "stage": "E3a",
+     "item": "medico veterinario p1",
+     "lane": 0,
+     "start_s": 1.27,
+     "end_s": 2.367,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "medico veterinario",
+      "offset": 0,
+      "state": "Bahia"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "medico p1",
+     "lane": 0,
+     "start_s": 2.367,
+     "end_s": 3.318,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 29",
+     "filtros": {
+      "jobName": "medico",
+      "offset": 0,
+      "state": "Bahia"
+     },
+     "total_api": 29,
+     "vagas": [
+      {
+       "t": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS",
+       "e": "Santa Casa da Bahia",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS - EXCLUSIVA PARA ESTUDANTES D…",
+       "e": "Indicação Alunos Faculdade Santa Casa",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR MÉDICO AUXILIAR I - INTERNATO SAÚDE MENTAL - IDOMED ALAGOINHAS",
+       "e": "IDOMED",
+       "l": "Alagoinhas, Bahia",
+       "nova": true
+      },
+      {
+       "t": "TECNICO DE ENFERMAGEM HOSPITALAR - CLINICA MEDICA | SALVADOR (BA)",
+       "e": "Página de Carreira",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "ENFERMEIRO HOSPITALAR - CLINICA MEDICA | SALVADOR (BA)",
+       "e": "Página de Carreira",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista | Afya Faculdade De Ciências Médicas Itabuna",
+       "e": "Afya",
+       "l": "Itabuna, Bahia",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR MÉDICO AUXILIAR I - CUIDADO INTEGRAL À SAÚDE E PRÁTICAS MÉDICAS III -…",
+       "e": "IDOMED",
+       "l": "Juazeiro, Bahia",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR MÉDICO AUXILIAR I - CUIDADO INTEGRAL À SAÚDE E PRÁTICAS MÉDICAS III -…",
+       "e": "IDOMED",
+       "l": "Juazeiro, Bahia",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR MÉDICO AUXILIAR I - CUIDADO INTEGRAL À SAÚDE E PRÁTICAS MÉDICAS I - I…",
+       "e": "IDOMED",
+       "l": "Juazeiro, Bahia",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR MÉDICO AUXILIAR I - CUIDADO INTEGRAL À SAÚDE E PRÁTICAS MÉDICAS II - …",
+       "e": "IDOMED",
+       "l": "Alagoinhas, Bahia",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR MEDICO AUXILIAR I - CUIDADO INTEGRAL À SAÚDE E PRÁTICAS MÉDICAS II - …",
+       "e": "IDOMED",
+       "l": "Alagoinhas, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Líder de Contas Médicas | Faturamento | Hospital Aliança",
+       "e": "Rede D'Or",
+       "l": "Salvador, Bahia",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3a",
+     "item": "medico p2",
+     "lane": 0,
+     "start_s": 3.319,
+     "end_s": 4.335,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 29",
+     "filtros": {
+      "jobName": "medico",
+      "offset": 12,
+      "state": "Bahia"
+     },
+     "total_api": 29,
+     "vagas": [
+      {
+       "t": "Analista de Contas Médicas | Recurso de Glosa | Hospital São Rafael",
+       "e": "Rede D'Or",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de Contas Médicas | Auditoria de Contas | Hospital Aliança",
+       "e": "Rede D'Or",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de Contas Médicas | Tesouraria | Hospital Aliança",
+       "e": "Rede D'Or",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "2289205 - MÉDICO PSIQUIÁTRA",
+       "e": "Administração",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Analista de Contas Médicas | Central de Autorizações Pré | Hospital São Rafael",
+       "e": "Rede D'Or",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "2287130 - MÉDICO DO TRABALHO",
+       "e": "Administração",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Assistente de Relacionamento Médico | Hospital Aliança",
+       "e": "Rede D'Or",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Médico do Trabalho - Unidade Feira de Santana - Atuação Presencial",
+       "e": "Atento Brasil",
+       "l": "Feira de Santana, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Analista de Contas Médicas | Faturamento Hospitalar | Hospital Aliança",
+       "e": "Rede D'Or",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "MEDICO DO TRABALHO",
+       "e": "Administração",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "2271694 - MEDICO DO TRABALHO",
+       "e": "Administração",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Analista de Contas Médicas | OPME | Salvador",
+       "e": "Rede D'Or",
+       "l": "Salvador, Bahia",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR MÉDICO AUXILIAR I - CUIDADO INTEGRAL À …",
+     "lane": 7,
+     "start_s": 4.343,
+     "end_s": 5.585,
+     "ok": true,
+     "detail": "fit 0.04"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR - CLINICA MEDICA | SALVADOR…",
+     "lane": 4,
+     "start_s": 4.34,
+     "end_s": 5.597,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Afya Faculdade De Ciências Médicas …",
+     "lane": 5,
+     "start_s": 4.34,
+     "end_s": 5.602,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS…",
+     "lane": 0,
+     "start_s": 4.339,
+     "end_s": 5.608,
+     "ok": true,
+     "detail": "fit 0.04"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR MÉDICO AUXILIAR I - INTERNATO SAÚDE MEN…",
+     "lane": 1,
+     "start_s": 4.339,
+     "end_s": 5.623,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR MÉDICO AUXILIAR I - CUIDADO INTEGRAL À …",
+     "lane": 6,
+     "start_s": 4.34,
+     "end_s": 5.627,
+     "ok": true,
+     "detail": "fit 0.06"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO DE ENFERMAGEM HOSPITALAR - CLINICA MEDICA…",
+     "lane": 2,
+     "start_s": 4.339,
+     "end_s": 5.632,
+     "ok": true,
+     "detail": "fit 0.22"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS",
+     "lane": 3,
+     "start_s": 4.339,
+     "end_s": 5.638,
+     "ok": true,
+     "detail": "fit 0.06"
+    },
+    {
+     "stage": "E3a",
+     "item": "veterinario p1",
+     "lane": 0,
+     "start_s": 4.339,
+     "end_s": 5.779,
+     "ok": true,
+     "detail": "1 vagas (1 novas), total na API 1",
+     "filtros": {
+      "jobName": "veterinario",
+      "offset": 0,
+      "state": "Bahia"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "Estagiário Técnico - Hospital Veterinário Salvador",
+       "e": "Confidencial",
+       "l": "Salvador, Bahia",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR MÉDICO AUXILIAR I - CUIDADO INTEGRAL À …",
+     "lane": 7,
+     "start_s": 5.585,
+     "end_s": 6.737,
+     "ok": true,
+     "detail": "fit 0.04"
+    },
+    {
+     "stage": "E7",
+     "item": "Líder de Contas Médicas | Faturamento | Hospital …",
+     "lane": 4,
+     "start_s": 5.597,
+     "end_s": 6.749,
+     "ok": true,
+     "detail": "fit 0.05"
+    },
+    {
+     "stage": "E7",
+     "item": "2289205 - MÉDICO PSIQUIÁTRA",
+     "lane": 6,
+     "start_s": 5.627,
+     "end_s": 6.766,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Contas Médicas | Auditoria de Contas …",
+     "lane": 0,
+     "start_s": 5.608,
+     "end_s": 6.769,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "2287130 - MÉDICO DO TRABALHO",
+     "lane": 3,
+     "start_s": 5.638,
+     "end_s": 6.78,
+     "ok": true,
+     "detail": "fit 0.04"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Contas Médicas | Central de Autorizaç…",
+     "lane": 2,
+     "start_s": 5.632,
+     "end_s": 6.784,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Contas Médicas | Recurso de Glosa | H…",
+     "lane": 5,
+     "start_s": 5.602,
+     "end_s": 6.789,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Contas Médicas | Tesouraria | Hospita…",
+     "lane": 1,
+     "start_s": 5.623,
+     "end_s": 6.796,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário Técnico - Hospital Veterinário Salvador",
+     "lane": 7,
+     "start_s": 6.737,
+     "end_s": 7.75,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.86)"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Relacionamento Médico | Hospital Al…",
+     "lane": 4,
+     "start_s": 6.749,
+     "end_s": 7.758,
+     "ok": true,
+     "detail": "fit 0.10"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Contas Médicas | Faturamento Hospital…",
+     "lane": 0,
+     "start_s": 6.769,
+     "end_s": 7.773,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico do Trabalho - Unidade Feira de Santana - A…",
+     "lane": 6,
+     "start_s": 6.766,
+     "end_s": 7.786,
+     "ok": true,
+     "detail": "fit 0.13"
+    },
+    {
+     "stage": "E7",
+     "item": "MEDICO DO TRABALHO",
+     "lane": 3,
+     "start_s": 6.781,
+     "end_s": 7.789,
+     "ok": true,
+     "detail": "fit 0.15"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Contas Médicas | OPME | Salvador",
+     "lane": 5,
+     "start_s": 6.789,
+     "end_s": 7.8,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "2271694 - MEDICO DO TRABALHO",
+     "lane": 2,
+     "start_s": 6.784,
+     "end_s": 7.802,
+     "ok": true,
+     "detail": "fit 0.10"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas júnior Veterinária Salvador",
+     "lane": 0,
+     "start_s": 0.075,
+     "end_s": 10.237,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Veterinária Salvador",
+     "lane": 1,
+     "start_s": 0.082,
+     "end_s": 10.24,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 10.242,
+     "end_s": 10.255,
+     "ok": true,
+     "detail": "9 dominios brutos, 5 apos politica, 5 a sondar, 14 duplicados"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 10.255,
+     "end_s": 10.259,
+     "ok": true,
+     "detail": "9 dominios brutos, 0 apos politica, 0 a sondar, 20 duplicados"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 10.26,
+     "end_s": 12.776,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 10.261,
+     "end_s": 13.778,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 1,
+     "start_s": 13.778,
+     "end_s": 13.779,
+     "ok": true,
+     "detail": "OK: 4 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 10.259,
+     "end_s": 15.112,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Especialista em Biológicos - P…",
+     "lane": 0,
+     "start_s": 13.781,
+     "end_s": 15.468,
+     "ok": true,
+     "detail": "fit 0.56"
+    },
+    {
+     "stage": "E7",
+     "item": "Medico Veterinário - Promotor de Demanda",
+     "lane": 3,
+     "start_s": 13.782,
+     "end_s": 15.497,
+     "ok": true,
+     "detail": "fit 0.66"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Fisiatra- Salvador BA",
+     "lane": 1,
+     "start_s": 13.781,
+     "end_s": 15.498,
+     "ok": true,
+     "detail": "fit 0.43"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário - Coordenador",
+     "lane": 2,
+     "start_s": 13.781,
+     "end_s": 15.541,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 2,
+     "start_s": 10.26,
+     "end_s": 15.574,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 12.776,
+     "end_s": 15.578,
+     "ok": true,
+     "detail": "OK: 10 vagas. 2 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "vagasflix.com",
+     "lane": 4,
+     "start_s": 10.261,
+     "end_s": 16.801,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (6 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário -Promotor de Negócios",
+     "lane": 3,
+     "start_s": 15.582,
+     "end_s": 16.992,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Medico Veterinário em Vitória da Conquista - Prom…",
+     "lane": 0,
+     "start_s": 15.581,
+     "end_s": 17.009,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Especialista em Biológicos - P…",
+     "lane": 1,
+     "start_s": 15.581,
+     "end_s": 17.025,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário - Coordenador",
+     "lane": 4,
+     "start_s": 15.582,
+     "end_s": 17.034,
+     "ok": true,
+     "detail": "fit 0.54"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário - Promotor de Demanda",
+     "lane": 5,
+     "start_s": 15.582,
+     "end_s": 17.04,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário - Promotor de Negócios",
+     "lane": 6,
+     "start_s": 15.582,
+     "end_s": 17.062,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Fisiatra- Salvador BA",
+     "lane": 7,
+     "start_s": 15.582,
+     "end_s": 17.071,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário - Promotor de Negócios",
+     "lane": 2,
+     "start_s": 15.581,
+     "end_s": 17.132,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Medico Veterinário em Barreiras - Promotor de Dem…",
+     "lane": 0,
+     "start_s": 17.009,
+     "end_s": 17.832,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "Medico Veterinário - Promotor de Demanda",
+     "lane": 3,
+     "start_s": 16.992,
+     "end_s": 17.849,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 2,
+     "start_s": 15.575,
+     "end_s": 19.764,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E3b",
+     "item": "empresas que contratam veterinarios em Bahia",
+     "lane": 1,
+     "start_s": 10.265,
+     "end_s": 20.348,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "oportunidades para veterinarios clinicos em Salvador",
+     "lane": 2,
+     "start_s": 10.272,
+     "end_s": 20.355,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas para veterinario junior em Salvador BA",
+     "lane": 0,
+     "start_s": 10.263,
+     "end_s": 20.356,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 20.357,
+     "end_s": 20.378,
+     "ok": true,
+     "detail": "20 dominios brutos, 0 apos politica, 0 a sondar, 18 duplicados, 2 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 1,
+     "start_s": 15.113,
+     "end_s": 20.756,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 3,
+     "start_s": 19.768,
+     "end_s": 21.023,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 4,
+     "start_s": 19.768,
+     "end_s": 21.052,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "2 Vagas de Médico Veterinário",
+     "lane": 5,
+     "start_s": 19.768,
+     "end_s": 21.064,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 0,
+     "start_s": 19.767,
+     "end_s": 21.089,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 1,
+     "start_s": 19.767,
+     "end_s": 21.105,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 6,
+     "start_s": 19.768,
+     "end_s": 21.11,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 2,
+     "start_s": 19.767,
+     "end_s": 21.117,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 7,
+     "start_s": 19.768,
+     "end_s": 21.155,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 3,
+     "start_s": 21.023,
+     "end_s": 22.265,
+     "ok": true,
+     "detail": "fit 0.44"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 4,
+     "start_s": 21.052,
+     "end_s": 22.277,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 0,
+     "start_s": 21.089,
+     "end_s": 22.331,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 5,
+     "start_s": 21.064,
+     "end_s": 22.334,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 6,
+     "start_s": 21.11,
+     "end_s": 22.378,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 1,
+     "start_s": 21.105,
+     "end_s": 22.382,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 2,
+     "start_s": 21.118,
+     "end_s": 22.386,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 7,
+     "start_s": 21.156,
+     "end_s": 22.417,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 3,
+     "start_s": 22.265,
+     "end_s": 23.325,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 4,
+     "start_s": 22.277,
+     "end_s": 23.376,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 5,
+     "start_s": 22.334,
+     "end_s": 23.481,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 0,
+     "start_s": 22.331,
+     "end_s": 23.486,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 2,
+     "start_s": 22.386,
+     "end_s": 23.494,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 1,
+     "start_s": 22.382,
+     "end_s": 23.515,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 6,
+     "start_s": 22.379,
+     "end_s": 23.534,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 7,
+     "start_s": 22.417,
+     "end_s": 23.581,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "2 Vagas de Médico Veterinário",
+     "lane": 3,
+     "start_s": 23.325,
+     "end_s": 24.474,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "3 Vagas de Médico Veterinário",
+     "lane": 4,
+     "start_s": 23.376,
+     "end_s": 24.507,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E6",
+     "item": "vagasflix.com",
+     "lane": 0,
+     "start_s": 16.802,
+     "end_s": 24.631,
+     "ok": false,
+     "detail": "TIMEOUT: 2 vagas. orcamento de 8 s estourou (2 vagas parciais mantidas)"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 5,
+     "start_s": 23.481,
+     "end_s": 24.689,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 0,
+     "start_s": 23.486,
+     "end_s": 24.695,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 2,
+     "start_s": 23.494,
+     "end_s": 24.758,
+     "ok": true,
+     "detail": "fit 0.33"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 1,
+     "start_s": 23.515,
+     "end_s": 24.768,
+     "ok": true,
+     "detail": "fit 0.27"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 6,
+     "start_s": 23.534,
+     "end_s": 24.774,
+     "ok": true,
+     "detail": "fit 0.60"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 7,
+     "start_s": 23.581,
+     "end_s": 24.809,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 3,
+     "start_s": 24.474,
+     "end_s": 25.502,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 4,
+     "start_s": 24.507,
+     "end_s": 25.538,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 0,
+     "start_s": 24.695,
+     "end_s": 25.816,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 5,
+     "start_s": 24.689,
+     "end_s": 25.866,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico(a) Veterinário(a) Técnico(a) — PJ",
+     "lane": 2,
+     "start_s": 24.758,
+     "end_s": 26.012,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.71)"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 6,
+     "start_s": 24.774,
+     "end_s": 26.041,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 1,
+     "start_s": 24.768,
+     "end_s": 26.049,
+     "ok": true,
+     "detail": "fit 0.38"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 7,
+     "start_s": 24.809,
+     "end_s": 26.055,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 3,
+     "start_s": 25.502,
+     "end_s": 26.626,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 4,
+     "start_s": 25.538,
+     "end_s": 26.695,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 0,
+     "start_s": 25.816,
+     "end_s": 27.05,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 5,
+     "start_s": 25.866,
+     "end_s": 27.127,
+     "ok": true,
+     "detail": "fit 0.66"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 6,
+     "start_s": 26.041,
+     "end_s": 27.508,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 2,
+     "start_s": 26.012,
+     "end_s": 27.533,
+     "ok": true,
+     "detail": "fit 0.81"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.073,
+     "ms": 1197,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=veterinaria&limit=12&offset=0&state=Bahia",
+     "status": 200,
+     "bytes": 3424,
+     "como": "consulta ao portal Gupy: veterinaria p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "ESTAGIÁRIO ADMINISTRATIVO (CLÍNICA VETERINÁRIA) - ITABUNA/BA"
+      ]
+     }
+    },
+    {
+     "t": 1.27,
+     "ms": 1097,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=medico+veterinario&limit=12&offset=0&state=Bahia",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: medico veterinario p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 2.367,
+     "ms": 948,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=medico&limit=12&offset=0&state=Bahia",
+     "status": 200,
+     "bytes": 39649,
+     "como": "consulta ao portal Gupy: medico p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS",
+       "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS - EXCLUSIVA PARA ES…",
+       "PROFESSOR MÉDICO AUXILIAR I - INTERNATO SAÚDE MENTAL -  IDOMED ALAGOI…",
+       "TECNICO DE ENFERMAGEM HOSPITALAR - CLINICA MEDICA | SALVADOR (BA)"
+      ]
+     }
+    },
+    {
+     "t": 3.368,
+     "ms": 963,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=medico&limit=12&offset=12&state=Bahia",
+     "status": 200,
+     "bytes": 52949,
+     "como": "consulta ao portal Gupy: medico p2",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Analista de Contas Médicas | Recurso de Glosa | Hospital São Rafael",
+       "Auxiliar de Contas Médicas | Auditoria de Contas | Hospital Aliança",
+       "Auxiliar de Contas Médicas | Tesouraria | Hospital Aliança",
+       "2289205 - MÉDICO PSIQUIÁTRA"
+      ]
+     }
+    },
+    {
+     "t": 4.367,
+     "ms": 1412,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=veterinario&limit=12&offset=0&state=Bahia",
+     "status": 200,
+     "bytes": 1359,
+     "como": "consulta ao portal Gupy: veterinario p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Estagiário Técnico - Hospital Veterinário Salvador"
+      ]
+     }
+    },
+    {
+     "t": 0.075,
+     "ms": 10160,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+j%C3%BAnior+Veterin%C3%A1ria+Salvador&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6948
+    },
+    {
+     "t": 0.082,
+     "ms": 10158,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Veterin%C3%A1ria+Salvador&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7419
+    },
+    {
+     "t": 10.261,
+     "ms": 902,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/robots.txt",
+     "status": 200,
+     "bytes": 299
+    },
+    {
+     "t": 10.261,
+     "ms": 920,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 10.26,
+     "ms": 1015,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 10.261,
+     "ms": 1083,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 10.26,
+     "ms": 1760,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 11.164,
+     "ms": 1315,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/",
+     "status": 200,
+     "bytes": 98883,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Vagas de Emprego e Estágio em Todo o Brasil | VagasFlix",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 18,
+      "links": 106,
+      "amostra": [
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "t": 11.181,
+     "ms": 1470,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-ba/",
+     "status": 200,
+     "bytes": 44233,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE MEDICO VETERINARIO EM Bahia / BA",
+      "jsonld_vagas": 10,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 44,
+      "links": 91,
+      "amostra": [
+       "Médico Veterinário - Promotor de Negócios",
+       "Medico Veterinário em Vitória da Conquista - Promotor de Demanda",
+       "Médico Veterinário Especialista em Biológicos - Promotor de Negócios",
+       "Médico Veterinário -Promotor de Negócios"
+      ]
+     }
+    },
+    {
+     "t": 11.344,
+     "ms": 2212,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/medico-veterinario/salvador-ba",
+     "status": 200,
+     "bytes": 132540,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de medico veterinario em Salvador - BA | Sólides Vagas",
+      "jsonld_vagas": 4,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "Médico Veterinário Fisiatra- Salvador BA",
+       "Médico Veterinário - Coordenador",
+       "Médico Veterinário Especialista em Biológicos - Promotor de Negócios",
+       "Medico Veterinário - Promotor de Demanda"
+      ]
+     }
+    },
+    {
+     "t": 12.778,
+     "ms": 1008,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-ba/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 12.02,
+     "ms": 1772,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-salvador-ba",
+     "status": 200,
+     "bytes": 497952,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Médico Veterinário em Salvador / BA",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 246,
+      "amostra": [
+       "Médico veterinário",
+       "Médico veterinário",
+       "Médico veterinário",
+       "Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 12.647,
+     "ms": 1293,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/sitemap_index.xml",
+     "status": 200,
+     "bytes": 43981
+    },
+    {
+     "t": 11.276,
+     "ms": 2763,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/medico-veterinario",
+     "status": 200,
+     "bytes": 354033,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Médico Veterinário em Salvador | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 17,
+      "links": 50,
+      "amostra": [
+       "Médico Veterinário",
+       "Médico Veterinário",
+       "Médico Veterinário",
+       "Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 13.048,
+     "ms": 1429,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/vaga/operador-caixa-bancario-supermercado-amigo-bia-iii-olinda/",
+     "status": 200,
+     "bytes": 69591,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Operador de Caixa Bancário em Supermercado do Amigo Biá III - Olinda, PE",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 9,
+      "links": 45,
+      "amostra": [
+       "Operador de Caixa Bancário"
+      ]
+     }
+    },
+    {
+     "t": 13.787,
+     "ms": 1791,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-ba/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 13.448,
+     "ms": 2148,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/vaga/editor-video-o2-filmes-olinda/",
+     "status": 200,
+     "bytes": 68782,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Editor de Vídeo em O2 Filmes - Olinda, PE | VagasFlix",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 9,
+      "links": 45,
+      "amostra": [
+       "Editor de Vídeo"
+      ]
+     }
+    },
+    {
+     "t": 14.467,
+     "ms": 1439,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/post-sitemap.xml",
+     "status": 200,
+     "bytes": 1473
+    },
+    {
+     "t": 13.849,
+     "ms": 2394,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/habilidades-profissionais/",
+     "status": 200,
+     "bytes": 129102,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Habilidades profissionais mais valorizadas | VagasFlix",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 1,
+      "links": 45,
+      "amostra": [
+       ""
+      ]
+     }
+    },
+    {
+     "t": 15.12,
+     "ms": 1805,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-salvador-ba?Page=2",
+     "status": 200,
+     "bytes": 499035,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Veterinário",
+       "Veterinário",
+       "Veterinário",
+       "Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 15.576,
+     "ms": 1724,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/medico-veterinario?Pagina=2",
+     "status": 200,
+     "bytes": 350657,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Médico Veterinário",
+       "Médico Veterinário",
+       "Médico Veterinário",
+       "Médico Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 17.425,
+     "ms": 1074,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/medico-veterinario?Pagina=3",
+     "status": 200,
+     "bytes": 350602,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Médico Veterinário",
+       "Médico Veterinário",
+       "Médico Veterinário",
+       "Médico Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 17.089,
+     "ms": 1588,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-salvador-ba?Page=3",
+     "status": 200,
+     "bytes": 503320,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Médico veterinário",
+       "Médico veterinário",
+       "Médico veterinário",
+       "Médico Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 18.607,
+     "ms": 1039,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/veterinario",
+     "status": 200,
+     "bytes": 365600,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "2 Vagas de Médico Veterinário",
+       "Médico Veterinário",
+       "Médico Veterinário",
+       "Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 16.803,
+     "ms": 3336,
+     "etapa": "E6",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/vagas-abertas/",
+     "status": 200,
+     "bytes": 143767,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 10.265,
+     "ms": 10083,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=empresas+que+contratam+veterinarios+em+Bahia&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6785
+    },
+    {
+     "t": 10.272,
+     "ms": 10083,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=oportunidades+para+veterinarios+clinicos+em+Salvador&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7288
+    },
+    {
+     "t": 10.263,
+     "ms": 10092,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+para+veterinario+junior+em+Salvador+BA&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6949
+    },
+    {
+     "t": 18.817,
+     "ms": 1601,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-salvador-ba?Page=10",
+     "status": 200,
+     "bytes": 496440,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Médico veterinário",
+       "Médico veterinário",
+       "Médico veterinário",
+       "Médico veterinário"
+      ]
+     }
+    },
+    {
+     "t": 20.214,
+     "ms": 4363,
+     "etapa": "E6",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/job-region/olinda/",
+     "status": 200,
+     "bytes": 142709,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-salvador-ba",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/medico-veterinario",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-ba/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/medico-veterinario/salvador-ba"
+   },
+   "consultas": [
+    {
+     "query": "vagas júnior Veterinária Salvador",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-itabirito-mg",
+       "title": "Vagas de emprego para itabirito mg | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-emprego",
+       "title": "Vagas de emprego para emprego | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-itabirito,-mg-l-itabirito,-mg-vagas.html?vjk=ec75cf6d91985f9c",
+       "title": "Vagas de Itabirito, Mg em Itabirito, MG | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-itabirito,-mg-vagas.html?vjk=321af498fd107d19",
+       "title": "Vagas em Itabirito, MG | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://itabirito.mg.gov.br/sine/vagas/",
+       "title": "Prefeitura de Itabirito | Vagas de Emprego",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/mg/itabirito/",
+       "title": "Vagas de emprego em Itabirito, MG | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-em-itabirito-mg",
+       "title": "Vagas de emprego em Itabirito / MG - BNE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-itabirito-mg/",
+       "title": "Vagas de Emprego em ITABIRITO - MG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/",
+       "title": "Vagas de Emprego 2026 | +65 mil Oportunidades | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-em-itabirito,-mg.aspx",
+       "title": "Vagas de Emprego em Itabirito - MG | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Veterinária Salvador",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.agenciakombi.com.br/boleto/204957",
+       "title": "www.agenciakombi.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/fale-conosco",
+       "title": "Agência de Publicidade e Marketing Digital Kombi – Contato",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/blog/websites-e-recursos",
+       "title": "Websites e recursos | Blog da Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/solucoes",
+       "title": "Serviços de Agência de Publicidade e Marketing Digital – Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/sobre",
+       "title": "Kombi Agência Digital, marketing e web – Quem Somos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/solucoes/captacao-e-edicao-de-fotos-e-videos",
+       "title": "Agência de Captação e edição de Fotos e Vídeos é com a Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.agenciakombi.com.br/blog/o-que-um-site-b2b-precisa-ter-para-gerar-pedidos-de-orcamento",
+       "title": "O que um site B2B precisa ter para gerar pedidos de orçamento?",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/orcamento",
+       "title": "Solicite um orçamento - Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/blog/17-anos-de-kombi-uma-trajetria-construda-por-muitas-mos",
+       "title": "17 anos de Kombi: uma trajetória construída por muitas mãos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/politicas/politica-de-privacidade",
+       "title": "Política de Privacidade - Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "vagas para veterinario junior em Salvador BA",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-itabirito-mg",
+       "title": "Vagas de emprego para itabirito mg | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-emprego",
+       "title": "Vagas de emprego para emprego | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-itabirito,-mg-l-itabirito,-mg-vagas.html?vjk=ec75cf6d91985f9c",
+       "title": "Vagas de Itabirito, Mg em Itabirito, MG | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-itabirito,-mg-vagas.html?vjk=321af498fd107d19",
+       "title": "Vagas em Itabirito, MG | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://itabirito.mg.gov.br/sine/vagas/",
+       "title": "Prefeitura de Itabirito | Vagas de Emprego",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/mg/itabirito/",
+       "title": "Vagas de emprego em Itabirito, MG | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-em-itabirito-mg",
+       "title": "Vagas de emprego em Itabirito / MG - BNE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-itabirito-mg/",
+       "title": "Vagas de Emprego em ITABIRITO - MG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/",
+       "title": "Vagas de Emprego 2026 | +65 mil Oportunidades | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos-em-itabirito,-mg.aspx",
+       "title": "Vagas de Emprego em Itabirito - MG | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "empresas que contratam veterinarios em Bahia",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://pesquisaempresas.com.br/listas-de-empresas/PE/nazare-da-mata",
+       "title": "Lista de Empresas em Nazaré da Mata (PE)",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cnpj.biz/empresas/nazare-da-mata-pe",
+       "title": "Lista de empresas em Nazaré da Mata, PE - CNPJ Biz",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br/mapa-de-empresas",
+       "title": "Mapa de Empresas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br",
+       "title": "Empresas & Negócios",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.econodata.com.br/empresas/todo-brasil",
+       "title": "Lista de Empresas do Brasil - Econodata",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://pesquisaempresas.com.br/listas-de-empresas",
+       "title": "75 milhões de Empresas no Brasil | Estado, Cidade e CNAE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "http://empresas.acesso.gov.br/",
+       "title": "gov.br - Acesse sua conta",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://mauricea.com.br/",
+       "title": "mauricea",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://todasempresas.com.br/",
+       "title": "TodasEmpresas — Busque CNPJ, empresas e CNAE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empresaqui.com.br/",
+       "title": "Listas de Empresas Atualizadas | Prospecção B2B - EmpresAqui",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "oportunidades para veterinarios clinicos em Salvador",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-veterinaria/Salvador%2c-BA",
+       "title": "Vagas de Veterinaria em Salvador, BA (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-m%C3%A9dico-veterin%C3%A1rio/Salvador%2C-BA",
+       "title": "Vagas de Médico veterinário em Salvador, BA (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/veterin%C3%A1rio-vagas-salvador",
+       "title": "Vagas de Veterinário em Salvador, Bahia, Brasil (10 vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-veterinaria-l-salvador,-ba-vagas.html",
+       "title": "20 vagas de emprego disponíveis hoje (24 de novembro de 2026 ... - Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-salvador-ba",
+       "title": "Vagas de emprego para Médico Veterinário em Salvador / BA - BNE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-clinica-veterinaria-l-salvador,-ba-vagas.html?vjk=e81b0002f3c3bd6f",
+       "title": "Vagas: clinica veterinaria - Salvador, BA - Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/veterinaria-vagas-salvador-e-regi%C3%A3o",
+       "title": "Vagas de Veterinaria em Salvador e Região (20 vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/veterinario/salvador-ba/",
+       "title": "Vagas de emprego de Veterinario em Salvador, BA | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/salvador/veterin%C3%A1rio",
+       "title": "Salvador - 14 vagas para veterinário | Dezembro 2026 | Adzuna.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/salvador-cl%C3%ADnica-veterinaria-vagas-SRCH_IL.0,8_IC2371031_KO9,28.htm",
+       "title": "9 vagas de clínica veterinaria – Salvador, BA | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-salvador-ba",
+     "queries": [
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas para veterinario junior em Salvador BA",
+      "oportunidades para veterinarios clinicos em Salvador"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 80,
+      "vagas": 50,
+      "start_s": 15.113,
+      "end_s": 20.756
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-salvador-ba",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-salvador-ba",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.259,
+     "e5_end_s": 15.112,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/medico-veterinario",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 15.575,
+      "end_s": 19.764
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/medico-veterinario",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/medico-veterinario",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.26,
+     "e5_end_s": 15.574,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-ba/",
+     "queries": [
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas para veterinario junior em Salvador BA"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "2 paginas de vaga lidas",
+      "total_na_fonte": 10,
+      "vagas": 10,
+      "start_s": 12.776,
+      "end_s": 15.578
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-ba/",
+     "detalhe": "10 JobPosting em https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-ba/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.26,
+     "e5_end_s": 12.776,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/medico-veterinario/salvador-ba",
+     "queries": [
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas para veterinario junior em Salvador BA"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 4,
+      "vagas": 4,
+      "start_s": 13.778,
+      "end_s": 13.779
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/medico-veterinario/salvador-ba",
+     "detalhe": "4 JobPosting em https://vagas.solides.com.br/vagas/medico-veterinario/salvador-ba",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.261,
+     "e5_end_s": 13.778,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagasflix.com",
+     "host": "vagasflix.com",
+     "origem": [
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": null,
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "TIMEOUT",
+      "detalhe": "orcamento de 8 s estourou (2 vagas parciais mantidas)",
+      "total_na_fonte": 2,
+      "vagas": 2,
+      "start_s": 16.802,
+      "end_s": 24.631
+     },
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": null,
+     "detalhe": "2 JobPosting em https://vagasflix.com/vaga/editor-video-o2-filmes-olinda/",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 6,
+     "e5_start_s": 10.261,
+     "e5_end_s": 16.801,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-em-itabirito-mg",
+     "queries": [
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas para veterinario junior em Salvador BA",
+      "vagas para veterinario junior em Salvador BA"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/q-itabirito,-mg-l-itabirito,-mg-vagas.html?vjk=ec75cf6d91985f9c",
+     "queries": [
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas para veterinario junior em Salvador BA",
+      "vagas para veterinario junior em Salvador BA",
+      "oportunidades para veterinarios clinicos em Salvador",
+      "oportunidades para veterinarios clinicos em Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "itabirito.mg.gov.br",
+     "host": "itabirito.mg.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://itabirito.mg.gov.br/sine/vagas/",
+     "queries": [
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas para veterinario junior em Salvador BA"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/mg/itabirito/",
+     "queries": [
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas para veterinario junior em Salvador BA",
+      "oportunidades para veterinarios clinicos em Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/empregos-em-itabirito,-mg.aspx",
+     "queries": [
+      "vagas júnior Veterinária Salvador",
+      "vagas júnior Veterinária Salvador",
+      "vagas para veterinario junior em Salvador BA"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "agenciakombi.com.br",
+     "host": "agenciakombi.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.agenciakombi.com.br/boleto/204957",
+     "queries": [
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador",
+      "trabalhe conosco Veterinária Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "pesquisaempresas.com.br",
+     "host": "pesquisaempresas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pesquisaempresas.com.br/listas-de-empresas/PE/nazare-da-mata",
+     "queries": [
+      "empresas que contratam veterinarios em Bahia",
+      "empresas que contratam veterinarios em Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 25,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "cnpj.biz",
+     "host": "cnpj.biz",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cnpj.biz/empresas/nazare-da-mata-pe",
+     "queries": [
+      "empresas que contratam veterinarios em Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 9,
+      "vence": "2027-01-10T01:23:58"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/empresas-e-negocios/pt-br/mapa-de-empresas",
+     "queries": [
+      "empresas que contratam veterinarios em Bahia",
+      "empresas que contratam veterinarios em Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "econodata.com.br",
+     "host": "econodata.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.econodata.com.br/empresas/todo-brasil",
+     "queries": [
+      "empresas que contratam veterinarios em Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 37,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "empresas.acesso.gov.br",
+     "host": "empresas.acesso.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "http://empresas.acesso.gov.br/",
+     "queries": [
+      "empresas que contratam veterinarios em Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "mauricea.com.br",
+     "host": "mauricea.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://mauricea.com.br/",
+     "queries": [
+      "empresas que contratam veterinarios em Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "todasempresas.com.br",
+     "host": "todasempresas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://todasempresas.com.br/",
+     "queries": [
+      "empresas que contratam veterinarios em Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empresaqui.com.br",
+     "host": "empresaqui.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empresaqui.com.br/",
+     "queries": [
+      "empresas que contratam veterinarios em Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 4,
+      "vence": "2027-01-10T08:49:45"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-veterinaria/Salvador%2c-BA",
+     "queries": [
+      "oportunidades para veterinarios clinicos em Salvador",
+      "oportunidades para veterinarios clinicos em Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/veterin%C3%A1rio-vagas-salvador",
+     "queries": [
+      "oportunidades para veterinarios clinicos em Salvador",
+      "oportunidades para veterinarios clinicos em Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "adzuna.com.br",
+     "host": "adzuna.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.adzuna.com.br/salvador/veterin%C3%A1rio",
+     "queries": [
+      "oportunidades para veterinarios clinicos em Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 160,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/salvador-cl%C3%ADnica-veterinaria-vagas-SRCH_IL.0,8_IC2371031_KO9,28.htm",
+     "queries": [
+      "oportunidades para veterinarios clinicos em Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "ESTAGIÁRIO ADMINISTRATIVO (CLÍNICA VETERINÁRIA) - ITABUNA/BA",
+     "company": "Cogna Educação",
+     "location": "Itabuna, Bahia",
+     "url": "https://cogna.gupy.io/job/eyJqb2JJZCI6MTI5MTQ2NjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Cogna é a maior e mais completa organização de soluções educacionais do Brasil. Com atuação dos 2 aos 100 anos, reúne negócios de Educação Básica, Ensino Superior e Educação Continuada, combinando conteúdo, tecnologia, dados e conhecimento pedagógico para oferecer experiências de aprendizagem cad…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Itabuna",
+     "new_source": false,
+     "rank": 0,
+     "term": "veterinaria",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.06,
+     "e7_start_s": 1.271,
+     "e7_end_s": 2.193,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.25,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS",
+     "company": "Santa Casa da Bahia",
+     "location": "Salvador, Bahia",
+     "url": "https://santacasaba.gupy.io/job/eyJqb2JJZCI6MTMwNDU5MjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos uma instituição que tem a tradição e inovação como pilares. A Santa Casa da Bahia é uma associação beneficente de assistência social, que se propõe ao exercício da caridade e prestação de serviços nas áreas de saúde, ensino e pesquisa, cultura, assistência social e educação, sem subordinação …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 0,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.06,
+     "e7_start_s": 4.339,
+     "e7_end_s": 5.638,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.07,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS - EXCLUSIVA PARA ESTUDANTES DA FACULDADE SANTA CASA",
+     "company": "Indicação Alunos Faculdade Santa Casa",
+     "location": "Salvador, Bahia",
+     "url": "https://indicacaofaculdadesantacasaba.gupy.io/job/eyJqb2JJZCI6MTMwNDU4MzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos uma instituição que tem a tradição e inovação como pilares. A Santa Casa da Bahia é uma associação beneficente de assistência social, que se propõe ao exercício da caridade e prestação de serviços nas áreas de saúde, ensino e pesquisa, cultura, assistência social e educação, sem subordinação …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 1,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.04,
+     "e7_start_s": 4.339,
+     "e7_end_s": 5.608,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.07,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PROFESSOR MÉDICO AUXILIAR I - INTERNATO SAÚDE MENTAL - IDOMED ALAGOINHAS",
+     "company": "IDOMED",
+     "location": "Alagoinhas, Bahia",
+     "url": "https://idomed.gupy.io/job/eyJqb2JJZCI6MTI5ODcwNDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE.VENHA SER UMA PROFESSOR MÉDICO AUXILIAR I NO IDOMED. Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acesso, tecnologia, customização e o suc…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Alagoinhas",
+     "new_source": false,
+     "rank": 2,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.03,
+     "e7_start_s": 4.339,
+     "e7_end_s": 5.623,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.02,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO DE ENFERMAGEM HOSPITALAR - CLINICA MEDICA | SALVADOR (BA)",
+     "company": "Página de Carreira",
+     "location": "Salvador, Bahia",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwMTg2MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 3,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.22,
+     "e7_start_s": 4.339,
+     "e7_end_s": 5.632,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.04,
+     "fit_area_adjacente": 0.39,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR - CLINICA MEDICA | SALVADOR (BA)",
+     "company": "Página de Carreira",
+     "location": "Salvador, Bahia",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwMTgxNjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo! Responsab…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 4,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.03,
+     "e7_start_s": 4.34,
+     "e7_end_s": 5.597,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.22,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista | Afya Faculdade De Ciências Médicas Itabuna",
+     "company": "Afya",
+     "location": "Itabuna, Bahia",
+     "url": "https://afya.gupy.io/job/eyJqb2JJZCI6MTMwMDAxMjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos aliados do médico durante toda a sua jornada e buscamos por pessoas que se identifiquem com nosso propósito, valores e cultura para se juntarem ao nosso time. Vamos juntos transformar a saúde com quem tem a medicina como vocação! Esta é uma vaga aberta na frente de Graduação, mais especificam…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Itabuna",
+     "new_source": false,
+     "rank": 5,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 4.34,
+     "e7_end_s": 5.602,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.02,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PROFESSOR MÉDICO AUXILIAR I - CUIDADO INTEGRAL À SAÚDE E PRÁTICAS MÉDICAS III - IDOMED JUAZEIRO",
+     "company": "IDOMED",
+     "location": "Juazeiro, Bahia",
+     "url": "https://idomed.gupy.io/job/eyJqb2JJZCI6MTI5NzU4MzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE. VENHA SER UMA PROFESSOR MÉDICO AUXILIAR I NO IDOMED. Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acesso, tecnologia, customização e o su…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Juazeiro",
+     "new_source": false,
+     "rank": 6,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.06,
+     "e7_start_s": 4.34,
+     "e7_end_s": 5.627,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PROFESSOR MÉDICO AUXILIAR I - CUIDADO INTEGRAL À SAÚDE E PRÁTICAS MÉDICAS I - IDOMED JUAZEIRO",
+     "company": "IDOMED",
+     "location": "Juazeiro, Bahia",
+     "url": "https://idomed.gupy.io/job/eyJqb2JJZCI6MTI5NzU4MzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE. VENHA SER UMA PROFESSOR MÉDICO AUXILIAR I NO IDOMED. Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acesso, tecnologia, customização e o su…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Juazeiro",
+     "new_source": false,
+     "rank": 8,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.04,
+     "e7_start_s": 4.343,
+     "e7_end_s": 5.585,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.11,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PROFESSOR MÉDICO AUXILIAR I - CUIDADO INTEGRAL À SAÚDE E PRÁTICAS MÉDICAS II - IDOMED ALAGOINHAS",
+     "company": "IDOMED",
+     "location": "Alagoinhas, Bahia",
+     "url": "https://idomed.gupy.io/job/eyJqb2JJZCI6MTI5NzYwNzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE. VENHA SER UMA PROFESSOR MÉDICO AUXILIAR I NO IDOMED. Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acesso, tecnologia, customização e o su…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Alagoinhas",
+     "new_source": false,
+     "rank": 9,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.04,
+     "e7_start_s": 5.585,
+     "e7_end_s": 6.737,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.16,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Líder de Contas Médicas | Faturamento | Hospital Aliança",
+     "company": "Rede D'Or",
+     "location": "Salvador, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI4NjA3ODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 11,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.05,
+     "e7_start_s": 5.597,
+     "e7_end_s": 6.749,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.04,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista de Contas Médicas | Recurso de Glosa | Hospital São Rafael",
+     "company": "Rede D'Or",
+     "location": "Salvador, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI4MTY5MjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 12,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.03,
+     "e7_start_s": 5.602,
+     "e7_end_s": 6.789,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.05,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar de Contas Médicas | Auditoria de Contas | Hospital Aliança",
+     "company": "Rede D'Or",
+     "location": "Salvador, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI4MTY2NjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 13,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.03,
+     "e7_start_s": 5.608,
+     "e7_end_s": 6.769,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.03,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar de Contas Médicas | Tesouraria | Hospital Aliança",
+     "company": "Rede D'Or",
+     "location": "Salvador, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI4MTY0MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 14,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 5.623,
+     "e7_end_s": 6.796,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.03,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "2289205 - MÉDICO PSIQUIÁTRA",
+     "company": "Administração",
+     "location": "Salvador, Bahia",
+     "url": "https://medmais.gupy.io/job/eyJqb2JJZCI6MTI3ODQ1MTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Faça Parte do Time Med+ e Transforme Vidas! Se você é um profissional comprometido, apaixonado pela área da saúde e segurança e deseja fazer a diferença, o Grupo Med+ é o lugar certo para você!Somos movidos pela missão de salvar vidas e acreditamos profundamente em nosso propósito de transformar a …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 15,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 5.627,
+     "e7_end_s": 6.766,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.02,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista de Contas Médicas | Central de Autorizações Pré | Hospital São Rafael",
+     "company": "Rede D'Or",
+     "location": "Salvador, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI3NDU2NTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 16,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.03,
+     "e7_start_s": 5.632,
+     "e7_end_s": 6.784,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "2287130 - MÉDICO DO TRABALHO",
+     "company": "Administração",
+     "location": "Salvador, Bahia",
+     "url": "https://medmais.gupy.io/job/eyJqb2JJZCI6MTI3MzY4ODAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Faça Parte do Time Med+ e Transforme Vidas! Se você é um profissional comprometido, apaixonado pela área da saúde e segurança e deseja fazer a diferença, o Grupo Med+ é o lugar certo para você!Somos movidos pela missão de salvar vidas e acreditamos profundamente em nosso propósito de transformar a …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 17,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.04,
+     "e7_start_s": 5.638,
+     "e7_end_s": 6.78,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.06,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Assistente de Relacionamento Médico | Hospital Aliança",
+     "company": "Rede D'Or",
+     "location": "Salvador, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI3MzM3MDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 18,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.1,
+     "e7_start_s": 6.749,
+     "e7_end_s": 7.758,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.22,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico do Trabalho - Unidade Feira de Santana - Atuação Presencial",
+     "company": "Atento Brasil",
+     "location": "Feira de Santana, Bahia",
+     "url": "https://atentocorporate.gupy.io/job/eyJqb2JJZCI6MTI3MjQ0ODcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Buscamos um(a) Médico(a) do Trabalho para atuar de forma estratégica e humanizada, garantindo a promoção da saúde, prevenção de doenças ocupacionais e o cumprimento das normas legais, alinhado(a) aos valores e à cultura Atento.Responsabilidades e atribuiçõesGestão de afastados (afastamentos médicos…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Feira de Santana",
+     "new_source": false,
+     "rank": 19,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.13,
+     "e7_start_s": 6.766,
+     "e7_end_s": 7.786,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.02,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista de Contas Médicas | Faturamento Hospitalar | Hospital Aliança",
+     "company": "Rede D'Or",
+     "location": "Salvador, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI2OTMyOTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 20,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 6.769,
+     "e7_end_s": 7.773,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.04,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "MEDICO DO TRABALHO",
+     "company": "Administração",
+     "location": "Salvador, Bahia",
+     "url": "https://medmais.gupy.io/job/eyJqb2JJZCI6MTI1OTA1NjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Faça Parte do Time Med+ e Transforme Vidas! Se você é um profissional comprometido, apaixonado pela área da saúde e segurança e deseja fazer a diferença, o Grupo Med+ é o lugar certo para você!Somos movidos pela missão de salvar vidas e acreditamos profundamente em nosso propósito de transformar a …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 21,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.15,
+     "e7_start_s": 6.781,
+     "e7_end_s": 7.789,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "2271694 - MEDICO DO TRABALHO",
+     "company": "Administração",
+     "location": "Salvador, Bahia",
+     "url": "https://medmais.gupy.io/job/eyJqb2JJZCI6MTI0NTk3MzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Faça Parte do Time Med+ e Transforme Vidas! Se você é um profissional comprometido, apaixonado pela área da saúde e segurança e deseja fazer a diferença, o Grupo Med+ é o lugar certo para você!Somos movidos pela missão de salvar vidas e acreditamos profundamente em nosso propósito de transformar a …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 22,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.1,
+     "e7_start_s": 6.784,
+     "e7_end_s": 7.802,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.06,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista de Contas Médicas | OPME | Salvador",
+     "company": "Rede D'Or",
+     "location": "Salvador, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIwNzQ0MTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área de OPME Cl…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 23,
+     "term": "medico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.03,
+     "e7_start_s": 6.789,
+     "e7_end_s": 7.8,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.03,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estagiário Técnico - Hospital Veterinário Salvador",
+     "company": "Confidencial",
+     "location": "Salvador, Bahia",
+     "url": "https://carreira-confidencial.gupy.io/job/eyJqb2JJZCI6MTI5Nzk2NzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Buscamos um(a) estagiário(a) para:Responsabilidades e atribuiçõesAuxiliar os enfermeiros e veterinários em consulta;Auxiliar na reposição de medicamentos e materiais hospitalares;Auxiliar nas aplicações de medicamentos;Auxiliar na aferição dos principais parâmetros vitais;Auxiliar no manejo aliment…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 0,
+     "term": "veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.86,
+     "e7_start_s": 6.737,
+     "e7_end_s": 7.75,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico Veterinário Fisiatra- Salvador BA",
+     "company": "FISIO CARE PET FRANCHISING LTDA",
+     "location": "Salvador, BA, BR",
+     "url": "https://rhfisiocarepet.vagas.solides.com.br/vaga/935181",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Especialista",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.43,
+     "e7_start_s": 13.781,
+     "e7_end_s": 15.498,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.51,
+     "fit_nivel_acima": 0.67,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Médico Veterinário - Coordenador",
+     "company": "HEALTH BRASIL COMERCIO ATACADISTA DE MEDICAMENTOS LTDA",
+     "location": "Salvador, BA, BR",
+     "url": "https://amoedodistribuidora.vagas.solides.com.br/vaga/826970",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Principal",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 13.781,
+     "e7_end_s": 15.541,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.51,
+     "fit_nivel_acima": 0.77,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Médico Veterinário Especialista em Biológicos - Promotor de Negócios",
+     "company": "HEALTH BRASIL COMERCIO ATACADISTA DE MEDICAMENTOS LTDA",
+     "location": "Salvador, BA, BR",
+     "url": "https://amoedodistribuidora.vagas.solides.com.br/vaga/601894",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Especialista; Responsável por realizar promoção e venda técnica de nossos produtos. Cumprimento de roteiro dando suporte a equipe de consultores no fechamento de vendas. Oferecer treinamentos à clientes (veterinários, lojistas, consumidores), instituições de ensino. Manter-se atualizado…",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.56,
+     "e7_start_s": 13.781,
+     "e7_end_s": 15.468,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.49,
+     "fit_area_adjacente": 0.67,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Medico Veterinário - Promotor de Demanda",
+     "company": "HEALTH BRASIL COMERCIO ATACADISTA DE MEDICAMENTOS LTDA",
+     "location": "Salvador, BA, BR",
+     "url": "https://amoedodistribuidora.vagas.solides.com.br/vaga/528704",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Especialista; Profissional responsável por realizar a divulgação de produtos que são comercializados na instituição especifica e orienta quanto a utilização. Além disso, presta suporte técnico aos clientes. Abordagem de clientes; Atendimento a médicos veterinários; Acompanhar informação…",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.66,
+     "e7_start_s": 13.782,
+     "e7_end_s": 15.497,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.74,
+     "fit_area_adjacente": 0.74,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Médico Veterinário - Promotor de Negócios",
+     "company": "Empresa Confidencial",
+     "location": "Feira de Santana, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-promotor-de-negocios/feira-de-santana-ba/779472/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário - Promotor de Negócios em Feira de Santana.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Feira de Santana",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 15.581,
+     "e7_end_s": 17.132,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Medico Veterinário em Vitória da Conquista - Promotor de Demanda",
+     "company": "Empresa Confidencial",
+     "location": "Vitória da Conquista, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-em-vitoria-da-conquista-promotor-de-demanda/vitoria-da-conquista-ba/730680/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Medico Veterinário em Vitória da Conquista - Promotor de Demanda em Vitória da Conquista.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Vitória da Conquista",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 15.581,
+     "e7_end_s": 17.009,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário Especialista em Biológicos - Promotor de Negócios",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-especialista-em-biologicos-promotor-de-negocios/salvador-ba/441240/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário Especialista em Biológicos - Promotor de Negócios em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 15.581,
+     "e7_end_s": 17.025,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário -Promotor de Negócios",
+     "company": "Empresa Confidencial",
+     "location": "Juazeiro, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-promotor-de-negocios/juazeiro-ba/747196/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário -Promotor de Negócios em Juazeiro.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Juazeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 15.582,
+     "e7_end_s": 16.992,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário - Promotor de Demanda",
+     "company": "Empresa Confidencial",
+     "location": "Porto Seguro, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-promotor-de-demanda/porto-seguro-ba/538097/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário - Promotor de Demanda em Porto Seguro.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Porto Seguro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 15.582,
+     "e7_end_s": 17.04,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário - Promotor de Negócios",
+     "company": "Empresa Confidencial",
+     "location": "Juazeiro, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-promotor-de-negocios/juazeiro-ba/426301/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário - Promotor de Negócios em Juazeiro.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Juazeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 15.582,
+     "e7_end_s": 17.062,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário Fisiatra- Salvador BA",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-fisiatra-salvador-ba/salvador-ba/811974/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário Fisiatra- Salvador BA em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 15.582,
+     "e7_end_s": 17.071,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário - Coordenador",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-coordenador/salvador-ba/897895/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário - Coordenador em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.54,
+     "e7_start_s": 15.582,
+     "e7_end_s": 17.034,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.79,
+     "fit_area_adjacente": 0.5,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Medico Veterinário - Promotor de Demanda",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-promotor-de-demanda/salvador-ba/638236/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Medico Veterinário - Promotor de Demanda em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 16.992,
+     "e7_end_s": 17.849,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Medico Veterinário em Barreiras - Promotor de Demanda",
+     "company": "Empresa Confidencial",
+     "location": "Barreiras, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-em-barreiras-promotor-de-demanda/barreiras-ba/881632/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Medico Veterinário em Barreiras - Promotor de Demanda em Barreiras.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Barreiras",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 17.009,
+     "e7_end_s": 17.832,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Centervet",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/medico-veterinario/12510495",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 19.767,
+     "e7_end_s": 21.105,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Nutrir Vet",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/medico-veterinario/11708444",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 19.767,
+     "e7_end_s": 21.089,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/medico-veterinario/10970919",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 19.767,
+     "e7_end_s": 21.117,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Spmv",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/veterinario/10952903",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT +1",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 19.768,
+     "e7_end_s": 21.156,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/veterinario/10906845",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 19.768,
+     "e7_end_s": 21.11,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Empresabdrsempre",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/veterinario/10216003",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 19.768,
+     "e7_end_s": 21.023,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "2 Vagas de Médico Veterinário",
+     "company": "Clinica Foz Pet",
+     "location": "Foz do Iguaçu, PR, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-foz-do-iguacu-pr/medico-veterinario/13707747",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Freelancer/MEI",
+     "remote": false,
+     "uf": "PR",
+     "city": "Foz do Iguaçu",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 19.768,
+     "e7_end_s": 21.064,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Prontovet",
+     "location": "Cascavel, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-cascavel-ce/medico-veterinario/10242565",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Cascavel",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 19.768,
+     "e7_end_s": 21.052,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Clinica Foz Pet",
+     "location": "Foz do Iguaçu, PR, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-foz-do-iguacu-pr/medico-veterinario/12019536",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Freelancer/MEI",
+     "remote": false,
+     "uf": "PR",
+     "city": "Foz do Iguaçu",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 22.417,
+     "e7_end_s": 23.581,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "2 Vagas de Médico Veterinário",
+     "company": "Clínica Veterinária Miados E Latidos 24H",
+     "location": "São Lourenço do Sul, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-sao-lourenco-do-sul-rs/medico-veterinario/10527641",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "RS",
+     "city": "São Lourenço do Sul",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 23.325,
+     "e7_end_s": 24.474,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "3 Vagas de Médico Veterinário",
+     "company": "Vetus Hospital Veterinário",
+     "location": "Palmas, TO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-palmas-to/medico-veterinario/10366983",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "TO",
+     "city": "Palmas",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 23.376,
+     "e7_end_s": 24.507,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Cabro Forte",
+     "location": "Simões Filho, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-simoes-filho-ba/medico-veterinario/5981321",
+     "source": "bne.com.br",
+     "snippet": "Realizar o controle de qualidade de materiais na graxaria. Monitorar processos e garantir que os padrões técnicos sejam rigorosamente seguidos. Elaborar relatórios e assegurar a co",
+     "remote": false,
+     "uf": "BA",
+     "city": "Simões Filho",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.44,
+     "e7_start_s": 21.023,
+     "e7_end_s": 22.265,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.72,
+     "fit_nivel_acima": 0.36,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Empresa confidencial",
+     "location": "Lauro de Freitas, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-lauro-de-freitas-ba/medico-veterinario/5135234",
+     "source": "bne.com.br",
+     "snippet": "Vaga para médico veterinário clínico geral, plantonista fixo com disponibilidade para 2 dias na semana, das 08h às 18h. Experiência prévia comprovada é necessária. Requisitos: - ex",
+     "remote": false,
+     "uf": "BA",
+     "city": "Lauro de Freitas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 21.052,
+     "e7_end_s": 22.277,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Paixão e Massa Treinamentos",
+     "location": "Vitória da Conquista, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-vitoria-da-conquista-ba/medico-veterinario/5901328",
+     "source": "bne.com.br",
+     "snippet": "Ministrar aulas para turmas do curso de Auxiliar Veterinário, Compartilhar conhecimentos técnicos e experiências práticas da profissão, Contribuir para a formação e desenvolvimento",
+     "remote": false,
+     "uf": "BA",
+     "city": "Vitória da Conquista",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 21.064,
+     "e7_end_s": 22.334,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Empresa confidencial",
+     "location": "Itapicuru, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-itapicuru-ba/medico-veterinario/5796551",
+     "source": "bne.com.br",
+     "snippet": "Gerenciamento administrativo de insumos médicos no estoque da fazenda suporte operacional e administrativo as atividades da fazenda cuidados médico gerais com animais da fazenda co",
+     "remote": false,
+     "uf": "BA",
+     "city": "Itapicuru",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 21.089,
+     "e7_end_s": 22.331,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Hospital Veterinário São Lázaro",
+     "location": "Barra, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-barra-ba/medico-veterinario/6161602",
+     "source": "bne.com.br",
+     "snippet": "Hospital veterinário são lázaro está com vaga para médico veterinário. Buscamos profissionais apaixonados por cuidar de vidas, com ética, responsabilidade e empatia, e comprometime",
+     "remote": false,
+     "uf": "BA",
+     "city": "Barra",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 21.105,
+     "e7_end_s": 22.382,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "MRS Ambiental",
+     "location": "Jussiape, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-jussiape-ba/medico-veterinario/5684747",
+     "source": "bne.com.br",
+     "snippet": "Vaga para médico(a) veterinário(a) para atuação em jussiape/ba e regiões, com atividades de resgate e monitoramento de fauna, manejo e atendimento clínico veterinário em campo, par",
+     "remote": false,
+     "uf": "BA",
+     "city": "Jussiape",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 21.11,
+     "e7_end_s": 22.378,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Norte Consultoria",
+     "location": "Guanambi, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-guanambi-ba/medico-veterinario/5332589",
+     "source": "bne.com.br",
+     "snippet": "Contratamos médico(a) veterinário(a) plantonista que será responsável pelo atendimento clínico de urgência e emergência, acompanhamento dos pacientes internados, realização de proc",
+     "remote": false,
+     "uf": "BA",
+     "city": "Guanambi",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 21.118,
+     "e7_end_s": 22.386,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Instituto de Gestão e Humanização (IGH)",
+     "location": "Feira de Santana, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-feira-de-santana-ba/medico-veterinario/5071424",
+     "source": "bne.com.br",
+     "snippet": "Vaga para médico(a) veterinário(a) em feira de santana - ba. Cadastro reserva. A vaga também é destinada a pessoas com deficiência (pcd). Currículo especificando o local e cargo no",
+     "remote": false,
+     "uf": "BA",
+     "city": "Feira de Santana",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 21.156,
+     "e7_end_s": 22.417,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "UNI ALIMENTAR",
+     "location": "Luís Eduardo Magalhães, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-luis-eduardo-magalhaes-ba/medico-veterinario/4773243",
+     "source": "bne.com.br",
+     "snippet": "Responsabilidade técnica em supermercados. A uni alimentar busca profissional para atuar como responsável técnico em supermercados na cidade de luís eduardo magalhães - ba. Requi",
+     "remote": false,
+     "uf": "BA",
+     "city": "Luís Eduardo Magalhães",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 22.265,
+     "e7_end_s": 23.325,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Divulga Vagas",
+     "location": "Itapicuru, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-itapicuru-ba/medico-veterinario/4725973",
+     "source": "bne.com.br",
+     "snippet": "área de atuação: Saúde localização: Itapicuru-ba atribuições: Gerenciamento administrativo de insumos médicos no estoque da fazenda suporte operacional e administrativo as atividad",
+     "remote": false,
+     "uf": "BA",
+     "city": "Itapicuru",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 22.277,
+     "e7_end_s": 23.376,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.62,
+     "fit_area_adjacente": 0.8,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Gupy Tecnologia em Recrutamento Ltda",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-salvador-ba/veterinario/4758750",
+     "source": "bne.com.br",
+     "snippet": "Necessário ter experiência e graduação na área.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 22.331,
+     "e7_end_s": 23.486,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Empresa confidencial",
+     "location": "Central, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-central-ba/veterinario/5174373",
+     "source": "bne.com.br",
+     "snippet": "auxiliar de manipulação Sobre a vaga: Buscamos um profissional para atuar como auxiliar de manipulação em nossa empresa, localizada no sul da ilha. A vaga exige dedicação, organiza",
+     "remote": false,
+     "uf": "BA",
+     "city": "Central",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 22.334,
+     "e7_end_s": 23.481,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "agrofield",
+     "location": "Central, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-central-ba/veterinario/5541452",
+     "source": "bne.com.br",
+     "snippet": "Buscamos asesor/a veterinario/a. Requisitos: egresado o estudiante de los últimos semestres de la carrera de veterinaria, conocimientos básicos de gestión de ventas y atención al c",
+     "remote": false,
+     "uf": "BA",
+     "city": "Central",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 22.379,
+     "e7_end_s": 23.534,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Matsuda Bahia",
+     "location": "Vitória da Conquista, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-vitoria-da-conquista-ba/veterinario/5535251",
+     "source": "bne.com.br",
+     "snippet": "A matsuda bahia está contratando para o departamento técnico de nutrição. Buscamos profissionais veterinário(a) ou zootecnista com interesse em trabalhar e atender o estado da bahi",
+     "remote": false,
+     "uf": "BA",
+     "city": "Vitória da Conquista",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 22.382,
+     "e7_end_s": 23.515,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Unialimentar",
+     "location": "Santo Antônio de Jesus, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-santo-antonio-de-jesus-ba/veterinario/5182550",
+     "source": "bne.com.br",
+     "snippet": "Atuação: Responsabilidade técnica serviço de alimentação. Requisitos: Formação superior em medicina veterinária / nutrição residir em santo antônio de jesus disponibilidade de 6",
+     "remote": false,
+     "uf": "BA",
+     "city": "Santo Antônio de Jesus",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 22.386,
+     "e7_end_s": 23.494,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "MASTERBOI",
+     "location": "Recife, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-recife-pe/medico-veterinario/6292016",
+     "source": "bne.com.br",
+     "snippet": "Oportunidades em recife-Pe. Vagas presenciais no escritório administrativo e no centro de distribuição de recife/pe. Responsável técnico - Médico veterinário.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 23.481,
+     "e7_end_s": 24.689,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Hospital Chatterjee",
+     "location": "Porto, PI, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-porto-pi/medico-veterinario/6290953",
+     "source": "bne.com.br",
+     "snippet": "Confira as vagas Médico-Veterinário plantonista 1 dia fixo por semana 1 sábado e 1 domingo por mês O hospital chatterjee está com vagas abertas para a posição de médico-Veterinário",
+     "remote": false,
+     "uf": "PI",
+     "city": "Porto",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 23.486,
+     "e7_end_s": 24.695,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "HUH Hospital Veterinário Harmonia",
+     "location": "Igarassu, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-igarassu-pe/medico-veterinario/6226350",
+     "source": "bne.com.br",
+     "snippet": "O hospital veterinário harmonia (hvh) está oferecendo uma oportunidade de vaga para médico veterinário patologista clínico, com experiência. Faça parte da nossa equipe! Até o dia 1",
+     "remote": false,
+     "uf": "PE",
+     "city": "Igarassu",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.33,
+     "e7_start_s": 23.494,
+     "e7_end_s": 24.758,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Hospital Pet Dream",
+     "location": "Igarassu, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-igarassu-pe/medico-veterinario/6226351",
+     "source": "bne.com.br",
+     "snippet": "Vagas para médicos veterinários - Intensivista. Necessário experiência.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Igarassu",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.27,
+     "e7_start_s": 23.515,
+     "e7_end_s": 24.768,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Clinipop Unidade Sao Jose dos Pinhais",
+     "location": "São José dos Pinhais, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-jose-dos-pinhais-pr/medico-veterinario/6281166",
+     "source": "bne.com.br",
+     "snippet": "A clinipop unidade são josé dos pinhais está contratando médico(a) veterinário(a) com experiência sólida em clínica médica de pequenos animais, que tenha segurança, conhecimento té",
+     "remote": false,
+     "uf": "PR",
+     "city": "São José dos Pinhais",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.6,
+     "e7_start_s": 23.534,
+     "e7_end_s": 24.774,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "A Casa do Vet Clínica Veterinária",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-rio-de-janeiro-rj/medico-veterinario/6274961",
+     "source": "bne.com.br",
+     "snippet": "Vaga de emprego para médico veterinário plantonista noturno. Requisitos: experiência em emergência e clínica geral Crmv ativo Sexta-Feira fixa Início imediato.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 23.581,
+     "e7_end_s": 24.809,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Juju Doces",
+     "location": "Itararé, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-itarare-sp/medico-veterinario/6270632",
+     "source": "bne.com.br",
+     "snippet": "Vaga para médico veterinário. Não precisa ter experiência, podemos auxiliar no início.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Itararé",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 24.474,
+     "e7_end_s": 25.502,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "HOVEP - HOSPITAL VETERINÁRIO POPULAR",
+     "location": "Timóteo, MG, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-timoteo-mg/medico-veterinario/6261826",
+     "source": "bne.com.br",
+     "snippet": "Vaga para médico veterinário noturno. Requisitos: Graduado em medicina veterinária experiência na área de pequenos animais Boa comunicação e proatividade.",
+     "remote": false,
+     "uf": "MG",
+     "city": "Timóteo",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 24.507,
+     "e7_end_s": 25.538,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Agropecuária Olhos D'água",
+     "location": "Aquidauana, MS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-aquidauana-ms/medico-veterinario/6245722",
+     "source": "bne.com.br",
+     "snippet": "Vaga para médico veterinário. Áreas de atuação: Melhoramento genético Gestão na pecuária de corte Reprodução e nutrição animal Necessário residir na fazenda.(Informação Confidencia",
+     "remote": false,
+     "uf": "MS",
+     "city": "Aquidauana",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 24.689,
+     "e7_end_s": 25.866,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Clinicão Clínica Veterinária",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-curitiba-pr/medico-veterinario/6233083",
+     "source": "bne.com.br",
+     "snippet": "- Realização e interpretação de exames laboratoriais; - Análises hematológicas e bioquímicas; - Avaliação de amostras biológicas; - Emissão e conferência de laudos; - Apoio no diag",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 24.695,
+     "e7_end_s": 25.816,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico(a) Veterinário(a) Técnico(a) — PJ",
+     "company": "Grupo Agathon",
+     "location": "Santos, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-santos-sp/medico-veterinario/6233044",
+     "source": "bne.com.br",
+     "snippet": "Principais atividades: - análise técnica de produtos veterinários; - avaliação de formulações, especificações e características técnicas; - pesquisa técnica e científica relacionad Requisitos: - graduação completa em medicina veterinária; - registro profissional regular; - inglês para comunicação p…",
+     "remote": false,
+     "uf": "SP",
+     "city": "Santos",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.71,
+     "e7_start_s": 24.758,
+     "e7_end_s": 26.012,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Empresa confidencial",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-fortaleza-ce/medico-veterinario/6232775",
+     "source": "bne.com.br",
+     "snippet": "Vaga de dog walker & pet sitter Atividades: - Realizar passeios e visitas conforme a rotina de cada pet - Garantir o bem-Estar e a segurança dos animais durante os atendimentos - C",
+     "remote": true,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.38,
+     "e7_start_s": 24.768,
+     "e7_end_s": 26.049,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Pet Dream Hospital Veterinário",
+     "location": "Piedade, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-piedade-sp/medico-veterinario/6231734",
+     "source": "bne.com.br",
+     "snippet": "Vagas para médicos veterinários: - Intensivista - Clínico geral - Patologista clínico - Trainee (necessário crmv) Vagas administrativo: - Recepcionista (unidade piedade) Cv para: (",
+     "remote": false,
+     "uf": "SP",
+     "city": "Piedade",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 24.774,
+     "e7_end_s": 26.041,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "BrPec Agropecuária",
+     "location": "Miranda, MS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-miranda-ms/medico-veterinario/6230366",
+     "source": "bne.com.br",
+     "snippet": "Venha fazer parte do nosso time e atuar no coração do pantanal, contribuindo com a produtividade e o futuro do nosso rebanho! Principais responsabilidades: Liderar o desempenho rep",
+     "remote": false,
+     "uf": "MS",
+     "city": "Miranda",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 24.809,
+     "e7_end_s": 26.055,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Sos Pet Shop",
+     "location": "Diamantino, MT, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-diamantino-mt/medico-veterinario/6228849",
+     "source": "bne.com.br",
+     "snippet": "Resumo da Vaga Estamos em busca de uma pessoa talentosa e apaixonada para integrar nossa equipe como [Nome da Função] em Diamantino/MT. Se você busca um ambiente de trabalho colabo",
+     "remote": false,
+     "uf": "MT",
+     "city": "Diamantino",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 25.502,
+     "e7_end_s": 26.626,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Vital Centro Clínico Veterinário",
+     "location": "Alegre, ES, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-alegre-es/medico-veterinario/6256098",
+     "source": "bne.com.br",
+     "snippet": "Vaga na equipe vital para médico(a) veterinário(a). As vagas são para as especialidades de internista e plantonista. Currículos devem ser dos para: (Email Confidencial).",
+     "remote": false,
+     "uf": "ES",
+     "city": "Alegre",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 25.538,
+     "e7_end_s": 26.695,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Clínica Veterinária São Francisco",
+     "location": "Volta Redonda, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-volta-redonda-rj/medico-veterinario/6194355",
+     "source": "bne.com.br",
+     "snippet": "Clínica veterinária contrata médico(a) veterinário(a) para atuação como plantonista. Requisitos: formação completa em medicina veterinária com crmv ativo. Atribuições: Atendimento",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Volta Redonda",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 25.816,
+     "e7_end_s": 27.05,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "LBB Vet",
+     "location": "Belém, PA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-belem-pa/medico-veterinario/6192239",
+     "source": "bne.com.br",
+     "snippet": "Estamos contratando médico veterinário patologista para atuar na área técnica de patologia clínica veterinária. As principais atividades incluem análise e interpretação de amostras",
+     "remote": false,
+     "uf": "PA",
+     "city": "Belém",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.66,
+     "e7_start_s": 25.866,
+     "e7_end_s": 27.127,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Amor de Patas",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-rio-de-janeiro-rj/medico-veterinario/6186085",
+     "source": "bne.com.br",
+     "snippet": "Vaga para médico veterinário. Necessário crmv ativo. Interessados devem currículo com o nome da vaga para o e-Mail (Email Confidencial).",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 26.012,
+     "e7_end_s": 27.533,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Empresa confidencial",
+     "location": "Rio Verde, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-rio-verde-go/medico-veterinario/6220308",
+     "source": "bne.com.br",
+     "snippet": "Médico veterinário recém-Formado, com experiência prática em reprodução bovina, manejo de rebanhos e participação em programas de inseminação artificial em tempo fixo (iatf). Possu",
+     "remote": false,
+     "uf": "GO",
+     "city": "Rio Verde",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 26.041,
+     "e7_end_s": 27.508,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Operador de Caixa Bancário",
+     "company": "Supermercado do Amigo Biá III",
+     "location": "Olinda, PE, Pernambuco, BR",
+     "url": "https://vagasflix.com/vaga/operador-caixa-bancario-supermercado-amigo-bia-iii-olinda/",
+     "source": "vagasflix.com",
+     "snippet": "O Supermercado do Amigo Biá III é líder de mercado em Olinda, PE, valorizando a excelência no atendimento e a satisfação dos nossos clientes. Estamos em busca de um profissional dedicado para a vaga de Operador de Caixa Bancário . Responsabilidades: Atendimento ao Cliente: Realizar atendimento cort…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda, PE",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Editor de Vídeo",
+     "company": "O2 Filmes",
+     "location": "Olinda, PE, Pernambuco, BR",
+     "url": "https://vagasflix.com/vaga/editor-video-o2-filmes-olinda/",
+     "source": "vagasflix.com",
+     "snippet": "Na vanguarda da produção audiovisual no Brasil, a O2 Filmes convida talentos criativos para integrar nossa equipe de excelência. Se você é apaixonado por contar histórias através das lentes e deseja trabalhar em um ambiente que valoriza a inovação e a qualidade, esta oportunidade é para você! Respo…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda, PE",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 21,
+    "pos_filtro": 5,
+    "sondados": 5,
+    "em_espera": 0,
+    "aceitos": 5,
+    "aceitos_com_vagas": 5,
+    "vagas_e3a": 26,
+    "vagas_e6": 116,
+    "vagas_coletadas": 142,
+    "vagas_unicas": 86,
+    "classificadas": 84,
+    "relevantes": 46,
+    "borderline": 10,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 28,
+    "relevantes_incompativeis": 18,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 2,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 2,
+    "rebaixadas_patamar": 2,
+    "relevantes_fonte_nova": 46,
+    "duplicados": 47,
+    "ignorados_politica": 6,
+    "ignorados_ranking": 7,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 5,
+    "consultas_degradadas": 4,
+    "fontes_aprendidas": {
+     "usadas": 1,
+     "chaves": [
+      "vagasflix.com"
+     ],
+     "com_vagas": 1,
+     "relevantes": 0,
+     "compativeis": 0
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br"
+    ],
+    "fase1": {
+     "fim_s": 21.023,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000692,
+     "compativeis_fim_trabalho": 28,
+     "fim_trabalho_s": 27.538,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 38,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      28,
+      0,
+      5,
+      22,
+      2
+     ],
+     "total": 57,
+     "usd": 0.000739,
+     "duracao_s": 7.71,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 51883,
+    "usd": 0.002179,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 10.259,
+    "primeira_fonte_aceita_s": 12.776,
+    "primeira_vaga_relevante_s": 16.992,
+    "fim_s": 21.023,
+    "fase2_fim_s": 35.268
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 5,
+     "E3b": 5,
+     "E5": 15,
+     "E6": 10
+    },
+    "total": 35
+   },
+   "alucinacao": {
+    "employers_plano": 5,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 5,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1434.0,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

@@ -1,0 +1,6163 @@
+{
+ "gerado_em": "2026-12-17T14:48:33",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": true,
+  "sem_prioridade_area": false,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b",
+  "semente_filtro_titulo": "estrito"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 66488,
+  "usd": 0.002792,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "enfermagem-estagio-sao-paulo#rodada 1",
+   "nicho": "enfermagem-estagio-sao-paulo",
+   "run": "rodada 1",
+   "titulo": "enfermagem-estagio-sao-paulo",
+   "profile": {
+    "area": "Enfermagem",
+    "nivel": "ESTAGIO",
+    "modo": "PRESENCIAL",
+    "local": "São Paulo, SP",
+    "uf": "SP",
+    "cidade": "São Paulo",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "nursing internship",
+     "clinical nursing"
+    ],
+    "web_queries": [
+     "estagio enfermagem Sao Paulo site:jobs.com.br",
+     "estagio enfermagem hospital SP",
+     "programa estagio enfermagem SP"
+    ],
+    "employers": [
+     {
+      "name": "Hospital Israelita Albert Einstein",
+      "domain_hint": "einstein.br"
+     },
+     {
+      "name": "Hospital Sírio-Libanês",
+      "domain_hint": "hospitalsiriolibanes.org.br"
+     },
+     {
+      "name": "Santa Casa de São Paulo",
+      "domain_hint": "santacasasp.org.br"
+     },
+     {
+      "name": "Hospital das Clínicas da FMUSP",
+      "domain_hint": "hc.fm.usp.br"
+     },
+     {
+      "name": "Grupo São Cristóvão Saúde",
+      "domain_hint": "saocristovao.com.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "Medicina",
+     "Fisioterapia",
+     "Terapia Ocupacional"
+    ],
+    "source_types": [
+     "portais academicos",
+     "sites de hospitais",
+     "instituicoes de saude"
+    ],
+    "terms_pt": [
+     "enfermagem",
+     "enfermeiro",
+     "estagio enfermagem",
+     "estagio clinico",
+     "estagio hospitalar",
+     "estagio pediatria",
+     "estagio saúde",
+     "estagio enfermagem cirurgia",
+     "estagio enfermagem geriatria",
+     "estagio enfermagem obstetricia"
+    ],
+    "terms_pt_prioritarios": [
+     "enfermagem",
+     "enfermeiro",
+     "estagio enfermagem",
+     "estagio clinico"
+    ],
+    "terms_pt_reserva": [
+     "estagio hospitalar",
+     "estagio pediatria",
+     "estagio saúde",
+     "estagio enfermagem cirurgia",
+     "estagio enfermagem geriatria",
+     "estagio enfermagem obstetricia"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "enfermagem",
+     "enfermeiro"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 6,
+    "gupy_por_termo": {
+     "enfermagem": {
+      "vagas": 27,
+      "relevantes": 24
+     },
+     "estagio clinico": {
+      "vagas": 5,
+      "relevantes": 0
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 0,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.163,
+     "end_s": 0.203,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 5 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermagem [estagio] p1",
+     "lane": 0,
+     "start_s": 0.161,
+     "end_s": 1.321,
+     "ok": true,
+     "detail": "7 vagas (7 novas), total na API 7",
+     "filtros": {
+      "jobName": "enfermagem",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "São Paulo"
+     },
+     "total_api": 7,
+     "vagas": [
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - PRONTO SOCORRO ADULTO / SP (SOROCABA)",
+       "e": "Página de Carreira",
+       "l": "Sorocaba, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - CLINICA MEDICA / SP (SOROCABA)",
+       "e": "Página de Carreira",
+       "l": "Sorocaba, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - CENTRO CIRURGICO / SP (JUNDIAI)",
+       "e": "Página de Carreira",
+       "l": "Jundiaí, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - CENTRO CIRURGICO / SP (SOROCABA)",
+       "e": "Página de Carreira",
+       "l": "Sorocaba, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estagiário de Enfermagem - Educação Continuada - Evangélico Hospital",
+       "e": "Carreiras Evangélico Hospital",
+       "l": "Sorocaba, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "ESTÁGIO DE ENFERMAGEM - INDAIATUBA",
+       "e": "Grupo Diagmed - Unidade: Indaiatuba",
+       "l": "Indaiatuba, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "ESTÁGIO DE ENFERMAGEM - SUMARE",
+       "e": "Grupo Diagmed - Unidade: Sumaré",
+       "l": "Sumaré, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO DE ENFERMAGEM - SUMARE",
+     "lane": 4,
+     "start_s": 1.324,
+     "end_s": 2.654,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIARIO ENFERMAGEM - CENTRO CIRURGICO / SP (SO…",
+     "lane": 0,
+     "start_s": 1.323,
+     "end_s": 2.66,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIARIO ENFERMAGEM - CENTRO CIRURGICO / SP (JU…",
+     "lane": 1,
+     "start_s": 1.323,
+     "end_s": 2.663,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário de Enfermagem - Educação Continuada - …",
+     "lane": 5,
+     "start_s": 1.324,
+     "end_s": 2.677,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO DE ENFERMAGEM - INDAIATUBA",
+     "lane": 6,
+     "start_s": 1.324,
+     "end_s": 2.701,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIARIO ENFERMAGEM - PRONTO SOCORRO ADULTO / S…",
+     "lane": 2,
+     "start_s": 1.323,
+     "end_s": 2.706,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIARIO ENFERMAGEM - CLINICA MEDICA / SP (SORO…",
+     "lane": 3,
+     "start_s": 1.323,
+     "end_s": 2.77,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermeiro [estagio] p1",
+     "lane": 0,
+     "start_s": 1.323,
+     "end_s": 2.904,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "enfermeiro",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "São Paulo"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermagem [estagio] [BR] p1",
+     "lane": 0,
+     "start_s": 2.905,
+     "end_s": 4.155,
+     "ok": true,
+     "detail": "12 vagas (8 novas), total na API 62",
+     "filtros": {
+      "jobName": "enfermagem",
+      "offset": 0,
+      "type": "vacancy_type_internship"
+     },
+     "total_api": 62,
+     "vagas": [
+      {
+       "t": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS",
+       "e": "Santa Casa da Bahia",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS - EXCLUSIVA PARA ESTUDANTES D…",
+       "e": "Indicação Alunos Faculdade Santa Casa",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "SESI - Estágio Técnico em Enfermagem - SESI Saúde Vitória",
+       "e": "FINDES",
+       "l": "Vitória, Espírito Santo",
+       "nova": true
+      },
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - PRONTO SOCORRO ADULTO / SP (SOROCABA)",
+       "e": "Página de Carreira",
+       "l": "Sorocaba, São Paulo",
+       "nova": false
+      },
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - CLINICA MEDICA / SP (SOROCABA)",
+       "e": "Página de Carreira",
+       "l": "Sorocaba, São Paulo",
+       "nova": false
+      },
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - CENTRO CIRURGICO / SP (JUNDIAI)",
+       "e": "Página de Carreira",
+       "l": "Jundiaí, São Paulo",
+       "nova": false
+      },
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - PRONTO SOCORRO ADULTO / SC (BALNEÁRIO CAMBORIÚ)",
+       "e": "Página de Carreira",
+       "l": "Balneário Camboriú, Santa Catarina",
+       "nova": true
+      },
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - CENTRO CIRURGICO / SP (SOROCABA)",
+       "e": "Página de Carreira",
+       "l": "Sorocaba, São Paulo",
+       "nova": false
+      },
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - CLINICA MEDICA / MG (BELO HORIZONTE)",
+       "e": "Página de Carreira",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - Pacientes Crônicos / RS (PORTO ALEGRE)",
+       "e": "Página de Carreira",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "ESTAGIARIO ENFERMAGEM - CLINICA MEDICA / RJ (RIO DE JANEIRO)",
+       "e": "Página de Carreira",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Estágio Nível Superior em Enfermagem - Ambulatório Especializado",
+       "e": "Santa Casa BH",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermagem [estagio] [BR] p2",
+     "lane": 0,
+     "start_s": 4.155,
+     "end_s": 5.154,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 62",
+     "filtros": {
+      "jobName": "enfermagem",
+      "offset": 12,
+      "type": "vacancy_type_internship"
+     },
+     "total_api": 62,
+     "vagas": [
+      {
+       "t": "Estágio de Enfermagem / CEDIP SJP",
+       "e": "Carreiras Pilar Hospital",
+       "l": "São José dos Pinhais, Paraná",
+       "nova": true
+      },
+      {
+       "t": "Estágio em [Enfermagem] | Alagoas",
+       "e": "Rede D'Or",
+       "l": "Maceió, Alagoas",
+       "nova": true
+      },
+      {
+       "t": "Estágio Nível Superior em Enfermagem - Central de Material Esterilizado",
+       "e": "Santa Casa BH",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Estágio em Enfermagem | Feira de Santana",
+       "e": "Rede D'Or",
+       "l": "Feira de Santana, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Estagiário de Técnico de Enfermagem Leiria",
+       "e": "Hospital de Olhos Leiria de Andrade",
+       "l": "Fortaleza, Ceará",
+       "nova": true
+      },
+      {
+       "t": "ESTÁGIO EM ENFERMAGEM DO TRABALHO - CAMPOS DOS GOYTACAZES",
+       "e": "Programa de Estágio Talentos Barcelos",
+       "l": "Campos dos Goytacazes, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Estagiário(a) de Enfermagem | Qualidade Dedicada | Hospital Proncor",
+       "e": "Rede D'Or",
+       "l": "Campo Grande, Mato Grosso do Sul",
+       "nova": true
+      },
+      {
+       "t": "Estágio Nível Superior - Enfermagem - Especialidades Clínicas",
+       "e": "Santa Casa BH",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "ESTÁGIO EM ENFERMAGEM - REDE AMÉRICAS (RIO VERMELHO- SALVADOR/BA)",
+       "e": "Via de Acesso",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Estágio Nível Superior - Enfermagem - Ambulatório Oftalmológico",
+       "e": "Santa Casa BH",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "ESTAGIARIO DE ENFERMAGEM - DIRETORIA TECNICA",
+       "e": "Grupo Orizonti",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      },
+      {
+       "t": "Estágio Nível Superior em Enfermagem - Cuidados Clínicos - HSL",
+       "e": "Santa Casa BH",
+       "l": "Belo Horizonte, Minas Gerais",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIARIO ENFERMAGEM - Pacientes Crônicos / RS (…",
+     "lane": 0,
+     "start_s": 5.158,
+     "end_s": 6.527,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "SESI - Estágio Técnico em Enfermagem - SESI Saúde…",
+     "lane": 1,
+     "start_s": 5.158,
+     "end_s": 6.552,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.93)"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Nível Superior em Enfermagem - Ambulatóri…",
+     "lane": 6,
+     "start_s": 5.159,
+     "end_s": 6.604,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIARIO ENFERMAGEM - CLINICA MEDICA / RJ (RIO …",
+     "lane": 7,
+     "start_s": 5.159,
+     "end_s": 6.608,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIARIO ENFERMAGEM - PRONTO SOCORRO ADULTO / S…",
+     "lane": 2,
+     "start_s": 5.158,
+     "end_s": 6.638,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIARIO ENFERMAGEM - CLINICA MEDICA / MG (BELO…",
+     "lane": 3,
+     "start_s": 5.158,
+     "end_s": 6.646,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS…",
+     "lane": 4,
+     "start_s": 5.158,
+     "end_s": 6.652,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS",
+     "lane": 5,
+     "start_s": 5.158,
+     "end_s": 6.694,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermeiro [estagio] [BR] p1",
+     "lane": 0,
+     "start_s": 5.157,
+     "end_s": 6.874,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "enfermeiro",
+      "offset": 0,
+      "type": "vacancy_type_internship"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Enfermagem São Paulo",
+     "lane": 1,
+     "start_s": 0.166,
+     "end_s": 7.252,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas estágio Enfermagem São Paulo",
+     "lane": 0,
+     "start_s": 0.165,
+     "end_s": 7.274,
+     "ok": true,
+     "detail": "12 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 7.275,
+     "end_s": 7.289,
+     "ok": true,
+     "detail": "13 dominios brutos, 4 apos politica, 4 a sondar, 9 duplicados, 3 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 7.29,
+     "end_s": 7.293,
+     "ok": true,
+     "detail": "13 dominios brutos, 1 apos politica, 1 a sondar, 22 duplicados"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em [Enfermagem] | Alagoas",
+     "lane": 1,
+     "start_s": 6.552,
+     "end_s": 7.827,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio de Enfermagem / CEDIP SJP",
+     "lane": 0,
+     "start_s": 6.527,
+     "end_s": 7.855,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Enfermagem | Feira de Santana",
+     "lane": 7,
+     "start_s": 6.608,
+     "end_s": 7.912,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário(a) de Enfermagem | Qualidade Dedicada …",
+     "lane": 4,
+     "start_s": 6.652,
+     "end_s": 7.92,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO EM ENFERMAGEM DO TRABALHO - CAMPOS DOS GO…",
+     "lane": 3,
+     "start_s": 6.646,
+     "end_s": 8.035,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário de Técnico de Enfermagem Leiria",
+     "lane": 2,
+     "start_s": 6.638,
+     "end_s": 8.056,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.88)"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Nível Superior em Enfermagem - Central de…",
+     "lane": 6,
+     "start_s": 6.604,
+     "end_s": 8.061,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Nível Superior - Enfermagem - Especialida…",
+     "lane": 5,
+     "start_s": 6.694,
+     "end_s": 8.066,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio enfermagem p1",
+     "lane": 0,
+     "start_s": 7.296,
+     "end_s": 8.914,
+     "ok": true,
+     "detail": "2 vagas (0 novas), total na API 2",
+     "filtros": {
+      "jobName": "estagio enfermagem",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 2,
+     "vagas": [
+      {
+       "t": "ESTÁGIO DE ENFERMAGEM - INDAIATUBA",
+       "e": "Grupo Diagmed - Unidade: Indaiatuba",
+       "l": "Indaiatuba, São Paulo",
+       "nova": false
+      },
+      {
+       "t": "ESTÁGIO DE ENFERMAGEM - SUMARE",
+       "e": "Grupo Diagmed - Unidade: Sumaré",
+       "l": "Sumaré, São Paulo",
+       "nova": false
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Nível Superior - Enfermagem - Ambulatório…",
+     "lane": 0,
+     "start_s": 7.855,
+     "end_s": 9.042,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO EM ENFERMAGEM - REDE AMÉRICAS (RIO VERMEL…",
+     "lane": 1,
+     "start_s": 7.828,
+     "end_s": 9.175,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Nível Superior em Enfermagem - Cuidados C…",
+     "lane": 4,
+     "start_s": 7.92,
+     "end_s": 9.234,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIARIO DE ENFERMAGEM - DIRETORIA TECNICA",
+     "lane": 7,
+     "start_s": 7.912,
+     "end_s": 9.306,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.96)"
+    },
+    {
+     "stage": "E3b",
+     "item": "estagio enfermagem Sao Paulo site:jobs.com.br",
+     "lane": 0,
+     "start_s": 7.339,
+     "end_s": 9.992,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "estagio enfermagem hospital SP",
+     "lane": 1,
+     "start_s": 7.409,
+     "end_s": 10.241,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 7.293,
+     "end_s": 10.254,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E3b",
+     "item": "programa estagio enfermagem SP",
+     "lane": 2,
+     "start_s": 7.457,
+     "end_s": 10.384,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 10.386,
+     "end_s": 10.396,
+     "ok": true,
+     "detail": "18 dominios brutos, 0 apos politica, 0 a sondar, 17 duplicados, 1 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio clinico p1",
+     "lane": 0,
+     "start_s": 8.914,
+     "end_s": 10.441,
+     "ok": true,
+     "detail": "5 vagas (5 novas), total na API 5",
+     "filtros": {
+      "jobName": "estagio clinico",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 5,
+     "vagas": [
+      {
+       "t": "PESSOA ESTAGIARIA EM PESQUISA CLINICA - FARMACIA",
+       "e": "Hospital Alemão Oswaldo Cruz",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio de Psicologia (Clínica Especializada ABA) - Hospital Vera Cruz",
+       "e": "Carreiras Vera Cruz Hospital",
+       "l": "Campinas, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio Remunerado Clínica Médica SP - Diversas Unidades",
+       "e": "WeVets",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio Clínica Médica SP - Diversas Unidades",
+       "e": "WeVets",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio Remunerado Clínica Médica SP - Unidade Pompeia",
+       "e": "WeVets",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E5",
+     "item": "spdm.org.br",
+     "lane": 4,
+     "start_s": 7.296,
+     "end_s": 11.532,
+     "ok": true,
+     "detail": "ACEITO ATS_API (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 1,
+     "start_s": 7.294,
+     "end_s": 11.79,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 2,
+     "start_s": 11.792,
+     "end_s": 11.792,
+     "ok": true,
+     "detail": "OK: 2 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Remunerado Clínica Médica SP - Unidade Po…",
+     "lane": 0,
+     "start_s": 10.443,
+     "end_s": 12.321,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Clínica Médica SP - Diversas Unidades",
+     "lane": 1,
+     "start_s": 10.443,
+     "end_s": 12.324,
+     "ok": true,
+     "detail": "fit 0.33"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA ESTAGIARIA EM PESQUISA CLINICA - FARMACIA",
+     "lane": 2,
+     "start_s": 10.443,
+     "end_s": 12.403,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio de Psicologia (Clínica Especializada ABA)…",
+     "lane": 3,
+     "start_s": 10.443,
+     "end_s": 12.417,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Remunerado Clínica Médica SP - Diversas U…",
+     "lane": 4,
+     "start_s": 10.443,
+     "end_s": 12.539,
+     "ok": true,
+     "detail": "fit 0.35"
+    },
+    {
+     "stage": "E5",
+     "item": "santacasasp.org.br",
+     "lane": 3,
+     "start_s": 7.295,
+     "end_s": 12.611,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Supervisor de Estágio de Enfermagem",
+     "lane": 5,
+     "start_s": 11.794,
+     "end_s": 13.06,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiária biomedicina",
+     "lane": 6,
+     "start_s": 11.794,
+     "end_s": 13.076,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E5",
+     "item": "bp.org.br",
+     "lane": 2,
+     "start_s": 7.294,
+     "end_s": 13.206,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (5 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 10.254,
+     "end_s": 14.418,
+     "ok": true,
+     "detail": "OK: 40 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E6",
+     "item": "spdm.org.br",
+     "lane": 1,
+     "start_s": 11.533,
+     "end_s": 14.475,
+     "ok": true,
+     "detail": "OK: 50 vagas. 1 vagas de outro local descartadas"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO EM ENFERMAGEM - REDE AMÉRICAS (SÃO PAULO/…",
+     "lane": 0,
+     "start_s": 14.423,
+     "end_s": 15.602,
+     "ok": true,
+     "detail": "fit 0.99"
+    },
+    {
+     "stage": "E7",
+     "item": "Nube - Estágio na área de Enfermagem - OE 379975",
+     "lane": 1,
+     "start_s": 14.423,
+     "end_s": 15.611,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO DE ENFERMAGEM - INDAIATUBA",
+     "lane": 2,
+     "start_s": 14.423,
+     "end_s": 15.645,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Nube - Oportunidade de Estágio em Enfermagem - 39…",
+     "lane": 3,
+     "start_s": 14.423,
+     "end_s": 15.667,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA ESTAGIO - ENFERMAGEM - RIBEIRÃO P…",
+     "lane": 4,
+     "start_s": 14.423,
+     "end_s": 15.675,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Nube - Oportunidade de Estágio em Enfermagem - 39…",
+     "lane": 5,
+     "start_s": 14.424,
+     "end_s": 15.691,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Nube - Estágio na área de Enfermagem - OE 347263",
+     "lane": 6,
+     "start_s": 14.424,
+     "end_s": 15.697,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Nube - Oportunidade de Estágio em Enfermagem - 39…",
+     "lane": 7,
+     "start_s": 14.424,
+     "end_s": 15.74,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "Nube - Oportunidade de Estágio em Enfermagem - 30…",
+     "lane": 0,
+     "start_s": 15.602,
+     "end_s": 16.835,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "Nube - Estágio na área de Enfermagem - 390398",
+     "lane": 1,
+     "start_s": 15.611,
+     "end_s": 16.88,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIO EM ENFERMAGEM - SOROCABA/SP",
+     "lane": 2,
+     "start_s": 15.645,
+     "end_s": 16.936,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "MONITOR ESTAGIO ENFERMAGEM - CAMPINAS /OURO VERDE",
+     "lane": 7,
+     "start_s": 15.74,
+     "end_s": 16.96,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO EM ENFERMAGEM- REDE AMÉRICAS (SÃO PAULO/S…",
+     "lane": 4,
+     "start_s": 15.675,
+     "end_s": 16.979,
+     "ok": true,
+     "detail": "fit 0.99"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA DE ESTAGIO ENFERMAGEM - SP - VALI…",
+     "lane": 6,
+     "start_s": 15.697,
+     "end_s": 16.996,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "MONITOR ESTAGIO - ENFERMAGEM - VALINHOS/SP",
+     "lane": 5,
+     "start_s": 15.691,
+     "end_s": 17.003,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA ESTAGIO ENFERMAGEM",
+     "lane": 3,
+     "start_s": 15.667,
+     "end_s": 17.026,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO ENFERMAGEM - REDE AMÉRICAS (SÃO PAULO/SP)…",
+     "lane": 0,
+     "start_s": 16.836,
+     "end_s": 17.984,
+     "ok": true,
+     "detail": "fit 0.99"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO EM ENFERMAGEM",
+     "lane": 1,
+     "start_s": 16.88,
+     "end_s": 18.035,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "MONITOR ESTAGIO ENFERMAGEM - OSASCO",
+     "lane": 7,
+     "start_s": 16.96,
+     "end_s": 18.054,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA ESTAGIO ENFERMAGEM - OSASCO",
+     "lane": 2,
+     "start_s": 16.936,
+     "end_s": 18.069,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Enfermagem | Captação e gestão de dados",
+     "lane": 3,
+     "start_s": 17.026,
+     "end_s": 18.111,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "MONITOR ESTAGIO ENFERMAGEM - CAMPINAS/OURO VERDE",
+     "lane": 4,
+     "start_s": 16.98,
+     "end_s": 18.116,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA ESTAGIO - ENFERMAGEM - OSASCO/SP",
+     "lane": 5,
+     "start_s": 17.003,
+     "end_s": 18.139,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio de Enfermagem",
+     "lane": 6,
+     "start_s": 16.996,
+     "end_s": 18.162,
+     "ok": true,
+     "detail": "fit 0.99"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTÁGIO ENFERMAGEM - REDE AMÉRICAS (SÃO PAULO/SP)",
+     "lane": 0,
+     "start_s": 17.984,
+     "end_s": 19.089,
+     "ok": true,
+     "detail": "fit 0.99"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagio Enfermagem 3 Ano - Centro Cirúrgico / Sor…",
+     "lane": 1,
+     "start_s": 18.035,
+     "end_s": 19.096,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA DE ESTAGIO - ENFERMAGEM - SP/CAMP…",
+     "lane": 2,
+     "start_s": 18.069,
+     "end_s": 19.115,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagio Enfermagem 2 Ano - Centro Cirúrgico / São…",
+     "lane": 7,
+     "start_s": 18.054,
+     "end_s": 19.127,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA ESTAGIO - ENFERMAGEM - CAMPINAS/ …",
+     "lane": 4,
+     "start_s": 18.116,
+     "end_s": 19.169,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA ESTAGIO / ENFERMAGEM / OSASCO",
+     "lane": 3,
+     "start_s": 18.111,
+     "end_s": 19.205,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIO CURSANDO ENFERMAGEM",
+     "lane": 6,
+     "start_s": 18.162,
+     "end_s": 19.212,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "MONITOR ESTAGIO - ENFERMAGEM - OSASCO/SP - AFIRMA…",
+     "lane": 5,
+     "start_s": 18.139,
+     "end_s": 19.311,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA ESTAGIO ENFERMAGEM - CAMPINAS/ OU…",
+     "lane": 1,
+     "start_s": 19.096,
+     "end_s": 20.279,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA MONITORA ESTAGIO - ENFERMAGEM - CAMPINAS/S…",
+     "lane": 0,
+     "start_s": 19.09,
+     "end_s": 20.282,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Técnico de Enfermagem",
+     "lane": 2,
+     "start_s": 19.115,
+     "end_s": 20.285,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.94)"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Enfermagem -Hospital em Votorantim",
+     "lane": 7,
+     "start_s": 19.127,
+     "end_s": 20.324,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "ANALISTA SUPRIMENTOS - HOSPITALAR",
+     "lane": 4,
+     "start_s": 19.169,
+     "end_s": 20.364,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "AUXILIAR DE ENFERMAGEM - AMA",
+     "lane": 3,
+     "start_s": 19.205,
+     "end_s": 20.389,
+     "ok": true,
+     "detail": "fit 0.45"
+    },
+    {
+     "stage": "E7",
+     "item": "AUXILIAR DE ENFERMAGEM - CAPS",
+     "lane": 6,
+     "start_s": 19.212,
+     "end_s": 20.421,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "AUXILIAR DE ENFERMAGEM -UBS",
+     "lane": 5,
+     "start_s": 19.311,
+     "end_s": 20.457,
+     "ok": true,
+     "detail": "fit 0.46"
+    },
+    {
+     "stage": "E7",
+     "item": "AUXILIAR DE ENFERMAGEM UBS - VAGA EXCLUSIVA PARA …",
+     "lane": 0,
+     "start_s": 20.282,
+     "end_s": 21.383,
+     "ok": true,
+     "detail": "fit 0.39"
+    },
+    {
+     "stage": "E7",
+     "item": "AUXILIAR DE SAÚDE BUCAL - PROGRAMAS",
+     "lane": 2,
+     "start_s": 20.285,
+     "end_s": 21.396,
+     "ok": true,
+     "detail": "fit 0.51"
+    },
+    {
+     "stage": "E7",
+     "item": "AUXILIAR DE ENFERMAGEM - UBS",
+     "lane": 1,
+     "start_s": 20.279,
+     "end_s": 21.413,
+     "ok": true,
+     "detail": "fit 0.52"
+    },
+    {
+     "stage": "E7",
+     "item": "AUXILIAR DE SAUDE BUCAL - UBS",
+     "lane": 7,
+     "start_s": 20.324,
+     "end_s": 21.503,
+     "ok": true,
+     "detail": "fit 0.52"
+    },
+    {
+     "stage": "E7",
+     "item": "COORDENADOR DE ENFERMAGEM - UPA",
+     "lane": 4,
+     "start_s": 20.364,
+     "end_s": 21.537,
+     "ok": true,
+     "detail": "fit 0.14"
+    },
+    {
+     "stage": "E7",
+     "item": "COORDENADOR SERVICOS SAUDE - PAI - PERUS/PIRITUBA",
+     "lane": 3,
+     "start_s": 20.389,
+     "end_s": 21.607,
+     "ok": true,
+     "detail": "fit 0.25"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO - AMA-E",
+     "lane": 6,
+     "start_s": 20.421,
+     "end_s": 21.62,
+     "ok": true,
+     "detail": "fit 0.52"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO - CER",
+     "lane": 5,
+     "start_s": 20.457,
+     "end_s": 21.836,
+     "ok": true,
+     "detail": "fit 0.47"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO - EMAD",
+     "lane": 2,
+     "start_s": 21.397,
+     "end_s": 22.474,
+     "ok": true,
+     "detail": "fit 0.50"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO - LEITO RETAGUARDA",
+     "lane": 1,
+     "start_s": 21.414,
+     "end_s": 22.51,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO - UBS",
+     "lane": 7,
+     "start_s": 21.504,
+     "end_s": 22.618,
+     "ok": true,
+     "detail": "fit 0.50"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO EDUCAÇÃO - SAMU SP",
+     "lane": 0,
+     "start_s": 21.383,
+     "end_s": 22.622,
+     "ok": true,
+     "detail": "fit 0.60"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO UBS I VAGA EXCLUSIVA PARA PESSOA COM D…",
+     "lane": 4,
+     "start_s": 21.537,
+     "end_s": 22.759,
+     "ok": true,
+     "detail": "fit 0.29"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO - UPA",
+     "lane": 3,
+     "start_s": 21.607,
+     "end_s": 22.827,
+     "ok": true,
+     "detail": "fit 0.52"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO - UPA I VAGA EXCLUSIVA PARA PESSOA COM…",
+     "lane": 6,
+     "start_s": 21.621,
+     "end_s": 22.85,
+     "ok": true,
+     "detail": "fit 0.31"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO - UTI",
+     "lane": 5,
+     "start_s": 21.837,
+     "end_s": 22.96,
+     "ok": true,
+     "detail": "fit 0.47"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO - VAGA AFIRMATIVA PARA PESSOAS NEGRAS",
+     "lane": 2,
+     "start_s": 22.474,
+     "end_s": 23.516,
+     "ok": true,
+     "detail": "fit 0.47"
+    },
+    {
+     "stage": "E7",
+     "item": "MÉDICO CLÍNICO",
+     "lane": 1,
+     "start_s": 22.51,
+     "end_s": 23.617,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "MEDICO CLÍNICO - DIARISTA",
+     "lane": 7,
+     "start_s": 22.618,
+     "end_s": 23.715,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "MÉDICO ESTRATÉGIA SAÚDE FAMÍLIA - UBS (BANCO DE T…",
+     "lane": 0,
+     "start_s": 22.622,
+     "end_s": 23.752,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "MEDICO GINECOLOGISTA / OBSTETRICIA / COLPO / DIU …",
+     "lane": 4,
+     "start_s": 22.759,
+     "end_s": 23.887,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO DE ENFERMAGEM - HOSPITAL DIA",
+     "lane": 6,
+     "start_s": 22.85,
+     "end_s": 23.92,
+     "ok": true,
+     "detail": "fit 0.43"
+    },
+    {
+     "stage": "E7",
+     "item": "OFICIAL MANUTENCAO HOSPITALAR",
+     "lane": 3,
+     "start_s": 22.827,
+     "end_s": 23.94,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO DE ENFERMAGEM - PRONTO SOCORRO - VAGA EXC…",
+     "lane": 5,
+     "start_s": 22.96,
+     "end_s": 24.01,
+     "ok": true,
+     "detail": "fit 0.41"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO DE ENFERMAGEM - SRT",
+     "lane": 2,
+     "start_s": 23.516,
+     "end_s": 24.376,
+     "ok": true,
+     "detail": "fit 0.34"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO DE ENFERMAGEM - UPA",
+     "lane": 1,
+     "start_s": 23.618,
+     "end_s": 24.422,
+     "ok": true,
+     "detail": "fit 0.42"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.161,
+     "ms": 1158,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermagem&limit=12&offset=0&type=vacancy_type_internship&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 20460,
+     "como": "consulta ao portal Gupy: enfermagem [estagio] p1",
+     "achou": {
+      "vagas": 7,
+      "amostra": [
+       "ESTAGIARIO ENFERMAGEM - PRONTO SOCORRO ADULTO / SP (SOROCABA) ",
+       "ESTAGIARIO ENFERMAGEM - CLINICA MEDICA / SP (SOROCABA) ",
+       "ESTAGIARIO ENFERMAGEM - CENTRO CIRURGICO / SP (JUNDIAI)",
+       "ESTAGIARIO ENFERMAGEM - CENTRO CIRURGICO / SP (SOROCABA)"
+      ]
+     }
+    },
+    {
+     "t": 1.323,
+     "ms": 1582,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermeiro&limit=12&offset=0&type=vacancy_type_internship&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: enfermeiro [estagio] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 2.905,
+     "ms": 1245,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermagem&limit=12&offset=0&type=vacancy_type_internship",
+     "status": 200,
+     "bytes": 28205,
+     "como": "consulta ao portal Gupy: enfermagem [estagio] [BR] p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS",
+       "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS - EXCLUSIVA PARA ES…",
+       "SESI - Estágio Técnico em Enfermagem - SESI Saúde Vitória",
+       "ESTAGIARIO ENFERMAGEM - PRONTO SOCORRO ADULTO / SP (SOROCABA) "
+      ]
+     }
+    },
+    {
+     "t": 4.155,
+     "ms": 997,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermagem&limit=12&offset=12&type=vacancy_type_internship",
+     "status": 200,
+     "bytes": 29637,
+     "como": "consulta ao portal Gupy: enfermagem [estagio] [BR] p2",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Estágio de Enfermagem / CEDIP SJP",
+       "Estágio em [Enfermagem] | Alagoas",
+       "Estágio Nível Superior em Enfermagem - Central de Material Esteriliza…",
+       "Estágio em Enfermagem | Feira de Santana"
+      ]
+     }
+    },
+    {
+     "t": 5.157,
+     "ms": 1717,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermeiro&limit=12&offset=0&type=vacancy_type_internship",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: enfermeiro [estagio] [BR] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 0.167,
+     "ms": 7085,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Enfermagem+S%C3%A3o+Paulo&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6808
+    },
+    {
+     "t": 0.165,
+     "ms": 7109,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+est%C3%A1gio+Enfermagem+S%C3%A3o+Paulo&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 9247
+    },
+    {
+     "t": 7.303,
+     "ms": 1219,
+     "etapa": "E5",
+     "fonte": "bp.org.br",
+     "url": "https://www.bp.org.br/robots.txt",
+     "status": 200,
+     "bytes": 394
+    },
+    {
+     "t": 7.294,
+     "ms": 1251,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 7.319,
+     "ms": 1230,
+     "etapa": "E5",
+     "fonte": "santacasasp.org.br",
+     "url": "https://santacasasp.org.br/robots.txt",
+     "status": 200,
+     "bytes": 225
+    },
+    {
+     "t": 7.294,
+     "ms": 1296,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 7.358,
+     "ms": 1491,
+     "etapa": "E5",
+     "fonte": "spdm.org.br",
+     "url": "https://spdm.org.br/robots.txt",
+     "status": 200,
+     "bytes": 542
+    },
+    {
+     "t": 7.296,
+     "ms": 1618,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+enfermagem&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 5637,
+     "como": "consulta ao portal Gupy: estagio enfermagem p1",
+     "achou": {
+      "vagas": 2,
+      "amostra": [
+       "ESTÁGIO DE ENFERMAGEM - INDAIATUBA",
+       "ESTÁGIO DE ENFERMAGEM - SUMARE"
+      ]
+     }
+    },
+    {
+     "t": 8.549,
+     "ms": 984,
+     "etapa": "E5",
+     "fonte": "santacasasp.org.br",
+     "url": "https://santacasasp.org.br/trabalhe-conosco/",
+     "status": 200,
+     "bytes": 118743,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Trabalhe conosco - Santa Casa de São Paulo",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 50,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.523,
+     "ms": 1333,
+     "etapa": "E5",
+     "fonte": "bp.org.br",
+     "url": "https://www.bp.org.br/institucional/trabalhe-conosco",
+     "status": 200,
+     "bytes": 99539,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Trabalhe Conosco – BP – A Beneficência Portuguesa de São Paulo",
+      "jsonld_vagas": 0,
+      "ats": "gupy",
+      "feeds": 0,
+      "links_de_vaga": 3,
+      "links": 159,
+      "amostra": [
+       "viva365",
+       "oportunidades-internas",
+       "pessoas-com-deficiencia"
+      ]
+     }
+    },
+    {
+     "t": 7.339,
+     "ms": 2653,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=estagio+enfermagem+Sao+Paulo+site%3Ajobs.com.br&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7106
+    },
+    {
+     "t": 8.545,
+     "ms": 1518,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-estagio-enfermagem-em-sp/",
+     "status": 200,
+     "bytes": 69975,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE ESTAGIO ENFERMAGEM EM São Paulo / SP",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 62,
+      "links": 160,
+      "amostra": [
+       "Nube - Estágio na área de Enfermagem - OE 379975",
+       "ESTÁGIO EM ENFERMAGEM - REDE AMÉRICAS (SÃO PAULO/PINHEIROS)",
+       "ESTÁGIO DE ENFERMAGEM - INDAIATUBA",
+       "Nube - Oportunidade de Estágio em Enfermagem - 393071"
+      ]
+     }
+    },
+    {
+     "t": 7.409,
+     "ms": 2832,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=estagio+enfermagem+hospital+SP&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7091
+    },
+    {
+     "t": 7.457,
+     "ms": 2927,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=programa+estagio+enfermagem+SP&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7401
+    },
+    {
+     "t": 8.914,
+     "ms": 1525,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+clinico&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 14979,
+     "como": "consulta ao portal Gupy: estagio clinico p1",
+     "achou": {
+      "vagas": 5,
+      "amostra": [
+       "PESSOA ESTAGIARIA EM PESQUISA CLINICA - FARMACIA ",
+       "Estágio de Psicologia (Clínica Especializada ABA) - Hospital Vera Cruz",
+       "Estágio Remunerado Clínica Médica SP - Diversas Unidades",
+       "Estágio Clínica Médica SP - Diversas Unidades"
+      ]
+     }
+    },
+    {
+     "t": 8.85,
+     "ms": 1814,
+     "etapa": "E5",
+     "fonte": "spdm.org.br",
+     "url": "https://spdm.org.br/trabalhe-conosco/",
+     "status": 200,
+     "bytes": 340037,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Trabalhe Conosco - SPDM Saúde",
+      "jsonld_vagas": 0,
+      "ats": "gupy",
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 631,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.591,
+     "ms": 2956,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/estagio-enfermagem/sao-paulo-sp",
+     "status": 200,
+     "bytes": 112341,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de estagio enfermagem em São Paulo - SP | Sólides Vagas",
+      "jsonld_vagas": 2,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "Supervisor de Estágio de Enfermagem",
+       "Estagiária biomedicina"
+      ]
+     }
+    },
+    {
+     "t": 10.054,
+     "ms": 1743,
+     "etapa": "E5",
+     "fonte": "bp.org.br",
+     "url": "https://www.bp.org.br/sitemap.xml",
+     "status": 200,
+     "bytes": 594
+    },
+    {
+     "t": 10.259,
+     "ms": 1876,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-estagio-enfermagem-em-sp/2/",
+     "status": 200,
+     "bytes": 69533,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "MONITOR ESTAGIO ENFERMAGEM - OSASCO",
+       "MONITOR ESTAGIO ENFERMAGEM - CAMPINAS/OURO VERDE",
+       "MONITOR ESTAGIO ENFERMAGEM - CAMPINAS /OURO VERDE",
+       "Estágio de Enfermagem"
+      ]
+     }
+    },
+    {
+     "t": 9.85,
+     "ms": 2319,
+     "etapa": "E5",
+     "fonte": "santacasasp.org.br",
+     "url": "https://santacasasp.org.br/feed/",
+     "status": 200,
+     "bytes": 34635,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 10,
+      "itens_de_vaga": 0,
+      "amostra": [
+       "Santa Casa de São Paulo agradece o apoio do Deputado Estadual Paulo F…",
+       "Santa Casa de São Paulo agradece o apoio do Deputado Federal Alfredin…",
+       "Santa Casa de São Paulo agradece o apoio do Deputado Federal Gilberto…",
+       "Santa Casa de São Paulo agradece o apoio do Deputado Leonardo Siqueira"
+      ]
+     }
+    },
+    {
+     "t": 10.858,
+     "ms": 1551,
+     "etapa": "E5",
+     "fonte": "bp.org.br",
+     "url": "https://www.bp.org.br/institucional/trabalhe-conosco/oportunidades-internas",
+     "status": 200,
+     "bytes": 85326,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Oportunidades Internas – BP – A Beneficência Portuguesa de São Paulo",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 148,
+      "amostra": []
+     }
+    },
+    {
+     "t": 10.454,
+     "ms": 2109,
+     "etapa": "E5",
+     "fonte": "bp.org.br",
+     "url": "https://www.bp.org.br/institucional/trabalhe-conosco/viva365",
+     "status": 200,
+     "bytes": 88720,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Viva 365 - Programa de qualidade de vida da BP – BP – A Beneficência Portuguesa ",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 148,
+      "amostra": []
+     }
+    },
+    {
+     "t": 10.254,
+     "ms": 2353,
+     "etapa": "E5",
+     "fonte": "santacasasp.org.br",
+     "url": "https://santacasasp.org.br/sitemap_index.xml",
+     "status": 200,
+     "bytes": 1590
+    },
+    {
+     "t": 11.282,
+     "ms": 1440,
+     "etapa": "E5",
+     "fonte": "bp.org.br",
+     "url": "https://www.bp.org.br/institucional/trabalhe-conosco/",
+     "status": 200,
+     "bytes": 99540,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Trabalhe Conosco – BP – A Beneficência Portuguesa de São Paulo",
+      "jsonld_vagas": 0,
+      "ats": "gupy",
+      "feeds": 0,
+      "links_de_vaga": 3,
+      "links": 159,
+      "amostra": [
+       "viva365",
+       "oportunidades-internas",
+       "pessoas-com-deficiencia"
+      ]
+     }
+    },
+    {
+     "t": 11.533,
+     "ms": 1561,
+     "etapa": "E6",
+     "fonte": "spdmpais.gupy.io",
+     "url": "https://spdmpais.gupy.io/robots.txt",
+     "status": 200,
+     "bytes": 113
+    },
+    {
+     "t": 12.25,
+     "ms": 1214,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-estagio-enfermagem-em-sp/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 13.095,
+     "ms": 1312,
+     "etapa": "E6",
+     "fonte": "spdmpais.gupy.io",
+     "url": "https://spdmpais.gupy.io/",
+     "status": 200,
+     "bytes": 395472,
+     "como": "coleta: pagina de vagas da empresa na Gupy",
+     "achou": {
+      "vagas": 159,
+      "amostra": [
+       "ACOMPANHANTE COMUNITARIO - SRT",
+       "ACOMPANHANTE COMUNITÁRIO - SRT",
+       "AGENTE DE PROMOÇÃO AMBIENTAL - UBS",
+       "AGENTE DE PROMOÇÃO AMBIENTAL - UBS"
+      ]
+     }
+    },
+    {
+     "t": 13.464,
+     "ms": 952,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-estagio-enfermagem-em-sp/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-estagio-enfermagem-em-sp/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/estagio-enfermagem/sao-paulo-sp"
+   },
+   "consultas": [
+    {
+     "query": "vagas estágio Enfermagem São Paulo",
+     "status": "OK",
+     "n_resultados": 12,
+     "detalhe": "12 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.linkedin.com/jobs/est%C3%A1gio-enfermagem-s%C3%A3o-paulo-vagas-s%C3%A3o-paulo",
+       "title": "Vagas de Estágio Enfermagem São Paulo em São Paulo, São Paulo, Brasil ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-est%C3%A1gio-enfermagem-em-S%C3%A3o-Paulo",
+       "title": "Vagas de emprego para estágio enfermagem em São Paulo | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/est%C3%A1gio-enfermagem-vagas-s%C3%A3o-paulo",
+       "title": "Vagas de Estágio Enfermagem em São Paulo, São Paulo, Brasil (3,000 ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/s%C3%A3o-paulo-est%C3%A1gio-em-enfermagem-vagas-SRCH_IL.0,9_IC2479061_KO10,31.htm",
+       "title": "46 vagas de estágio em enfermagem – São Paulo, SP | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/estagio-em-enfermagem/sp/",
+       "title": "Vagas de emprego de Estagio em enfermagem em São Paulo | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-est%c3%a1gio-enfermagem-l-s%c3%a3o-paulo,-sp-vagas.html?vjk=822de3e278af3cf0",
+       "title": "Vagas de Estágio Enfermagem em São Paulo, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-estagio-enfermagem-sp",
+       "title": "Vagas de emprego para estagio enfermagem sp | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-est%C3%A1gio-enfermagem-l-s%C3%A3o-paulo,-sp-vagas.html?vjk=822de3e278af3cf0",
+       "title": "Vagas de Estágio Enfermagem em São Paulo, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/est%C3%A1gio-em-enfermagem-vagas-SRCH_IC2479061_KO0,21.htm",
+       "title": "48 vagas de estágio em enfermagem – São Paulo, SP | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/s%C3%A3o-paulo/est%C3%A1gio-em-enfermagem",
+       "title": "São Paulo - 40 vagas para estágio enfermagem | Dezembro 2026 | Adzuna ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-est%c3%a1gio-em-enfermagem-l-s%c3%a3o-paulo,-sp-vagas.html",
+       "title": "Vagas: estágio em enfermagem - São Paulo, SP - Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-est%C3%A1gio-em-enfermagem-l-s%C3%A3o-paulo,-sp-vagas.html",
+       "title": "Vagas: estágio em enfermagem - São Paulo, SP - Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Enfermagem São Paulo",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 1,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://portal.coren-sp.gov.br/oportunidades/",
+       "title": "Arquivo Oportunidades - Coren-SP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://spdm.org.br/trabalhe-conosco/",
+       "title": "Trabalhe Conosco - SPDM Saúde",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.seconci-sp.org.br/trabalhe-conosco",
+       "title": "Trabalhe conosco - Seconci-SP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-enfermeiro-em-sao-paulo-sp",
+       "title": "61 vagas de emprego para enfermeiro em sao paulo sp",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/enfermeiro-vagas-s%C3%A3o-paulo",
+       "title": "Vagas de Enfermeiro em São Paulo, São Paulo, Brasil (910 vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://11care.pandape.infojobs.com.br/",
+       "title": "11CARE - Trabalhe Conosco | Pandapé",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-enfermeiro-em-sao-paulo",
+       "title": "Vagas de emprego para enfermeiro em São Paulo | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=enfermeiro&state=S%C3%A3o%20Paulo",
+       "title": "Vagas de enfermeiro em São Paulo | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bp.org.br/institucional/trabalhe-conosco",
+       "title": "Trabalhe Conosco – BP – A Beneficência Portuguesa de São Paulo",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://santacasasp.org.br/trabalhe-conosco/",
+       "title": "Trabalhe conosco - Santa Casa de São Paulo",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "estagio enfermagem Sao Paulo site:jobs.com.br",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://portal.ciee.org.br/",
+       "title": "Estágios e Jovem Aprendiz | CIEE - Oportunidades para o Futuro - CIEE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://carreiras.iel.org.br/ES",
+       "title": "Início | IEL Espírito Santo",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.superestagios.com.br/index/",
+       "title": "Super Estágios | Contrate estagiários: recrutamento sem custo",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=est%C3%A1gio",
+       "title": "Vagas de estágio | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.ciadeestagios.com.br/",
+       "title": "Companhia de Estágios - Faz o amanhã",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.tjes.jus.br/category/s1-front-page/vagas-estagio/",
+       "title": "TJES » Vagas de estágio",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.ciee.org.br/quero-uma-vaga/estagio/",
+       "title": "Estágio - Encontre a vaga que completa você - CIEE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://estagioitauunibanco.com.br/",
+       "title": "Estágio Itaú Unibanco 2026",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/ESTAGIO/",
+       "title": "Vagas de emprego de ESTAGIO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-est%c3%a1gio-vagas.html",
+       "title": "Vagas de Estágio | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-est%C3%A1gio-vagas.html",
+       "title": "Vagas de Estágio | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "estagio enfermagem hospital SP",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://portal.ciee.org.br/",
+       "title": "Estágios e Jovem Aprendiz | CIEE - Oportunidades para o Futuro - CIEE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://carreiras.iel.org.br/ES",
+       "title": "Início | IEL Espírito Santo",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.superestagios.com.br/index/",
+       "title": "Super Estágios | Contrate estagiários: recrutamento sem custo",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=est%C3%A1gio",
+       "title": "Vagas de estágio | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.ciadeestagios.com.br/",
+       "title": "Companhia de Estágios - Faz o amanhã",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.tjes.jus.br/category/s1-front-page/vagas-estagio/",
+       "title": "TJES » Vagas de estágio",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.ciee.org.br/quero-uma-vaga/estagio/",
+       "title": "Estágio - Encontre a vaga que completa você - CIEE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://estagioitauunibanco.com.br/",
+       "title": "Estágio Itaú Unibanco 2026",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/ESTAGIO/",
+       "title": "Vagas de emprego de ESTAGIO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-est%c3%a1gio-vagas.html",
+       "title": "Vagas de Estágio | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-est%C3%A1gio-vagas.html",
+       "title": "Vagas de Estágio | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "programa estagio enfermagem SP",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 9,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://programa.design/",
+       "title": "Interior Design Project Management Software | Programa",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf",
+       "title": "Download do Programa de Imposto de Renda — Receita Federal",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.dicio.com.br/programa/",
+       "title": "Programa - Dicio, Dicionário Online de Português",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://conceito.de/programa",
+       "title": "Programa - O que é, conceito e definição",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://pt.m.wikipedia.org/wiki/Programa_de_computador",
+       "title": "Programa de computador – Wikipédia, a enciclopédia livre",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://support.microsoft.com/pt-br/windows/apps/uninstall-or-remove-apps-and-programs-in-windows",
+       "title": "Desinstalar ou remover aplicações e programas no Windows",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://learn.microsoft.com/pt-br/answers/questions/4039311/arquivo-program-na-aba-de-inicializar-do-gerenciad",
+       "title": "Arquivo \"program\" na aba de inicializar do Gerenciador de Tarefas?",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/mds/pt-br/acoes-e-programas",
+       "title": "Ações e programas — Ministério do Desenvolvimento e ... - gov",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portuguesaletra.com/duvidas/programa-ou-progama/",
+       "title": "Programa ou progama? - Português à Letra",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www8.receita.fazenda.gov.br/SimplesNacional/Aplicacoes/ATSPO/pgmei.app/home",
+       "title": "PGMEI - Programa Gerador de DAS do Microempreendedor Individual",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-estagio-enfermagem-em-sp/",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 10.254,
+      "end_s": 14.418
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-estagio-enfermagem-em-sp/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-estagio-enfermagem-em-sp/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 7.293,
+     "e5_end_s": 10.254,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/estagio-enfermagem/sao-paulo-sp",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 2,
+      "vagas": 2,
+      "start_s": 11.792,
+      "end_s": 11.792
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/estagio-enfermagem/sao-paulo-sp",
+     "detalhe": "2 JobPosting em https://vagas.solides.com.br/vagas/estagio-enfermagem/sao-paulo-sp",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 7.294,
+     "e5_end_s": 11.79,
+     "fonte_valida": true
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/est%C3%A1gio-enfermagem-s%C3%A3o-paulo-vagas-s%C3%A3o-paulo",
+     "queries": [
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-de-est%C3%A1gio-enfermagem-em-S%C3%A3o-Paulo",
+     "queries": [
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/s%C3%A3o-paulo-est%C3%A1gio-em-enfermagem-vagas-SRCH_IL.0,9_IC2479061_KO10,31.htm",
+     "queries": [
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/estagio-em-enfermagem/sp/",
+     "queries": [
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "estagio enfermagem Sao Paulo site:jobs.com.br",
+      "estagio enfermagem hospital SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/q-est%c3%a1gio-enfermagem-l-s%c3%a3o-paulo,-sp-vagas.html?vjk=822de3e278af3cf0",
+     "queries": [
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo",
+      "estagio enfermagem Sao Paulo site:jobs.com.br",
+      "estagio enfermagem Sao Paulo site:jobs.com.br",
+      "estagio enfermagem hospital SP",
+      "estagio enfermagem hospital SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "adzuna.com.br",
+     "host": "adzuna.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.adzuna.com.br/s%C3%A3o-paulo/est%C3%A1gio-em-enfermagem",
+     "queries": [
+      "vagas estágio Enfermagem São Paulo",
+      "vagas estágio Enfermagem São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 160,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.coren-sp.gov.br",
+     "host": "portal.coren-sp.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.coren-sp.gov.br/oportunidades/",
+     "queries": [
+      "trabalhe conosco Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 3,
+      "vence": "2027-01-10T08:34:01",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "spdm.org.br",
+     "host": "spdm.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://spdm.org.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "ATS_API",
+     "ats": "gupy",
+     "slug": "spdmpais",
+     "e6": {
+      "status": "OK",
+      "detalhe": "1 vagas de outro local descartadas",
+      "total_na_fonte": 159,
+      "vagas": 50,
+      "start_s": 11.533,
+      "end_s": 14.475,
+      "descartadas_local": 1
+     },
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://spdm.org.br/trabalhe-conosco/",
+     "detalhe": "ATS gupy slug spdmpais",
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 7.296,
+     "e5_end_s": 11.532,
+     "fonte_valida": true
+    },
+    {
+     "key": "seconci-sp.org.br",
+     "host": "seconci-sp.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.seconci-sp.org.br/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 5,
+      "vence": "2027-01-10T08:34:01",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "11care.pandape.infojobs.com.br",
+     "host": "11care.pandape.infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://11care.pandape.infojobs.com.br/",
+     "queries": [
+      "trabalhe conosco Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.gupy.io",
+     "host": "portal.gupy.io",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.gupy.io/job-search/term=enfermeiro&state=S%C3%A3o%20Paulo",
+     "queries": [
+      "trabalhe conosco Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo",
+      "estagio enfermagem Sao Paulo site:jobs.com.br",
+      "estagio enfermagem hospital SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ja conectada (E3a: Gupy portal)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "bp.org.br",
+     "host": "bp.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.bp.org.br/institucional/trabalhe-conosco",
+     "queries": [
+      "trabalhe conosco Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bp.org.br/institucional/trabalhe-conosco",
+     "detalhe": "4 pag. lidas, sem ATS/JSON-LD/sitemap/feed; link de ATS gupy slug vemserbp ignorado (pagina de lista; slug nao lembra o site)",
+     "ats_ignorado": [
+      "gupy",
+      "vemserbp"
+     ],
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 5,
+     "e5_start_s": 7.294,
+     "e5_end_s": 13.206,
+     "fonte_valida": false
+    },
+    {
+     "key": "santacasasp.org.br",
+     "host": "santacasasp.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://santacasasp.org.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Enfermagem São Paulo",
+      "trabalhe conosco Enfermagem São Paulo"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://santacasasp.org.br/trabalhe-conosco/",
+     "detalhe": "desistencia antecipada: pagina de vagas estatica (1 pag.) sem ATS/JSON-LD/feed, sem lista de vagas e sem sitemap de vagas; nao explorou outros caminhos",
+     "paginas_lidas": 1,
+     "requisicoes_e5": 3,
+     "desistencia_antecipada": true,
+     "e5_start_s": 7.295,
+     "e5_end_s": 12.611,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.ciee.org.br",
+     "host": "portal.ciee.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.ciee.org.br/",
+     "queries": [
+      "estagio enfermagem Sao Paulo site:jobs.com.br",
+      "estagio enfermagem Sao Paulo site:jobs.com.br",
+      "estagio enfermagem hospital SP",
+      "estagio enfermagem hospital SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "carreiras.iel.org.br",
+     "host": "carreiras.iel.org.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://carreiras.iel.org.br/ES",
+     "queries": [
+      "estagio enfermagem Sao Paulo site:jobs.com.br",
+      "estagio enfermagem hospital SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "superestagios.com.br",
+     "host": "superestagios.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.superestagios.com.br/index/",
+     "queries": [
+      "estagio enfermagem Sao Paulo site:jobs.com.br",
+      "estagio enfermagem hospital SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ciadeestagios.com.br",
+     "host": "ciadeestagios.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.ciadeestagios.com.br/",
+     "queries": [
+      "estagio enfermagem Sao Paulo site:jobs.com.br",
+      "estagio enfermagem hospital SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "tjes.jus.br",
+     "host": "tjes.jus.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.tjes.jus.br/category/s1-front-page/vagas-estagio/",
+     "queries": [
+      "estagio enfermagem Sao Paulo site:jobs.com.br",
+      "estagio enfermagem hospital SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "estagioitauunibanco.com.br",
+     "host": "estagioitauunibanco.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://estagioitauunibanco.com.br/",
+     "queries": [
+      "estagio enfermagem Sao Paulo site:jobs.com.br",
+      "estagio enfermagem hospital SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "programa.design",
+     "host": "programa.design",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://programa.design/",
+     "queries": [
+      "programa estagio enfermagem SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 8,
+      "vence": "2027-01-10T01:09:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf",
+     "queries": [
+      "programa estagio enfermagem SP",
+      "programa estagio enfermagem SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "dicio.com.br",
+     "host": "dicio.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.dicio.com.br/programa/",
+     "queries": [
+      "programa estagio enfermagem SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 5,
+      "vence": "2027-01-10T08:25:13"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "conceito.de",
+     "host": "conceito.de",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://conceito.de/programa",
+     "queries": [
+      "programa estagio enfermagem SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 6,
+      "vence": "2027-01-10T08:54:32"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "pt.m.wikipedia.org",
+     "host": "pt.m.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pt.m.wikipedia.org/wiki/Programa_de_computador",
+     "queries": [
+      "programa estagio enfermagem SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "support.microsoft.com",
+     "host": "support.microsoft.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://support.microsoft.com/pt-br/windows/apps/uninstall-or-remove-apps-and-programs-in-windows",
+     "queries": [
+      "programa estagio enfermagem SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "learn.microsoft.com",
+     "host": "learn.microsoft.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://learn.microsoft.com/pt-br/answers/questions/4039311/arquivo-program-na-aba-de-inicializar-do-gerenciad",
+     "queries": [
+      "programa estagio enfermagem SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portuguesaletra.com",
+     "host": "portuguesaletra.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portuguesaletra.com/duvidas/programa-ou-progama/",
+     "queries": [
+      "programa estagio enfermagem SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "www8.receita.fazenda.gov.br",
+     "host": "www8.receita.fazenda.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www8.receita.fazenda.gov.br/SimplesNacional/Aplicacoes/ATSPO/pgmei.app/home",
+     "queries": [
+      "programa estagio enfermagem SP"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "ESTAGIARIO ENFERMAGEM - PRONTO SOCORRO ADULTO / SP (SOROCABA)",
+     "company": "Página de Carreira",
+     "location": "Sorocaba, São Paulo",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwNDA4NjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O profissional terá um papel fundamental no monitoramento, acolhimento e acompanhamento dos pacientes, contribuindo para a prevenção de agravos, identificação de intercorrências e fortalecimento da continuidade do cuidado.Responsabilidades e atribuiçõesAuxiliar no acolhimento e atendimento dos paci…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Sorocaba",
+     "new_source": false,
+     "rank": 0,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 1.323,
+     "e7_end_s": 2.706,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTAGIARIO ENFERMAGEM - CLINICA MEDICA / SP (SOROCABA)",
+     "company": "Página de Carreira",
+     "location": "Sorocaba, São Paulo",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwNDA3NzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O profissional terá um papel fundamental no monitoramento, acolhimento e acompanhamento dos pacientes, contribuindo para a prevenção de agravos, identificação de intercorrências e fortalecimento da continuidade do cuidado.Responsabilidades e atribuiçõesApoiar o enfermeiro nas atividades assistencia…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Sorocaba",
+     "new_source": false,
+     "rank": 1,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 1.323,
+     "e7_end_s": 2.77,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTAGIARIO ENFERMAGEM - CENTRO CIRURGICO / SP (JUNDIAI)",
+     "company": "Página de Carreira",
+     "location": "Jundiaí, São Paulo",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwNDA2NTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O profissional terá um papel fundamental no monitoramento, acolhimento e acompanhamento dos pacientes, contribuindo para a prevenção de agravos, identificação de intercorrências e fortalecimento da continuidade do cuidado.Responsabilidades e atribuiçõesApoiar o enfermeiro nas atividades assistencia…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Jundiaí",
+     "new_source": false,
+     "rank": 2,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 1.323,
+     "e7_end_s": 2.663,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTAGIARIO ENFERMAGEM - CENTRO CIRURGICO / SP (SOROCABA)",
+     "company": "Página de Carreira",
+     "location": "Sorocaba, São Paulo",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwMzkzODAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O profissional terá um papel fundamental no monitoramento, acolhimento e acompanhamento dos pacientes, contribuindo para a prevenção de agravos, identificação de intercorrências e fortalecimento da continuidade do cuidado.Responsabilidades e atribuiçõesApoiar o enfermeiro nas atividades assistencia…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Sorocaba",
+     "new_source": false,
+     "rank": 3,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 1.323,
+     "e7_end_s": 2.66,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagiário de Enfermagem - Educação Continuada - Evangélico Hospital",
+     "company": "Carreiras Evangélico Hospital",
+     "location": "Sorocaba, São Paulo",
+     "url": "https://evangelicohospital.gupy.io/job/eyJqb2JJZCI6MTI5MzUzMzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Hospital Care, chegou em Sorocaba-SP por meio do Evangélico Hospital no ano de 2021. Com mais de 90 anos de história, tradição e credibilidade, o Evangélico Hospital de Sorocaba possui uma infraestrutura completa, com tecnologia de ponta e profissionais altamente qualificados para a realização de…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Sorocaba",
+     "new_source": false,
+     "rank": 4,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 1.324,
+     "e7_end_s": 2.677,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTÁGIO DE ENFERMAGEM - INDAIATUBA",
+     "company": "Grupo Diagmed - Unidade: Indaiatuba",
+     "location": "Indaiatuba, São Paulo",
+     "url": "https://diagmedindaiatuba.gupy.io/job/eyJqb2JJZCI6MTI4MDQxMDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O Grupo Diagmed construiu sua história por meio do pioneirismo e da persistência. Com 30 anos de atuação no mercado, sempre investimos em tecnologia de última geração e em uma equipe de profissionais altamente capacitados, sendo reconhecidos por atender às necessidades individuais de cada paciente …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Indaiatuba",
+     "new_source": false,
+     "rank": 5,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 1.324,
+     "e7_end_s": 2.701,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTÁGIO DE ENFERMAGEM - SUMARE",
+     "company": "Grupo Diagmed - Unidade: Sumaré",
+     "location": "Sumaré, São Paulo",
+     "url": "https://diagmedsumare.gupy.io/job/eyJqb2JJZCI6MTI4MTQyMDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O Grupo Diagmed construiu sua história por meio do pioneirismo e da persistência. Com 30 anos de atuação no mercado, sempre investimos em tecnologia de última geração e em uma equipe de profissionais altamente capacitados, sendo reconhecidos por atender às necessidades individuais de cada paciente …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Sumaré",
+     "new_source": false,
+     "rank": 6,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 1.324,
+     "e7_end_s": 2.654,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS",
+     "company": "Santa Casa da Bahia",
+     "location": "Salvador, Bahia",
+     "url": "https://santacasaba.gupy.io/job/eyJqb2JJZCI6MTMwNDU5MjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos uma instituição que tem a tradição e inovação como pilares. A Santa Casa da Bahia é uma associação beneficente de assistência social, que se propõe ao exercício da caridade e prestação de serviços nas áreas de saúde, ensino e pesquisa, cultura, assistência social e educação, sem subordinação …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 0,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 5.158,
+     "e7_end_s": 6.694,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "ESTÁGIO EM ENFERMAGEM - ANALISE DE CONTAS MÉDICAS - EXCLUSIVA PARA ESTUDANTES DA FACULDADE SANTA CASA",
+     "company": "Indicação Alunos Faculdade Santa Casa",
+     "location": "Salvador, Bahia",
+     "url": "https://indicacaofaculdadesantacasaba.gupy.io/job/eyJqb2JJZCI6MTMwNDU4MzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos uma instituição que tem a tradição e inovação como pilares. A Santa Casa da Bahia é uma associação beneficente de assistência social, que se propõe ao exercício da caridade e prestação de serviços nas áreas de saúde, ensino e pesquisa, cultura, assistência social e educação, sem subordinação …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 1,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 5.158,
+     "e7_end_s": 6.652,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "SESI - Estágio Técnico em Enfermagem - SESI Saúde Vitória",
+     "company": "FINDES",
+     "location": "Vitória, Espírito Santo",
+     "url": "https://findes.gupy.io/job/eyJqb2JJZCI6MTMwMjY3NjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Um time que transforma o Espírito Santo!Acreditamos na força da indústria para desenvolver o nosso Estado. Somos pessoas colaboradoras que entregam soluções em educação, saúde, segurança, tecnologia, inovação, inteligência estratégica e formação de lideranças.Nossos valoresRespeitamos as pessoas e …",
+     "remote": false,
+     "uf": "Espírito Santo",
+     "city": "Vitória",
+     "new_source": false,
+     "rank": 2,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.93,
+     "e7_start_s": 5.158,
+     "e7_end_s": 6.552,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "ESTAGIARIO ENFERMAGEM - PRONTO SOCORRO ADULTO / SC (BALNEÁRIO CAMBORIÚ)",
+     "company": "Página de Carreira",
+     "location": "Balneário Camboriú, Santa Catarina",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwMzk1MzQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O profissional terá um papel fundamental no monitoramento, acolhimento e acompanhamento dos pacientes, contribuindo para a prevenção de agravos, identificação de intercorrências e fortalecimento da continuidade do cuidado.Responsabilidades e atribuições Auxiliar no acolhimento e atendimento dos pac…",
+     "remote": false,
+     "uf": "Santa Catarina",
+     "city": "Balneário Camboriú",
+     "new_source": false,
+     "rank": 6,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 5.158,
+     "e7_end_s": 6.638,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "ESTAGIARIO ENFERMAGEM - CLINICA MEDICA / MG (BELO HORIZONTE)",
+     "company": "Página de Carreira",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwMzY3MjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O profissional terá um papel fundamental no monitoramento, acolhimento e acompanhamento dos pacientes, contribuindo para a prevenção de agravos, identificação de intercorrências e fortalecimento da continuidade do cuidado.Responsabilidades e atribuiçõesApoiar o enfermeiro nas atividades assistencia…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 8,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 5.158,
+     "e7_end_s": 6.646,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "ESTAGIARIO ENFERMAGEM - Pacientes Crônicos / RS (PORTO ALEGRE)",
+     "company": "Página de Carreira",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwMzU4MzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 9,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 5.158,
+     "e7_end_s": 6.527,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "ESTAGIARIO ENFERMAGEM - CLINICA MEDICA / RJ (RIO DE JANEIRO)",
+     "company": "Página de Carreira",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwMzQxMDEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O profissional terá um papel fundamental no monitoramento, acolhimento e acompanhamento dos pacientes, contribuindo para a prevenção de agravos, identificação de intercorrências e fortalecimento da continuidade do cuidado.Responsabilidades e atribuiçõesApoiar o enfermeiro nas atividades assistencia…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 10,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 5.159,
+     "e7_end_s": 6.608,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estágio Nível Superior em Enfermagem - Ambulatório Especializado",
+     "company": "Santa Casa BH",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://santacasabh.gupy.io/job/eyJqb2JJZCI6MTMwMDkyMzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Acompanhar a supervisão de enfermagem e auxiliar na demanda assistencial existente no setor, colocando em prática os conhecimentos adquiridos em sala de aula.Horário: 07h às 13h segunda a sexta-feiraBolsa: R$1.000,00Benefícios:Vale-transporte;Auxílio lanche;Parceria com restaurantes, drogarias, psi…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 11,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 5.159,
+     "e7_end_s": 6.604,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estágio de Enfermagem / CEDIP SJP",
+     "company": "Carreiras Pilar Hospital",
+     "location": "São José dos Pinhais, Paraná",
+     "url": "https://pilarhospital.gupy.io/job/eyJqb2JJZCI6MTI5Njk3MzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Desde 2020, o Pilar Hospital e a CEDIP integram o Grupo Hospital Care, holding fundada em 2017 com o propósito de transformar a saúde suplementar no Brasil por meio de um modelo inovador de gestão integrada, com atuação em polos estratégicos nos estados de São Paulo, Paraná e Santa Catarina.🏥 Com m…",
+     "remote": false,
+     "uf": "Paraná",
+     "city": "São José dos Pinhais",
+     "new_source": false,
+     "rank": 12,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 6.527,
+     "e7_end_s": 7.855,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estágio em [Enfermagem] | Alagoas",
+     "company": "Rede D'Or",
+     "location": "Maceió, Alagoas",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTMwMjcxODQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Faça parte da maior rede integrada de saúde privada da América Latina.Estamos em busca de estudantes para atuar como Estagiário(a) em Enfermagem, vivenciando uma experiência prática em ambiente hospitalar e desenvolvendo conhecimentos ao lado de profissionais referência em suas especialidades.O est…",
+     "remote": false,
+     "uf": "Alagoas",
+     "city": "Maceió",
+     "new_source": false,
+     "rank": 13,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 6.552,
+     "e7_end_s": 7.827,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estágio Nível Superior em Enfermagem - Central de Material Esterilizado",
+     "company": "Santa Casa BH",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://santacasabh.gupy.io/job/eyJqb2JJZCI6MTI5NjU0MDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Vivenciar atividades que contribuem para a formação do aluno, sob supervisão do enfermeiro imediato, buscando a compreensão da integração das disciplinas por meio da aplicação dos conhecimentos teóricos em atividades práticas onde situações-problema promovam a vivência em atribuições inerentes à ár…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 14,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 6.604,
+     "e7_end_s": 8.061,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estágio em Enfermagem | Feira de Santana",
+     "company": "Rede D'Or",
+     "location": "Feira de Santana, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTMwMTU4MzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Faça parte da maior rede integrada de saúde privada da América Latina.Estamos em busca de estudantes para atuar como Estagiário(a) em Enfermagem, vivenciando uma experiência prática em ambiente hospitalar e desenvolvendo conhecimentos ao lado de profissionais referência em suas especialidades.O est…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Feira de Santana",
+     "new_source": false,
+     "rank": 15,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 6.608,
+     "e7_end_s": 7.912,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estagiário de Técnico de Enfermagem Leiria",
+     "company": "Hospital de Olhos Leiria de Andrade",
+     "location": "Fortaleza, Ceará",
+     "url": "https://leiriadeandrade.gupy.io/job/eyJqb2JJZCI6MTMwMTA0MzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Está buscando uma oportunidade para começar sua carreira e aprender na prática em um ambiente acolhedor e cheio de propósito? Então vem conhecer essa vaga!Aqui, você terá a chance de desenvolver habilidades importantes como empatia, organização, comunicação e trabalho em equipe, sempre com o cuidad…",
+     "remote": false,
+     "uf": "Ceará",
+     "city": "Fortaleza",
+     "new_source": false,
+     "rank": 16,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.88,
+     "e7_start_s": 6.638,
+     "e7_end_s": 8.056,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "ESTÁGIO EM ENFERMAGEM DO TRABALHO - CAMPOS DOS GOYTACAZES",
+     "company": "Programa de Estágio Talentos Barcelos",
+     "location": "Campos dos Goytacazes, Rio de Janeiro",
+     "url": "https://talentosbarcelos.gupy.io/job/eyJqb2JJZCI6MTI5OTQzNDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Buscamos gente que compartilhe dos nossos valores, que zele pela simplicidade, respeito, ética e transparência. Que tenha prazer em servir, com qualidade e sustentabilidade.Valorizamos a diversidade, estimulamos o trabalho em equipe visando o aprendizado e compartilhamento de conhecimento, estimula…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Campos dos Goytacazes",
+     "new_source": false,
+     "rank": 17,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 6.646,
+     "e7_end_s": 8.035,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estagiário(a) de Enfermagem | Qualidade Dedicada | Hospital Proncor",
+     "company": "Rede D'Or",
+     "location": "Campo Grande, Mato Grosso do Sul",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI5ODA1ODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Mato Grosso do Sul",
+     "city": "Campo Grande",
+     "new_source": false,
+     "rank": 18,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 6.652,
+     "e7_end_s": 7.92,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estágio Nível Superior - Enfermagem - Especialidades Clínicas",
+     "company": "Santa Casa BH",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://santacasabh.gupy.io/job/eyJqb2JJZCI6MTI5NjI3MTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Vivenciar atividades que contribuem para a formação do aluno, buscando a compreensão da integração das disciplinas por meio da aplicação dos conhecimentos teóricos em atividades práticas onde situações-problema promovam a vivência e atribuições inerentes à área de atuação. Horário: De segunda a sex…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 19,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 6.694,
+     "e7_end_s": 8.066,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "ESTÁGIO EM ENFERMAGEM - REDE AMÉRICAS (RIO VERMELHO- SALVADOR/BA)",
+     "company": "Via de Acesso",
+     "location": "Salvador, Bahia",
+     "url": "https://viadeacesso.gupy.io/job/eyJqb2JJZCI6MTI5NjY3ODksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Rede Américas é a segunda maior rede hospitalar do Brasil, formada a partir da associação entre a Amil e a Dasa. Criada em 2025, tem como propósito oferecer uma jornada de saúde completa, ágil e humanizada.Com uma estrutura integrada e presença em diversos estados, a Rede reúne hospitais de refer…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 20,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 7.828,
+     "e7_end_s": 9.175,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estágio Nível Superior - Enfermagem - Ambulatório Oftalmológico",
+     "company": "Santa Casa BH",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://santacasabh.gupy.io/job/eyJqb2JJZCI6MTI5NDM3NDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Responder e operacionalizar procedimentos de enfermagem envolvendo setores de Urgência, Cirurgias, Ambulatórios, além de atividades de educação em saúde, observando o paciente como um todo e promovendo educação e promoção de saúde e assistência ao paciente, conforme normas técnicas adequadas, garan…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 21,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 7.855,
+     "e7_end_s": 9.042,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "ESTAGIARIO DE ENFERMAGEM - DIRETORIA TECNICA",
+     "company": "Grupo Orizonti",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://grupoorizonti.gupy.io/job/eyJqb2JJZCI6MTI5MTk1MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O Grupo Orizonti nasceu em 1994, fundado pelos médicos Amândio Soares Fernandes Júnior e Roberto Porto Fonseca – tendo como sócios, a partir de 2023, o doutor Ernane Bronzatti e Marcelo Guimarães. A primeira instalação inaugurada foi a clínica Oncomed, em Belo Horizonte (MG), especializada na preve…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 22,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.96,
+     "e7_start_s": 7.912,
+     "e7_end_s": 9.306,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Estágio Nível Superior em Enfermagem - Cuidados Clínicos - HSL",
+     "company": "Santa Casa BH",
+     "location": "Belo Horizonte, Minas Gerais",
+     "url": "https://santacasabh.gupy.io/job/eyJqb2JJZCI6MTI5MjQwODIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Vivenciar atividades que contribuem para a formação do aluno, buscando a compreensão da integração das disciplinas por meio da aplicação dos conhecimentos teóricos em atividades práticas onde situações -problema promovam a vivência em atribuições inerentes à área de atuação.Horário: De segunda a sá…",
+     "remote": false,
+     "uf": "Minas Gerais",
+     "city": "Belo Horizonte",
+     "new_source": false,
+     "rank": 23,
+     "term": "enfermagem",
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 7.92,
+     "e7_end_s": 9.234,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "PESSOA ESTAGIARIA EM PESQUISA CLINICA - FARMACIA",
+     "company": "Hospital Alemão Oswaldo Cruz",
+     "location": "São Paulo, São Paulo",
+     "url": "https://hospitaloswaldocruz.gupy.io/job/eyJqb2JJZCI6MTI5NjE0ODQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Todos os dias, nos dedicamos a garantir a melhor experiência e resultado em saúde aos nossos pacientes, com um time de mais de 3.000 colaboradores que acredita no cuidado pleno às pessoas e atua com qualidade, precisão e comprometimento.Aqui, incentivamos o protagonismo das carreiras de nossos prof…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 0,
+     "term": "estagio clinico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.03,
+     "e7_start_s": 10.443,
+     "e7_end_s": 12.403,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.14,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio de Psicologia (Clínica Especializada ABA) - Hospital Vera Cruz",
+     "company": "Carreiras Vera Cruz Hospital",
+     "location": "Campinas, São Paulo",
+     "url": "https://veracruzhospital.gupy.io/job/eyJqb2JJZCI6MTI4MjM4MDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Em 2017, a Companhia realizou seu primeiro investimento ao adquirir o Vera Cruz Hospital, localizado na cidade Campinas-SP, que com mais de 80 anos de atuação, é um dos mais tradicionais hospitais da cidade. O hospital atualmente conta com 11 salas cirúrgicas, 08 Leitos de Apoio Cirúrgico, 110 leit…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Campinas",
+     "new_source": false,
+     "rank": 1,
+     "term": "estagio clinico",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.02,
+     "e7_start_s": 10.443,
+     "e7_end_s": 12.417,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.02,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio Remunerado Clínica Médica SP - Diversas Unidades",
+     "company": "WeVets",
+     "location": "São Paulo, São Paulo",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NTAzODMzMSwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Estamos crescendo! Quer fazer parte deste crescimento também?Vem com a WeVets!Estamos oferecendo quatro vagas de estágio em Clínica Médica nas unidades Braz Leme (2 vagas) e Sena Madureira (2 vagas).Se você é apaixonado por pet, gosta de muitos desafios e é apaixonado por inovação, você já tem muit…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 2,
+     "term": "estagio clinico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.35,
+     "e7_start_s": 10.443,
+     "e7_end_s": 12.539,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.31,
+     "fit_nivel_acima": 0.14,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio Clínica Médica SP - Diversas Unidades",
+     "company": "WeVets",
+     "location": "São Paulo, São Paulo",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDgyNDc2MSwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Estamos crescendo! Quer fazer parte deste crescimento também?Vem com a WeVets!Estamos oferecendo seis vagas de estágio em Clínica Médica nas unidades Pompéia (2 vagas), Jabaquara (2 vagas) e Rebouças (2 vagas).Se você é apaixonado por pet, gosta de muitos desafios e é apaixonado por inovação, você …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 3,
+     "term": "estagio clinico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.33,
+     "e7_start_s": 10.443,
+     "e7_end_s": 12.324,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.09,
+     "fit_area_adjacente": 0.46,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio Remunerado Clínica Médica SP - Unidade Pompeia",
+     "company": "WeVets",
+     "location": "São Paulo, São Paulo",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDgwMjc3Nywic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Estamos crescendo! Quer fazer parte deste crescimento também? Vem com a WeVets! Estamos oferecendo Estágio em Clínica Médica na Unidade Pompei, para alunos de Medicina Veterinária.Se você é apaixonado por pet, gosta de muitos desafios e é apaixonado por inovação, você já tem muitos motivos para se …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 4,
+     "term": "estagio clinico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.02,
+     "e7_start_s": 10.443,
+     "e7_end_s": 12.321,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.04,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Supervisor de Estágio de Enfermagem",
+     "company": "Centro Universitário Católico Ítalo Brasileiro",
+     "location": "São Paulo, SP, BR",
+     "url": "https://italo.vagas.solides.com.br/vaga/no8V5UoGLN",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; O Centro Universitário Católico Ítalo Brasileiro é uma Instituição consolidada com mais de 70 anos de história, reconhecida por seu corpo docente altamente qualificado e sua tradição no ensino, que une práticas pedagógicas inovadoras com metodologias clássicas. O Centro Universitário Ca…",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 11.794,
+     "e7_end_s": 13.06,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.55,
+     "fit_area_adjacente": 0.63,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Estagiária biomedicina",
+     "company": "GIMI INSTITUTO DE RADIOLOGIA E ULTRASSONOGRAFIA LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://gimidiagnosticocombr.vagas.solides.com.br/vaga/606748",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 11.794,
+     "e7_end_s": 13.076,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.07,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Nube - Estágio na área de Enfermagem - OE 379975",
+     "company": "Empresa Confidencial",
+     "location": "São José dos Campos, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nube-estagio-na-area-de-enfermagem-oe-379975/sao-jose-dos-campos-sp/1497341/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nube - Estágio na área de Enfermagem - OE 379975 em São José dos Campos.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São José dos Campos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 14.423,
+     "e7_end_s": 15.611,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTÁGIO EM ENFERMAGEM - REDE AMÉRICAS (SÃO PAULO/PINHEIROS)",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-em-enfermagem-rede-americas-sao-paulo-pinheiros/sao-paulo-sp/1494529/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ESTÁGIO EM ENFERMAGEM - REDE AMÉRICAS (SÃO PAULO/PINHEIROS) em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.99,
+     "e7_start_s": 14.423,
+     "e7_end_s": 15.602,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTÁGIO DE ENFERMAGEM - INDAIATUBA",
+     "company": "Empresa Confidencial",
+     "location": "Indaiatuba, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-de-enfermagem-indaiatuba/indaiatuba-sp/1464589/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ESTÁGIO DE ENFERMAGEM - INDAIATUBA em Indaiatuba.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Indaiatuba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 14.423,
+     "e7_end_s": 15.645,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nube - Oportunidade de Estágio em Enfermagem - 393071",
+     "company": "Empresa Confidencial",
+     "location": "Santos, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nube-oportunidade-de-estagio-em-enfermagem-393071/santos-sp/1464231/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nube - Oportunidade de Estágio em Enfermagem - 393071 em Santos.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Santos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 14.423,
+     "e7_end_s": 15.667,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA ESTAGIO - ENFERMAGEM - RIBEIRÃO PRETO/SP",
+     "company": "Empresa Confidencial",
+     "location": "Ribeirão Preto, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-estagio-enfermagem-ribeirao-preto-sp/ribeirao-preto-sp/1461018/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA ESTAGIO - ENFERMAGEM - RIBEIRÃO PRETO/SP em Ribeirão Preto.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 14.423,
+     "e7_end_s": 15.675,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nube - Oportunidade de Estágio em Enfermagem - 391624",
+     "company": "Empresa Confidencial",
+     "location": "Sorocaba, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nube-oportunidade-de-estagio-em-enfermagem-391624/sorocaba-sp/1440578/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nube - Oportunidade de Estágio em Enfermagem - 391624 em Sorocaba.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Sorocaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 14.424,
+     "e7_end_s": 15.691,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nube - Oportunidade de Estágio em Enfermagem - 390398",
+     "company": "Empresa Confidencial",
+     "location": "Jundiaí, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nube-oportunidade-de-estagio-em-enfermagem-390398/jundiai-sp/1440577/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nube - Oportunidade de Estágio em Enfermagem - 390398 em Jundiaí.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Jundiaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 14.424,
+     "e7_end_s": 15.74,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nube - Estágio na área de Enfermagem - OE 347263",
+     "company": "Empresa Confidencial",
+     "location": "Mogi das Cruzes, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nube-estagio-na-area-de-enfermagem-oe-347263/mogi-das-cruzes-sp/1431167/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nube - Estágio na área de Enfermagem - OE 347263 em Mogi das Cruzes.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Mogi das Cruzes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 14.424,
+     "e7_end_s": 15.697,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nube - Oportunidade de Estágio em Enfermagem - 300976",
+     "company": "Empresa Confidencial",
+     "location": "São Bernardo do Campo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nube-oportunidade-de-estagio-em-enfermagem-300976/sao-bernardo-do-campo-sp/1420811/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nube - Oportunidade de Estágio em Enfermagem - 300976 em São Bernardo do Campo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Bernardo do Campo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 15.602,
+     "e7_end_s": 16.835,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Nube - Estágio na área de Enfermagem - 390398",
+     "company": "Empresa Confidencial",
+     "location": "Jundiaí, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/nube-estagio-na-area-de-enfermagem-390398/jundiai-sp/1413307/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Nube - Estágio na área de Enfermagem - 390398 em Jundiaí.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Jundiaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 15.611,
+     "e7_end_s": 16.88,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTAGIO EM ENFERMAGEM - SOROCABA/SP",
+     "company": "Empresa Confidencial",
+     "location": "Sorocaba, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-em-enfermagem-sorocaba-sp/sorocaba-sp/1390501/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ESTAGIO EM ENFERMAGEM - SOROCABA/SP em Sorocaba.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Sorocaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 15.645,
+     "e7_end_s": 16.936,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA ESTAGIO ENFERMAGEM",
+     "company": "Empresa Confidencial",
+     "location": "Sertãozinho, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-estagio-enfermagem/sertaozinho-sp/1381961/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA ESTAGIO ENFERMAGEM em Sertãozinho.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Sertãozinho",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 15.667,
+     "e7_end_s": 17.026,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTÁGIO EM ENFERMAGEM- REDE AMÉRICAS (SÃO PAULO/SP)",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-em-enfermagem-rede-americas-sao-paulo-sp/sao-paulo-sp/1327376/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ESTÁGIO EM ENFERMAGEM- REDE AMÉRICAS (SÃO PAULO/SP) em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.99,
+     "e7_start_s": 15.675,
+     "e7_end_s": 16.979,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MONITOR ESTAGIO - ENFERMAGEM - VALINHOS/SP",
+     "company": "Empresa Confidencial",
+     "location": "Valinhos, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/monitor-estagio-enfermagem-valinhos-sp/valinhos-sp/1279185/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MONITOR ESTAGIO - ENFERMAGEM - VALINHOS/SP em Valinhos.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Valinhos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 15.691,
+     "e7_end_s": 17.003,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA DE ESTAGIO ENFERMAGEM - SP - VALINHOS",
+     "company": "Empresa Confidencial",
+     "location": "Valinhos, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-de-estagio-enfermagem-sp-valinhos/valinhos-sp/1267274/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA DE ESTAGIO ENFERMAGEM - SP - VALINHOS em Valinhos.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Valinhos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 15.697,
+     "e7_end_s": 16.996,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MONITOR ESTAGIO ENFERMAGEM - CAMPINAS /OURO VERDE",
+     "company": "Empresa Confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/monitor-estagio-enfermagem-campinas-ouro-verde/campinas-sp/1258141/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MONITOR ESTAGIO ENFERMAGEM - CAMPINAS /OURO VERDE em Campinas.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 15.74,
+     "e7_end_s": 16.96,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTÁGIO ENFERMAGEM - REDE AMÉRICAS (SÃO PAULO/SP) MANHÃ",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-enfermagem-rede-americas-sao-paulo-sp-manha/sao-paulo-sp/1241806/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ESTÁGIO ENFERMAGEM - REDE AMÉRICAS (SÃO PAULO/SP) MANHÃ em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.99,
+     "e7_start_s": 16.836,
+     "e7_end_s": 17.984,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTÁGIO EM ENFERMAGEM",
+     "company": "Empresa Confidencial",
+     "location": "Valinhos, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-em-enfermagem/valinhos-sp/1236697/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ESTÁGIO EM ENFERMAGEM em Valinhos.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Valinhos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 16.88,
+     "e7_end_s": 18.035,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA ESTAGIO ENFERMAGEM - OSASCO",
+     "company": "Empresa Confidencial",
+     "location": "Osasco, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-estagio-enfermagem-osasco/osasco-sp/1217342/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA ESTAGIO ENFERMAGEM - OSASCO em Osasco.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Osasco",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 16.936,
+     "e7_end_s": 18.069,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MONITOR ESTAGIO ENFERMAGEM - OSASCO",
+     "company": "Empresa Confidencial",
+     "location": "Osasco, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/monitor-estagio-enfermagem-osasco/osasco-sp/1217337/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MONITOR ESTAGIO ENFERMAGEM - OSASCO em Osasco.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Osasco",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 16.96,
+     "e7_end_s": 18.054,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MONITOR ESTAGIO ENFERMAGEM - CAMPINAS/OURO VERDE",
+     "company": "Empresa Confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/monitor-estagio-enfermagem-campinas-ouro-verde/campinas-sp/1209208/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MONITOR ESTAGIO ENFERMAGEM - CAMPINAS/OURO VERDE em Campinas.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 16.98,
+     "e7_end_s": 18.116,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio de Enfermagem",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-de-enfermagem/sao-paulo-sp/1205405/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Estágio de Enfermagem em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.99,
+     "e7_start_s": 16.996,
+     "e7_end_s": 18.162,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA ESTAGIO - ENFERMAGEM - OSASCO/SP",
+     "company": "Empresa Confidencial",
+     "location": "Osasco, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-estagio-enfermagem-osasco-sp/osasco-sp/1201637/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA ESTAGIO - ENFERMAGEM - OSASCO/SP em Osasco.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Osasco",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 17.003,
+     "e7_end_s": 18.139,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Enfermagem | Captação e gestão de dados",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-em-enfermagem-captacao-e-gestao-de-dados/sao-paulo-sp/1195656/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Estágio em Enfermagem | Captação e gestão de dados em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 17.026,
+     "e7_end_s": 18.111,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTÁGIO ENFERMAGEM - REDE AMÉRICAS (SÃO PAULO/SP)",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-enfermagem-rede-americas-sao-paulo-sp/sao-paulo-sp/1192967/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ESTÁGIO ENFERMAGEM - REDE AMÉRICAS (SÃO PAULO/SP) em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.99,
+     "e7_start_s": 17.984,
+     "e7_end_s": 19.089,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagio Enfermagem 3 Ano - Centro Cirúrgico / Sorocaba SP",
+     "company": "Empresa Confidencial",
+     "location": "Sorocaba, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-enfermagem-3-ano-centro-cirurgico-sorocaba-sp/sorocaba-sp/1190620/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Estagio Enfermagem 3 Ano - Centro Cirúrgico / Sorocaba SP em Sorocaba.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Sorocaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 18.035,
+     "e7_end_s": 19.096,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagio Enfermagem 2 Ano - Centro Cirúrgico / São Bernardo do Campo SP",
+     "company": "Empresa Confidencial",
+     "location": "São Bernardo do Campo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-enfermagem-2-ano-centro-cirurgico-sao-bernardo-do-campo-sp/sao-bernardo-do-campo-sp/1190619/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Estagio Enfermagem 2 Ano - Centro Cirúrgico / São Bernardo do Campo SP em São Bernardo do Campo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Bernardo do Campo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 18.054,
+     "e7_end_s": 19.127,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA DE ESTAGIO - ENFERMAGEM - SP/CAMPINAS - TAQUARAL",
+     "company": "Empresa Confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-de-estagio-enfermagem-sp-campinas-taquaral/campinas-sp/1184550/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA DE ESTAGIO - ENFERMAGEM - SP/CAMPINAS - TAQUARAL em Campinas.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 18.069,
+     "e7_end_s": 19.115,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA ESTAGIO / ENFERMAGEM / OSASCO",
+     "company": "Empresa Confidencial",
+     "location": "Osasco, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-estagio-enfermagem-osasco/osasco-sp/1177090/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA ESTAGIO / ENFERMAGEM / OSASCO em Osasco.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Osasco",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 18.111,
+     "e7_end_s": 19.205,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA ESTAGIO - ENFERMAGEM - CAMPINAS/ OURO VERDE",
+     "company": "Empresa Confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-estagio-enfermagem-campinas-ouro-verde/campinas-sp/1174612/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA ESTAGIO - ENFERMAGEM - CAMPINAS/ OURO VERDE em Campinas.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 18.116,
+     "e7_end_s": 19.169,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MONITOR ESTAGIO - ENFERMAGEM - OSASCO/SP - AFIRMATIVA PESSOA COM DEFICIENCIA",
+     "company": "Empresa Confidencial",
+     "location": "Osasco, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/monitor-estagio-enfermagem-osasco-sp-afirmativa-pessoa-com-deficiencia/osasco-sp/1170634/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MONITOR ESTAGIO - ENFERMAGEM - OSASCO/SP - AFIRMATIVA PESSOA COM DEFICIENCIA em Osasco.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Osasco",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 18.139,
+     "e7_end_s": 19.311,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTAGIO CURSANDO ENFERMAGEM",
+     "company": "Empresa Confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-cursando-enfermagem/campinas-sp/1159724/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ESTAGIO CURSANDO ENFERMAGEM em Campinas.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 18.162,
+     "e7_end_s": 19.212,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA ESTAGIO - ENFERMAGEM - CAMPINAS/SP (OURO VERDE)",
+     "company": "Empresa Confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-estagio-enfermagem-campinas-sp-ouro-verde/campinas-sp/1133828/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA ESTAGIO - ENFERMAGEM - CAMPINAS/SP (OURO VERDE) em Campinas.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 19.09,
+     "e7_end_s": 20.282,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA MONITORA ESTAGIO ENFERMAGEM - CAMPINAS/ OURO VERDE",
+     "company": "Empresa Confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-monitora-estagio-enfermagem-campinas-ouro-verde/campinas-sp/1133827/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA MONITORA ESTAGIO ENFERMAGEM - CAMPINAS/ OURO VERDE em Campinas.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 19.096,
+     "e7_end_s": 20.279,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio Técnico de Enfermagem",
+     "company": "Empresa Confidencial",
+     "location": "Mogi das Cruzes, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-tecnico-de-enfermagem/mogi-das-cruzes-sp/1128853/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Estágio Técnico de Enfermagem em Mogi das Cruzes.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Mogi das Cruzes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.94,
+     "e7_start_s": 19.115,
+     "e7_end_s": 20.285,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio em Enfermagem -Hospital em Votorantim",
+     "company": "Empresa Confidencial",
+     "location": "Votorantim, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/estagio-em-enfermagem-hospital-em-votorantim/votorantim-sp/1128462/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Estágio em Enfermagem -Hospital em Votorantim em Votorantim.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Votorantim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 19.127,
+     "e7_end_s": 20.324,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ANALISTA SUPRIMENTOS - HOSPITALAR",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/13027628",
+     "source": "spdm.org.br",
+     "snippet": "SP - SUL - AMPARO MATERNAL",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.03,
+     "e7_start_s": 19.169,
+     "e7_end_s": 20.364,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.09,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AUXILIAR DE ENFERMAGEM - AMA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/13041328",
+     "source": "spdm.org.br",
+     "snippet": "AMA - ZONA NORTE",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.45,
+     "e7_start_s": 19.205,
+     "e7_end_s": 20.389,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.82,
+     "fit_area_adjacente": 0.54,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AUXILIAR DE ENFERMAGEM - CAPS",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12840602",
+     "source": "spdm.org.br",
+     "snippet": "CAPS",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 19.212,
+     "e7_end_s": 20.421,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.74,
+     "fit_nivel_acima": 0.81,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AUXILIAR DE ENFERMAGEM -UBS",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12756013",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.46,
+     "e7_start_s": 19.311,
+     "e7_end_s": 20.457,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.58,
+     "fit_nivel_acima": 0.82,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AUXILIAR DE ENFERMAGEM - UBS",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12939757",
+     "source": "spdm.org.br",
+     "snippet": "SÃO PAULO",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.52,
+     "e7_start_s": 20.279,
+     "e7_end_s": 21.414,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.57,
+     "fit_nivel_acima": 0.75,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AUXILIAR DE ENFERMAGEM UBS - VAGA EXCLUSIVA PARA PESSOA COM DEFICIÊNCIA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/13032859",
+     "source": "spdm.org.br",
+     "snippet": "UBS - ZONA SUL",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.39,
+     "e7_start_s": 20.282,
+     "e7_end_s": 21.383,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.46,
+     "fit_nivel_acima": 0.8,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AUXILIAR DE SAÚDE BUCAL - PROGRAMAS",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12912647",
+     "source": "spdm.org.br",
+     "snippet": "SP - SUDESTE IPI / JAB/V MAR - UPA ZONA SUL",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.51,
+     "e7_start_s": 20.285,
+     "e7_end_s": 21.397,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.5,
+     "fit_nivel_acima": 0.13,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "AUXILIAR DE SAUDE BUCAL - UBS",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/13047439",
+     "source": "spdm.org.br",
+     "snippet": "SP - NORTE PER / PIR - UBS PERUS",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.52,
+     "e7_start_s": 20.324,
+     "e7_end_s": 21.504,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.09,
+     "fit_area_adjacente": 0.55,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "COORDENADOR DE ENFERMAGEM - UPA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12969678",
+     "source": "spdm.org.br",
+     "snippet": "SPDM - PAIS - ATENCAO PRIMARIA E ESPECIALIZADA",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.14,
+     "e7_start_s": 20.364,
+     "e7_end_s": 21.537,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.11,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "COORDENADOR SERVICOS SAUDE - PAI - PERUS/PIRITUBA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12939331",
+     "source": "spdm.org.br",
+     "snippet": "SP - NORTE PER/PIR - COORD PAI PEREIRA BARRETO",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.25,
+     "e7_start_s": 20.389,
+     "e7_end_s": 21.607,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.24,
+     "fit_nivel_acima": 0.36,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ENFERMEIRO - AMA-E",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12991460",
+     "source": "spdm.org.br",
+     "snippet": "ZONA SUL",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.52,
+     "e7_start_s": 20.421,
+     "e7_end_s": 21.62,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.58,
+     "fit_nivel_acima": 0.93,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "ENFERMEIRO - CER",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12944479",
+     "source": "spdm.org.br",
+     "snippet": "SÃO PAULO",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.47,
+     "e7_start_s": 20.457,
+     "e7_end_s": 21.836,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.9,
+     "fit_area_adjacente": 0.46,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "ENFERMEIRO EDUCAÇÃO - SAMU SP",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/11314356",
+     "source": "spdm.org.br",
+     "snippet": "SP - SAMU - SERVICO ATENDIMENTO MOVEL URGENCIA",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.6,
+     "e7_start_s": 21.383,
+     "e7_end_s": 22.622,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.87,
+     "fit_area_adjacente": 0.6,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "ENFERMEIRO - EMAD",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12942511",
+     "source": "spdm.org.br",
+     "snippet": "EMAD - ZONA NORTE",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.5,
+     "e7_start_s": 21.397,
+     "e7_end_s": 22.474,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.57,
+     "fit_nivel_acima": 0.91,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "ENFERMEIRO - LEITO RETAGUARDA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12953332",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 21.414,
+     "e7_end_s": 22.51,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.93,
+     "fit_area_adjacente": 0.53,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "ENFERMEIRO - UBS",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/13000231",
+     "source": "spdm.org.br",
+     "snippet": "UBS - ZONA NORTE",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.5,
+     "e7_start_s": 21.504,
+     "e7_end_s": 22.618,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.94,
+     "fit_area_adjacente": 0.48,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "ENFERMEIRO UBS I VAGA EXCLUSIVA PARA PESSOA COM DEFICIÊNCIA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/13032873",
+     "source": "spdm.org.br",
+     "snippet": "SP - CORPORATIVO - DIVERSIDADE",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.29,
+     "e7_start_s": 21.537,
+     "e7_end_s": 22.759,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.34,
+     "fit_nivel_acima": 0.89,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "ENFERMEIRO - UPA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/11942964",
+     "source": "spdm.org.br",
+     "snippet": "SP - NORTE PER / PIR - UPA",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.52,
+     "e7_start_s": 21.607,
+     "e7_end_s": 22.827,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.94,
+     "fit_area_adjacente": 0.48,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "ENFERMEIRO - UPA I VAGA EXCLUSIVA PARA PESSOA COM DEFICIÊNCIA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/13032795",
+     "source": "spdm.org.br",
+     "snippet": "SP - SUDESTE IPI / JAB/V MAR - UPA ZONA SUL",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.31,
+     "e7_start_s": 21.621,
+     "e7_end_s": 22.85,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.18,
+     "fit_nivel_acima": 0.9,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "ENFERMEIRO - UTI",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12892200",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.47,
+     "e7_start_s": 21.837,
+     "e7_end_s": 22.96,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.38,
+     "fit_nivel_acima": 0.91,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "ENFERMEIRO - VAGA AFIRMATIVA PARA PESSOAS NEGRAS",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/11270139",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.47,
+     "e7_start_s": 22.474,
+     "e7_end_s": 23.516,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.91,
+     "fit_area_adjacente": 0.49,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "MÉDICO CLÍNICO",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12562721",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.02,
+     "e7_start_s": 22.51,
+     "e7_end_s": 23.617,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.12,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "MEDICO CLÍNICO - DIARISTA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12755167",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.02,
+     "e7_start_s": 22.618,
+     "e7_end_s": 23.715,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.04,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "MÉDICO ESTRATÉGIA SAÚDE FAMÍLIA - UBS (BANCO DE TALENTOS)",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12562997",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.02,
+     "e7_start_s": 22.622,
+     "e7_end_s": 23.752,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "MEDICO GINECOLOGISTA / OBSTETRICIA / COLPO / DIU – AMB. ESPECIALIDADES",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12572550",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.02,
+     "e7_start_s": 22.759,
+     "e7_end_s": 23.887,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.03,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "OFICIAL MANUTENCAO HOSPITALAR",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/13027203",
+     "source": "spdm.org.br",
+     "snippet": "SP - SUL - AMPARO MATERNAL",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.03,
+     "e7_start_s": 22.827,
+     "e7_end_s": 23.94,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.03,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TÉCNICO DE ENFERMAGEM - HOSPITAL DIA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12856794",
+     "source": "spdm.org.br",
+     "snippet": "HOSPITAL DIA - ZONA LESTE",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.43,
+     "e7_start_s": 22.85,
+     "e7_end_s": 23.92,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.58,
+     "fit_area_adjacente": 0.46,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO DE ENFERMAGEM - PRONTO SOCORRO - VAGA EXCLUSIVA PARA PESSOA COM DEFICIÊNCIA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/13032829",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.41,
+     "e7_start_s": 22.96,
+     "e7_end_s": 24.01,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.6,
+     "fit_area_adjacente": 0.29,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "TÉCNICO DE ENFERMAGEM - SRT",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12961891",
+     "source": "spdm.org.br",
+     "snippet": "ZONA SUL",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.34,
+     "e7_start_s": 23.516,
+     "e7_end_s": 24.376,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.46,
+     "fit_nivel_acima": 0.6,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "TÉCNICO DE ENFERMAGEM - UPA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12919678",
+     "source": "spdm.org.br",
+     "snippet": "ZONA SUL",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.42,
+     "e7_start_s": 23.618,
+     "e7_end_s": 24.422,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.59,
+     "fit_area_adjacente": 0.47,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO DE ENFERMAGEM - VAGA AFIRMATIVA PARA PESSOAS NEGRAS",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/11265716",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO EM SAUDE BUCAL - UBS",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12982332",
+     "source": "spdm.org.br",
+     "snippet": "UBS - ZONA SUL",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO ENFERMAGEM - LEITO RETAGUARDA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12963756",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO ENFERMAGEM - PS",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12698589",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO ENFERMAGEM - SAMU SP",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/11222275",
+     "source": "spdm.org.br",
+     "snippet": "SP - SAMU - SERVICO ATENDIMENTO MOVEL URGENCIA",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO ENFERMAGEM - UTI ADULTO",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12933136",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO ENFERMAGEM - UTI PEDIÁTRICA",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12698252",
+     "source": "spdm.org.br",
+     "snippet": "Hospitalar",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ACOMPANHANTE COMUNITARIO - SRT",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12561461",
+     "source": "spdm.org.br",
+     "snippet": "SRT - ZONA LESTE",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AGENTE DE PROMOÇÃO AMBIENTAL - UBS",
+     "company": "spdmpais",
+     "location": "São Paulo, São Paulo",
+     "url": "https://spdmpais.gupy.io/jobs/12568697",
+     "source": "spdm.org.br",
+     "snippet": "UBS - ZONA LESTE",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 28,
+    "pos_filtro": 5,
+    "sondados": 5,
+    "em_espera": 0,
+    "aceitos": 3,
+    "aceitos_com_vagas": 3,
+    "vagas_e3a": 32,
+    "vagas_e6": 92,
+    "vagas_coletadas": 124,
+    "vagas_unicas": 109,
+    "classificadas": 100,
+    "relevantes": 59,
+    "borderline": 15,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 42,
+    "relevantes_incompativeis": 17,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 9,
+    "duplicadas_titulo_cidade": 0,
+    "rebaixadas_patamar": 4,
+    "relevantes_fonte_nova": 35,
+    "duplicados": 44,
+    "ignorados_politica": 7,
+    "ignorados_ranking": 7,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 11,
+    "consultas_degradadas": 3,
+    "fontes_aprendidas": {
+     "usadas": 0,
+     "chaves": [],
+     "com_vagas": 0,
+     "relevantes": 0,
+     "compativeis": 0
+    },
+    "fontes_gravadas": [
+     "melhoresempregos.com"
+    ],
+    "fase1": {
+     "fim_s": 15.645,
+     "fechou_por": "meta",
+     "relevantes": 27,
+     "relevantes_compativeis": 10,
+     "usd": 0.00068,
+     "compativeis_fim_trabalho": 42,
+     "fim_trabalho_s": 24.422,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 63,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      42,
+      0,
+      18,
+      20,
+      3
+     ],
+     "total": 83,
+     "usd": 0.001095,
+     "duracao_s": 9.09,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 66488,
+    "usd": 0.002792,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 7.293,
+    "primeira_fonte_aceita_s": 10.254,
+    "primeira_vaga_relevante_s": 2.654,
+    "fim_s": 15.645,
+    "fase2_fim_s": 33.516
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 7,
+     "E3b": 5,
+     "E5": 16,
+     "E6": 5
+    },
+    "total": 33
+   },
+   "alucinacao": {
+    "employers_plano": 5,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 5,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1504.5,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

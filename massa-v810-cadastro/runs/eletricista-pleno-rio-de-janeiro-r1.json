@@ -1,0 +1,5711 @@
+{
+ "gerado_em": "2026-12-17T09:51:27",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": false,
+  "sem_prioridade_area": true,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 54377,
+  "usd": 0.002284,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "eletricista-pleno-rio-de-janeiro#rodada 1",
+   "nicho": "eletricista-pleno-rio-de-janeiro",
+   "run": "rodada 1",
+   "titulo": "eletricista-pleno-rio-de-janeiro",
+   "profile": {
+    "area": "Eletricista",
+    "nivel": "PLENO",
+    "modo": "PRESENCIAL",
+    "local": "Rio de Janeiro, RJ",
+    "uf": "RJ",
+    "cidade": "Rio de Janeiro",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "electrician maintenance",
+     "electrician installation"
+    ],
+    "web_queries": [
+     "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+     "vagas eletricista industrial RJ site:catho.com.br",
+     "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br"
+    ],
+    "employers": [
+     {
+      "name": "Petrobras",
+      "domain_hint": "petrobras.com.br"
+     },
+     {
+      "name": "Light Serviços de Eletricidade",
+      "domain_hint": "light.com.br"
+     },
+     {
+      "name": "Enel Distribuição Rio",
+      "domain_hint": "enel.com.br"
+     },
+     {
+      "name": "Vale",
+      "domain_hint": "vale.com"
+     },
+     {
+      "name": "Anglo American",
+      "domain_hint": "angloamerican.com"
+     }
+    ],
+    "familias_adjacentes": [
+     "técnico em eletrônica",
+     "técnico em manutenção elétrica",
+     "engenheiro eletricista"
+    ],
+    "source_types": [
+     "portais especializados",
+     "sites de empresas de energia",
+     "agências de empregos regionais"
+    ],
+    "terms_pt": [
+     "eletricista",
+     "eletricista manutenção",
+     "eletricista industrial",
+     "eletricista predial",
+     "eletricista montagem",
+     "eletricista automação",
+     "eletricista sistemas",
+     "eletricista linha viva",
+     "eletricista cabista",
+     "eletricista equipamentos"
+    ],
+    "terms_pt_prioritarios": [
+     "eletricista",
+     "eletricista manutenção",
+     "eletricista industrial",
+     "eletricista predial"
+    ],
+    "terms_pt_reserva": [
+     "eletricista montagem",
+     "eletricista automação",
+     "eletricista sistemas",
+     "eletricista linha viva",
+     "eletricista cabista",
+     "eletricista equipamentos"
+    ],
+    "terms_cache": [
+     "eletricista manutenção"
+    ],
+    "terms_curados": [
+     "eletricista"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 4,
+    "gupy_por_termo": {
+     "eletricista": {
+      "vagas": 24,
+      "relevantes": 18
+     },
+     "eletricista manutencao": {
+      "vagas": 2,
+      "relevantes": 2
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 0,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.059,
+     "end_s": 0.098,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 1 curados), 5 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "eletricista p1",
+     "lane": 0,
+     "start_s": 0.057,
+     "end_s": 1.098,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 40",
+     "filtros": {
+      "jobName": "eletricista",
+      "offset": 0,
+      "state": "Rio de Janeiro"
+     },
+     "total_api": 40,
+     "vagas": [
+      {
+       "t": "Técnico Eletricista",
+       "e": "Tecto Data Centers",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Pessoa Meio Oficial Eletricista - São Cristóvão/RJ",
+       "e": "Cury Construtora",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Pessoa Eletricista - Piedade/RJ",
+       "e": "Cury Construtora",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Pessoa Eletricista - Zona Norte/RJ",
+       "e": "Cury Construtora",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Pessoa Meio Oficial Eletricista - Zona Norte/RJ",
+       "e": "Cury Construtora",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Engenheiro (a) Eletricista Sr.",
+       "e": "Brava Energia",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista de Manutenção - Unidade Madureira",
+       "e": "Atento Brasil",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista Linha Morta I",
+       "e": "Concrejato Engenharia",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista | Oeste D'Or",
+       "e": "Rede D'Or",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista | Rio Barra",
+       "e": "Rede D'Or",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "ELETRICISTA",
+       "e": "Ibmec",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista Automotivo",
+       "e": "Engbras",
+       "l": "Resende, Rio de Janeiro",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3a",
+     "item": "eletricista p2",
+     "lane": 0,
+     "start_s": 1.098,
+     "end_s": 2.049,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 40",
+     "filtros": {
+      "jobName": "eletricista",
+      "offset": 12,
+      "state": "Rio de Janeiro"
+     },
+     "total_api": 40,
+     "vagas": [
+      {
+       "t": "Técnico Eletricista - Niterói",
+       "e": "Baru Offshore",
+       "l": "Niterói, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista de Instalações - São Cristovão/RJ",
+       "e": "Cury Construtora",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Engenheiro Eletricista",
+       "e": "Grupo Normatel",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista | Rios D'Or",
+       "e": "Rede D'Or",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Técnico(a) Eletricista",
+       "e": "TSA Tecnologia de Sistemas de Automação…",
+       "l": "São João da Barra, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista | Balbino",
+       "e": "Rede D'Or",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista Mantenedor de Subestações Júnior",
+       "e": "Light",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista",
+       "e": "Concrejato Engenharia",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista | Manutenção Predial | Balbino",
+       "e": "Rede D'Or",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista | Bangu D'Or",
+       "e": "Rede D'Or",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista",
+       "e": "Vem ser MUNDI!",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "ELETRICISTA MOTORISTA COMERCIAL",
+       "e": "Light Soluções",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico Eletricista",
+     "lane": 0,
+     "start_s": 2.052,
+     "end_s": 3.471,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.78)"
+    },
+    {
+     "stage": "E7",
+     "item": "Engenheiro (a) Eletricista Sr.",
+     "lane": 2,
+     "start_s": 2.053,
+     "end_s": 3.477,
+     "ok": true,
+     "detail": "fit 0.16"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Meio Oficial Eletricista - Zona Norte/RJ",
+     "lane": 3,
+     "start_s": 2.053,
+     "end_s": 3.488,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Meio Oficial Eletricista - São Cristóvão/RJ",
+     "lane": 1,
+     "start_s": 2.052,
+     "end_s": 3.508,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção - Unidade Madureira",
+     "lane": 4,
+     "start_s": 2.053,
+     "end_s": 3.574,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Eletricista - Zona Norte/RJ",
+     "lane": 5,
+     "start_s": 2.053,
+     "end_s": 3.599,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Eletricista - Piedade/RJ",
+     "lane": 6,
+     "start_s": 2.053,
+     "end_s": 3.618,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Linha Morta I",
+     "lane": 7,
+     "start_s": 2.053,
+     "end_s": 3.811,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Automotivo",
+     "lane": 1,
+     "start_s": 3.508,
+     "end_s": 4.791,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Oeste D'Or",
+     "lane": 0,
+     "start_s": 3.471,
+     "end_s": 4.819,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Rio Barra",
+     "lane": 2,
+     "start_s": 3.477,
+     "end_s": 4.821,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA",
+     "lane": 3,
+     "start_s": 3.488,
+     "end_s": 4.86,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico Eletricista - Niterói",
+     "lane": 4,
+     "start_s": 3.574,
+     "end_s": 4.897,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.83)"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Instalações - São Cristovão/RJ",
+     "lane": 5,
+     "start_s": 3.599,
+     "end_s": 4.907,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Engenheiro Eletricista",
+     "lane": 6,
+     "start_s": 3.618,
+     "end_s": 4.93,
+     "ok": true,
+     "detail": "fit 0.65"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Rios D'Or",
+     "lane": 7,
+     "start_s": 3.811,
+     "end_s": 4.988,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico(a) Eletricista",
+     "lane": 1,
+     "start_s": 4.791,
+     "end_s": 5.952,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.75)"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Mantenedor de Subestações Júnior",
+     "lane": 2,
+     "start_s": 4.821,
+     "end_s": 6.008,
+     "ok": true,
+     "detail": "fit 0.21"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Balbino",
+     "lane": 0,
+     "start_s": 4.819,
+     "end_s": 6.016,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Manutenção Predial | Balbino",
+     "lane": 4,
+     "start_s": 4.897,
+     "end_s": 6.087,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Bangu D'Or",
+     "lane": 5,
+     "start_s": 4.907,
+     "end_s": 6.101,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 6,
+     "start_s": 4.93,
+     "end_s": 6.125,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 3,
+     "start_s": 4.86,
+     "end_s": 6.127,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA MOTORISTA COMERCIAL",
+     "lane": 7,
+     "start_s": 4.988,
+     "end_s": 6.161,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas Eletricista Rio de Janeiro",
+     "lane": 0,
+     "start_s": 0.06,
+     "end_s": 10.23,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Eletricista Rio de Janeiro",
+     "lane": 1,
+     "start_s": 0.061,
+     "end_s": 10.237,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 10.238,
+     "end_s": 10.252,
+     "ok": true,
+     "detail": "16 dominios brutos, 5 apos politica, 5 a sondar, 5 duplicados"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 10.253,
+     "end_s": 10.255,
+     "ok": true,
+     "detail": "16 dominios brutos, 0 apos politica, 0 a sondar, 21 duplicados"
+    },
+    {
+     "stage": "E3a",
+     "item": "eletricista manutencao p1",
+     "lane": 0,
+     "start_s": 10.259,
+     "end_s": 11.888,
+     "ok": true,
+     "detail": "4 vagas (2 novas), total na API 4",
+     "filtros": {
+      "jobName": "eletricista manutencao",
+      "offset": 0,
+      "state": "Rio de Janeiro"
+     },
+     "total_api": 4,
+     "vagas": [
+      {
+       "t": "Eletricista de Manutenção - Unidade Madureira",
+       "e": "Atento Brasil",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": false
+      },
+      {
+       "t": "Eletricista | Manutenção Predial | Balbino",
+       "e": "Rede D'Or",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": false
+      },
+      {
+       "t": "Eletricista | Manutenção | Rio Barra",
+       "e": "Rede D'Or",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      },
+      {
+       "t": "Eletricista Manutenção | Perinatal Barra",
+       "e": "Rede D'Or",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 2,
+     "start_s": 10.257,
+     "end_s": 14.2,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Manutenção | Perinatal Barra",
+     "lane": 0,
+     "start_s": 11.894,
+     "end_s": 14.214,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Manutenção | Rio Barra",
+     "lane": 1,
+     "start_s": 11.894,
+     "end_s": 14.232,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E3a",
+     "item": "eletricista industrial p1",
+     "lane": 0,
+     "start_s": 11.893,
+     "end_s": 14.325,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "eletricista industrial",
+      "offset": 0,
+      "state": "Rio de Janeiro"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 10.256,
+     "end_s": 15.013,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 10.255,
+     "end_s": 15.846,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E3a",
+     "item": "eletricista predial p1",
+     "lane": 0,
+     "start_s": 14.326,
+     "end_s": 16.119,
+     "ok": true,
+     "detail": "1 vagas (0 novas), total na API 1",
+     "filtros": {
+      "jobName": "eletricista predial",
+      "offset": 0,
+      "state": "Rio de Janeiro"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "Eletricista | Manutenção Predial | Balbino",
+       "e": "Rede D'Or",
+       "l": "Rio de Janeiro, Rio de Janeiro",
+       "nova": false
+      }
+     ]
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 14.201,
+     "end_s": 18.242,
+     "ok": true,
+     "detail": "OK: 40 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 10.257,
+     "end_s": 19.649,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 0,
+     "start_s": 19.649,
+     "end_s": 19.65,
+     "ok": true,
+     "detail": "OK: 7 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Eletricista - Piedade/RJ",
+     "lane": 7,
+     "start_s": 18.249,
+     "end_s": 19.842,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Meio Oficial Eletricista - Zona Norte/RJ",
+     "lane": 0,
+     "start_s": 18.248,
+     "end_s": 19.883,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção - Unidade Madureira",
+     "lane": 1,
+     "start_s": 18.248,
+     "end_s": 19.89,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Eletricista - Zona Norte/RJ",
+     "lane": 2,
+     "start_s": 18.248,
+     "end_s": 19.965,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Linha Morta I",
+     "lane": 3,
+     "start_s": 18.248,
+     "end_s": 20.058,
+     "ok": true,
+     "detail": "fit 0.61"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Meio Oficial Eletricista - São Cristóvão/RJ",
+     "lane": 4,
+     "start_s": 18.248,
+     "end_s": 20.071,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção - Duque de Caxias",
+     "lane": 5,
+     "start_s": 18.248,
+     "end_s": 20.089,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Linha Morta II",
+     "lane": 6,
+     "start_s": 18.248,
+     "end_s": 20.142,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 15.013,
+     "end_s": 20.422,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+     "lane": 0,
+     "start_s": 10.266,
+     "end_s": 20.43,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br",
+     "lane": 2,
+     "start_s": 10.274,
+     "end_s": 20.433,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas eletricista industrial RJ site:catho.com.br",
+     "lane": 1,
+     "start_s": 10.272,
+     "end_s": 20.436,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 20.437,
+     "end_s": 20.448,
+     "ok": true,
+     "detail": "10 dominios brutos, 0 apos politica, 0 a sondar, 32 duplicados"
+    },
+    {
+     "stage": "E7",
+     "item": "Engenheiro (a) Eletricista Sr.",
+     "lane": 7,
+     "start_s": 19.843,
+     "end_s": 21.158,
+     "ok": true,
+     "detail": "fit 0.16"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Instalações - São Cristovão/RJ",
+     "lane": 1,
+     "start_s": 19.891,
+     "end_s": 21.529,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Eletricista de Instalações - Niterói/RJ",
+     "lane": 0,
+     "start_s": 19.883,
+     "end_s": 21.533,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Aprendiz de Eletricista",
+     "lane": 6,
+     "start_s": 20.142,
+     "end_s": 21.537,
+     "ok": true,
+     "detail": "fit 0.09"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Automotivo",
+     "lane": 4,
+     "start_s": 20.071,
+     "end_s": 21.54,
+     "ok": true,
+     "detail": "fit 0.57"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA",
+     "lane": 3,
+     "start_s": 20.058,
+     "end_s": 21.544,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico(a) Eletricista",
+     "lane": 5,
+     "start_s": 20.089,
+     "end_s": 21.546,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.73)"
+    },
+    {
+     "stage": "E7",
+     "item": "Engenheiro Eletricista",
+     "lane": 2,
+     "start_s": 19.965,
+     "end_s": 21.549,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E5",
+     "item": "riovagas.com.br",
+     "lane": 4,
+     "start_s": 10.257,
+     "end_s": 22.103,
+     "ok": false,
+     "detail": "REJEITADO timeout (8 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA - CENTRO CARIOCA DO OLHO",
+     "lane": 7,
+     "start_s": 21.158,
+     "end_s": 22.31,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA ELETRICISTA - SANTO CRISTO/RJ",
+     "lane": 2,
+     "start_s": 21.549,
+     "end_s": 22.771,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "MECÂNICO ELETRICISTA",
+     "lane": 1,
+     "start_s": 21.53,
+     "end_s": 22.792,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA DE FROTA - DQCX",
+     "lane": 0,
+     "start_s": 21.534,
+     "end_s": 22.816,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Engenheiro de Laboratório III - Eletricista",
+     "lane": 3,
+     "start_s": 21.544,
+     "end_s": 22.894,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Mantenedor de Subestações Júnior",
+     "lane": 5,
+     "start_s": 21.546,
+     "end_s": 22.919,
+     "ok": true,
+     "detail": "fit 0.22"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista I - Bonfinópolis (GO)",
+     "lane": 4,
+     "start_s": 21.54,
+     "end_s": 22.926,
+     "ok": true,
+     "detail": "fit 0.35"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA I NITERÓI (RJ)",
+     "lane": 6,
+     "start_s": 21.537,
+     "end_s": 23.024,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA ELETRICISTA - RECREIO DOS BANDEIRANTES/RJ",
+     "lane": 7,
+     "start_s": 22.31,
+     "end_s": 23.443,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA ELETRICISTA - IRAJÁ RJ",
+     "lane": 2,
+     "start_s": 22.771,
+     "end_s": 24.002,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Eletricista de Instalações Prediais - Recr…",
+     "lane": 1,
+     "start_s": 22.792,
+     "end_s": 24.007,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Eletricista de Instalações Prediais - Cent…",
+     "lane": 0,
+     "start_s": 22.816,
+     "end_s": 24.034,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA B",
+     "lane": 5,
+     "start_s": 22.919,
+     "end_s": 24.218,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Veicular | Rio de Janeiro",
+     "lane": 4,
+     "start_s": 22.926,
+     "end_s": 24.254,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Eletricista de Instalações Elétricas - Nit…",
+     "lane": 3,
+     "start_s": 22.894,
+     "end_s": 24.259,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA DE FROTA - JPGA",
+     "lane": 6,
+     "start_s": 23.024,
+     "end_s": 24.336,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA - OFFSHORE",
+     "lane": 7,
+     "start_s": 23.444,
+     "end_s": 24.546,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 2,
+     "start_s": 15.847,
+     "end_s": 24.875,
+     "ok": false,
+     "detail": "TIMEOUT: 50 vagas. orcamento de 8 s estourou (60 vagas parciais mantidas)"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA I",
+     "lane": 2,
+     "start_s": 24.002,
+     "end_s": 25.032,
+     "ok": true,
+     "detail": "fit 0.35"
+    },
+    {
+     "stage": "E7",
+     "item": "Programa Jovem Aprendiz 2026 - Eletricista",
+     "lane": 1,
+     "start_s": 24.008,
+     "end_s": 25.107,
+     "ok": true,
+     "detail": "fit 0.11"
+    },
+    {
+     "stage": "E7",
+     "item": "Engenheiro Eletricista",
+     "lane": 0,
+     "start_s": 24.034,
+     "end_s": 25.169,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 3,
+     "start_s": 24.259,
+     "end_s": 25.398,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 5,
+     "start_s": 24.218,
+     "end_s": 25.406,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA DE AUTOS",
+     "lane": 4,
+     "start_s": 24.255,
+     "end_s": 25.424,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Auto",
+     "lane": 6,
+     "start_s": 24.336,
+     "end_s": 25.466,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA DE AUTOMÓVEL",
+     "lane": 7,
+     "start_s": 24.546,
+     "end_s": 25.613,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção Predial",
+     "lane": 2,
+     "start_s": 25.032,
+     "end_s": 26.122,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "6 Vagas de Eletricista",
+     "lane": 1,
+     "start_s": 25.107,
+     "end_s": 26.169,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "20 Vagas de Eletricista",
+     "lane": 0,
+     "start_s": 25.169,
+     "end_s": 26.241,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "10 Vagas de Eletricista Técnico",
+     "lane": 3,
+     "start_s": 25.398,
+     "end_s": 26.546,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.87)"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 5,
+     "start_s": 25.407,
+     "end_s": 26.552,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 4,
+     "start_s": 25.424,
+     "end_s": 26.56,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 6,
+     "start_s": 25.466,
+     "end_s": 26.612,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 7,
+     "start_s": 25.613,
+     "end_s": 26.68,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 2,
+     "start_s": 26.123,
+     "end_s": 27.199,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 1,
+     "start_s": 26.17,
+     "end_s": 27.204,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Instalações",
+     "lane": 0,
+     "start_s": 26.241,
+     "end_s": 27.288,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 4,
+     "start_s": 26.56,
+     "end_s": 27.716,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 3,
+     "start_s": 26.546,
+     "end_s": 27.737,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 5,
+     "start_s": 26.552,
+     "end_s": 27.741,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 6,
+     "start_s": 26.612,
+     "end_s": 27.773,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 7,
+     "start_s": 26.68,
+     "end_s": 27.854,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Manutenção Residencial - Eletricista, …",
+     "lane": 1,
+     "start_s": 27.204,
+     "end_s": 28.268,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 2,
+     "start_s": 27.199,
+     "end_s": 28.288,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 0,
+     "start_s": 27.288,
+     "end_s": 28.354,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 4,
+     "start_s": 27.716,
+     "end_s": 29.12,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 7,
+     "start_s": 27.854,
+     "end_s": 29.181,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 3,
+     "start_s": 27.737,
+     "end_s": 29.197,
+     "ok": true,
+     "detail": "fit 0.50"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 5,
+     "start_s": 27.741,
+     "end_s": 29.223,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 6,
+     "start_s": 27.773,
+     "end_s": 29.235,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 1,
+     "start_s": 28.268,
+     "end_s": 29.378,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 2,
+     "start_s": 28.288,
+     "end_s": 29.412,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 0,
+     "start_s": 28.354,
+     "end_s": 29.462,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar Administrativo- PCD",
+     "lane": 4,
+     "start_s": 29.12,
+     "end_s": 30.245,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "2 Vagas de Eletricista de Manutenção",
+     "lane": 7,
+     "start_s": 29.181,
+     "end_s": 30.26,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "8 Vagas de Eletricista Técnico",
+     "lane": 5,
+     "start_s": 29.223,
+     "end_s": 30.31,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.84)"
+    },
+    {
+     "stage": "E7",
+     "item": "5 Vagas de Eletricista",
+     "lane": 3,
+     "start_s": 29.197,
+     "end_s": 30.327,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "10 Vagas de Eletricista de Instalações",
+     "lane": 6,
+     "start_s": 29.235,
+     "end_s": 30.347,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "6 Vagas de Eletricista",
+     "lane": 1,
+     "start_s": 29.378,
+     "end_s": 30.381,
+     "ok": true,
+     "detail": "fit 0.74"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.057,
+     "ms": 1037,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=eletricista&limit=12&offset=0&state=Rio+de+Janeiro",
+     "status": 200,
+     "bytes": 43489,
+     "como": "consulta ao portal Gupy: eletricista p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Técnico Eletricista",
+       "Pessoa Meio Oficial Eletricista - São Cristóvão/RJ",
+       "Pessoa Eletricista - Piedade/RJ",
+       "Pessoa Eletricista - Zona Norte/RJ"
+      ]
+     }
+    },
+    {
+     "t": 1.098,
+     "ms": 948,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=eletricista&limit=12&offset=12&state=Rio+de+Janeiro",
+     "status": 200,
+     "bytes": 33438,
+     "como": "consulta ao portal Gupy: eletricista p2",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Técnico Eletricista - Niterói",
+       "Eletricista de Instalações - São Cristovão/RJ",
+       "Engenheiro Eletricista",
+       "Eletricista | Rios D'Or "
+      ]
+     }
+    },
+    {
+     "t": 0.06,
+     "ms": 10170,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+Eletricista+Rio+de+Janeiro&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7885
+    },
+    {
+     "t": 0.061,
+     "ms": 10175,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Eletricista+Rio+de+Janeiro&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 5350
+    },
+    {
+     "t": 10.257,
+     "ms": 1115,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 10.256,
+     "ms": 1123,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 10.257,
+     "ms": 1241,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 10.257,
+     "ms": 1282,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 10.259,
+     "ms": 1625,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=eletricista+manutencao&limit=12&offset=0&state=Rio+de+Janeiro",
+     "status": 200,
+     "bytes": 14350,
+     "como": "consulta ao portal Gupy: eletricista manutencao p1",
+     "achou": {
+      "vagas": 4,
+      "amostra": [
+       "Eletricista de Manutenção - Unidade Madureira",
+       "Eletricista | Manutenção Predial | Balbino",
+       "Eletricista | Manutenção | Rio Barra ",
+       "Eletricista Manutenção | Perinatal Barra "
+      ]
+     }
+    },
+    {
+     "t": 10.263,
+     "ms": 2103,
+     "etapa": "E5",
+     "fonte": "riovagas.com.br",
+     "url": "https://riovagas.com.br/robots.txt",
+     "status": 200,
+     "bytes": 92
+    },
+    {
+     "t": 11.375,
+     "ms": 2615,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-eletricista-em-rj/",
+     "status": 200,
+     "bytes": 69077,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE ELETRICISTA EM Rio De Janeiro / RJ",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 54,
+      "links": 161,
+      "amostra": [
+       "Pessoa Meio Oficial Eletricista - Zona Norte/RJ",
+       "Pessoa Meio Oficial Eletricista - São Cristóvão/RJ",
+       "Pessoa Eletricista - Zona Norte/RJ",
+       "Pessoa Eletricista - Piedade/RJ"
+      ]
+     }
+    },
+    {
+     "t": 11.498,
+     "ms": 2709,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista",
+     "status": 200,
+     "bytes": 374762,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Eletricista em Rio de Janeiro | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 56,
+      "amostra": [
+       "6 Vagas de Eletricista",
+       "20 Vagas de Eletricista",
+       "10 Vagas de Eletricista Técnico",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 11.893,
+     "ms": 2432,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=eletricista+industrial&limit=12&offset=0&state=Rio+de+Janeiro",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: eletricista industrial p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.379,
+     "ms": 3642,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-rio-de-janeiro-rj",
+     "status": 200,
+     "bytes": 495966,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Eletricista em Rio de Janeiro / RJ",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 246,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 14.203,
+     "ms": 1658,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-eletricista-em-rj/2/",
+     "status": 200,
+     "bytes": 69325,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Eletricista I - Bonfinópolis (GO)",
+       "Engenheiro de Laboratório III - Eletricista",
+       "Eletricista Mantenedor de Subestações Júnior",
+       "PESSOA ELETRICISTA - SANTO CRISTO/RJ"
+      ]
+     }
+    },
+    {
+     "t": 12.766,
+     "ms": 3103,
+     "etapa": "E5",
+     "fonte": "riovagas.com.br",
+     "url": "https://riovagas.com.br/",
+     "status": 200,
+     "bytes": 244023,
+     "como": "home do site",
+     "achou": {
+      "titulo": "RIOVAGAS: O MAIOR SITE DE EMPREGOS DO RIO!",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 2,
+      "links": 100,
+      "amostra": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "t": 12.366,
+     "ms": 3507,
+     "etapa": "E5",
+     "fonte": "riovagas.com.br",
+     "url": "https://riovagas.com.br/tag/eletricista/",
+     "status": 200,
+     "bytes": 238698,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Vaga de Eletricista - RIOVAGAS",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 3,
+      "links_de_vaga": 2,
+      "links": 106,
+      "amostra": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "t": 14.326,
+     "ms": 1793,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=eletricista+predial&limit=12&offset=0&state=Rio+de+Janeiro",
+     "status": 200,
+     "bytes": 2732,
+     "como": "consulta ao portal Gupy: eletricista predial p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Eletricista | Manutenção Predial | Balbino"
+      ]
+     }
+    },
+    {
+     "t": 15.015,
+     "ms": 1261,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista?Pagina=2",
+     "status": 200,
+     "bytes": 357432,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 16.267,
+     "ms": 1012,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-eletricista-em-rj/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 15.858,
+     "ms": 2033,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-rio-de-janeiro-rj?Page=2",
+     "status": 200,
+     "bytes": 500302,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 16.739,
+     "ms": 1237,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista?Pagina=3",
+     "status": 200,
+     "bytes": 359401,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 17.28,
+     "ms": 960,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-eletricista-em-rj/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 16.662,
+     "ms": 2017,
+     "etapa": "E5",
+     "fonte": "riovagas.com.br",
+     "url": "https://riovagas.com.br/vagas-externas/ajudante-de-eletricista-duque-de-caxias/",
+     "status": 200,
+     "bytes": 241513,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Ajudante de Eletricista - Duque de Caxias - RIOVAGAS",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 5,
+      "links": 59,
+      "amostra": [
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "t": 17.062,
+     "ms": 1848,
+     "etapa": "E5",
+     "fonte": "riovagas.com.br",
+     "url": "https://riovagas.com.br/sitemap.xml",
+     "status": 301,
+     "bytes": 0,
+     "para": "https://riovagas.com.br/sitemap_index.xml"
+    },
+    {
+     "t": 11.54,
+     "ms": 7680,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/eletricista/rio-de-janeiro-rj",
+     "status": 200,
+     "bytes": 153205,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de eletricista em Rio de Janeiro - RJ | Sólides Vagas",
+      "jsonld_vagas": 7,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "Engenheiro Eletricista",
+       "Eletricista",
+       "ELETRICISTA DE AUTOS",
+       "Auxiliar Administrativo- PCD"
+      ]
+     }
+    },
+    {
+     "t": 17.462,
+     "ms": 2194,
+     "etapa": "E5",
+     "fonte": "riovagas.com.br",
+     "url": "https://riovagas.com.br/category/vagas-externas/",
+     "status": 200,
+     "bytes": 236472,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Vagas externas - RIOVAGAS",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 3,
+      "links_de_vaga": 12,
+      "links": 96,
+      "amostra": [
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "t": 18.451,
+     "ms": 1696,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/eletricista-de-manutencao",
+     "status": 200,
+     "bytes": 398300,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "5 Vagas de Eletricista",
+       "8 Vagas de Eletricista Técnico",
+       "10 Vagas de Eletricista de Instalações",
+       "6 Vagas de Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 10.266,
+     "ms": 10164,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+eletricista+Rio+de+Janeiro+site%3Ainfojobs.com.br&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7900
+    },
+    {
+     "t": 10.274,
+     "ms": 10158,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+eletricista+predial+Rio+de+Janeiro+site%3Atrabalhabrasil.com.br&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7713
+    },
+    {
+     "t": 10.273,
+     "ms": 10163,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+eletricista+industrial+RJ+site%3Acatho.com.br&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7710
+    },
+    {
+     "t": 17.862,
+     "ms": 2970,
+     "etapa": "E5",
+     "fonte": "riovagas.com.br",
+     "url": "https://riovagas.com.br/category/riovagas/",
+     "status": 200,
+     "bytes": 237916,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "RIOVAGAS RIOVAGAS: O MAIOR SITE DE EMPREGOS DO RIO!",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 3,
+      "links_de_vaga": 1,
+      "links": 100,
+      "amostra": [
+       ""
+      ]
+     }
+    },
+    {
+     "t": 18.289,
+     "ms": 3277,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-rio-de-janeiro-rj?Page=3",
+     "status": 200,
+     "bytes": 497392,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 18.91,
+     "ms": 2979,
+     "etapa": "E5",
+     "fonte": "riovagas.com.br",
+     "url": "https://riovagas.com.br/sitemap_index.xml",
+     "status": 200,
+     "bytes": 2034
+    },
+    {
+     "t": 22.305,
+     "ms": 2566,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-rio-de-janeiro-rj?Page=10",
+     "status": null,
+     "bytes": 0,
+     "erro": "timeout"
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-rio-de-janeiro-rj",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-eletricista-em-rj/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/eletricista/rio-de-janeiro-rj"
+   },
+   "consultas": [
+    {
+     "query": "vagas Eletricista Rio de Janeiro",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.indeed.com/q-eletricista-rj-l-rio-de-janeiro,-rj-vagas.html?vjk=fde6c019b0a3ec91",
+       "title": "Vagas de Eletricista Rj em Rio de Janeiro, RJ | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/eletricista-vagas-rio-de-janeiro-e-regi%C3%A3o",
+       "title": "Vagas de Eletricista em Rio de Janeiro e Região (359 vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-eletricista-em-rio-de-janeiro",
+       "title": "Vagas de emprego para eletricista em Rio de Janeiro | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://riovagas.com.br/tag/eletricista/",
+       "title": "Vaga de Eletricista - RIOVAGAS",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/rio-de-janeiro-eletricista-vagas-SRCH_IL.0,14_IC2402386_KO15,26.htm",
+       "title": "118 vagas de eletricista – Rio de Janeiro | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/eletricista/rj/",
+       "title": "Vagas de emprego de Eletricista em Rio de Janeiro | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/eletricista-industrial-vagas-rio-de-janeiro",
+       "title": "Vagas de Eletricista Industrial em Rio de Janeiro, Rio de Janeiro ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-eletricista-rj",
+       "title": "Vagas de emprego para eletricista rj | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-eletricista-em-rio-janeiro.aspx",
+       "title": "Vagas de Emprego de Eletricista em Rio de Janeiro | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-el%c3%a9tricista-l-rio-de-janeiro,-rj-vagas.html?vjk=0b5277bea0c4412d",
+       "title": "Vagas de Elétricista em Rio de Janeiro, RJ | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-el%C3%A9tricista-l-rio-de-janeiro,-rj-vagas.html?vjk=0b5277bea0c4412d",
+       "title": "Vagas de Elétricista em Rio de Janeiro, RJ | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Eletricista Rio de Janeiro",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 9,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.google.com.br/",
+       "title": "Google",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ipv4.google.com/?hl=pt-BR",
+       "title": "Google",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.google.com/intl/pt-BR/chrome/",
+       "title": "Navegador da web Google Chrome",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://accounts.google.com/login?hl=pt-BR",
+       "title": "Fazer login nas Contas do Google",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://accounts.google.com/",
+       "title": "Sign in - Google Accounts",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://support.google.com/chrome/answer/95346?hl=pt-BR&co=GENIE.Platform%3DDesktop",
+       "title": "Fazer o download e instalar o Google Chrome",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://mail.google.com/",
+       "title": "google mail",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://translate.google.com.br/",
+       "title": "Google Tradutor",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://drive.google.com/?hl=pt-BR",
+       "title": "Google Drive: login",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://maps.google.com.br/",
+       "title": "Google Maps",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.indeed.com/q-eletricista-rj-l-rio-de-janeiro,-rj-vagas.html?vjk=fde6c019b0a3ec91",
+       "title": "Vagas de Eletricista Rj em Rio de Janeiro, RJ | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/eletricista-vagas-rio-de-janeiro-e-regi%C3%A3o",
+       "title": "Vagas de Eletricista em Rio de Janeiro e Região (359 vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-eletricista-em-rio-de-janeiro",
+       "title": "Vagas de emprego para eletricista em Rio de Janeiro | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://riovagas.com.br/tag/eletricista/",
+       "title": "Vaga de Eletricista - RIOVAGAS",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/rio-de-janeiro-eletricista-vagas-SRCH_IL.0,14_IC2402386_KO15,26.htm",
+       "title": "118 vagas de eletricista – Rio de Janeiro | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/eletricista/rj/",
+       "title": "Vagas de emprego de Eletricista em Rio de Janeiro | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/eletricista-industrial-vagas-rio-de-janeiro",
+       "title": "Vagas de Eletricista Industrial em Rio de Janeiro, Rio de Janeiro ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-eletricista-rj",
+       "title": "Vagas de emprego para eletricista rj | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-eletricista-em-rio-janeiro.aspx",
+       "title": "Vagas de Emprego de Eletricista em Rio de Janeiro | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-el%c3%a9tricista-l-rio-de-janeiro,-rj-vagas.html?vjk=0b5277bea0c4412d",
+       "title": "Vagas de Elétricista em Rio de Janeiro, RJ | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-el%C3%A9tricista-l-rio-de-janeiro,-rj-vagas.html?vjk=0b5277bea0c4412d",
+       "title": "Vagas de Elétricista em Rio de Janeiro, RJ | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "vagas eletricista industrial RJ site:catho.com.br",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-goiania",
+       "title": "Vagas de emprego para goiania | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/go/goiania",
+       "title": "Vagas de emprego em Goiania, GO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+       "title": "+ de 4.000 vagas de Vagas em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+       "title": "2.750 vagas de emprego em Goiânia, GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+       "title": "Vagas de Emprego em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+       "title": "Vagas em Goiânia - GO | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%c3%a2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%C3%A2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-goiania",
+       "title": "Vagas de emprego para goiania | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/go/goiania",
+       "title": "Vagas de emprego em Goiania, GO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+       "title": "+ de 4.000 vagas de Vagas em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+       "title": "2.750 vagas de emprego em Goiânia, GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+       "title": "Vagas de Emprego em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+       "title": "Vagas em Goiânia - GO | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%c3%a2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%C3%A2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-rio-de-janeiro-rj",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "TIMEOUT",
+      "detalhe": "orcamento de 8 s estourou (60 vagas parciais mantidas)",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 15.847,
+      "end_s": 24.875
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-rio-de-janeiro-rj",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-rio-de-janeiro-rj",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.255,
+     "e5_end_s": 15.846,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 15.013,
+      "end_s": 20.422
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.256,
+     "e5_end_s": 15.013,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-eletricista-em-rj/",
+     "queries": [
+      "vagas eletricista industrial RJ site:catho.com.br",
+      "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 14.201,
+      "end_s": 18.242
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-eletricista-em-rj/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-eletricista-em-rj/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.257,
+     "e5_end_s": 14.2,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/eletricista/rio-de-janeiro-rj",
+     "queries": [
+      "vagas eletricista industrial RJ site:catho.com.br",
+      "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 7,
+      "vagas": 7,
+      "start_s": 19.649,
+      "end_s": 19.65
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/eletricista/rio-de-janeiro-rj",
+     "detalhe": "7 JobPosting em https://vagas.solides.com.br/vagas/eletricista/rio-de-janeiro-rj",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.257,
+     "e5_end_s": 19.649,
+     "fonte_valida": true
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/q-eletricista-rj-l-rio-de-janeiro,-rj-vagas.html?vjk=fde6c019b0a3ec91",
+     "queries": [
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+      "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+      "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+      "vagas eletricista industrial RJ site:catho.com.br",
+      "vagas eletricista industrial RJ site:catho.com.br",
+      "vagas eletricista industrial RJ site:catho.com.br",
+      "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br",
+      "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br",
+      "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/eletricista-vagas-rio-de-janeiro-e-regi%C3%A3o",
+     "queries": [
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+      "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+      "vagas eletricista industrial RJ site:catho.com.br",
+      "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-de-eletricista-em-rio-de-janeiro",
+     "queries": [
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+      "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+      "vagas eletricista industrial RJ site:catho.com.br",
+      "vagas eletricista industrial RJ site:catho.com.br",
+      "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br",
+      "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "riovagas.com.br",
+     "host": "riovagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://riovagas.com.br/tag/eletricista/",
+     "queries": [
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas eletricista Rio de Janeiro site:infojobs.com.br"
+     ],
+     "status": "REJEITADO",
+     "motivo": "timeout",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://riovagas.com.br/tag/eletricista/",
+     "detalhe": "prazo de 10.0 s apos 5 pag.",
+     "promissora": true,
+     "paginas_lidas": 5,
+     "requisicoes_e5": 8,
+     "e5_start_s": 10.257,
+     "e5_end_s": 22.103,
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/rio-de-janeiro-eletricista-vagas-SRCH_IL.0,14_IC2402386_KO15,26.htm",
+     "queries": [
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas eletricista Rio de Janeiro site:infojobs.com.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/eletricista/rj/",
+     "queries": [
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+      "vagas eletricista industrial RJ site:catho.com.br",
+      "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/vagas-de-eletricista-em-rio-janeiro.aspx",
+     "queries": [
+      "vagas Eletricista Rio de Janeiro",
+      "vagas Eletricista Rio de Janeiro",
+      "vagas eletricista Rio de Janeiro site:infojobs.com.br",
+      "vagas eletricista industrial RJ site:catho.com.br",
+      "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "google.com.br",
+     "host": "google.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.google.com.br/",
+     "queries": [
+      "trabalhe conosco Eletricista Rio de Janeiro",
+      "trabalhe conosco Eletricista Rio de Janeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: buscador",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ipv4.google.com",
+     "host": "ipv4.google.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ipv4.google.com/?hl=pt-BR",
+     "queries": [
+      "trabalhe conosco Eletricista Rio de Janeiro",
+      "trabalhe conosco Eletricista Rio de Janeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: buscador",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "google.com",
+     "host": "google.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.google.com/intl/pt-BR/chrome/",
+     "queries": [
+      "trabalhe conosco Eletricista Rio de Janeiro",
+      "trabalhe conosco Eletricista Rio de Janeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: buscador",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "accounts.google.com",
+     "host": "accounts.google.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://accounts.google.com/login?hl=pt-BR",
+     "queries": [
+      "trabalhe conosco Eletricista Rio de Janeiro",
+      "trabalhe conosco Eletricista Rio de Janeiro",
+      "trabalhe conosco Eletricista Rio de Janeiro",
+      "trabalhe conosco Eletricista Rio de Janeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: buscador",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "support.google.com",
+     "host": "support.google.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://support.google.com/chrome/answer/95346?hl=pt-BR&co=GENIE.Platform%3DDesktop",
+     "queries": [
+      "trabalhe conosco Eletricista Rio de Janeiro",
+      "trabalhe conosco Eletricista Rio de Janeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: buscador",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "mail.google.com",
+     "host": "mail.google.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://mail.google.com/",
+     "queries": [
+      "trabalhe conosco Eletricista Rio de Janeiro",
+      "trabalhe conosco Eletricista Rio de Janeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: buscador",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "translate.google.com.br",
+     "host": "translate.google.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://translate.google.com.br/",
+     "queries": [
+      "trabalhe conosco Eletricista Rio de Janeiro",
+      "trabalhe conosco Eletricista Rio de Janeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: buscador",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "drive.google.com",
+     "host": "drive.google.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://drive.google.com/?hl=pt-BR",
+     "queries": [
+      "trabalhe conosco Eletricista Rio de Janeiro",
+      "trabalhe conosco Eletricista Rio de Janeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: buscador",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "maps.google.com.br",
+     "host": "maps.google.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://maps.google.com.br/",
+     "queries": [
+      "trabalhe conosco Eletricista Rio de Janeiro",
+      "trabalhe conosco Eletricista Rio de Janeiro"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: buscador",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+     "queries": [
+      "vagas eletricista industrial RJ site:catho.com.br",
+      "vagas eletricista predial Rio de Janeiro site:trabalhabrasil.com.br"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Técnico Eletricista",
+     "company": "Tecto Data Centers",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://tecto.gupy.io/job/eyJqb2JJZCI6MTI5NjA5MjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Na Tec.to, acreditamos que a tecnologia conecta pessoas e transforma o futuro. Somos uma empresa inovadora e focada em excelência, operando com uma cultura dinâmica e colaborativa. Nosso time trabalha com autonomia, paixão e compromisso, sempre em busca dos melhores resultados.Estamos em busca de u…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 0,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.78,
+     "e7_start_s": 2.052,
+     "e7_end_s": 3.471,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Pessoa Meio Oficial Eletricista - São Cristóvão/RJ",
+     "company": "Cury Construtora",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://cury.gupy.io/job/eyJqb2JJZCI6MTI5NDcxMTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Quem Somos?A Cury Construtora é uma companhia de capital aberto desde 2020, com mais de 60 anos de história, dedicada ao desenvolvimento de soluções habitacionais acessíveis e de médio padrão, contribuindo para a redução do déficit habitacional e para a ampliação do acesso à moradia de qualidade na…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 1,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 2.052,
+     "e7_end_s": 3.508,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Pessoa Eletricista - Piedade/RJ",
+     "company": "Cury Construtora",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://cury.gupy.io/job/eyJqb2JJZCI6MTI5NDcwNjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Quem Somos?A Cury Construtora é uma companhia de capital aberto desde 2020, com mais de 60 anos de história, dedicada ao desenvolvimento de soluções habitacionais acessíveis e de médio padrão, contribuindo para a redução do déficit habitacional e para a ampliação do acesso à moradia de qualidade na…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 2,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 2.053,
+     "e7_end_s": 3.618,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Pessoa Eletricista - Zona Norte/RJ",
+     "company": "Cury Construtora",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://cury.gupy.io/job/eyJqb2JJZCI6MTI5NDcwOTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Quem Somos?A Cury Construtora é uma companhia de capital aberto desde 2020, com mais de 60 anos de história, dedicada ao desenvolvimento de soluções habitacionais acessíveis e de médio padrão, contribuindo para a redução do déficit habitacional e para a ampliação do acesso à moradia de qualidade na…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 3,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 2.053,
+     "e7_end_s": 3.599,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Pessoa Meio Oficial Eletricista - Zona Norte/RJ",
+     "company": "Cury Construtora",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://cury.gupy.io/job/eyJqb2JJZCI6MTI5NDcwODgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Quem Somos?A Cury Construtora é uma companhia de capital aberto desde 2020, com mais de 60 anos de história, dedicada ao desenvolvimento de soluções habitacionais acessíveis e de médio padrão, contribuindo para a redução do déficit habitacional e para a ampliação do acesso à moradia de qualidade na…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 4,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 2.053,
+     "e7_end_s": 3.488,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Engenheiro (a) Eletricista Sr.",
+     "company": "Brava Energia",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://bravaenergia.gupy.io/job/eyJqb2JJZCI6MTI5OTA5NzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos a Brava Energia, a Companhia independente de óleo e gás mais diversificada do Brasil.Temos operações em terra e mar, do upstream ao downstream, com mais de mil colaboradores em nossa força de trabalho. Oferecemos amplas oportunidades para o desenvolvimento da sua carreira, em um ambiente dinâ…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 5,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.16,
+     "e7_start_s": 2.053,
+     "e7_end_s": 3.477,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.19,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista de Manutenção - Unidade Madureira",
+     "company": "Atento Brasil",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://atentocorporate.gupy.io/job/eyJqb2JJZCI6MTI5ODg1MDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Temos a melhor vaga pra você! 🤩Estamos em busca de um Eletricista de Manutenção para fazer parte do nosso time em São Caetano do Sul! Você fará parte de um ambiente colaborativo, com foco em segurança, qualidade e desenvolvimento contínuo.No dia a dia, o profissional será responsável por executar m…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 6,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 2.053,
+     "e7_end_s": 3.574,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Linha Morta I",
+     "company": "Concrejato Engenharia",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://concrejato.gupy.io/job/eyJqb2JJZCI6MTI5NDc5NjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Na Concrejato, acreditamos que são as pessoas que constroem as maiores transformações.Há mais de 47 anos, atuamos em projetos que contribuem para a história, a infraestrutura e o desenvolvimento do país, nos segmentos de Restauro do Patrimônio Histórico e Edificações, Saneamento, Energia, Gás Natur…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 7,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 2.053,
+     "e7_end_s": 3.811,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista | Oeste D'Or",
+     "company": "Rede D'Or",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI5NjgyNjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 8,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 3.471,
+     "e7_end_s": 4.819,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista | Rio Barra",
+     "company": "Rede D'Or",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI5Njc3MTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 9,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 3.477,
+     "e7_end_s": 4.821,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA",
+     "company": "Ibmec",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://ibmec.gupy.io/job/eyJqb2JJZCI6MTI5NTI3MzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "PESSOA ELETRICISTA - IBMEC / BOTAFOGOAQUI SUA CARREIRA COMEÇA GRANDE.VENHA SER UM ELETRICISTA NO IBMEC -CENTROTemos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acesso, tecnolo…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 10,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 3.488,
+     "e7_end_s": 4.86,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Automotivo",
+     "company": "Engbras",
+     "location": "Resende, Rio de Janeiro",
+     "url": "https://engbras.gupy.io/job/eyJqb2JJZCI6MTI5NDkxMzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Engbras, fundada em 2001, nasceu com o propósito de trazer inovações ao mercado, e principalmente, fornecer aos nossos clientes as soluções para problemas específicos de engenharia, atuando nas etapas de criação do produto como um todo. Nosso diferencial é criar soluções específicas tanto para um…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Resende",
+     "new_source": false,
+     "rank": 11,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 3.508,
+     "e7_end_s": 4.791,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Técnico Eletricista - Niterói",
+     "company": "Baru Offshore",
+     "location": "Niterói, Rio de Janeiro",
+     "url": "https://baruoffshore.gupy.io/job/eyJqb2JJZCI6MTI5NDQzNjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Buscamos um Técnico Eletricista para atuar na Equipemar, sua missão será atuar na execução das atividades de manutenção elétrica, preventivas e corretivas, nas embarcações da frota da Baru Offshore, afim de assegurar sua disponibilidade e confiabilidade de seus equipamentos.Responsabilidades e atri…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Niterói",
+     "new_source": false,
+     "rank": 12,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.83,
+     "e7_start_s": 3.574,
+     "e7_end_s": 4.897,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista de Instalações - São Cristovão/RJ",
+     "company": "Cury Construtora",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://cury.gupy.io/job/eyJqb2JJZCI6MTI5NDM3MTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Quem Somos?Você sabia que somos a construtora de maior valorização na bolsa de valores em 2025?E temos mais de 3 mil Profissionais Cury que diariamente são movidos pelo desafio de realizar o sonho de milhões de brasileiros: a aquisição da casa própria.Somos apaixonados pelo que fazemos, seja na cad…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 13,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 3.599,
+     "e7_end_s": 4.907,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Engenheiro Eletricista",
+     "company": "Grupo Normatel",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://normatel.gupy.io/job/eyJqb2JJZCI6MTI5Mzk1NjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos genuinamente cearenses! Proporcionamos um clima íntegro, de aprendizagem e ensinamento contínuo, com respeito, segurança e bem-estar para todos da nossa equipe. Se você gosta de fazer acontecer, é focado no cliente e tem senso de dono, aqui é o seu lugar!Responsabilidades e atribuiçõesInterpr…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 14,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.65,
+     "e7_start_s": 3.618,
+     "e7_end_s": 4.93,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.91,
+     "fit_nivel_acima": 0.38,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista | Rios D'Or",
+     "company": "Rede D'Or",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI5MjEyMzksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 15,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 3.811,
+     "e7_end_s": 4.988,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Técnico(a) Eletricista",
+     "company": "TSA Tecnologia de Sistemas de Automação SA",
+     "location": "São João da Barra, Rio de Janeiro",
+     "url": "https://tsaengenharia.gupy.io/job/eyJqb2JJZCI6MTI4OTg4NTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Uma empresa mineira de engenharia e soluções integradas, presente nos mercados nacional e internacional, com uma trajetória marcada pela competência de seus talentos humanos e pelo forte investimento em tecnologias de ponta, permitindo estar entre as pioneiras no desenvolvimento e implantação de so…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "São João da Barra",
+     "new_source": false,
+     "rank": 16,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.75,
+     "e7_start_s": 4.791,
+     "e7_end_s": 5.952,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista | Balbino",
+     "company": "Rede D'Or",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI4ODA4MTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 17,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 4.819,
+     "e7_end_s": 6.016,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Mantenedor de Subestações Júnior",
+     "company": "Light",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://talentoslight.gupy.io/job/eyJqb2JJZCI6MTI4NTc3NDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um Talento para atuar como Eletricista Mantenedor de Subestações Jr, que será responsável por manutenir e cuidar de todos os ativos de Alta Tensão e operar em campo o sistema elétrico com eficiência, gerando indicadores de qualidade de energia. A nossa empresa é feita por gente.…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 18,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.21,
+     "e7_start_s": 4.821,
+     "e7_end_s": 6.008,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.34,
+     "fit_nivel_acima": 0.15,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista",
+     "company": "Concrejato Engenharia",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://concrejato.gupy.io/job/eyJqb2JJZCI6MTI4MDA5NjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Na Concrejato, acreditamos que são as pessoas que constroem as maiores transformações.Há mais de 47 anos, atuamos em projetos que contribuem para a história, a infraestrutura e o desenvolvimento do país, nos segmentos de Restauro do Patrimônio Histórico e Edificações, Saneamento, Energia, Gás Natur…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 19,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 4.86,
+     "e7_end_s": 6.127,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista | Manutenção Predial | Balbino",
+     "company": "Rede D'Or",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI3OTM5OTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 20,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 4.897,
+     "e7_end_s": 6.087,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista | Bangu D'Or",
+     "company": "Rede D'Or",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI3OTE2NjAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 21,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 4.907,
+     "e7_end_s": 6.101,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Vem ser MUNDI!",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://mundialvagas.gupy.io/job/eyJqb2JJZCI6MTI3OTE1OTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Responsável por monitorar, operar e manter instalações elétricas e seus equipamentos, manutenções preventivas e corretivas. Responsabilidades e atribuições -Executar atividades de manutenção corretiva e preventiva de máquinas e equipamentos conforme o cronograma de atividades. - Inspecionar periodi…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 22,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 4.93,
+     "e7_end_s": 6.125,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA MOTORISTA COMERCIAL",
+     "company": "Light Soluções",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://lightsolucoes.gupy.io/job/eyJqb2JJZCI6MTI3ODU5NDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Na Light Soluções, acreditamos que a verdadeira transformação acontece por meio das pessoas. Somos uma equipe de profissionais talentosos, apaixonados e dedicados a fazer a diferença com muita segurança. Com criatividade, inovação e colaboração, construímos soluções que impactam positivamente a soc…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 23,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 4.988,
+     "e7_end_s": 6.161,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista | Manutenção | Rio Barra",
+     "company": "Rede D'Or",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTE1NjI1MDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 2,
+     "term": "eletricista manutencao",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 11.894,
+     "e7_end_s": 14.232,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Manutenção | Perinatal Barra",
+     "company": "Rede D'Or",
+     "location": "Rio de Janeiro, Rio de Janeiro",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTE1MzU2MjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Rio de Janeiro",
+     "city": "Rio de Janeiro",
+     "new_source": false,
+     "rank": 3,
+     "term": "eletricista manutencao",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 11.894,
+     "e7_end_s": 14.214,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Manutenção - Unidade Madureira",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-manutencao-unidade-madureira/rio-de-janeiro-rj/1504769/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista de Manutenção - Unidade Madureira em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 18.248,
+     "e7_end_s": 19.89,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Linha Morta I",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-linha-morta-i/rio-de-janeiro-rj/1491126/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Linha Morta I em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.61,
+     "e7_start_s": 18.248,
+     "e7_end_s": 20.058,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.73,
+     "fit_nivel_acima": 0.53,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista Linha Morta II",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-linha-morta-ii/rio-de-janeiro-rj/1431056/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Linha Morta II em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 18.248,
+     "e7_end_s": 20.142,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Manutenção - Duque de Caxias",
+     "company": "Empresa Confidencial",
+     "location": "Duque de Caxias, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-manutencao-duque-de-caxias/duque-de-caxias-rj/1428637/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista de Manutenção - Duque de Caxias em Duque de Caxias.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Duque de Caxias",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 18.248,
+     "e7_end_s": 20.089,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Pessoa Meio Oficial Eletricista - Zona Norte/RJ",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-meio-oficial-eletricista-zona-norte-rj/rio-de-janeiro-rj/1516937/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Pessoa Meio Oficial Eletricista - Zona Norte/RJ em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 18.248,
+     "e7_end_s": 19.883,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Pessoa Meio Oficial Eletricista - São Cristóvão/RJ",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-meio-oficial-eletricista-sao-cristovao-rj/rio-de-janeiro-rj/1516936/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Pessoa Meio Oficial Eletricista - São Cristóvão/RJ em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 18.248,
+     "e7_end_s": 20.071,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Pessoa Eletricista - Zona Norte/RJ",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-eletricista-zona-norte-rj/rio-de-janeiro-rj/1516935/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Pessoa Eletricista - Zona Norte/RJ em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 18.248,
+     "e7_end_s": 19.965,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Pessoa Eletricista - Piedade/RJ",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-eletricista-piedade-rj/rio-de-janeiro-rj/1516934/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Pessoa Eletricista - Piedade/RJ em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 18.249,
+     "e7_end_s": 19.842,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Engenheiro (a) Eletricista Sr.",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/engenheiro-a-eletricista-sr/rio-de-janeiro-rj/1505233/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Engenheiro (a) Eletricista Sr. em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.16,
+     "e7_start_s": 19.843,
+     "e7_end_s": 21.158,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.19,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Pessoa Eletricista de Instalações - Niterói/RJ",
+     "company": "Empresa Confidencial",
+     "location": "Niterói, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-eletricista-de-instalacoes-niteroi-rj/niteroi-rj/1498003/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Pessoa Eletricista de Instalações - Niterói/RJ em Niterói.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Niterói",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 19.883,
+     "e7_end_s": 21.534,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Instalações - São Cristovão/RJ",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-instalacoes-sao-cristovao-rj/rio-de-janeiro-rj/1497992/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista de Instalações - São Cristovão/RJ em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 19.891,
+     "e7_end_s": 21.529,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Engenheiro Eletricista",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/engenheiro-eletricista/rio-de-janeiro-rj/1493329/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Engenheiro Eletricista em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 19.965,
+     "e7_end_s": 21.549,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.36,
+     "fit_area_adjacente": 0.82,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "ELETRICISTA",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista/rio-de-janeiro-rj/1492449/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 20.058,
+     "e7_end_s": 21.544,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Automotivo",
+     "company": "Empresa Confidencial",
+     "location": "Resende, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-automotivo/resende-rj/1487381/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Automotivo em Resende.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Resende",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.57,
+     "e7_start_s": 20.071,
+     "e7_end_s": 21.54,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.34,
+     "fit_area_adjacente": 0.53,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Técnico(a) Eletricista",
+     "company": "Empresa Confidencial",
+     "location": "São João da Barra, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/tecnico-a-eletricista/sao-joao-da-barra-rj/1485196/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Técnico(a) Eletricista em São João da Barra.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "São João da Barra",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.73,
+     "e7_start_s": 20.089,
+     "e7_end_s": 21.546,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Aprendiz de Eletricista",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/aprendiz-de-eletricista/rio-de-janeiro-rj/1481177/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Aprendiz de Eletricista em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.09,
+     "e7_start_s": 20.142,
+     "e7_end_s": 21.537,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.08,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ELETRICISTA - CENTRO CARIOCA DO OLHO",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-centro-carioca-do-olho/rio-de-janeiro-rj/1478476/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA - CENTRO CARIOCA DO OLHO em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 21.158,
+     "e7_end_s": 22.31,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MECÂNICO ELETRICISTA",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/mecanico-eletricista/rio-de-janeiro-rj/1475921/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MECÂNICO ELETRICISTA em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 21.53,
+     "e7_end_s": 22.792,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA DE FROTA - DQCX",
+     "company": "Empresa Confidencial",
+     "location": "Duque de Caxias, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-frota-dqcx/duque-de-caxias-rj/1475445/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA DE FROTA - DQCX em Duque de Caxias.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Duque de Caxias",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 21.534,
+     "e7_end_s": 22.816,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA I NITERÓI (RJ)",
+     "company": "Empresa Confidencial",
+     "location": "Niterói, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-i-niteroi-rj/niteroi-rj/1470118/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA I NITERÓI (RJ) em Niterói.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Niterói",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 21.537,
+     "e7_end_s": 23.024,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.56,
+     "fit_area_adjacente": 0.63,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista I - Bonfinópolis (GO)",
+     "company": "Empresa Confidencial",
+     "location": "Barra Mansa, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-i-bonfinopolis-go/barra-mansa-rj/1468393/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista I - Bonfinópolis (GO) em Barra Mansa.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Barra Mansa",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.35,
+     "e7_start_s": 21.54,
+     "e7_end_s": 22.926,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.16,
+     "fit_area_adjacente": 0.45,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Engenheiro de Laboratório III - Eletricista",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/engenheiro-de-laboratorio-iii-eletricista/rio-de-janeiro-rj/1467578/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Engenheiro de Laboratório III - Eletricista em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 21.544,
+     "e7_end_s": 22.894,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Mantenedor de Subestações Júnior",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-mantenedor-de-subestacoes-junior/rio-de-janeiro-rj/1466493/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Mantenedor de Subestações Júnior em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.22,
+     "e7_start_s": 21.546,
+     "e7_end_s": 22.919,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.12,
+     "fit_area_adjacente": 0.29,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PESSOA ELETRICISTA - SANTO CRISTO/RJ",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-eletricista-santo-cristo-rj/rio-de-janeiro-rj/1464704/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA ELETRICISTA - SANTO CRISTO/RJ em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 21.549,
+     "e7_end_s": 22.771,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA ELETRICISTA - RECREIO DOS BANDEIRANTES/RJ",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-eletricista-recreio-dos-bandeirantes-rj/rio-de-janeiro-rj/1464703/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA ELETRICISTA - RECREIO DOS BANDEIRANTES/RJ em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 22.31,
+     "e7_end_s": 23.443,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PESSOA ELETRICISTA - IRAJÁ RJ",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-eletricista-iraja-rj/rio-de-janeiro-rj/1464702/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para PESSOA ELETRICISTA - IRAJÁ RJ em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 22.771,
+     "e7_end_s": 24.002,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Pessoa Eletricista de Instalações Prediais - Recreio dos Bandeirantes",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-eletricista-de-instalacoes-prediais-recreio-dos-bandeirantes/rio-de-janeiro-rj/1441237/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Pessoa Eletricista de Instalações Prediais - Recreio dos Bandeirantes em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 22.792,
+     "e7_end_s": 24.008,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Pessoa Eletricista de Instalações Prediais - Centro/RJ",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-eletricista-de-instalacoes-prediais-centro-rj/rio-de-janeiro-rj/1441236/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Pessoa Eletricista de Instalações Prediais - Centro/RJ em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 22.816,
+     "e7_end_s": 24.034,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Pessoa Eletricista de Instalações Elétricas - Niterói/RJ",
+     "company": "Empresa Confidencial",
+     "location": "Niterói, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-eletricista-de-instalacoes-eletricas-niteroi-rj/niteroi-rj/1441235/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Pessoa Eletricista de Instalações Elétricas - Niterói/RJ em Niterói.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Niterói",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 22.894,
+     "e7_end_s": 24.259,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA B",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-b/rio-de-janeiro-rj/1435356/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA B em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 22.919,
+     "e7_end_s": 24.218,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Veicular | Rio de Janeiro",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-veicular-rio-de-janeiro/rio-de-janeiro-rj/1427133/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Veicular | Rio de Janeiro em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 22.926,
+     "e7_end_s": 24.254,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA DE FROTA - JPGA",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-frota-jpga/rio-de-janeiro-rj/1423037/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA DE FROTA - JPGA em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 23.024,
+     "e7_end_s": 24.336,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA - OFFSHORE",
+     "company": "Empresa Confidencial",
+     "location": "Macaé, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-offshore/macae-rj/1415257/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA - OFFSHORE em Macaé.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Macaé",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 23.444,
+     "e7_end_s": 24.546,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA I",
+     "company": "Empresa Confidencial",
+     "location": "Cantagalo, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-i/cantagalo-rj/1400533/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA I em Cantagalo.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Cantagalo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.35,
+     "e7_start_s": 24.002,
+     "e7_end_s": 25.032,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.17,
+     "fit_area_adjacente": 0.4,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Programa Jovem Aprendiz 2026 - Eletricista",
+     "company": "Empresa Confidencial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.melhoresempregos.com/vaga/programa-jovem-aprendiz-2026-eletricista/rio-de-janeiro-rj/1400486/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Programa Jovem Aprendiz 2026 - Eletricista em Rio de Janeiro.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.11,
+     "e7_start_s": 24.008,
+     "e7_end_s": 25.107,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.09,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Engenheiro Eletricista",
+     "company": "OTZ ENGENHARIA LTDA.",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://otzeng.vagas.solides.com.br/vaga/958823",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 24.034,
+     "e7_end_s": 25.169,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.89,
+     "fit_nivel_acima": 0.38,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista",
+     "company": "REDE HOSPITAL CASA",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://redehospitalcasa.vagas.solides.com.br/vaga/932807",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Profissional que executa instalações, reparos e vistorias em sistemas elétricos, podendo cuidar de instalações industriais ou prediais. Planejar serviços de manutenção e instalação eletroeletrônica e realizar manutenção preventiva, preditiva e corretiva. Instalar sistemas e componentes …",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 24.218,
+     "e7_end_s": 25.406,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA DE AUTOS",
+     "company": "Wlm Participacoes E Comercio De Maquinas E Veiculos S.a.",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://wlmscania.vagas.solides.com.br/vaga/932183",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Principal",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 24.255,
+     "e7_end_s": 25.424,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "RMZ CONSTRUTORA LTDA.",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://rmz.vagas.solides.com.br/vaga/762145",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Especialista; Responsável por montar e reparar instalações de baixa tensão, guiando-se por esquemas e outras especificações, utilizando ferramentas e aparelhos próprios conforme atividades. · Planejar serviços de manutenção e instalação eletroeletrônica de baixa tensão; · Realizar manut…",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 24.259,
+     "e7_end_s": 25.398,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.71,
+     "fit_nivel_acima": 0.88,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Eletricista de Auto",
+     "company": "AIR SELL LOCACAO DE MAQUINAS LTDA",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://airsell.vagas.solides.com.br/vaga/476627",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Especialista; Identificar falhas no sistema elétrico do veículo, como problemas com a bateria, alternador, motor de partida, fiação ou componentes eletrônicos. Reparar ou substituir peças elétricas defeituosas, como alternadores, motores de arranque, módulos de controle, sensores e relé…",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 24.336,
+     "e7_end_s": 25.466,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.46,
+     "fit_area_adjacente": 0.55,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "ELETRICISTA DE AUTOMÓVEL",
+     "company": "AIR SELL LOCACAO DE MAQUINAS LTDA",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://airsell.vagas.solides.com.br/vaga/375983",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; A empresa está a procura de um profissional para agregar a equipe com seus conhecimentos.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 24.546,
+     "e7_end_s": 25.613,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar Administrativo- PCD",
+     "company": "G. SILVA TRANSPORTES E LOGISTICA LTDA.",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://gsilvatransportes.vagas.solides.com.br/vaga/905437",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Principal",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 29.12,
+     "e7_end_s": 30.245,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.02,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista de Manutenção Predial",
+     "company": "Grupo Gps (In-Haus)",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista-de-manutencao-predial/13503758",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 25.032,
+     "e7_end_s": 26.122,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "6 Vagas de Eletricista",
+     "company": "Ms Serviços Técnicos",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/11300626",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT +1",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 25.107,
+     "e7_end_s": 26.169,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "20 Vagas de Eletricista",
+     "company": "Fmvdm Serviços Técnicos Ms Serviços Técnicos",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/9433936",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 25.169,
+     "e7_end_s": 26.241,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "10 Vagas de Eletricista Técnico",
+     "company": "Fmvdm Serviços Técnicos Ms Serviços Técnicos",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista-tecnico/9057527",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.87,
+     "e7_start_s": 25.398,
+     "e7_end_s": 26.546,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista",
+     "company": "Mundial",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13814784",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 25.407,
+     "e7_end_s": 26.552,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Autoviação 1001",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13798786",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 25.424,
+     "e7_end_s": 26.56,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Grupo Solutions",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13781972",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 25.466,
+     "e7_end_s": 26.612,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Solar Meninos De Luz",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13758113",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 25.613,
+     "e7_end_s": 26.68,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Ellca",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13745252",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 26.123,
+     "e7_end_s": 27.199,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Setrerj",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13744783",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 26.17,
+     "e7_end_s": 27.204,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Instalações",
+     "company": "Perfil Rh",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista-de-instalacoes/13713972",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 26.241,
+     "e7_end_s": 27.288,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Expresso Tijuquinha",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13637634",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 26.546,
+     "e7_end_s": 27.737,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Rede Hospitalar",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13622586",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 26.552,
+     "e7_end_s": 27.741,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Perfilrhrecrutamento2013@Gmail.Com",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13621546",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 26.56,
+     "e7_end_s": 27.716,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Rede Cna",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13547338",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 26.612,
+     "e7_end_s": 27.773,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Expresso Mira Mar",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13509541",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 26.68,
+     "e7_end_s": 27.854,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Hts Tecnologia E Recursos Humanos",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/eletricista/13438905",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 27.199,
+     "e7_end_s": 28.288,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "2 Vagas de Eletricista de Manutenção",
+     "company": "Krafte Engenharia",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/eletricista-de-manutencao/13707722",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 29.181,
+     "e7_end_s": 30.26,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "5 Vagas de Eletricista",
+     "company": "Jmw",
+     "location": "Ouro Branco, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-ouro-branco-mg/eletricista/13327105",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Ouro Branco",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 29.197,
+     "e7_end_s": 30.327,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "8 Vagas de Eletricista Técnico",
+     "company": "Jmw Montagens Eletricas Industrial Ltda",
+     "location": "Ouro Branco, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-ouro-branco-mg/eletricista-tecnico/7743339",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Ouro Branco",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.84,
+     "e7_start_s": 29.223,
+     "e7_end_s": 30.31,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "10 Vagas de Eletricista de Instalações",
+     "company": "Jmw Montagens Eletricas Industrial Ltda",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/eletricista-de-instalacoes/6639367",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 29.235,
+     "e7_end_s": 30.347,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "6 Vagas de Eletricista",
+     "company": "Jmw Montagens Eletricas Industrial Ltda",
+     "location": "Contagem, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-contagem-mg/eletricista/6132879",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Efetivo/CLT",
+     "remote": true,
+     "uf": "MG",
+     "city": "Contagem",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 29.378,
+     "e7_end_s": 30.381,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Manutenção Residencial - Eletricista, Encanador, Chaveiro (Autônomo/MEI)",
+     "company": "CONSERTA ASSISTENCIA TECNICA 24 HORAS",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-rio-de-janeiro-rj/eletricista/6267291",
+     "source": "bne.com.br",
+     "snippet": "A rh assistência presta serviços de assistência residencial para as s seguradoras do brasil e está ampliando sua rede de técnicos parceiros no rio de janeiro, baixada, niterói e sã Obrigatórios: Experiência comprovada na especialidade, ferramentas próprias, celular com internet e whatsapp, certidão…",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 27.204,
+     "e7_end_s": 28.268,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.48,
+     "fit_area_adjacente": 0.66,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Multipla Assistencia",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-rio-de-janeiro-rj/eletricista/6267282",
+     "source": "bne.com.br",
+     "snippet": "Atendimentos residenciais acionados pelas seguradoras (você não precisa buscar clientes), de 6 a 8 atendimentos por dia.",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 27.288,
+     "e7_end_s": 28.354,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "REDE CARIOCÃO MERCADOS",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-rio-de-janeiro-rj/eletricista/5940005",
+     "source": "bne.com.br",
+     "snippet": "Oportunidades para eletricista. São 2 vagas. Rede cariocão mercados. A rede de supermercados cariocão está com novas oportunidades de emprego abertas para diferentes áreas de atuaç",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 27.716,
+     "e7_end_s": 29.12,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Encarregado de Eletricista – 3 Vagas – Construção Civil – Nova Iguaçu",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-rio-de-janeiro-rj/eletricista/5766920",
+     "source": "bne.com.br",
+     "snippet": "Cargo: encarregado de eletricista vagas: 3 ramo: construção civil regime de contratação: clt temporário descrição do cargo / responsabilidades: interpretar projetos elétricos, rela",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.5,
+     "e7_start_s": 27.737,
+     "e7_end_s": 29.197,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.7,
+     "fit_area_adjacente": 0.71,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Eletricista",
+     "company": "CONFIANÇA CONSULT",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-rio-de-janeiro-rj/eletricista/5727458",
+     "source": "bne.com.br",
+     "snippet": "Eletricista Empresa: confiança consult Quantidade de vagas: não informado Tipo de vaga: clt Cidade: rio de janeiro Salário: a empresa oferece salário compatível com o mercado. Requ",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 27.741,
+     "e7_end_s": 29.223,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Eletricista Diesel – Ramo de Transportes – Ramos",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-rio-de-janeiro-rj/eletricista/5710939",
+     "source": "bne.com.br",
+     "snippet": "Cargo: eletricista diesel empresa: aava transportes ramo de transportes regime de contrato: efetivo/clt empresa de ônibus localizada em ramos. Atividades: realizar serviços elétri",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 27.773,
+     "e7_end_s": 29.235,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Eletricista – Serviços de Manutenção – Zona Norte",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-rio-de-janeiro-rj/eletricista/5722322",
+     "source": "bne.com.br",
+     "snippet": "Cargo: eletricista ramo: serviços de manutenção descrição: a empresa otimize reparos e manutenções busca eletricistas profissionais com experiência para trabalhos free lances, pode",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 27.854,
+     "e7_end_s": 29.181,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Eletricista – Clube Esportivo – Zona Sul",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-rio-de-janeiro-rj/eletricista/5712489",
+     "source": "bne.com.br",
+     "snippet": "Cargo: eletricista ramo de atuação da empresa: clube esportivo serviços gerais de instalação elétrica manutenção predial e de subestação manuseio de ferramentas requisitos: ensino",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 28.268,
+     "e7_end_s": 29.378,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Eletricista – 2 Vagas – Ramo de Construção Civil – Armação dos Búzios",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-rio-de-janeiro-rj/eletricista/5722531",
+     "source": "bne.com.br",
+     "snippet": "Cargo: eletricista vagas: 2 ramo da construção civil regime de contratação: clt efetivo descrição do cargo / responsabilidades: responsável por executar instalações elétricas em ob",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 28.288,
+     "e7_end_s": 29.412,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Parceria Serviços Temporários Ltda",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-rio-de-janeiro-rj/eletricista/6133767",
+     "source": "bne.com.br",
+     "snippet": "Principais Responsabilidades:Serviços de ligação e desligamento:Executar ligação, religação e desligamento de unidades consumidoras, seguindo procedimentos técnicos e normas de téc",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 28.354,
+     "e7_end_s": 29.462,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 19,
+    "pos_filtro": 5,
+    "sondados": 5,
+    "em_espera": 0,
+    "aceitos": 4,
+    "aceitos_com_vagas": 4,
+    "vagas_e3a": 26,
+    "vagas_e6": 147,
+    "vagas_coletadas": 173,
+    "vagas_unicas": 100,
+    "classificadas": 100,
+    "relevantes": 75,
+    "borderline": 16,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 71,
+    "relevantes_incompativeis": 4,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 16,
+    "rebaixadas_patamar": 6,
+    "relevantes_fonte_nova": 55,
+    "duplicados": 53,
+    "ignorados_politica": 15,
+    "ignorados_ranking": 0,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 1,
+    "consultas_degradadas": 3,
+    "fontes_aprendidas": {
+     "usadas": 0,
+     "chaves": [],
+     "com_vagas": 0,
+     "relevantes": 0,
+     "compativeis": 0
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 4.86,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000219,
+     "compativeis_fim_trabalho": 71,
+     "fim_trabalho_s": 30.382,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 33,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      71,
+      0,
+      2,
+      4,
+      8
+     ],
+     "total": 85,
+     "usd": 0.000615,
+     "duracao_s": 5.34,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 54377,
+    "usd": 0.002284,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 10.255,
+    "primeira_fonte_aceita_s": 14.2,
+    "primeira_vaga_relevante_s": 3.488,
+    "fim_s": 4.86,
+    "fase2_fim_s": 35.736
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 5,
+     "E3b": 5,
+     "E5": 16,
+     "E6": 9
+    },
+    "total": 35
+   },
+   "alucinacao": {
+    "employers_plano": 5,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 5,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1848,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

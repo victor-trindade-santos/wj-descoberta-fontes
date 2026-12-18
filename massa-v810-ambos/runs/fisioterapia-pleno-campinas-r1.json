@@ -1,0 +1,5657 @@
+{
+ "gerado_em": "2026-12-17T14:51:21",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": true,
+  "sem_prioridade_area": false,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b",
+  "semente_filtro_titulo": "estrito"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 41509,
+  "usd": 0.001743,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "fisioterapia-pleno-campinas#rodada 1",
+   "nicho": "fisioterapia-pleno-campinas",
+   "run": "rodada 1",
+   "titulo": "fisioterapia-pleno-campinas",
+   "profile": {
+    "area": "Fisioterapia",
+    "nivel": "PLENO",
+    "modo": "PRESENCIAL",
+    "local": "Campinas, SP",
+    "uf": "SP",
+    "cidade": "Campinas",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "physical therapist cardiac",
+     "physical therapist pediatric"
+    ],
+    "web_queries": [
+     "fisioterapia vagas Campinas SP site oficial",
+     "empresas que contratam fisioterapeutas em Campinas",
+     "fisioterapeuta hospitalar Campinas SP recrutamento"
+    ],
+    "employers": [
+     {
+      "name": "Hospital Vera Cruz",
+      "domain_hint": "veracruz.com.br"
+     },
+     {
+      "name": "Grupo Santa Joana",
+      "domain_hint": "gruposantajoana.com.br"
+     },
+     {
+      "name": "Rede D'Or São Luiz",
+      "domain_hint": "rededorsaoluiz.com.br"
+     },
+     {
+      "name": "Hapvida",
+      "domain_hint": "hapvida.com.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "Terapia Ocupacional",
+     "Educação Física",
+     "Enfermagem"
+    ],
+    "source_types": [
+     "portais especializados de saúde",
+     "sites de clínicas e hospitais",
+     "sites de associações de fisioterapia"
+    ],
+    "terms_pt": [
+     "fisioterapeuta",
+     "fisioterapia",
+     "fisioterapeuta respiratorio",
+     "fisioterapeuta ortopedico",
+     "fisioterapeuta neurologico",
+     "fisioterapeuta esportivo",
+     "fisioterapeuta hospitalar",
+     "fisioterapeuta dermato",
+     "fisioterapeuta cardiaca",
+     "fisioterapeuta pediatrica"
+    ],
+    "terms_pt_prioritarios": [
+     "fisioterapeuta",
+     "fisioterapia",
+     "fisioterapeuta respiratorio",
+     "fisioterapeuta ortopedico"
+    ],
+    "terms_pt_reserva": [
+     "fisioterapeuta neurologico",
+     "fisioterapeuta esportivo",
+     "fisioterapeuta hospitalar",
+     "fisioterapeuta dermato",
+     "fisioterapeuta cardiaca",
+     "fisioterapeuta pediatrica"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "fisioterapeuta",
+     "fisioterapia"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 4,
+    "gupy_por_termo": {
+     "fisioterapia": {
+      "vagas": 12,
+      "relevantes": 5
+     },
+     "fisioterapeuta": {
+      "vagas": 24,
+      "relevantes": 11
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 0,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.047,
+     "end_s": 0.079,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 4 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapia p1",
+     "lane": 0,
+     "start_s": 0.046,
+     "end_s": 1.262,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 12",
+     "filtros": {
+      "jobName": "fisioterapia",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 12,
+     "vagas": [
+      {
+       "t": "PRECEPTOR - FISIOTERAPIA - POLO CENTRO - AMERICANA - SP",
+       "e": "Estácio",
+       "l": "Americana, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Vaga - Coordenação de Curso de Fisioterapia - Presencial e Semipresencial | Cla…",
+       "e": "Claretiano – Rede de Educação",
+       "l": "Batatais, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR AUXILIAR I - FISIOTERAPIA NA SAÚDE DA MULHER - WYDEN CAMPINAS - VILA …",
+       "e": "Wyden",
+       "l": "Campinas, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "EDITAL - SELEÇÃO DE PROFESSORES FISIOTERAPIA - CEUNSP - (2027/1) - Inscrições a…",
+       "e": "Centro Universitário Nossa Senhora do P…",
+       "l": "Itu, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "PRECEPTOR - FISIOTERAPIA - ESTÁCIO SANTO ANDRÉ",
+       "e": "Estácio",
+       "l": "Santo André, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR A - FISIOTERAPIA - ITAPETININGA/SP",
+       "e": "Cogna Educação",
+       "l": "Itapetininga, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Preceptor de Estágios (PJ) - Fisioterapia (Neuropediatria)",
+       "e": "FMU",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Operador de Atendimento - Clínica de Fisioterapia",
+       "e": "CAMILA BERNARDY FISIOTERAPIA ESPECIALIZ…",
+       "l": "Sao Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "BANCO DE TALENTOS - MEDIADOR PEDAGÓGICO I - FISIOTERAPIA - POLO CENTRO II - FRA…",
+       "e": "Estácio",
+       "l": "Franca, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "BANCO DE TALENTOS - MEDIADOR PEDAGÓGICO I - FISIOTERAPIA - POLO CENTRO - GUARUL…",
+       "e": "Estácio",
+       "l": "Guarulhos, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "BANCO DE TALENTOS - MEDIADOR PEDAGÓGICO I - FISIOTERAPIA - POLO CENTRO - SÃO JO…",
+       "e": "Estácio",
+       "l": "São José do Rio Preto, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "BANCO DE TALENTOS - PROFESSOR AUXILIAR I - FISIOTERAPIA - UNITOLEDO WYDEN",
+       "e": "Wyden",
+       "l": "Araçatuba, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Preceptor de Estágios (PJ) - Fisioterapia (Neurop…",
+     "lane": 3,
+     "start_s": 1.267,
+     "end_s": 2.44,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "EDITAL - SELEÇÃO DE PROFESSORES FISIOTERAPIA - CE…",
+     "lane": 4,
+     "start_s": 1.267,
+     "end_s": 2.458,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR I - FISIOTERAPIA NA SAÚDE DA M…",
+     "lane": 0,
+     "start_s": 1.266,
+     "end_s": 2.472,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.74)"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR A - FISIOTERAPIA - ITAPETININGA/SP",
+     "lane": 5,
+     "start_s": 1.267,
+     "end_s": 2.506,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "PRECEPTOR - FISIOTERAPIA - POLO CENTRO - AMERICAN…",
+     "lane": 1,
+     "start_s": 1.266,
+     "end_s": 2.531,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "PRECEPTOR - FISIOTERAPIA - ESTÁCIO SANTO ANDRÉ",
+     "lane": 6,
+     "start_s": 1.267,
+     "end_s": 2.561,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Operador de Atendimento - Clínica de Fisioterapia",
+     "lane": 7,
+     "start_s": 1.268,
+     "end_s": 2.611,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E7",
+     "item": "Vaga - Coordenação de Curso de Fisioterapia - Pre…",
+     "lane": 2,
+     "start_s": 1.266,
+     "end_s": 2.623,
+     "ok": true,
+     "detail": "fit 0.56"
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapeuta p1",
+     "lane": 0,
+     "start_s": 1.265,
+     "end_s": 2.732,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 34",
+     "filtros": {
+      "jobName": "fisioterapeuta",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 34,
+     "vagas": [
+      {
+       "t": "Pessoa Fisioterapeuta - UTI Neonatal (Diurno/Noturno) - Instituto Social Hospit…",
+       "e": "ISHAOC - Instituto Social Hospital Alem…",
+       "l": "Mogi das Cruzes, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "São Caetano do Sul, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Fisioterapeuta Pleno - Ortopedia",
+       "e": "BP - A Beneficência Portuguesa de São P…",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "FISIOTERAPEUTA",
+       "e": "Hospital Geral de Guarulhos - SPDM Afil…",
+       "l": "Guarulhos, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "Franca, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Fisioterapeuta",
+       "e": "Seconci-SP",
+       "l": "Cotia, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Fisioterapeuta Vendedor",
+       "e": "PES SEM DOR LTDA",
+       "l": "São Bernardo do Campo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas Fisioterapia Campinas",
+     "lane": 0,
+     "start_s": 0.048,
+     "end_s": 2.962,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Fisioterapia Campinas",
+     "lane": 1,
+     "start_s": 0.049,
+     "end_s": 2.984,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 2.985,
+     "end_s": 2.997,
+     "ok": true,
+     "detail": "9 dominios brutos, 4 apos politica, 4 a sondar, 16 duplicados, 2 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 2.998,
+     "end_s": 3.001,
+     "ok": true,
+     "detail": "9 dominios brutos, 0 apos politica, 0 a sondar, 20 duplicados"
+    },
+    {
+     "stage": "E7",
+     "item": "BANCO DE TALENTOS - MEDIADOR PEDAGÓGICO I - FISIO…",
+     "lane": 3,
+     "start_s": 2.441,
+     "end_s": 3.506,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E7",
+     "item": "BANCO DE TALENTOS - MEDIADOR PEDAGÓGICO I - FISIO…",
+     "lane": 4,
+     "start_s": 2.458,
+     "end_s": 3.519,
+     "ok": true,
+     "detail": "fit 0.61"
+    },
+    {
+     "stage": "E7",
+     "item": "BANCO DE TALENTOS - PROFESSOR AUXILIAR I - FISIOT…",
+     "lane": 5,
+     "start_s": 2.507,
+     "end_s": 3.573,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.70)"
+    },
+    {
+     "stage": "E7",
+     "item": "BANCO DE TALENTOS - MEDIADOR PEDAGÓGICO I - FISIO…",
+     "lane": 0,
+     "start_s": 2.472,
+     "end_s": 3.635,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapeuta p2",
+     "lane": 0,
+     "start_s": 2.732,
+     "end_s": 3.985,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 34",
+     "filtros": {
+      "jobName": "fisioterapeuta",
+      "offset": 12,
+      "state": "São Paulo"
+     },
+     "total_api": 34,
+     "vagas": [
+      {
+       "t": "Fisioterapeuta Vendedor",
+       "e": "PES SEM DOR LTDA",
+       "l": "Marília, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Fisioterapeuta Vendedor",
+       "e": "PES SEM DOR LTDA",
+       "l": "Presidente Prudente, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "Barueri, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "São Caetano do Sul, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "PESSOA FISIOTERAPEUTA I - UTI",
+       "e": "Hospital Alemão Oswaldo Cruz",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Fisioterapeuta",
+       "e": "Seconci-SP",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "FISIOTERAPEUTA",
+       "e": "AME Idoso Oeste - SPDM Afiliadas",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos - Fisioterapeuta",
+       "e": "BP - A Beneficência Portuguesa de São P…",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Supervisor de Loja - (Fisioterapeuta) - São Paulo - Zona Leste / Norte",
+       "e": "CPAPS",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como E…",
+       "e": "Espaçolaser",
+       "l": "São Bernardo do Campo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 1,
+     "start_s": 3.99,
+     "end_s": 5.525,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 2,
+     "start_s": 3.99,
+     "end_s": 5.581,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Vendedor",
+     "lane": 7,
+     "start_s": 3.991,
+     "end_s": 5.599,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Fisioterapeuta - UTI Neonatal (Diurno/Notu…",
+     "lane": 0,
+     "start_s": 3.989,
+     "end_s": 5.609,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "FISIOTERAPEUTA",
+     "lane": 3,
+     "start_s": 3.99,
+     "end_s": 5.665,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Pleno - Ortopedia",
+     "lane": 4,
+     "start_s": 3.99,
+     "end_s": 5.668,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 5,
+     "start_s": 3.99,
+     "end_s": 5.691,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapeuta respiratorio p1",
+     "lane": 0,
+     "start_s": 3.991,
+     "end_s": 5.748,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "fisioterapeuta respiratorio",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 6,
+     "start_s": 3.99,
+     "end_s": 5.762,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 2,
+     "start_s": 3.003,
+     "end_s": 5.974,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E3b",
+     "item": "fisioterapia vagas Campinas SP site oficial",
+     "lane": 0,
+     "start_s": 3.006,
+     "end_s": 6.405,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "empresas que contratam fisioterapeutas em Campinas",
+     "lane": 1,
+     "start_s": 3.008,
+     "end_s": 6.529,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "fisioterapeuta hospitalar Campinas SP recrutamento",
+     "lane": 2,
+     "start_s": 3.011,
+     "end_s": 6.545,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 6.76,
+     "end_s": 6.774,
+     "ok": true,
+     "detail": "23 dominios brutos, 11 apos politica, 11 a sondar, 7 duplicados, 3 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 3.002,
+     "end_s": 7.238,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Vendedor",
+     "lane": 2,
+     "start_s": 5.581,
+     "end_s": 7.517,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 6,
+     "start_s": 5.762,
+     "end_s": 7.519,
+     "ok": true,
+     "detail": "fit 0.65"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 3.003,
+     "end_s": 7.53,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 3,
+     "start_s": 5.665,
+     "end_s": 7.534,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Vendedor",
+     "lane": 1,
+     "start_s": 5.525,
+     "end_s": 7.538,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "FISIOTERAPEUTA",
+     "lane": 4,
+     "start_s": 5.668,
+     "end_s": 7.541,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 2,
+     "start_s": 7.542,
+     "end_s": 7.542,
+     "ok": true,
+     "detail": "OK: 1 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Supervisor de Loja - (Fisioterapeuta) - São Paulo…",
+     "lane": 5,
+     "start_s": 5.691,
+     "end_s": 7.544,
+     "ok": true,
+     "detail": "fit 0.65"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 7,
+     "start_s": 5.599,
+     "end_s": 7.552,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "PESSOA FISIOTERAPEUTA I - UTI",
+     "lane": 0,
+     "start_s": 5.609,
+     "end_s": 7.559,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E3a",
+     "item": "fisioterapeuta ortopedico p1",
+     "lane": 0,
+     "start_s": 5.748,
+     "end_s": 8.028,
+     "ok": true,
+     "detail": "1 vagas (0 novas), total na API 1",
+     "filtros": {
+      "jobName": "fisioterapeuta ortopedico",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "Fisioterapeuta Pleno - Ortopedia",
+       "e": "BP - A Beneficência Portuguesa de São P…",
+       "l": "São Paulo, São Paulo",
+       "nova": false
+      }
+     ]
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 3.001,
+     "end_s": 8.709,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos - Fisioterapeuta",
+     "lane": 6,
+     "start_s": 7.52,
+     "end_s": 9.063,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 2,
+     "start_s": 7.517,
+     "end_s": 9.175,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Visitadora | Campinas SP | Banco d…",
+     "lane": 1,
+     "start_s": 7.544,
+     "end_s": 9.271,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 5.989,
+     "end_s": 13.034,
+     "ok": true,
+     "detail": "OK: 40 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "fisiotrauma.com.br",
+     "lane": 0,
+     "start_s": 8.709,
+     "end_s": 14.139,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "minutofisioterapia.com.br",
+     "lane": 6,
+     "start_s": 6.842,
+     "end_s": 15.012,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "cliquefisio.com",
+     "lane": 4,
+     "start_s": 6.841,
+     "end_s": 15.967,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (4 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "julioborbafisio.com.br",
+     "lane": 5,
+     "start_s": 6.841,
+     "end_s": 16.038,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 7,
+     "start_s": 13.061,
+     "end_s": 16.168,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Pleno - Ortopedia",
+     "lane": 1,
+     "start_s": 13.058,
+     "end_s": 16.172,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "FISIOTERAPEUTA",
+     "lane": 2,
+     "start_s": 13.058,
+     "end_s": 16.178,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Vendedor",
+     "lane": 5,
+     "start_s": 13.059,
+     "end_s": 16.185,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 6,
+     "start_s": 13.059,
+     "end_s": 16.194,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "FISIOTERAPEUTA HOSPITALAR",
+     "lane": 0,
+     "start_s": 13.057,
+     "end_s": 16.215,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 3,
+     "start_s": 13.058,
+     "end_s": 16.223,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 4,
+     "start_s": 13.058,
+     "end_s": 16.239,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E5",
+     "item": "fisioterapias.com.br",
+     "lane": 2,
+     "start_s": 6.822,
+     "end_s": 16.868,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "fisioterape.com.br",
+     "lane": 3,
+     "start_s": 7.547,
+     "end_s": 17.715,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "acheioprofissional.com.br",
+     "lane": 1,
+     "start_s": 7.282,
+     "end_s": 17.97,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "una.br",
+     "lane": 7,
+     "start_s": 6.876,
+     "end_s": 18.393,
+     "ok": true,
+     "detail": "ACEITO ATS_API (2 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 7.279,
+     "end_s": 18.417,
+     "ok": true,
+     "detail": "OK: 30 vagas. 2 paginas de vaga lidas"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 2,
+     "start_s": 8.714,
+     "end_s": 18.47,
+     "ok": false,
+     "detail": "TIMEOUT: 40 vagas. orcamento de 8 s estourou (40 vagas parciais mantidas)"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Vendedor",
+     "lane": 3,
+     "start_s": 16.223,
+     "end_s": 18.58,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "HSP - FISIOTERAPEUTA - UTI ADULTO",
+     "lane": 5,
+     "start_s": 16.185,
+     "end_s": 18.589,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta - São Paulo/SP",
+     "lane": 2,
+     "start_s": 16.179,
+     "end_s": 18.604,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Vendedor",
+     "lane": 0,
+     "start_s": 16.215,
+     "end_s": 18.618,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta - Acupuntura - Interlagos",
+     "lane": 4,
+     "start_s": 16.24,
+     "end_s": 18.626,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Vendedor",
+     "lane": 6,
+     "start_s": 16.194,
+     "end_s": 18.635,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Pleno - Adulto e Pediatrico",
+     "lane": 7,
+     "start_s": 16.168,
+     "end_s": 18.648,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 1,
+     "start_s": 16.172,
+     "end_s": 18.661,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 1,
+     "start_s": 18.661,
+     "end_s": 21.11,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 5,
+     "start_s": 18.589,
+     "end_s": 21.124,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 4,
+     "start_s": 18.626,
+     "end_s": 21.13,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 2,
+     "start_s": 18.604,
+     "end_s": 21.14,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 6,
+     "start_s": 18.635,
+     "end_s": 21.15,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 7,
+     "start_s": 18.648,
+     "end_s": 21.158,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Biomédica / Esteticista / Fisioterapeuta – Depila…",
+     "lane": 0,
+     "start_s": 18.618,
+     "end_s": 21.165,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E7",
+     "item": "FISIOTERAPEUTA",
+     "lane": 3,
+     "start_s": 18.581,
+     "end_s": 22.976,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta| Projetos Assistenciais — Remoto",
+     "lane": 7,
+     "start_s": 21.158,
+     "end_s": 22.979,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "FISIOTERAPEUTA",
+     "lane": 1,
+     "start_s": 21.11,
+     "end_s": 23.072,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Supervisor de Loja - (Fisioterapeuta) - São Paulo…",
+     "lane": 6,
+     "start_s": 21.15,
+     "end_s": 23.074,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta Vendedor",
+     "lane": 2,
+     "start_s": 21.141,
+     "end_s": 23.169,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "40 Vagas de Fisioterapeuta",
+     "lane": 0,
+     "start_s": 21.165,
+     "end_s": 23.746,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Fisioterapeuta - UTI Neonatal (Diurno/Notu…",
+     "lane": 4,
+     "start_s": 21.13,
+     "end_s": 23.75,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 5,
+     "start_s": 21.124,
+     "end_s": 23.753,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E5",
+     "item": "evoluirfisioterapia.com.br",
+     "lane": 0,
+     "start_s": 14.139,
+     "end_s": 24.279,
+     "ok": false,
+     "detail": "REJEITADO timeout (3 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "una.br",
+     "lane": 0,
+     "start_s": 18.395,
+     "end_s": 24.423,
+     "ok": false,
+     "detail": "VAZIO: 0 vagas. pagina Pandape sem cards de vaga"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 7,
+     "start_s": 22.979,
+     "end_s": 24.646,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 1,
+     "start_s": 23.072,
+     "end_s": 24.695,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 3,
+     "start_s": 22.976,
+     "end_s": 24.697,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 6,
+     "start_s": 23.074,
+     "end_s": 24.699,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 2,
+     "start_s": 23.17,
+     "end_s": 24.701,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Fisioterapeuta",
+     "lane": 0,
+     "start_s": 23.746,
+     "end_s": 25.779,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos - Fisioterapeuta",
+     "lane": 4,
+     "start_s": 23.75,
+     "end_s": 25.873,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E5",
+     "item": "fisiogentil.com",
+     "lane": 6,
+     "start_s": 15.012,
+     "end_s": 26.028,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "forcafisioterapia.com.br",
+     "lane": 4,
+     "start_s": 15.967,
+     "end_s": 26.281,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.046,
+     "ms": 1211,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapia&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 46728,
+     "como": "consulta ao portal Gupy: fisioterapia p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "PRECEPTOR - FISIOTERAPIA - POLO CENTRO - AMERICANA - SP",
+       "Vaga - Coordenação de Curso de Fisioterapia - Presencial e Semipresen…",
+       "PROFESSOR AUXILIAR I - FISIOTERAPIA NA SAÚDE DA MULHER - WYDEN CAMPIN…",
+       "EDITAL - SELEÇÃO DE PROFESSORES FISIOTERAPIA - CEUNSP - (2027/1) - In…"
+      ]
+     }
+    },
+    {
+     "t": 1.266,
+     "ms": 1461,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapeuta&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 41863,
+     "como": "consulta ao portal Gupy: fisioterapeuta p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Pessoa Fisioterapeuta - UTI Neonatal  (Diurno/Noturno) - Instituto So…",
+       "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para at…",
+       "Fisioterapeuta Pleno - Ortopedia ",
+       "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para at…"
+      ]
+     }
+    },
+    {
+     "t": 0.048,
+     "ms": 2914,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+Fisioterapia+Campinas&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7028
+    },
+    {
+     "t": 0.049,
+     "ms": 2934,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Fisioterapia+Campinas&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7408
+    },
+    {
+     "t": 3.003,
+     "ms": 819,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 3.002,
+     "ms": 857,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 3.003,
+     "ms": 858,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 3.002,
+     "ms": 866,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 2.732,
+     "ms": 1249,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapeuta&limit=12&offset=12&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 39053,
+     "como": "consulta ao portal Gupy: fisioterapeuta p2",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Fisioterapeuta Vendedor",
+       "Fisioterapeuta Vendedor",
+       "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para at…",
+       "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para at…"
+      ]
+     }
+    },
+    {
+     "t": 3.822,
+     "ms": 1765,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-fisioterapeuta-em-sp/",
+     "status": 200,
+     "bytes": 70862,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE FISIOTERAPEUTA EM São Paulo / SP",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 59,
+      "links": 161,
+      "amostra": [
+       "Fisioterapeuta Pleno - Ortopedia",
+       "FISIOTERAPEUTA",
+       "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para at…",
+       "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para at…"
+      ]
+     }
+    },
+    {
+     "t": 3.859,
+     "ms": 1823,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/fisioterapeuta",
+     "status": 200,
+     "bytes": 359413,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Fisioterapeuta em Campinas | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 20,
+      "links": 59,
+      "amostra": [
+       "40 Vagas de Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta"
+      ]
+     }
+    },
+    {
+     "t": 3.991,
+     "ms": 1757,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapeuta+respiratorio&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: fisioterapeuta respiratorio p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 3.006,
+     "ms": 3399,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=fisioterapia+vagas+Campinas+SP+site+oficial&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8110
+    },
+    {
+     "t": 3.009,
+     "ms": 3520,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=empresas+que+contratam+fisioterapeutas+em+Campinas&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6774
+    },
+    {
+     "t": 3.011,
+     "ms": 3534,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=fisioterapeuta+hospitalar+Campinas+SP+recrutamento&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7403
+    },
+    {
+     "t": 3.868,
+     "ms": 2851,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-campinas-sp",
+     "status": 200,
+     "bytes": 495940,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Fisioterapeuta em Campinas / SP",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 246,
+      "amostra": [
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta"
+      ]
+     }
+    },
+    {
+     "t": 3.861,
+     "ms": 3386,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/fisioterapeuta/campinas-sp",
+     "status": 200,
+     "bytes": 111902,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de fisioterapeuta em Campinas - SP | Sólides Vagas",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "Fisioterapeuta Visitadora | Campinas SP | Banco de Talentos"
+      ]
+     }
+    },
+    {
+     "t": 5.749,
+     "ms": 2279,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=fisioterapeuta+ortopedico&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 3601,
+     "como": "consulta ao portal Gupy: fisioterapeuta ortopedico p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Fisioterapeuta Pleno - Ortopedia "
+      ]
+     }
+    },
+    {
+     "t": 6.009,
+     "ms": 2396,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-fisioterapeuta-em-sp/2/",
+     "status": 200,
+     "bytes": 71709,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Fisioterapeuta - Acupuntura - Interlagos",
+       "Banco de Talentos - Fisioterapeuta",
+       "FISIOTERAPEUTA",
+       "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para at…"
+      ]
+     }
+    },
+    {
+     "t": 7.242,
+     "ms": 1629,
+     "etapa": "E5",
+     "fonte": "una.br",
+     "url": "https://www.una.br/robots.txt",
+     "status": 200,
+     "bytes": 176
+    },
+    {
+     "t": 7.065,
+     "ms": 1846,
+     "etapa": "E5",
+     "fonte": "julioborbafisio.com.br",
+     "url": "https://www.julioborbafisio.com.br/robots.txt",
+     "status": 200,
+     "bytes": 500
+    },
+    {
+     "t": 6.877,
+     "ms": 2043,
+     "etapa": "E5",
+     "fonte": "fisioterapias.com.br",
+     "url": "https://www.fisioterapias.com.br/robots.txt",
+     "status": 200,
+     "bytes": 2929
+    },
+    {
+     "t": 7.147,
+     "ms": 1777,
+     "etapa": "E5",
+     "fonte": "cliquefisio.com",
+     "url": "https://www.cliquefisio.com/robots.txt",
+     "status": 200,
+     "bytes": 177
+    },
+    {
+     "t": 7.238,
+     "ms": 2045,
+     "etapa": "E5",
+     "fonte": "minutofisioterapia.com.br",
+     "url": "https://minutofisioterapia.com.br/robots.txt",
+     "status": 200,
+     "bytes": 79
+    },
+    {
+     "t": 7.289,
+     "ms": 2288,
+     "etapa": "E5",
+     "fonte": "acheioprofissional.com.br",
+     "url": "https://acheioprofissional.com.br/robots.txt",
+     "status": 200,
+     "bytes": 1326
+    },
+    {
+     "t": 7.561,
+     "ms": 2093,
+     "etapa": "E5",
+     "fonte": "fisioterape.com.br",
+     "url": "https://www.fisioterape.com.br/robots.txt",
+     "status": 200,
+     "bytes": 2676
+    },
+    {
+     "t": 8.737,
+     "ms": 1466,
+     "etapa": "E5",
+     "fonte": "fisiotrauma.com.br",
+     "url": "https://fisiotrauma.com.br/robots.txt",
+     "status": 200,
+     "bytes": 160
+    },
+    {
+     "t": 8.911,
+     "ms": 1438,
+     "etapa": "E5",
+     "fonte": "julioborbafisio.com.br",
+     "url": "https://www.julioborbafisio.com.br/",
+     "status": 200,
+     "bytes": 592127,
+     "como": "home do site",
+     "achou": {
+      "titulo": "JÚLIO BORBA FISIOTERAPIA",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 14,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.924,
+     "ms": 1471,
+     "etapa": "E5",
+     "fonte": "cliquefisio.com",
+     "url": "https://www.cliquefisio.com/fisioterapia/",
+     "status": 200,
+     "bytes": 84174,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Fisioterapia: O que é, como funciona e salário - Clique Fisio",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 3,
+      "links_de_vaga": 0,
+      "links": 64,
+      "amostra": []
+     }
+    },
+    {
+     "t": 7.281,
+     "ms": 3171,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/fisioterapeuta?Pagina=2",
+     "status": 200,
+     "bytes": 357577,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta"
+      ]
+     }
+    },
+    {
+     "t": 8.824,
+     "ms": 2500,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-fisioterapeuta-em-sp/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 8.871,
+     "ms": 2629,
+     "etapa": "E5",
+     "fonte": "una.br",
+     "url": "https://www.una.br/cursos/graduacao/fisioterapia-bacharelado/",
+     "status": 200,
+     "bytes": 188042,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Bacharelado em Fisioterapia – UNA",
+      "jsonld_vagas": 0,
+      "ats": "pandape",
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 172,
+      "amostra": []
+     }
+    },
+    {
+     "t": 10.204,
+     "ms": 1304,
+     "etapa": "E5",
+     "fonte": "fisiotrauma.com.br",
+     "url": "https://fisiotrauma.com.br/",
+     "status": 200,
+     "bytes": 2607,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Fisiotrauma · Fazemos o que te faz bem",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.333,
+     "ms": 2186,
+     "etapa": "E5",
+     "fonte": "cliquefisio.com",
+     "url": "https://www.cliquefisio.com/",
+     "status": 200,
+     "bytes": 92905,
+     "como": "home do site",
+     "achou": {
+      "titulo": "O que é o Clique Fisio? Descubra clicando agora",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 32,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.271,
+     "ms": 2274,
+     "etapa": "E5",
+     "fonte": "una.br",
+     "url": "https://www.una.br/",
+     "status": 200,
+     "bytes": 227900,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Una: Ensino Superior de qualidade para você ir além",
+      "jsonld_vagas": 0,
+      "ats": "pandape",
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 198,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.311,
+     "ms": 2258,
+     "etapa": "E5",
+     "fonte": "julioborbafisio.com.br",
+     "url": "https://www.julioborbafisio.com.br/",
+     "status": 200,
+     "bytes": 592127,
+     "como": "home do site",
+     "achou": {
+      "titulo": "JÚLIO BORBA FISIOTERAPIA",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 14,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.92,
+     "ms": 2834,
+     "etapa": "E5",
+     "fonte": "fisioterapias.com.br",
+     "url": "https://www.fisioterapias.com.br/fisioterapeutas/conselheiro-lafaiete",
+     "status": 200,
+     "bytes": 139234,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Fisioterapeutas em Conselheiro Lafaiete | fisioterapias",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 61,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.326,
+     "ms": 2437,
+     "etapa": "E5",
+     "fonte": "fisioterapias.com.br",
+     "url": "https://www.fisioterapias.com.br/",
+     "status": 200,
+     "bytes": 178721,
+     "como": "home do site",
+     "achou": {
+      "titulo": "fisioterapias — encontre fisioterapeutas perto de você",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 87,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.687,
+     "ms": 2110,
+     "etapa": "E5",
+     "fonte": "minutofisioterapia.com.br",
+     "url": "https://minutofisioterapia.com.br/",
+     "status": 200,
+     "bytes": 31756,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Minuto Fisioterapia",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 32,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.995,
+     "ms": 1950,
+     "etapa": "E5",
+     "fonte": "acheioprofissional.com.br",
+     "url": "https://acheioprofissional.com.br/",
+     "status": 200,
+     "bytes": 651941,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Encontre Profissionais na Sua Cidade | Achei o Profissional",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 80,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.284,
+     "ms": 2683,
+     "etapa": "E5",
+     "fonte": "minutofisioterapia.com.br",
+     "url": "https://minutofisioterapia.com.br/o-que-e-fisioterapia/",
+     "status": 200,
+     "bytes": 43852,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "O Que é Fisioterapia? Entenda Tudo Sobre Essa Ciência da Saúde",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 23,
+      "amostra": []
+     }
+    },
+    {
+     "t": 10.069,
+     "ms": 2115,
+     "etapa": "E5",
+     "fonte": "fisioterape.com.br",
+     "url": "https://www.fisioterape.com.br/",
+     "status": 200,
+     "bytes": 45087,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Fisioterape",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 65,
+      "amostra": []
+     }
+    },
+    {
+     "t": 8.724,
+     "ms": 3585,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-campinas-sp?Page=2",
+     "status": 200,
+     "bytes": 496682,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta",
+       "Fisioterapeuta"
+      ]
+     }
+    },
+    {
+     "t": 9.655,
+     "ms": 2993,
+     "etapa": "E5",
+     "fonte": "fisioterape.com.br",
+     "url": "https://www.fisioterape.com.br/",
+     "status": 200,
+     "bytes": 45087,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Fisioterape",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 65,
+      "amostra": []
+     }
+    },
+    {
+     "t": 10.885,
+     "ms": 1790,
+     "etapa": "E5",
+     "fonte": "fisiotrauma.com.br",
+     "url": "https://fisiotrauma.com.br/",
+     "status": 200,
+     "bytes": 2607,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Fisiotrauma · Fazemos o que te faz bem",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 9.578,
+     "ms": 3375,
+     "etapa": "E5",
+     "fonte": "acheioprofissional.com.br",
+     "url": "https://acheioprofissional.com.br/fisioterapeuta/conselheiro-lafaiete-mg",
+     "status": 200,
+     "bytes": 179416,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Os Melhores Fisioterapeutas em Conselheiro Lafaiete, MG — WhatsApp",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 76,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.325,
+     "ms": 1706,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-fisioterapeuta-em-sp/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 12.712,
+     "ms": 1420,
+     "etapa": "E5",
+     "fonte": "fisiotrauma.com.br",
+     "url": "https://fisiotrauma.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 2607
+    },
+    {
+     "t": 12.169,
+     "ms": 2066,
+     "etapa": "E5",
+     "fonte": "cliquefisio.com",
+     "url": "https://www.cliquefisio.com/feed/",
+     "status": 200,
+     "bytes": 134826,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 10,
+      "itens_de_vaga": 0,
+      "amostra": [
+       "As Melhores Creatinas para Turbinar seus Treinos: 6 Escolhas Potentes",
+       "5 Dicas Essenciais para Otimizar seu Consultório Odontológico",
+       "Receitas Air Fry: as 10 melhores recomendações",
+       "A Creatina Evolve É Boa? Descubra Tudo Sobre Esse Suplemento!"
+      ]
+     }
+    },
+    {
+     "t": 12.934,
+     "ms": 2071,
+     "etapa": "E5",
+     "fonte": "minutofisioterapia.com.br",
+     "url": "https://minutofisioterapia.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 337
+    },
+    {
+     "t": 12.573,
+     "ms": 3176,
+     "etapa": "E5",
+     "fonte": "cliquefisio.com",
+     "url": "https://www.cliquefisio.com/sitemap_index.xml",
+     "status": 200,
+     "bytes": 1349
+    },
+    {
+     "t": 14.159,
+     "ms": 1858,
+     "etapa": "E5",
+     "fonte": "evoluirfisioterapia.com.br",
+     "url": "https://evoluirfisioterapia.com.br/robots.txt",
+     "status": 200,
+     "bytes": 68
+    },
+    {
+     "t": 14.129,
+     "ms": 1903,
+     "etapa": "E5",
+     "fonte": "julioborbafisio.com.br",
+     "url": "https://www.julioborbafisio.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 254
+    },
+    {
+     "t": 14.359,
+     "ms": 2986,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/fisioterapeuta?Pagina=3",
+     "status": 200,
+     "bytes": 65536,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 15.365,
+     "ms": 2899,
+     "etapa": "E5",
+     "fonte": "fisioterapias.com.br",
+     "url": "https://www.fisioterapias.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 609
+    },
+    {
+     "t": 15.025,
+     "ms": 3326,
+     "etapa": "E5",
+     "fonte": "fisiogentil.com",
+     "url": "https://fisiogentil.com/robots.txt",
+     "status": 200,
+     "bytes": 776
+    },
+    {
+     "t": 16.422,
+     "ms": 2058,
+     "etapa": "E5",
+     "fonte": "evoluirfisioterapia.com.br",
+     "url": "https://evoluirfisioterapia.com.br/",
+     "status": 200,
+     "bytes": 439428,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Clínica De Fisioterapia Na Asa Norte, Brasília - Evoluir",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 1398,
+      "amostra": []
+     }
+    },
+    {
+     "t": 16.017,
+     "ms": 2469,
+     "etapa": "E5",
+     "fonte": "evoluirfisioterapia.com.br",
+     "url": "https://evoluirfisioterapia.com.br/clinica-fisioterapia/os-20-fisioterapeutas-mais-recomendados-em-brasilia/",
+     "status": 200,
+     "bytes": 784140,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Os 20 Fisioterapeutas Mais Recomendados Em Brasília",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 2740,
+      "amostra": []
+     }
+    },
+    {
+     "t": 16.0,
+     "ms": 2510,
+     "etapa": "E5",
+     "fonte": "forcafisioterapia.com.br",
+     "url": "https://forcafisioterapia.com.br/robots.txt",
+     "status": 200,
+     "bytes": 128
+    },
+    {
+     "t": 16.163,
+     "ms": 2908,
+     "etapa": "E5",
+     "fonte": "fisioterape.com.br",
+     "url": "https://www.fisioterape.com.br/sitemap.xml",
+     "status": 404,
+     "bytes": 2531
+    },
+    {
+     "t": 18.352,
+     "ms": 2655,
+     "etapa": "E5",
+     "fonte": "fisiogentil.com",
+     "url": "https://fisiogentil.com/",
+     "status": 200,
+     "bytes": 956592,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Quiropraxia e Fisioterapia em Brasília · Fisio Gentil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 145,
+      "amostra": []
+     }
+    },
+    {
+     "t": 18.762,
+     "ms": 2259,
+     "etapa": "E5",
+     "fonte": "fisiogentil.com",
+     "url": "https://fisiogentil.com/",
+     "status": 200,
+     "bytes": 956592,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Quiropraxia e Fisioterapia em Brasília · Fisio Gentil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 145,
+      "amostra": []
+     }
+    },
+    {
+     "t": 18.511,
+     "ms": 2518,
+     "etapa": "E5",
+     "fonte": "forcafisioterapia.com.br",
+     "url": "https://forcafisioterapia.com.br/",
+     "status": 200,
+     "bytes": 310386,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Fisioterapia em Brasília, na Asa Sul | Força Fisioterapia",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 104,
+      "amostra": []
+     }
+    },
+    {
+     "t": 18.395,
+     "ms": 2682,
+     "etapa": "E6",
+     "fonte": "animaeducacao.pandape.infojobs.com.br",
+     "url": "https://animaeducacao.pandape.infojobs.com.br/robots.txt",
+     "status": 200,
+     "bytes": 141
+    },
+    {
+     "t": 18.957,
+     "ms": 3243,
+     "etapa": "E5",
+     "fonte": "forcafisioterapia.com.br",
+     "url": "https://forcafisioterapia.com.br/",
+     "status": 200,
+     "bytes": 310386,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Fisioterapia em Brasília, na Asa Sul | Força Fisioterapia",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 104,
+      "amostra": []
+     }
+    },
+    {
+     "t": 21.077,
+     "ms": 3004,
+     "etapa": "E6",
+     "fonte": "animaeducacao.pandape.infojobs.com.br",
+     "url": "https://animaeducacao.pandape.infojobs.com.br/",
+     "status": 200,
+     "bytes": 37866
+    },
+    {
+     "t": 24.926,
+     "ms": 1959,
+     "etapa": "E5",
+     "fonte": "forcafisioterapia.com.br",
+     "url": "https://forcafisioterapia.com.br/sitemap_index.xml",
+     "status": 200,
+     "bytes": 1105
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-campinas-sp",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/fisioterapeuta",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-fisioterapeuta-em-sp/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/fisioterapeuta/campinas-sp"
+   },
+   "consultas": [
+    {
+     "query": "vagas Fisioterapia Campinas",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.indeed.com/q-fisioterapia-l-campinas,-sp-vagas.html?vjk=45036133aca72f37",
+       "title": "Vagas de Fisioterapia em Campinas, SP | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/campinas-fisioterapeuta-vagas-SRCH_IL.0,8_IC2490130_KO9,23.htm",
+       "title": "21 vagas de fisioterapeuta – Campinas, SP | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-fisioterapia-fisioterapia-l-campinas,-sp-vagas.html?vjk=2ee28b2446f854c4",
+       "title": "Vagas de Fisioterapia Fisioterapia em Campinas, SP | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/fisioterapeuta-vagas-campinas-e-regi%C3%A3o",
+       "title": "Vagas de Fisioterapeuta em Campinas e Região (44 vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-fisioterapeuta/Campinas%2C-SP",
+       "title": "Vagas de emprego Fisioterapeuta Campinas, SP - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/campinas/fisioterapeuta",
+       "title": "Campinas - 11 vagas para fisioterapeuta - Adzuna.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/fisioterapeuta/campinas-sp/",
+       "title": "Vagas de emprego de Fisioterapeuta em Campinas, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/fisioterapeuta-vagas-campinas",
+       "title": "Vagas de Fisioterapeuta em Campinas, São Paulo, Brasil (39 vagas ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-de-fisioterapeuta-em-campinas-sp/",
+       "title": "Vagas de Emprego de FISIOTERAPEUTA em CAMPINAS - SP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.bne.com.br/vagas-de-emprego-em-campinas-sp/Fisioterapia",
+       "title": "Vagas de emprego - Fisioterapia em Campinas/SP | BNE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Fisioterapia Campinas",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.agenciakombi.com.br/boleto/204957",
+       "title": "www.agenciakombi.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/fale-conosco",
+       "title": "Agência de Publicidade e Marketing Digital Kombi – Contato",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/blog/websites-e-recursos",
+       "title": "Websites e recursos | Blog da Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/solucoes",
+       "title": "Serviços de Agência de Publicidade e Marketing Digital – Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/sobre",
+       "title": "Kombi Agência Digital, marketing e web – Quem Somos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/solucoes/captacao-e-edicao-de-fotos-e-videos",
+       "title": "Agência de Captação e edição de Fotos e Vídeos é com a Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.agenciakombi.com.br/blog/o-que-um-site-b2b-precisa-ter-para-gerar-pedidos-de-orcamento",
+       "title": "O que um site B2B precisa ter para gerar pedidos de orçamento?",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/orcamento",
+       "title": "Solicite um orçamento - Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/blog/17-anos-de-kombi-uma-trajetria-construda-por-muitas-mos",
+       "title": "17 anos de Kombi: uma trajetória construída por muitas mãos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/politicas/politica-de-privacidade",
+       "title": "Política de Privacidade - Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "fisioterapia vagas Campinas SP site oficial",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.guiatelefone.com/empresas/conselheiro-lafaiete-mg/clinicas-medicos-e-terapias/clinicas-de-fisioterapia",
+       "title": "10 MELHORES Clínicas de Fisioterapia em Conselheiro Lafaiete, MG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://pt.wikipedia.org/wiki/Fisioterapia",
+       "title": "Fisioterapia – Wikipédia, a enciclopédia livre",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.guiatelefone.com/empresas/conselheiro-lafaiete-mg/clinicas-medicas/clinicas-de-fisioterapia",
+       "title": "10 MELHORES Clínicas de Fisioterapia em Conselheiro Lafaiete, MG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.julioborbafisio.com.br/",
+       "title": "JÚLIO BORBA FISIOTERAPIA",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.cliquefisio.com/fisioterapia/",
+       "title": "Fisioterapia: O que é, como funciona e salário - Clique Fisio",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://minutofisioterapia.com.br/o-que-e-fisioterapia/",
+       "title": "O Que é Fisioterapia? Entenda Tudo Sobre Essa Ciência da Saúde",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://querobolsa.com.br/cursos-e-faculdades/fisioterapia",
+       "title": "Fisioterapia: O que é, Curso, Áreas, Valor e Bolsas ‍♂️",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.una.br/cursos/graduacao/fisioterapia-bacharelado/",
+       "title": "Bacharelado em Fisioterapia – UNA",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.fisioterapias.com.br/fisioterapeutas/conselheiro-lafaiete",
+       "title": "Fisioterapeutas em Conselheiro Lafaiete | fisioterapias",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://acheioprofissional.com.br/fisioterapeuta/conselheiro-lafaiete-mg",
+       "title": "Os 11 Melhores Fisioterapeutas em Conselheiro Lafaiete, MG",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "empresas que contratam fisioterapeutas em Campinas",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://pesquisaempresas.com.br/listas-de-empresas/PE/nazare-da-mata",
+       "title": "Lista de Empresas em Nazaré da Mata (PE)",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cnpj.biz/empresas/nazare-da-mata-pe",
+       "title": "Lista de empresas em Nazaré da Mata, PE - CNPJ Biz",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br/mapa-de-empresas",
+       "title": "Mapa de Empresas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br",
+       "title": "Empresas & Negócios",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.econodata.com.br/empresas/todo-brasil",
+       "title": "Lista de Empresas do Brasil - Econodata",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://pesquisaempresas.com.br/listas-de-empresas",
+       "title": "75 milhões de Empresas no Brasil | Estado, Cidade e CNAE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "http://empresas.acesso.gov.br/",
+       "title": "gov.br - Acesse sua conta",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://mauricea.com.br/",
+       "title": "mauricea",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://todasempresas.com.br/",
+       "title": "TodasEmpresas — Busque CNPJ, empresas e CNAE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empresaqui.com.br/",
+       "title": "Listas de Empresas Atualizadas | Prospecção B2B - EmpresAqui",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "fisioterapeuta hospitalar Campinas SP recrutamento",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.doctoralia.com.br/fisioterapeuta/brasilia",
+       "title": "Os 20 Fisioterapeutas mais recomendados em Brasília - Doctoralia",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.fisioterape.com.br/",
+       "title": "Fisioterape",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.doctoralia.com.br/fisioterapeuta/brasilia/brasilia",
+       "title": "Fisioterapeuta Brasília, Brasília - Doctoralia",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.fisioterapias.com.br/fisioterapeutas/brasilia",
+       "title": "Fisioterapeutas em Brasilia | fisioterapias",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.fisioterapias.com.br/",
+       "title": "fisioterapias — encontre fisioterapeutas perto de você",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://fisiotrauma.com.br/",
+       "title": "Fisiotrauma · Fazemos o que te faz bem",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://evoluirfisioterapia.com.br/clinica-fisioterapia/os-20-fisioterapeutas-mais-recomendados-em-brasilia/",
+       "title": "Os 20 Fisioterapeutas Mais Recomendados Em Brasília",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://fisiogentil.com/",
+       "title": "Quiropraxia e Fisioterapia em Brasília · Fisio Gentil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://forcafisioterapia.com.br/",
+       "title": "Fisioterapia em Brasília, na Asa Sul | Força Fisioterapia",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.guiatelefone.com/empresas/brasilia-df/clinicas-medicos-e-terapias/clinicas-de-fisioterapia",
+       "title": "10 MELHORES Clínicas de Fisioterapia em Brasília, DF",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-campinas-sp",
+     "queries": [
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "TIMEOUT",
+      "detalhe": "orcamento de 8 s estourou (40 vagas parciais mantidas)",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 8.714,
+      "end_s": 18.47
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "url_busca": "https://www.bne.com.br/vagas-de-emprego-em-campinas-sp/Fisioterapia",
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-campinas-sp",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-fisioterapeuta-em-campinas-sp",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.001,
+     "e5_end_s": 8.709,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/fisioterapeuta",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "2 paginas de vaga lidas",
+      "total_na_fonte": 30,
+      "vagas": 30,
+      "start_s": 7.279,
+      "end_s": 18.417
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/fisioterapeuta",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/fisioterapeuta",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.002,
+     "e5_end_s": 7.238,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-fisioterapeuta-em-sp/",
+     "queries": [
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 5.989,
+      "end_s": 13.034
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "url_busca": "https://www.melhoresempregos.com/vagas-de-fisioterapeuta-em-campinas-sp/",
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-fisioterapeuta-em-sp/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-fisioterapeuta-em-sp/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.003,
+     "e5_end_s": 5.974,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/fisioterapeuta/campinas-sp",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 1,
+      "vagas": 1,
+      "start_s": 7.542,
+      "end_s": 7.542
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/fisioterapeuta/campinas-sp",
+     "detalhe": "1 JobPosting em https://vagas.solides.com.br/vagas/fisioterapeuta/campinas-sp",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.003,
+     "e5_end_s": 7.53,
+     "fonte_valida": true
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/q-fisioterapia-l-campinas,-sp-vagas.html?vjk=45036133aca72f37",
+     "queries": [
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/campinas-fisioterapeuta-vagas-SRCH_IL.0,8_IC2490130_KO9,23.htm",
+     "queries": [
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/fisioterapeuta-vagas-campinas-e-regi%C3%A3o",
+     "queries": [
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-fisioterapeuta/Campinas%2C-SP",
+     "queries": [
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "adzuna.com.br",
+     "host": "adzuna.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.adzuna.com.br/campinas/fisioterapeuta",
+     "queries": [
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 160,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/fisioterapeuta/campinas-sp/",
+     "queries": [
+      "vagas Fisioterapia Campinas",
+      "vagas Fisioterapia Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "agenciakombi.com.br",
+     "host": "agenciakombi.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.agenciakombi.com.br/boleto/204957",
+     "queries": [
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas",
+      "trabalhe conosco Fisioterapia Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "guiatelefone.com",
+     "host": "guiatelefone.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.guiatelefone.com/empresas/conselheiro-lafaiete-mg/clinicas-medicos-e-terapias/clinicas-de-fisioterapia",
+     "queries": [
+      "fisioterapia vagas Campinas SP site oficial",
+      "fisioterapia vagas Campinas SP site oficial",
+      "fisioterapeuta hospitalar Campinas SP recrutamento"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 9,
+      "vence": "2027-01-10T09:07:24",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "pt.wikipedia.org",
+     "host": "pt.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pt.wikipedia.org/wiki/Fisioterapia",
+     "queries": [
+      "fisioterapia vagas Campinas SP site oficial"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "julioborbafisio.com.br",
+     "host": "julioborbafisio.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.julioborbafisio.com.br/",
+     "queries": [
+      "fisioterapia vagas Campinas SP site oficial"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 6,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.julioborbafisio.com.br/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 6.841,
+     "e5_end_s": 16.038,
+     "fonte_valida": false
+    },
+    {
+     "key": "cliquefisio.com",
+     "host": "cliquefisio.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.cliquefisio.com/fisioterapia/",
+     "queries": [
+      "fisioterapia vagas Campinas SP site oficial"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 7,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.cliquefisio.com/fisioterapia/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 4,
+     "e5_start_s": 6.841,
+     "e5_end_s": 15.967,
+     "fonte_valida": false
+    },
+    {
+     "key": "minutofisioterapia.com.br",
+     "host": "minutofisioterapia.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://minutofisioterapia.com.br/o-que-e-fisioterapia/",
+     "queries": [
+      "fisioterapia vagas Campinas SP site oficial"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 8,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://minutofisioterapia.com.br/o-que-e-fisioterapia/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 6.842,
+     "e5_end_s": 15.012,
+     "fonte_valida": false
+    },
+    {
+     "key": "querobolsa.com.br",
+     "host": "querobolsa.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://querobolsa.com.br/cursos-e-faculdades/fisioterapia",
+     "queries": [
+      "fisioterapia vagas Campinas SP site oficial"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 29,
+      "vence": "2027-01-10T09:04:13",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "una.br",
+     "host": "una.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.una.br/cursos/graduacao/fisioterapia-bacharelado/",
+     "queries": [
+      "fisioterapia vagas Campinas SP site oficial"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "ATS_API",
+     "ats": "pandape",
+     "slug": "animaeducacao",
+     "e6": {
+      "status": "VAZIO",
+      "detalhe": "pagina Pandape sem cards de vaga",
+      "total_na_fonte": 0,
+      "vagas": 0,
+      "start_s": 18.395,
+      "end_s": 24.423
+     },
+     "guess_gupy": false,
+     "posicao": 9,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.una.br/cursos/graduacao/fisioterapia-bacharelado/",
+     "detalhe": "ATS pandape slug animaeducacao",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 2,
+     "e5_start_s": 6.876,
+     "e5_end_s": 18.393,
+     "fonte_valida": false
+    },
+    {
+     "key": "fisioterapias.com.br",
+     "host": "fisioterapias.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.fisioterapias.com.br/fisioterapeutas/conselheiro-lafaiete",
+     "queries": [
+      "fisioterapia vagas Campinas SP site oficial",
+      "fisioterapeuta hospitalar Campinas SP recrutamento",
+      "fisioterapeuta hospitalar Campinas SP recrutamento"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.fisioterapias.com.br/fisioterapeutas/conselheiro-lafaiete",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 6.822,
+     "e5_end_s": 16.868,
+     "fonte_valida": false
+    },
+    {
+     "key": "acheioprofissional.com.br",
+     "host": "acheioprofissional.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://acheioprofissional.com.br/fisioterapeuta/conselheiro-lafaiete-mg",
+     "queries": [
+      "fisioterapia vagas Campinas SP site oficial"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 10,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://acheioprofissional.com.br/fisioterapeuta/conselheiro-lafaiete-mg",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 7.282,
+     "e5_end_s": 17.97,
+     "fonte_valida": false
+    },
+    {
+     "key": "pesquisaempresas.com.br",
+     "host": "pesquisaempresas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pesquisaempresas.com.br/listas-de-empresas/PE/nazare-da-mata",
+     "queries": [
+      "empresas que contratam fisioterapeutas em Campinas",
+      "empresas que contratam fisioterapeutas em Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 25,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "cnpj.biz",
+     "host": "cnpj.biz",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cnpj.biz/empresas/nazare-da-mata-pe",
+     "queries": [
+      "empresas que contratam fisioterapeutas em Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 9,
+      "vence": "2027-01-10T01:23:58"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/empresas-e-negocios/pt-br/mapa-de-empresas",
+     "queries": [
+      "empresas que contratam fisioterapeutas em Campinas",
+      "empresas que contratam fisioterapeutas em Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "econodata.com.br",
+     "host": "econodata.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.econodata.com.br/empresas/todo-brasil",
+     "queries": [
+      "empresas que contratam fisioterapeutas em Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 37,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "empresas.acesso.gov.br",
+     "host": "empresas.acesso.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "http://empresas.acesso.gov.br/",
+     "queries": [
+      "empresas que contratam fisioterapeutas em Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "mauricea.com.br",
+     "host": "mauricea.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://mauricea.com.br/",
+     "queries": [
+      "empresas que contratam fisioterapeutas em Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "todasempresas.com.br",
+     "host": "todasempresas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://todasempresas.com.br/",
+     "queries": [
+      "empresas que contratam fisioterapeutas em Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empresaqui.com.br",
+     "host": "empresaqui.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empresaqui.com.br/",
+     "queries": [
+      "empresas que contratam fisioterapeutas em Campinas"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 4,
+      "vence": "2027-01-10T08:49:45"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "doctoralia.com.br",
+     "host": "doctoralia.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.doctoralia.com.br/fisioterapeuta/brasilia",
+     "queries": [
+      "fisioterapeuta hospitalar Campinas SP recrutamento",
+      "fisioterapeuta hospitalar Campinas SP recrutamento"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 4,
+      "vence": "2027-01-10T01:23:09",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "fisioterape.com.br",
+     "host": "fisioterape.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.fisioterape.com.br/",
+     "queries": [
+      "fisioterapeuta hospitalar Campinas SP recrutamento"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 11,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.fisioterape.com.br/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 7.547,
+     "e5_end_s": 17.715,
+     "fonte_valida": false
+    },
+    {
+     "key": "fisiotrauma.com.br",
+     "host": "fisiotrauma.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://fisiotrauma.com.br/",
+     "queries": [
+      "fisioterapeuta hospitalar Campinas SP recrutamento"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 12,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://fisiotrauma.com.br/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 8.709,
+     "e5_end_s": 14.139,
+     "fonte_valida": false
+    },
+    {
+     "key": "evoluirfisioterapia.com.br",
+     "host": "evoluirfisioterapia.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://evoluirfisioterapia.com.br/clinica-fisioterapia/os-20-fisioterapeutas-mais-recomendados-em-brasilia/",
+     "queries": [
+      "fisioterapeuta hospitalar Campinas SP recrutamento"
+     ],
+     "status": "REJEITADO",
+     "motivo": "timeout",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 13,
+     "prazo_e5": 10.2,
+     "url_inicial": "https://evoluirfisioterapia.com.br/clinica-fisioterapia/os-20-fisioterapeutas-mais-recomendados-em-brasilia/",
+     "detalhe": "prazo de 10.2 s apos 2 pag.",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 14.139,
+     "e5_end_s": 24.279,
+     "fonte_valida": false
+    },
+    {
+     "key": "fisiogentil.com",
+     "host": "fisiogentil.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://fisiogentil.com/",
+     "queries": [
+      "fisioterapeuta hospitalar Campinas SP recrutamento"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 14,
+     "prazo_e5": 10.2,
+     "url_inicial": "https://fisiogentil.com/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 15.012,
+     "e5_end_s": 26.028,
+     "fonte_valida": false
+    },
+    {
+     "key": "forcafisioterapia.com.br",
+     "host": "forcafisioterapia.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://forcafisioterapia.com.br/",
+     "queries": [
+      "fisioterapeuta hospitalar Campinas SP recrutamento"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 15,
+     "prazo_e5": 10.3,
+     "url_inicial": "https://forcafisioterapia.com.br/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 15.967,
+     "e5_end_s": 26.281,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "PRECEPTOR - FISIOTERAPIA - POLO CENTRO - AMERICANA - SP",
+     "company": "Estácio",
+     "location": "Americana, São Paulo",
+     "url": "https://vempraestacio.gupy.io/job/eyJqb2JJZCI6MTMwMzc2OTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE.VENHA SER UMA PRECEPTOR NA ESTÁCIO.Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acesso, tecnologia, customização e o sucesso dos nossos al…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Americana",
+     "new_source": false,
+     "rank": 0,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 1.266,
+     "e7_end_s": 2.531,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Vaga - Coordenação de Curso de Fisioterapia - Presencial e Semipresencial | Claretiano - Centro Universitário de Batatais",
+     "company": "Claretiano – Rede de Educação",
+     "location": "Batatais, São Paulo",
+     "url": "https://claretiano.gupy.io/job/eyJqb2JJZCI6MTMwMzkxNzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Garantir a sustentação acadêmica, didático-pedagógica, de cada curso do Claretiano – Rede de Educação, bem como incentivar e favorecer a implementação de mudanças que propiciem a melhoria do nível de aprendizado, estimulando a crítica e a criatividade de todos os envolvidos no processo educacional,…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Batatais",
+     "new_source": false,
+     "rank": 1,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.56,
+     "e7_start_s": 1.266,
+     "e7_end_s": 2.623,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.66,
+     "fit_nivel_acima": 0.43,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "PROFESSOR AUXILIAR I - FISIOTERAPIA NA SAÚDE DA MULHER - WYDEN CAMPINAS - VILA INDUSTRIAL",
+     "company": "Wyden",
+     "location": "Campinas, São Paulo",
+     "url": "https://wyden.gupy.io/job/eyJqb2JJZCI6MTMwMzc2ODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE. VENHA SER UM PROFESSOR AUXILIAR I NA WYDEN. Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acesso, tecnologia, customização e o sucesso dos…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Campinas",
+     "new_source": false,
+     "rank": 2,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.74,
+     "e7_start_s": 1.266,
+     "e7_end_s": 2.472,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "EDITAL - SELEÇÃO DE PROFESSORES FISIOTERAPIA - CEUNSP - (2027/1) - Inscrições até 05/01 - Cadastro Reserva",
+     "company": "Centro Universitário Nossa Senhora do Patrocínio - CEUNSP",
+     "location": "Itu, São Paulo",
+     "url": "https://ceunsp.gupy.io/job/eyJqb2JJZCI6MTMwMzI4ODIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Olá, somos a Cruzeiro do Sul Educacional! ⭐ Nós acreditamos no poder de transformação de vidas por meio da educação de qualidade e excelência! Aqui, nós buscamos conectar diferentes pessoas para que possam construir um mundo melhor a partir da educação, com muito trabalho, respeito e dedicação, pro…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Itu",
+     "new_source": false,
+     "rank": 3,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 1.267,
+     "e7_end_s": 2.458,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PRECEPTOR - FISIOTERAPIA - ESTÁCIO SANTO ANDRÉ",
+     "company": "Estácio",
+     "location": "Santo André, São Paulo",
+     "url": "https://vempraestacio.gupy.io/job/eyJqb2JJZCI6MTMwMjE3MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "VENHA TRANSFORMAR VIDAS. INCLUSIVE A SUA.A ESTÁCIO SANTO ANDRÉ é uma marca de ensino que atua na formação e transformação de vidas por meio da educação. Afinal, quando se promove acesso ao ensino de qualidade, em cada canto do País, é possível impactar toda a sociedade.Por aqui, nossos colaboradore…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Santo André",
+     "new_source": false,
+     "rank": 4,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 1.267,
+     "e7_end_s": 2.561,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "PROFESSOR A - FISIOTERAPIA - ITAPETININGA/SP",
+     "company": "Cogna Educação",
+     "location": "Itapetininga, São Paulo",
+     "url": "https://cogna.gupy.io/job/eyJqb2JJZCI6MTI5NzAxNTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Cogna é a maior e mais completa organização de soluções educacionais do Brasil. Com atuação dos 2 aos 100 anos, reúne negócios de Educação Básica, Ensino Superior e Educação Continuada, combinando conteúdo, tecnologia, dados e conhecimento pedagógico para oferecer experiências de aprendizagem cad…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Itapetininga",
+     "new_source": false,
+     "rank": 5,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 1.267,
+     "e7_end_s": 2.506,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Preceptor de Estágios (PJ) - Fisioterapia (Neuropediatria)",
+     "company": "FMU",
+     "location": "São Paulo, São Paulo",
+     "url": "https://fmu.gupy.io/job/eyJqb2JJZCI6MTI5NzE4NzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos o Centro Universitário das Faculdades Metropolitanas Unidas, também conhecidos como FMU.Reconhecida como uma das marcas mais tradicionais e inovadoras do Ensino Superior em São Paulo e em todo o Brasil, a FMU tem a ética como princípio inegociável, conduzindo cada ação com integridade e respo…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 6,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 1.267,
+     "e7_end_s": 2.44,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Operador de Atendimento - Clínica de Fisioterapia",
+     "company": "CAMILA BERNARDY FISIOTERAPIA ESPECIALIZADA LTDA",
+     "location": "Sao Paulo, São Paulo",
+     "url": "https://vaga-ja.com/vagas/camila-bernardy-fisioterapia-especializada-ltda/operador-de-atendimento-clinica-de-fisioterapia",
+     "source": "gupy-portal",
+     "snippet": "Faixa salarial: R$ 1.664,00 a R$ 1.665,00 Sobre a vaga A CAMILA BERNARDY FISIOTERAPIA ESPECIALIZADA LTDA está contratando uma pessoa para atuar no atendimento a pacientes e no suporte à rotina de agendamentos. Principais responsabilidades Realizar atendimento por telefone e WhatsApp. Agendar consul…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Sao Paulo",
+     "new_source": false,
+     "rank": 7,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 1.268,
+     "e7_end_s": 2.611,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.11,
+     "fit_area_adjacente": 0.27,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "BANCO DE TALENTOS - MEDIADOR PEDAGÓGICO I - FISIOTERAPIA - POLO CENTRO II - FRANCA – ESTÁCIO",
+     "company": "Estácio",
+     "location": "Franca, São Paulo",
+     "url": "https://vempraestacio.gupy.io/job/eyJqb2JJZCI6MTExMzg4MTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE.VENHA SER UMA MEDIADOR PEDAGÓGICO I - FISIOTERAPIA - POLO CENTRO II - FRANCA NA ESTÁCIO.Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acess…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Franca",
+     "new_source": false,
+     "rank": 8,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": false,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 2.441,
+     "e7_end_s": 3.506,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "BANCO DE TALENTOS - MEDIADOR PEDAGÓGICO I - FISIOTERAPIA - POLO CENTRO - GUARULHOS – ESTÁCIO",
+     "company": "Estácio",
+     "location": "Guarulhos, São Paulo",
+     "url": "https://vempraestacio.gupy.io/job/eyJqb2JJZCI6MTExMzY1NzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE.VENHA SER UMA MEDIADOR PEDAGÓGICO I - FISIOTERAPIA - POLO CENTRO - GUARULHOS NA ESTÁCIO.Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acess…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Guarulhos",
+     "new_source": false,
+     "rank": 9,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": false,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.61,
+     "e7_start_s": 2.458,
+     "e7_end_s": 3.519,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "BANCO DE TALENTOS - MEDIADOR PEDAGÓGICO I - FISIOTERAPIA - POLO CENTRO - SÃO JOSÉ DO RIO PRETO – ESTÁCIO",
+     "company": "Estácio",
+     "location": "São José do Rio Preto, São Paulo",
+     "url": "https://vempraestacio.gupy.io/job/eyJqb2JJZCI6MTExMzEwMjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE.VENHA SER UMA MEDIADOR PEDAGÓGICO I - FISIOTERAPIA - POLO CENTRO SÃO JOSÉ DO RIO PRETO NA ESTÁCIO.Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educa…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São José do Rio Preto",
+     "new_source": false,
+     "rank": 10,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": false,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 2.472,
+     "e7_end_s": 3.635,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "BANCO DE TALENTOS - PROFESSOR AUXILIAR I - FISIOTERAPIA - UNITOLEDO WYDEN",
+     "company": "Wyden",
+     "location": "Araçatuba, São Paulo",
+     "url": "https://wyden.gupy.io/job/eyJqb2JJZCI6NDQ4ODk0Niwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "VENHA TRANSFORMAR VIDAS. INCLUSIVE A SUA.A UNITOLEDO WYDEN é uma marca de ensino que atua na formação e transformação de vidas por meio da educação. Afinal, quando se promove acesso ao ensino de qualidade, é possível impactar toda a sociedade.Por aqui, nossos colaboradores encontram um ambiente aco…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Araçatuba",
+     "new_source": false,
+     "rank": 11,
+     "term": "fisioterapia",
+     "local_ok": true,
+     "city_match": false,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.7,
+     "e7_start_s": 2.507,
+     "e7_end_s": 3.573,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Pessoa Fisioterapeuta - UTI Neonatal (Diurno/Noturno) - Instituto Social Hospital Alemão Oswaldo Cruz - Mogi das Cruzes",
+     "company": "ISHAOC - Instituto Social Hospital Alemão Oswaldo Cruz",
+     "location": "Mogi das Cruzes, São Paulo",
+     "url": "https://ishaoc.gupy.io/job/eyJqb2JJZCI6MTMwNDA5NjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Responsável responsável por prestar assistência fisioterapêutica especializada a recém-nascidos críticos, promovendo a manutenção e recuperação da função respiratória, cardiorrespiratória e motora, durante o processo de internação na unidade de terapia intensiva.Responsabilidades e atribuiçõesReali…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Mogi das Cruzes",
+     "new_source": false,
+     "rank": 0,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 3.989,
+     "e7_end_s": 5.609,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Espaçolaser",
+     "location": "São Caetano do Sul, São Paulo",
+     "url": "https://especialistas-espacolaser.gupy.io/job/eyJqb2JJZCI6MTMwMTA2OTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Irá atuar na área de estética como Especialista do Laser realizando procedimentos de depilação a laser seguro e eficiente aos nossos clientes.Responsabilidades e atribuições· Realizar procedimentos técnicos de depilação a laser;· Efetuar avaliação dos clientes;· Orientar e esclarecer dúvidas sobre …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Caetano do Sul",
+     "new_source": false,
+     "rank": 1,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 3.99,
+     "e7_end_s": 5.762,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Pleno - Ortopedia",
+     "company": "BP - A Beneficência Portuguesa de São Paulo",
+     "location": "São Paulo, São Paulo",
+     "url": "https://vemserbp.gupy.io/job/eyJqb2JJZCI6MTI5NzMwODgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Excelente porque somos plurais! Cada pessoa que compõe a BP tem uma história de vida, uma trajetória, uma visão de mundo. E ao somarmos essas visões, vemos os desafios que temos de outros ângulos trazendo novas respostas para as velhas perguntas, e ajudando a fazer novas perguntas. É dessa forma qu…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 2,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 3.99,
+     "e7_end_s": 5.668,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Espaçolaser",
+     "location": "São Paulo, São Paulo",
+     "url": "https://especialistas-espacolaser.gupy.io/job/eyJqb2JJZCI6MTMwMTgxNTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Irá atuar na área de estética como Especialista do Laser realizando procedimentos de depilação a laser seguro e eficiente aos nossos clientes.Responsabilidades e atribuições· Realizar procedimentos técnicos de depilação a laser;· Efetuar avaliação dos clientes;· Orientar e esclarecer dúvidas sobre …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 3,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 3.99,
+     "e7_end_s": 5.691,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.57,
+     "fit_nivel_acima": 0.32,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "FISIOTERAPEUTA",
+     "company": "Hospital Geral de Guarulhos - SPDM Afiliadas",
+     "location": "Guarulhos, São Paulo",
+     "url": "https://hgg.gupy.io/job/eyJqb2JJZCI6MTMwMTQ0NTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Empregar recursos como cinesioterapia, mecanoterapia, reeducação muscular e demais técnicas, a fim de tratar de doenças, seqüelas, inflamações e demais afecções, conforme prescrição médica, a fim de amenizar as conseqüências de tais doenças.Responsabilidades e atribuiçõesEfetuar o tratamento de doe…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Guarulhos",
+     "new_source": false,
+     "rank": 6,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 3.99,
+     "e7_end_s": 5.665,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Espaçolaser",
+     "location": "Franca, São Paulo",
+     "url": "https://especialistas-espacolaser.gupy.io/job/eyJqb2JJZCI6MTI5ODM1MTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Irá atuar na área de estética como Especialista do Laser realizando procedimentos de depilação a laser seguro e eficiente aos nossos clientes.Responsabilidades e atribuições· Realizar procedimentos técnicos de depilação a laser;· Efetuar avaliação dos clientes;· Orientar e esclarecer dúvidas sobre …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Franca",
+     "new_source": false,
+     "rank": 7,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 3.99,
+     "e7_end_s": 5.525,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.29,
+     "fit_area_adjacente": 0.53,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Seconci-SP",
+     "location": "Cotia, São Paulo",
+     "url": "https://seconci-sp.gupy.io/job/eyJqb2JJZCI6MTMwMTAxODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos mais de 12 mil colaboradores e convivemos em uma instituição que valoriza o trabalhador e a diversidade. Ética, respeito e excelência na gestão fazem parte da missão do Seconci-SP. Temos como princípio oferecer um atendimento humanizado e de qualidade, pois trabalhamos com um bem extremamente…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Cotia",
+     "new_source": false,
+     "rank": 8,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 3.99,
+     "e7_end_s": 5.581,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Vendedor",
+     "company": "PES SEM DOR LTDA",
+     "location": "São Bernardo do Campo, São Paulo",
+     "url": "https://pessemdor.gupy.io/job/eyJqb2JJZCI6MTMwMDk2NjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Pés Sem Dor é uma empresa especializada em soluções personalizadas para dores nos pés, tornozelos e joelhos. Com mais de 16 anos de experiência, atuamos com tecnologia, avaliação especializada e produtos sob medida, como palmilhas e calçados personalizados, ajudando milhares de pessoas a terem ma…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Bernardo do Campo",
+     "new_source": false,
+     "rank": 9,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 3.991,
+     "e7_end_s": 5.599,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Vendedor",
+     "company": "PES SEM DOR LTDA",
+     "location": "Marília, São Paulo",
+     "url": "https://pessemdor.gupy.io/job/eyJqb2JJZCI6MTI5NzkyNjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Pés Sem Dor é uma empresa especializada em soluções personalizadas para dores nos pés, tornozelos e joelhos. Com mais de 16 anos de experiência, atuamos com tecnologia, avaliação especializada e produtos sob medida, como palmilhas e calçados personalizados, ajudando milhares de pessoas a terem ma…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Marília",
+     "new_source": false,
+     "rank": 12,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 5.525,
+     "e7_end_s": 7.538,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Vendedor",
+     "company": "PES SEM DOR LTDA",
+     "location": "Presidente Prudente, São Paulo",
+     "url": "https://pessemdor.gupy.io/job/eyJqb2JJZCI6MTI5NzkyNDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Pés Sem Dor é uma empresa especializada em soluções personalizadas para dores nos pés, tornozelos e joelhos. Com mais de 16 anos de experiência, atuamos com tecnologia, avaliação especializada e produtos sob medida, como palmilhas e calçados personalizados, ajudando milhares de pessoas a terem ma…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Presidente Prudente",
+     "new_source": false,
+     "rank": 13,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 5.581,
+     "e7_end_s": 7.517,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Espaçolaser",
+     "location": "Barueri, São Paulo",
+     "url": "https://especialistas-espacolaser.gupy.io/job/eyJqb2JJZCI6MTI5NTcwODIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Irá atuar na área de estética como Especialista do Laser realizando procedimentos de depilação a laser seguro e eficiente aos nossos clientes.Responsabilidades e atribuições· Realizar procedimentos técnicos de depilação a laser;· Efetuar avaliação dos clientes;· Orientar e esclarecer dúvidas sobre …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Barueri",
+     "new_source": false,
+     "rank": 14,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 5.599,
+     "e7_end_s": 7.552,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.55,
+     "fit_nivel_acima": 0.31,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "PESSOA FISIOTERAPEUTA I - UTI",
+     "company": "Hospital Alemão Oswaldo Cruz",
+     "location": "São Paulo, São Paulo",
+     "url": "https://hospitaloswaldocruz.gupy.io/job/eyJqb2JJZCI6MTI5NjAzMDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Todos os dias, nos dedicamos a garantir a melhor experiência e resultado em saúde aos nossos pacientes, com um time de mais de 3.000 colaboradores que acredita no cuidado pleno às pessoas e atua com qualidade, precisão e comprometimento.Estamos comprometidos em proporcionar igualdade de oportunidad…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 16,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 5.609,
+     "e7_end_s": 7.559,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.25,
+     "fit_area_adjacente": 0.74,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Seconci-SP",
+     "location": "São Paulo, São Paulo",
+     "url": "https://seconci-sp.gupy.io/job/eyJqb2JJZCI6MTI5MzY3NTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos mais de 12 mil colaboradores e convivemos em uma instituição que valoriza o trabalhador e a diversidade. Ética, respeito e excelência na gestão fazem parte da missão do Seconci-SP. Temos como princípio oferecer um atendimento humanizado e de qualidade, pois trabalhamos com um bem extremamente…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 18,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 5.665,
+     "e7_end_s": 7.534,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FISIOTERAPEUTA",
+     "company": "AME Idoso Oeste - SPDM Afiliadas",
+     "location": "São Paulo, São Paulo",
+     "url": "https://ameidosooeste.gupy.io/job/eyJqb2JJZCI6MTI5MjEzNjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Empregar recursos como cinesioterapia, mecanoterapia, reeducação muscular e demais técnicas, a fim de tratar de doenças, seqüelas, inflamações e demais afecções, conforme prescrição médica, a fim de amenizar as conseqüências de tais doenças.Responsabilidades e atribuiçõesEfetuar o tratamento de doe…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 19,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 5.668,
+     "e7_end_s": 7.541,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Banco de Talentos - Fisioterapeuta",
+     "company": "BP - A Beneficência Portuguesa de São Paulo",
+     "location": "São Paulo, São Paulo",
+     "url": "https://vemserbp.gupy.io/job/eyJqb2JJZCI6MTI5MTQyNzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Excelente porque somos plurais! Cada pessoa que compõe a BP tem uma história de vida, uma trajetória, uma visão de mundo. E ao somarmos essas visões, vemos os desafios que temos de outros ângulos trazendo novas respostas para as velhas perguntas, e ajudando a fazer novas perguntas. É dessa forma qu…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 20,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 7.52,
+     "e7_end_s": 9.063,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Supervisor de Loja - (Fisioterapeuta) - São Paulo - Zona Leste / Norte",
+     "company": "CPAPS",
+     "location": "São Paulo, São Paulo",
+     "url": "https://cpaps.gupy.io/job/eyJqb2JJZCI6MTI4ODc3MTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "🚀 A CPAPS está crescendo e queremos você com a gente! A CPAPS está em constante crescimento, o que nos impulsiona a agregar novos talentos para a nossa equipe. Por isso, buscamos uma pessoa com perfil de Supervisor de Loja que faça parte da história da CPAPS, com o objetivo de promover a qualidade …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 21,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.65,
+     "e7_start_s": 5.691,
+     "e7_end_s": 7.544,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.54,
+     "fit_nivel_acima": 0.48,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) - Cobertura de Escala - Zona Norte/SP",
+     "company": "Espaçolaser",
+     "location": "São Paulo, São Paulo",
+     "url": "https://especialistas-espacolaser.gupy.io/job/eyJqb2JJZCI6MTI4NjQ2MzQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Irá atuar na área de estética como Especialista do Laser realizando procedimentos de depilação a laser seguro e eficiente aos nossos clientes.Responsabilidades e atribuições· Realizar procedimentos técnicos de depilação a laser;· Efetuar avaliação dos clientes;· Orientar e esclarecer dúvidas sobre …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 22,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.65,
+     "e7_start_s": 5.762,
+     "e7_end_s": 7.52,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.57,
+     "fit_nivel_acima": 0.29,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Espaçolaser",
+     "location": "São Bernardo do Campo, São Paulo",
+     "url": "https://especialistas-espacolaser.gupy.io/job/eyJqb2JJZCI6MTI3ODk5NzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Irá atuar na área de estética como Especialista do Laser realizando procedimentos de depilação a laser seguro e eficiente aos nossos clientes.Responsabilidades e atribuições· Realizar procedimentos técnicos de depilação a laser;· Efetuar avaliação dos clientes;· Orientar e esclarecer dúvidas sobre …",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Bernardo do Campo",
+     "new_source": false,
+     "rank": 23,
+     "term": "fisioterapeuta",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 7.517,
+     "e7_end_s": 9.175,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Visitadora | Campinas SP | Banco de Talentos",
+     "company": "LACOS SAUDE S.A.",
+     "location": "Campinas, SP, BR",
+     "url": "https://lacosgrupo.vagas.solides.com.br/vaga/684457",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Pleno",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 7.544,
+     "e7_end_s": 9.271,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FISIOTERAPEUTA HOSPITALAR",
+     "company": "Empresa Confidencial",
+     "location": "Taboão da Serra, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta-hospitalar/taboao-da-serra-sp/1479355/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FISIOTERAPEUTA HOSPITALAR em Taboão da Serra.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Taboão da Serra",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 13.057,
+     "e7_end_s": 16.215,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Pleno - Ortopedia",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta-pleno-ortopedia/sao-paulo-sp/1516149/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta Pleno - Ortopedia em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 13.058,
+     "e7_end_s": 16.172,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "FISIOTERAPEUTA",
+     "company": "Empresa Confidencial",
+     "location": "Guarulhos, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta/guarulhos-sp/1515258/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FISIOTERAPEUTA em Guarulhos.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Guarulhos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 13.058,
+     "e7_end_s": 16.178,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/biomedica-esteticista-fisioterapeuta-depilacao-a-laser-para-atuar-como-especialista-do-laser/sao-paulo-sp/1515046/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 13.058,
+     "e7_end_s": 16.24,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Empresa Confidencial",
+     "location": "Franca, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/biomedica-esteticista-fisioterapeuta-depilacao-a-laser-para-atuar-como-especialista-do-laser/franca-sp/1515043/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) em Franca.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Franca",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 13.058,
+     "e7_end_s": 16.223,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Empresa Confidencial",
+     "location": "Cotia, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta/cotia-sp/1513562/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta em Cotia.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Cotia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 13.059,
+     "e7_end_s": 16.194,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Vendedor",
+     "company": "Empresa Confidencial",
+     "location": "São Bernardo do Campo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta-vendedor/sao-bernardo-do-campo-sp/1510655/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta Vendedor em São Bernardo do Campo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Bernardo do Campo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 13.059,
+     "e7_end_s": 16.185,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Empresa Confidencial",
+     "location": "Limeira, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/biomedica-esteticista-fisioterapeuta-depilacao-a-laser-para-atuar-como-especialista-do-laser/limeira-sp/1509967/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) em Limeira.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Limeira",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 13.061,
+     "e7_end_s": 16.168,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Pleno - Adulto e Pediatrico",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta-pleno-adulto-e-pediatrico/sao-paulo-sp/1506902/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta Pleno - Adulto e Pediatrico em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 16.168,
+     "e7_end_s": 18.648,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Empresa Confidencial",
+     "location": "Amparo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta/amparo-sp/1506124/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta em Amparo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Amparo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 16.172,
+     "e7_end_s": 18.661,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta - São Paulo/SP",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta-sao-paulo-sp/sao-paulo-sp/1497101/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta - São Paulo/SP em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 16.179,
+     "e7_end_s": 18.604,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "HSP - FISIOTERAPEUTA - UTI ADULTO",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/hsp-fisioterapeuta-uti-adulto/sao-paulo-sp/1503318/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para HSP - FISIOTERAPEUTA - UTI ADULTO em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 16.185,
+     "e7_end_s": 18.589,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Vendedor",
+     "company": "Empresa Confidencial",
+     "location": "Marília, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta-vendedor/marilia-sp/1496489/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta Vendedor em Marília.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Marília",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 16.194,
+     "e7_end_s": 18.635,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Vendedor",
+     "company": "Empresa Confidencial",
+     "location": "Araçatuba, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta-vendedor/aracatuba-sp/1496488/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta Vendedor em Araçatuba.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Araçatuba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 16.215,
+     "e7_end_s": 18.618,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Vendedor",
+     "company": "Empresa Confidencial",
+     "location": "Presidente Prudente, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta-vendedor/presidente-prudente-sp/1496487/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta Vendedor em Presidente Prudente.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Presidente Prudente",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 16.223,
+     "e7_end_s": 18.581,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta - Acupuntura - Interlagos",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta-acupuntura-interlagos/sao-paulo-sp/1494611/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta - Acupuntura - Interlagos em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 16.24,
+     "e7_end_s": 18.626,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Banco de Talentos - Fisioterapeuta",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/banco-de-talentos-fisioterapeuta/sao-paulo-sp/1494416/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Banco de Talentos - Fisioterapeuta em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 23.75,
+     "e7_end_s": 25.873,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "FISIOTERAPEUTA",
+     "company": "Empresa Confidencial",
+     "location": "Diadema, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta/diadema-sp/1492329/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FISIOTERAPEUTA em Diadema.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Diadema",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 18.581,
+     "e7_end_s": 22.976,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) - República/SP",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/biomedica-esteticista-fisioterapeuta-depilacao-a-laser-para-atuar-como-especialista-do-laser-republica-sp/sao-paulo-sp/1491411/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) - República/SP em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 18.589,
+     "e7_end_s": 21.124,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.36,
+     "fit_area_adjacente": 0.57,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) - Metrô Tucuruvi/SP",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/biomedica-esteticista-fisioterapeuta-depilacao-a-laser-para-atuar-como-especialista-do-laser-metro-tucuruvi-sp/sao-paulo-sp/1491410/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) - Metrô Tucuruvi/SP em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 18.604,
+     "e7_end_s": 21.14,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.55,
+     "fit_nivel_acima": 0.3,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Empresa Confidencial",
+     "location": "Osasco, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/biomedica-esteticista-fisioterapeuta-depilacao-a-laser-para-atuar-como-especialista-do-laser/osasco-sp/1491409/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) em Osasco.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Osasco",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 18.618,
+     "e7_end_s": 21.165,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.55,
+     "fit_nivel_acima": 0.33,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Empresa Confidencial",
+     "location": "São Caetano do Sul, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/biomedica-esteticista-fisioterapeuta-depilacao-a-laser-para-atuar-como-especialista-do-laser/sao-caetano-do-sul-sp/1491406/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) em São Caetano do Sul.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Caetano do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 18.626,
+     "e7_end_s": 21.13,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Empresa Confidencial",
+     "location": "Vinhedo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/biomedica-esteticista-fisioterapeuta-depilacao-a-laser-para-atuar-como-especialista-do-laser/vinhedo-sp/1491402/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) em Vinhedo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Vinhedo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 18.635,
+     "e7_end_s": 21.15,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Empresa Confidencial",
+     "location": "São Bernardo do Campo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/biomedica-esteticista-fisioterapeuta-depilacao-a-laser-para-atuar-como-especialista-do-laser/sao-bernardo-do-campo-sp/1491392/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) em São Bernardo do Campo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Bernardo do Campo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 18.648,
+     "e7_end_s": 21.158,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser)",
+     "company": "Empresa Confidencial",
+     "location": "Barueri, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/biomedica-esteticista-fisioterapeuta-depilacao-a-laser-para-atuar-como-especialista-do-laser/barueri-sp/1491389/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Biomédica / Esteticista / Fisioterapeuta – Depilação a Laser (para atuar como Especialista do Laser) em Barueri.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Barueri",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 18.661,
+     "e7_end_s": 21.11,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.55,
+     "fit_nivel_acima": 0.34,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "FISIOTERAPEUTA",
+     "company": "Empresa Confidencial",
+     "location": "Sorocaba, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta/sorocaba-sp/1486921/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para FISIOTERAPEUTA em Sorocaba.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Sorocaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 21.11,
+     "e7_end_s": 23.072,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta/sao-paulo-sp/1486920/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 21.124,
+     "e7_end_s": 23.753,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Pessoa Fisioterapeuta - UTI Neonatal (Diurno/Noturno) - Instituto Social Hospital Alemão Oswaldo Cruz - Mogi das Cruzes",
+     "company": "Empresa Confidencial",
+     "location": "Mogi das Cruzes, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-fisioterapeuta-uti-neonatal-diurno-noturno-instituto-social-hospital-alemao-oswaldo-cruz-mogi-das-cruzes/mogi-das-cruzes-sp/1478169/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Pessoa Fisioterapeuta - UTI Neonatal (Diurno/Noturno) - Instituto Social Hospital Alemão Oswaldo Cruz - Mogi das Cruzes em Mogi das Cruzes.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Mogi das Cruzes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 21.13,
+     "e7_end_s": 23.75,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta Vendedor",
+     "company": "Empresa Confidencial",
+     "location": "Taubaté, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta-vendedor/taubate-sp/1474582/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta Vendedor em Taubaté.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Taubaté",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.73,
+     "e7_start_s": 21.141,
+     "e7_end_s": 23.169,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Supervisor de Loja - (Fisioterapeuta) - São Paulo - Zona Oeste / Norte",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/supervisor-de-loja-fisioterapeuta-sao-paulo-zona-oeste-norte/sao-paulo-sp/1472208/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Supervisor de Loja - (Fisioterapeuta) - São Paulo - Zona Oeste / Norte em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 21.15,
+     "e7_end_s": 23.074,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.66,
+     "fit_nivel_acima": 0.61,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Fisioterapeuta| Projetos Assistenciais — Remoto",
+     "company": "Empresa Confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fisioterapeuta-projetos-assistenciais-remoto/sao-paulo-sp/1471730/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Fisioterapeuta| Projetos Assistenciais — Remoto em São Paulo.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.73,
+     "e7_start_s": 21.158,
+     "e7_end_s": 22.979,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "40 Vagas de Fisioterapeuta",
+     "company": "Chs Cuidados Humanizados Em Saude",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/fisioterapeuta/13386957",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Freelancer/MEI +1",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 21.165,
+     "e7_end_s": 23.746,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Empresa Confidencial",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/fisioterapeuta/13812278",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 22.976,
+     "e7_end_s": 24.697,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Pelvclinic",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/fisioterapeuta/13808247",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 22.979,
+     "e7_end_s": 24.646,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Espaçolaser",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-campinas-sp/fisioterapeuta/13489636",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 23.072,
+     "e7_end_s": 24.695,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Chs Cuidados Humanizados em Saude",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-campinas-sp/fisioterapeuta/6021778",
+     "source": "bne.com.br",
+     "snippet": "fisioterapeuta domiciliar (home care) é o profissional que leva o tratamento de reabilitação motora e respiratória diretamente para a casa do paciente. Ele atua na prevenção, trata",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 23.074,
+     "e7_end_s": 24.699,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "HTM Saúde Laboral",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-campinas-sp/fisioterapeuta/5926071",
+     "source": "bne.com.br",
+     "snippet": "Vaga para fisioterapeuta ou profissional de educação física para atuar com ginástica laboral. Atendimento em ambiente corporativo. Horário: 7h30 às 11h15. Requisito: cref ativo. Di",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 23.17,
+     "e7_end_s": 24.701,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Fisioterapeuta",
+     "company": "Academia",
+     "location": "Campinas, SP, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-campinas-sp/fisioterapeuta/5866079",
+     "source": "bne.com.br",
+     "snippet": "Ministrar aulas de pilates para grupos pequenos de alunos. Requisitos: profissional formada em fisioterapia com experiência em pilates Salário: a combinar Benefícios: a combinar.",
+     "remote": false,
+     "uf": "SP",
+     "city": "Campinas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 23.746,
+     "e7_end_s": 25.779,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 32,
+    "pos_filtro": 15,
+    "sondados": 15,
+    "em_espera": 0,
+    "aceitos": 5,
+    "aceitos_com_vagas": 4,
+    "vagas_e3a": 36,
+    "vagas_e6": 111,
+    "vagas_coletadas": 147,
+    "vagas_unicas": 69,
+    "classificadas": 69,
+    "relevantes": 49,
+    "borderline": 13,
+    "banco_talentos": 6,
+    "banco_talentos_relevantes": 2,
+    "relevantes_local_ok": 49,
+    "relevantes_incompativeis": 0,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 0,
+    "rebaixadas_patamar": 2,
+    "relevantes_fonte_nova": 33,
+    "duplicados": 39,
+    "ignorados_politica": 5,
+    "ignorados_ranking": 10,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 4,
+    "consultas_degradadas": 2,
+    "fontes_aprendidas": {
+     "usadas": 3,
+     "chaves": [
+      "bne.com.br",
+      "trabalhabrasil.com.br",
+      "melhoresempregos.com"
+     ],
+     "com_vagas": 3,
+     "relevantes": 32,
+     "compativeis": 32
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 5.668,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000344,
+     "compativeis_fim_trabalho": 49,
+     "fim_trabalho_s": 26.285,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 26,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      49,
+      0,
+      1,
+      0,
+      11
+     ],
+     "total": 61,
+     "usd": 0.000536,
+     "duracao_s": 4.12,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 41509,
+    "usd": 0.001743,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 3.001,
+    "primeira_fonte_aceita_s": 5.974,
+    "primeira_vaga_relevante_s": 2.44,
+    "fim_s": 5.668,
+    "fase2_fim_s": 30.416
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 5,
+     "E3b": 5,
+     "E5": 49,
+     "E6": 8
+    },
+    "total": 67
+   },
+   "alucinacao": {
+    "employers_plano": 4,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 4,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 2112.5,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

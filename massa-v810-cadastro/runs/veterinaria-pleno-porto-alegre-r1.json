@@ -1,0 +1,5459 @@
+{
+ "gerado_em": "2026-12-17T10:37:14",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": false,
+  "sem_prioridade_area": true,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 43232,
+  "usd": 0.001816,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "veterinaria-pleno-porto-alegre#rodada 1",
+   "nicho": "veterinaria-pleno-porto-alegre",
+   "run": "rodada 1",
+   "titulo": "veterinaria-pleno-porto-alegre",
+   "profile": {
+    "area": "Veterinária",
+    "nivel": "PLENO",
+    "modo": "PRESENCIAL",
+    "local": "Porto Alegre, RS",
+    "uf": "RS",
+    "cidade": "Porto Alegre",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "veterinarian pathologist",
+     "veterinarian anesthetist"
+    ],
+    "web_queries": [
+     "portais de emprego veterinario porto alegre",
+     "vagas veterinario clinica rs",
+     "empresas que contratam veterinarios em porto alegre"
+    ],
+    "employers": [
+     {
+      "name": "Hospital Veterinário da PUCRS",
+      "domain_hint": "pucrs.br"
+     },
+     {
+      "name": "Pet Center Marginal",
+      "domain_hint": "petcentermarginal.com.br"
+     },
+     {
+      "name": "Laboratório BioVet",
+      "domain_hint": "biovet.com.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "medicina humana",
+     "zootecnia",
+     "biologia",
+     "farmácia"
+    ],
+    "source_types": [
+     "portais especialistas em veterinária",
+     "sites de clínicas e hospitais veterinários",
+     "associações de medicina veterinária"
+    ],
+    "terms_pt": [
+     "medico veterinario",
+     "veterinario",
+     "veterinario clinico",
+     "veterinario cirurgiao",
+     "veterinario sanidade",
+     "veterinario emergencista",
+     "veterinario oncologista",
+     "veterinario oftalmologista",
+     "veterinario patologista",
+     "veterinario dermatologista"
+    ],
+    "terms_pt_prioritarios": [
+     "medico veterinario",
+     "veterinario",
+     "veterinario clinico",
+     "veterinario cirurgiao"
+    ],
+    "terms_pt_reserva": [
+     "veterinario sanidade",
+     "veterinario emergencista",
+     "veterinario oncologista",
+     "veterinario oftalmologista",
+     "veterinario patologista",
+     "veterinario dermatologista"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "medico veterinario",
+     "veterinario"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 3,
+    "gupy_por_termo": {
+     "veterinaria": {
+      "vagas": 4,
+      "relevantes": 1
+     },
+     "medico veterinario": {
+      "vagas": 10,
+      "relevantes": 1
+     },
+     "veterinario": {
+      "vagas": 3,
+      "relevantes": 0
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 2,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.073,
+     "end_s": 0.09,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 3 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "veterinaria p1",
+     "lane": 0,
+     "start_s": 0.071,
+     "end_s": 1.187,
+     "ok": true,
+     "detail": "4 vagas (4 novas), total na API 4",
+     "filtros": {
+      "jobName": "veterinaria",
+      "offset": 0,
+      "state": "Rio Grande do Sul"
+     },
+     "total_api": 4,
+     "vagas": [
+      {
+       "t": "PRECEPTOR - MEDICINA VETERINÁRIA - ESTÁCIO CENTRO (RS)",
+       "e": "Estácio",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "TÉCNICO DE LABORATÓRIO (MEDICINA VETERINÁRIA)",
+       "e": "Centro Universitário Cesuca",
+       "l": "Cachoeirinha, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA- ESTÁCIO CENTRO (RS)",
+       "e": "Estácio",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Estágio Auxiliar de Veterinária Imagem PoA - Unidade Mariante",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Auxiliar de Veterinária Imagem PoA - Unid…",
+     "lane": 0,
+     "start_s": 1.189,
+     "end_s": 2.118,
+     "ok": true,
+     "detail": "fit 0.18"
+    },
+    {
+     "stage": "E7",
+     "item": "PRECEPTOR - MEDICINA VETERINÁRIA - ESTÁCIO CENTRO…",
+     "lane": 1,
+     "start_s": 1.189,
+     "end_s": 2.149,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA- ESTÁ…",
+     "lane": 2,
+     "start_s": 1.189,
+     "end_s": 2.156,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.83)"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO DE LABORATÓRIO (MEDICINA VETERINÁRIA)",
+     "lane": 3,
+     "start_s": 1.189,
+     "end_s": 2.195,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.75)"
+    },
+    {
+     "stage": "E3a",
+     "item": "medico veterinario p1",
+     "lane": 0,
+     "start_s": 1.189,
+     "end_s": 2.316,
+     "ok": true,
+     "detail": "10 vagas (10 novas), total na API 10",
+     "filtros": {
+      "jobName": "medico veterinario",
+      "offset": 0,
+      "state": "Rio Grande do Sul"
+     },
+     "total_api": 10,
+     "vagas": [
+      {
+       "t": "Médico Veterinário (Clínico geral) - Seres Novo Hamburgo",
+       "e": "Seres - Prestadores",
+       "l": "Novo Hamburgo, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Plantonista Noturno 12x36]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Cardiologista]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Plantonista]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Diagnóstico por Imagem]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Especialidades]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Cirurgia]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Laboratório]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Internação]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Clínica Médica]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário (Clínico geral) - Seres Novo H…",
+     "lane": 0,
+     "start_s": 2.32,
+     "end_s": 3.87,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos PoA - Médico(a) Veterinário(a) …",
+     "lane": 5,
+     "start_s": 2.322,
+     "end_s": 3.876,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos PoA - Médico(a) Veterinário(a) …",
+     "lane": 7,
+     "start_s": 2.325,
+     "end_s": 3.889,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos PoA - Médico(a) Veterinário(a) …",
+     "lane": 1,
+     "start_s": 2.32,
+     "end_s": 3.906,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos PoA - Médico(a) Veterinário(a) …",
+     "lane": 3,
+     "start_s": 2.321,
+     "end_s": 3.931,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos PoA - Médico(a) Veterinário(a) …",
+     "lane": 6,
+     "start_s": 2.322,
+     "end_s": 3.951,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos PoA - Médico(a) Veterinário(a) …",
+     "lane": 4,
+     "start_s": 2.321,
+     "end_s": 3.974,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos PoA - Médico(a) Veterinário(a) …",
+     "lane": 2,
+     "start_s": 2.32,
+     "end_s": 3.984,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E3a",
+     "item": "veterinario p1",
+     "lane": 0,
+     "start_s": 2.319,
+     "end_s": 4.065,
+     "ok": true,
+     "detail": "12 vagas (2 novas), total na API 13",
+     "filtros": {
+      "jobName": "veterinario",
+      "offset": 0,
+      "state": "Rio Grande do Sul"
+     },
+     "total_api": 13,
+     "vagas": [
+      {
+       "t": "Médico Veterinário (Clínico geral) - Seres Novo Hamburgo",
+       "e": "Seres - Prestadores",
+       "l": "Novo Hamburgo, Rio Grande do Sul",
+       "nova": false
+      },
+      {
+       "t": "Auxiliar de Veterinário Noturno POA - Unidade Mariante",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos POA - Gestor de Hospital Veterinário",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Plantonista Noturno 12x36]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": false
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Cardiologista]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": false
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Plantonista]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": false
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Diagnóstico por Imagem]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": false
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Especialidades]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": false
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Cirurgia]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": false
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Laboratório]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": false
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Internação]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": false
+      },
+      {
+       "t": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Clínica Médica]",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": false
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos PoA - Médico(a) Veterinário(a) …",
+     "lane": 5,
+     "start_s": 3.876,
+     "end_s": 4.739,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos PoA - Médico(a) Veterinário(a) …",
+     "lane": 0,
+     "start_s": 3.87,
+     "end_s": 4.746,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E3a",
+     "item": "veterinario p2",
+     "lane": 0,
+     "start_s": 4.065,
+     "end_s": 5.109,
+     "ok": true,
+     "detail": "1 vagas (1 novas), total na API 13",
+     "filtros": {
+      "jobName": "veterinario",
+      "offset": 12,
+      "state": "Rio Grande do Sul"
+     },
+     "total_api": 13,
+     "vagas": [
+      {
+       "t": "Banco de Talentos PoA - Enfermeiro(a) / Auxiliar Veterinário",
+       "e": "WeVets",
+       "l": "Porto Alegre, Rio Grande do Sul",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos PoA - Enfermeiro(a) / Auxiliar …",
+     "lane": 0,
+     "start_s": 5.11,
+     "end_s": 5.924,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.79)"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Veterinário Noturno POA - Unidade Mar…",
+     "lane": 1,
+     "start_s": 5.11,
+     "end_s": 5.938,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos POA - Gestor de Hospital Veteri…",
+     "lane": 2,
+     "start_s": 5.11,
+     "end_s": 5.943,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas Veterinária Porto Alegre",
+     "lane": 0,
+     "start_s": 0.073,
+     "end_s": 10.251,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Veterinária Porto Alegre",
+     "lane": 1,
+     "start_s": 0.079,
+     "end_s": 10.254,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 10.255,
+     "end_s": 10.266,
+     "ok": true,
+     "detail": "16 dominios brutos, 5 apos politica, 5 a sondar, 10 duplicados"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 10.267,
+     "end_s": 10.271,
+     "ok": true,
+     "detail": "16 dominios brutos, 0 apos politica, 0 a sondar, 21 duplicados"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 10.272,
+     "end_s": 12.559,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 2,
+     "start_s": 10.272,
+     "end_s": 13.392,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 10.271,
+     "end_s": 15.372,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 10.273,
+     "end_s": 16.734,
+     "ok": false,
+     "detail": "REJEITADO lista_montada_vazia (2 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 12.559,
+     "end_s": 17.113,
+     "ok": true,
+     "detail": "OK: 22 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E5",
+     "item": "vagasflix.com",
+     "lane": 4,
+     "start_s": 10.273,
+     "end_s": 18.313,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (6 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Vaga para Médico(a) Veterinário(a)",
+     "lane": 2,
+     "start_s": 17.117,
+     "end_s": 18.571,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário (Clínico geral) - Seres Rio Gr…",
+     "lane": 3,
+     "start_s": 17.117,
+     "end_s": 18.586,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário - Pet Support/Novo Hamburgo",
+     "lane": 4,
+     "start_s": 17.117,
+     "end_s": 18.607,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário - Onco Support/Porto Alegre",
+     "lane": 5,
+     "start_s": 17.117,
+     "end_s": 18.617,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário (Clínico geral) - Seres Porto …",
+     "lane": 0,
+     "start_s": 17.116,
+     "end_s": 18.695,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico(a) Veterinário(a) Promotor(a) - Passo Fund…",
+     "lane": 6,
+     "start_s": 17.118,
+     "end_s": 18.719,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário (Clínico geral) - Seres Novo H…",
+     "lane": 1,
+     "start_s": 17.116,
+     "end_s": 18.74,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário - Pet Support/Porto Alegre (Zo…",
+     "lane": 7,
+     "start_s": 17.118,
+     "end_s": 18.766,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 13.393,
+     "end_s": 19.9,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 3,
+     "start_s": 18.586,
+     "end_s": 20.145,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário - Pet Support/Xangri-lá",
+     "lane": 5,
+     "start_s": 18.617,
+     "end_s": 20.158,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário - Pet Support/Porto Alegre (Zo…",
+     "lane": 2,
+     "start_s": 18.571,
+     "end_s": 20.18,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico(a) Veterinário(a) Promotor(a) - Porto Aleg…",
+     "lane": 0,
+     "start_s": 18.695,
+     "end_s": 20.201,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Responsável - Caxias do Sul/RS…",
+     "lane": 1,
+     "start_s": 18.74,
+     "end_s": 20.209,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 6,
+     "start_s": 18.719,
+     "end_s": 20.216,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Especialista - Seres Porto Ale…",
+     "lane": 7,
+     "start_s": 18.766,
+     "end_s": 20.251,
+     "ok": true,
+     "detail": "fit 0.61"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário UTI - Pet Support/Porto Alegre…",
+     "lane": 4,
+     "start_s": 18.607,
+     "end_s": 20.266,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E3b",
+     "item": "portais de emprego veterinario porto alegre",
+     "lane": 0,
+     "start_s": 10.277,
+     "end_s": 20.359,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "empresas que contratam veterinarios em porto alegre",
+     "lane": 2,
+     "start_s": 10.28,
+     "end_s": 20.403,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas veterinario clinica rs",
+     "lane": 1,
+     "start_s": 10.278,
+     "end_s": 20.418,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 20.419,
+     "end_s": 20.448,
+     "ok": true,
+     "detail": "23 dominios brutos, 2 apos politica, 2 a sondar, 17 duplicados, 3 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Especialista - Seres Canoas",
+     "lane": 2,
+     "start_s": 20.18,
+     "end_s": 22.12,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Especialista - Seres Cavalhada",
+     "lane": 5,
+     "start_s": 20.158,
+     "end_s": 22.164,
+     "ok": true,
+     "detail": "fit 0.66"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Especialista - Seres Caxias do…",
+     "lane": 3,
+     "start_s": 20.145,
+     "end_s": 22.175,
+     "ok": true,
+     "detail": "fit 0.54"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Pleno Noturno - (POA)",
+     "lane": 1,
+     "start_s": 20.209,
+     "end_s": 22.314,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico(a) Veterinário(a) Promotor(a) - Caxias do …",
+     "lane": 0,
+     "start_s": 20.201,
+     "end_s": 22.32,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 4,
+     "start_s": 20.266,
+     "end_s": 22.334,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 7,
+     "start_s": 20.251,
+     "end_s": 22.364,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário Júnior 3 - Diurno (POA)",
+     "lane": 6,
+     "start_s": 20.216,
+     "end_s": 22.383,
+     "ok": true,
+     "detail": "fit 0.41"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 2,
+     "start_s": 15.373,
+     "end_s": 24.13,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 2,
+     "start_s": 22.12,
+     "end_s": 24.179,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 6,
+     "start_s": 22.384,
+     "end_s": 24.187,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 7,
+     "start_s": 22.364,
+     "end_s": 24.189,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 1,
+     "start_s": 22.314,
+     "end_s": 24.209,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "2 Vagas de Médico Veterinário",
+     "lane": 0,
+     "start_s": 22.32,
+     "end_s": 24.217,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 5,
+     "start_s": 22.164,
+     "end_s": 24.245,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 3,
+     "start_s": 22.175,
+     "end_s": 24.305,
+     "ok": true,
+     "detail": "fit 0.17"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 4,
+     "start_s": 22.334,
+     "end_s": 24.34,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 2,
+     "start_s": 24.179,
+     "end_s": 25.793,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 1,
+     "start_s": 24.209,
+     "end_s": 25.8,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 3,
+     "start_s": 24.306,
+     "end_s": 25.802,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 7,
+     "start_s": 24.189,
+     "end_s": 25.809,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 6,
+     "start_s": 24.187,
+     "end_s": 25.812,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 4,
+     "start_s": 24.34,
+     "end_s": 25.815,
+     "ok": true,
+     "detail": "fit 0.09"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 5,
+     "start_s": 24.245,
+     "end_s": 25.818,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 0,
+     "start_s": 24.217,
+     "end_s": 25.827,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E6",
+     "item": "vagasflix.com",
+     "lane": 0,
+     "start_s": 18.314,
+     "end_s": 26.277,
+     "ok": false,
+     "detail": "TIMEOUT: 2 vagas. orcamento de 8 s estourou (2 vagas parciais mantidas)"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 5,
+     "start_s": 25.818,
+     "end_s": 27.406,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 4,
+     "start_s": 25.815,
+     "end_s": 27.52,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 3,
+     "start_s": 25.802,
+     "end_s": 27.541,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 2,
+     "start_s": 25.793,
+     "end_s": 27.562,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E5",
+     "item": "crmvrs.gov.br",
+     "lane": 0,
+     "start_s": 20.45,
+     "end_s": 28.42,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "tutorcanino.com.br",
+     "lane": 1,
+     "start_s": 20.45,
+     "end_s": 28.988,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 5,
+     "start_s": 27.407,
+     "end_s": 29.282,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Medica Veterinária",
+     "lane": 0,
+     "start_s": 25.827,
+     "end_s": 29.292,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico(a) Veterinário(a) - 1177",
+     "lane": 7,
+     "start_s": 25.809,
+     "end_s": 29.311,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 6,
+     "start_s": 25.812,
+     "end_s": 29.343,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 1,
+     "start_s": 25.8,
+     "end_s": 29.368,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 2,
+     "start_s": 27.562,
+     "end_s": 29.511,
+     "ok": true,
+     "detail": "fit 0.21"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 3,
+     "start_s": 27.542,
+     "end_s": 29.518,
+     "ok": true,
+     "detail": "fit 0.47"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 4,
+     "start_s": 27.52,
+     "end_s": 29.526,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 5,
+     "start_s": 29.282,
+     "end_s": 31.056,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 2,
+     "start_s": 29.511,
+     "end_s": 31.093,
+     "ok": true,
+     "detail": "fit 0.30"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico Veterinário",
+     "lane": 4,
+     "start_s": 29.527,
+     "end_s": 31.102,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "2 Vagas de Médico Veterinário",
+     "lane": 3,
+     "start_s": 29.518,
+     "end_s": 31.133,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 7,
+     "start_s": 29.311,
+     "end_s": 31.243,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 0,
+     "start_s": 29.292,
+     "end_s": 31.251,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 6,
+     "start_s": 29.343,
+     "end_s": 31.258,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Veterinário",
+     "lane": 1,
+     "start_s": 29.368,
+     "end_s": 31.273,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 5,
+     "start_s": 31.056,
+     "end_s": 32.268,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "Médico veterinário",
+     "lane": 2,
+     "start_s": 31.093,
+     "end_s": 32.291,
+     "ok": true,
+     "detail": "fit 0.75"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.071,
+     "ms": 1114,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=veterinaria&limit=12&offset=0&state=Rio+Grande+do+Sul",
+     "status": 200,
+     "bytes": 13009,
+     "como": "consulta ao portal Gupy: veterinaria p1",
+     "achou": {
+      "vagas": 4,
+      "amostra": [
+       "PRECEPTOR - MEDICINA VETERINÁRIA - ESTÁCIO CENTRO (RS)",
+       "TÉCNICO DE LABORATÓRIO (MEDICINA VETERINÁRIA)",
+       "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA-  ESTÁCIO CENTRO (RS)",
+       "Estágio Auxiliar de Veterinária Imagem PoA - Unidade Mariante"
+      ]
+     }
+    },
+    {
+     "t": 1.189,
+     "ms": 1126,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=medico+veterinario&limit=12&offset=0&state=Rio+Grande+do+Sul",
+     "status": 200,
+     "bytes": 13468,
+     "como": "consulta ao portal Gupy: medico veterinario p1",
+     "achou": {
+      "vagas": 10,
+      "amostra": [
+       "Médico Veterinário (Clínico geral) - Seres Novo Hamburgo",
+       "Banco de Talentos PoA - Médico(a) Veterinário(a) [Plantonista Noturno…",
+       "Banco de Talentos PoA - Médico(a) Veterinário(a) [Cardiologista]",
+       "Banco de Talentos PoA - Médico(a) Veterinário(a) [Plantonista]"
+      ]
+     }
+    },
+    {
+     "t": 2.319,
+     "ms": 1745,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=veterinario&limit=12&offset=0&state=Rio+Grande+do+Sul",
+     "status": 200,
+     "bytes": 18492,
+     "como": "consulta ao portal Gupy: veterinario p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Médico Veterinário (Clínico geral) - Seres Novo Hamburgo",
+       "Auxiliar de Veterinário Noturno POA - Unidade Mariante ",
+       "Banco de Talentos POA -  Gestor de Hospital Veterinário",
+       "Banco de Talentos PoA - Médico(a) Veterinário(a) [Plantonista Noturno…"
+      ]
+     }
+    },
+    {
+     "t": 4.065,
+     "ms": 1044,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=veterinario&limit=12&offset=12&state=Rio+Grande+do+Sul",
+     "status": 200,
+     "bytes": 1230,
+     "como": "consulta ao portal Gupy: veterinario p2",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Banco de Talentos PoA - Enfermeiro(a) / Auxiliar Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 0.074,
+     "ms": 10177,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+Veterin%C3%A1ria+Porto+Alegre&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7671
+    },
+    {
+     "t": 0.08,
+     "ms": 10174,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Veterin%C3%A1ria+Porto+Alegre&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6623
+    },
+    {
+     "t": 10.272,
+     "ms": 802,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 10.273,
+     "ms": 810,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/robots.txt",
+     "status": 200,
+     "bytes": 299
+    },
+    {
+     "t": 10.273,
+     "ms": 827,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 10.272,
+     "ms": 832,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 10.272,
+     "ms": 840,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 11.075,
+     "ms": 1219,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-rs/",
+     "status": 200,
+     "bytes": 69676,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE MEDICO VETERINARIO EM Rio Grande Do Sul / RS",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 57,
+      "links": 148,
+      "amostra": [
+       "Vaga para Médico(a) Veterinário(a)",
+       "Médico Veterinário (Clínico geral) - Seres Novo Hamburgo",
+       "Médico Veterinário - Pet Support/Novo Hamburgo",
+       "Médico Veterinário - Onco Support/Porto Alegre"
+      ]
+     }
+    },
+    {
+     "t": 11.105,
+     "ms": 1224,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario",
+     "status": 200,
+     "bytes": 357898,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Médico Veterinário em Porto Alegre | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 17,
+      "links": 50,
+      "amostra": [
+       "Veterinário",
+       "Médico Veterinário",
+       "Médico Veterinário",
+       "Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 11.084,
+     "ms": 2305,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/",
+     "status": 200,
+     "bytes": 98883,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Vagas de Emprego e Estágio em Todo o Brasil | VagasFlix",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 18,
+      "links": 106,
+      "amostra": [
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "t": 11.1,
+     "ms": 2477,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/medico-veterinario/porto-alegre-rs",
+     "status": 200,
+     "bytes": 100969,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de medico veterinario em Porto Alegre - RS | Sólides Vagas",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "rio-branco-ac",
+       "maceio-al",
+       "macapa-ap"
+      ]
+     }
+    },
+    {
+     "t": 12.563,
+     "ms": 1249,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-rs/2/",
+     "status": 200,
+     "bytes": 25045,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 2,
+      "amostra": [
+       "Médico Veterinário Pleno Noturno - (POA)",
+       "Médico Veterinário Júnior 3 - Diurno (POA)"
+      ]
+     }
+    },
+    {
+     "t": 11.112,
+     "ms": 3364,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-porto-alegre-rs",
+     "status": 200,
+     "bytes": 496322,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Médico Veterinário em Porto Alegre / RS",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 246,
+      "amostra": [
+       "Médico veterinário",
+       "Médico veterinário",
+       "Médico Veterinário",
+       "Médico Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 13.393,
+     "ms": 1226,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario?Pagina=2",
+     "status": 200,
+     "bytes": 354252,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Veterinário",
+       "Veterinário",
+       "Veterinário",
+       "Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 13.573,
+     "ms": 1815,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/sitemap_index.xml",
+     "status": 200,
+     "bytes": 43981
+    },
+    {
+     "t": 13.851,
+     "ms": 1748,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-rs/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 13.974,
+     "ms": 2212,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/vaga/operador-caixa-bancario-supermercado-amigo-bia-iii-olinda/",
+     "status": 200,
+     "bytes": 69591,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Operador de Caixa Bancário em Supermercado do Amigo Biá III - Olinda, PE",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 9,
+      "links": 45,
+      "amostra": [
+       "Operador de Caixa Bancário"
+      ]
+     }
+    },
+    {
+     "t": 14.373,
+     "ms": 1850,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/vaga/editor-video-o2-filmes-olinda/",
+     "status": 200,
+     "bytes": 68782,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Editor de Vídeo em O2 Filmes - Olinda, PE | VagasFlix",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 9,
+      "links": 45,
+      "amostra": [
+       "Editor de Vídeo"
+      ]
+     }
+    },
+    {
+     "t": 13.72,
+     "ms": 2710,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/medico-veterinario/RS",
+     "status": 200,
+     "bytes": 101000,
+     "como": "lista do portal Solides na UF (lista montada sem vagas legiveis)",
+     "achou": {
+      "titulo": "Vagas de medico veterinario em Rio Grande do Sul (estado) | Sólides Vagas",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "rio-branco-ac",
+       "maceio-al",
+       "macapa-ap"
+      ]
+     }
+    },
+    {
+     "t": 15.6,
+     "ms": 1512,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-rs/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 15.514,
+     "ms": 1706,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/post-sitemap.xml",
+     "status": 200,
+     "bytes": 1473
+    },
+    {
+     "t": 15.644,
+     "ms": 1593,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario?Pagina=3",
+     "status": 200,
+     "bytes": 350751,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Médico Veterinário",
+       "Médico Veterinário",
+       "Médico Veterinário",
+       "Médico Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 14.823,
+     "ms": 2613,
+     "etapa": "E5",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/habilidades-profissionais/",
+     "status": 200,
+     "bytes": 129102,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Habilidades profissionais mais valorizadas | VagasFlix",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 1,
+      "links_de_vaga": 1,
+      "links": 45,
+      "amostra": [
+       ""
+      ]
+     }
+    },
+    {
+     "t": 15.383,
+     "ms": 2328,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-porto-alegre-rs?Page=2",
+     "status": 200,
+     "bytes": 498905,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Médico veterinário",
+       "Médico Veterinário",
+       "Medica Veterinária",
+       "Médico veterinário"
+      ]
+     }
+    },
+    {
+     "t": 17.539,
+     "ms": 2065,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/veterinario",
+     "status": 200,
+     "bytes": 365710,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "2 Vagas de Médico Veterinário",
+       "Médico Veterinário",
+       "Médico Veterinário",
+       "Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 10.277,
+     "ms": 10082,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=portais+de+emprego+veterinario+porto+alegre&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 5761
+    },
+    {
+     "t": 10.28,
+     "ms": 10122,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=empresas+que+contratam+veterinarios+em+porto+alegre&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8017
+    },
+    {
+     "t": 10.278,
+     "ms": 10140,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+veterinario+clinica+rs&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7689
+    },
+    {
+     "t": 18.481,
+     "ms": 2044,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-porto-alegre-rs?Page=3",
+     "status": 200,
+     "bytes": 499635,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Veterinário",
+       "Veterinário",
+       "Veterinário",
+       "Veterinário"
+      ]
+     }
+    },
+    {
+     "t": 18.315,
+     "ms": 3174,
+     "etapa": "E6",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/vagas-abertas/",
+     "status": 200,
+     "bytes": 144155,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 20.467,
+     "ms": 2419,
+     "etapa": "E5",
+     "fonte": "crmvrs.gov.br",
+     "url": "https://www.crmvrs.gov.br/robots.txt",
+     "status": 200,
+     "bytes": 2722
+    },
+    {
+     "t": 20.456,
+     "ms": 2437,
+     "etapa": "E5",
+     "fonte": "tutorcanino.com.br",
+     "url": "https://www.tutorcanino.com.br/robots.txt",
+     "status": 200,
+     "bytes": 2752
+    },
+    {
+     "t": 21.044,
+     "ms": 2747,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-porto-alegre-rs?Page=10",
+     "status": 200,
+     "bytes": 496165,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Médico veterinário",
+       "Médico veterinário",
+       "Médico veterinário",
+       "Médico veterinário"
+      ]
+     }
+    },
+    {
+     "t": 23.298,
+     "ms": 1688,
+     "etapa": "E5",
+     "fonte": "tutorcanino.com.br",
+     "url": "https://www.tutorcanino.com.br/",
+     "status": 200,
+     "bytes": 123843,
+     "como": "home do site",
+     "achou": {
+      "titulo": "TutorCanino: Encontre serviços para seu cachorro perto de você",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 100,
+      "amostra": []
+     }
+    },
+    {
+     "t": 22.896,
+     "ms": 2175,
+     "etapa": "E5",
+     "fonte": "tutorcanino.com.br",
+     "url": "https://www.tutorcanino.com.br/guias/melhores-veterinarios-porto-alegre",
+     "status": 200,
+     "bytes": 243788,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Melhores Veterinários em Porto Alegre, RS (2026): Top 15 | TutorCanino",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 116,
+      "amostra": []
+     }
+    },
+    {
+     "t": 22.887,
+     "ms": 2223,
+     "etapa": "E5",
+     "fonte": "crmvrs.gov.br",
+     "url": "https://www.crmvrs.gov.br/emprego_empresas.php",
+     "status": 200,
+     "bytes": 95977,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "CRMV-RS - Conselho Regional de Medicina Veterinária do Rio Grande do Sul",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 137,
+      "amostra": []
+     }
+    },
+    {
+     "t": 23.29,
+     "ms": 2244,
+     "etapa": "E5",
+     "fonte": "crmvrs.gov.br",
+     "url": "https://www.crmvrs.gov.br/",
+     "status": 200,
+     "bytes": 58976,
+     "como": "home do site",
+     "achou": {
+      "titulo": "CRMV-RS - Conselho Regional de Medicina Veterinária do Rio Grande do Sul",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 116,
+      "amostra": []
+     }
+    },
+    {
+     "t": 21.654,
+     "ms": 3975,
+     "etapa": "E6",
+     "fonte": "vagasflix.com",
+     "url": "https://vagasflix.com/job-region/olinda/",
+     "status": 200,
+     "bytes": 142725,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 26.463,
+     "ms": 1957,
+     "etapa": "E5",
+     "fonte": "crmvrs.gov.br",
+     "url": "https://www.crmvrs.gov.br/sitemap.xml",
+     "status": 404,
+     "bytes": 1618
+    },
+    {
+     "t": 25.794,
+     "ms": 3176,
+     "etapa": "E5",
+     "fonte": "tutorcanino.com.br",
+     "url": "https://www.tutorcanino.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 1057
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-porto-alegre-rs",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-rs/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/medico-veterinario/porto-alegre-rs"
+   },
+   "consultas": [
+    {
+     "query": "vagas Veterinária Porto Alegre",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-goiania",
+       "title": "Vagas de emprego para goiania | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/go/goiania",
+       "title": "Vagas de emprego em Goiania, GO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+       "title": "+ de 4.000 vagas de Vagas em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+       "title": "2.750 vagas de emprego em Goiânia, GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+       "title": "Vagas de Emprego em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+       "title": "Vagas em Goiânia - GO | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%c3%a2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%C3%A2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Veterinária Porto Alegre",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Muhammad_Ali",
+       "title": "Muhammad Ali - Wikipedia",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://pt.wikipedia.org/wiki/Muhammad_Ali",
+       "title": "Muhammad Ali – Wikipédia, a enciclopédia livre",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ge.globo.com/boxe/noticia/muhammad-ali-faria-80-anos-hoje-entenda-por-que-e-apontado-como-o-maior-atleta-da-historia.ghtml",
+       "title": "Muhammad Ali faria 80 anos hoje: entenda por que é apontado como …",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ge.globo.com/boxe/noticia/2025/10/01/luta-brutal-e-legado-a-historica-passagem-de-muhammad-ali-por-manila-completa-50-anos.ghtml",
+       "title": "Luta brutal e legado: a histórica passagem de Muhammad Ali por …",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.ebiografia.com/muhammad_ali/",
+       "title": "Biografia de Muhammad Ali - eBiografia",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.cnnbrasil.com.br/curiosidades/ha-66-anos-muhammad-ali-enfrentava-chefe-de-policia-aos-18-anos-em-sua-estreia-no-boxe-profissional/",
+       "title": "Há 66 anos, Muhammad Ali enfrentava chefe de polícia aos 18 anos …",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://es.wikipedia.org/wiki/Muhammad_Ali",
+       "title": "Muhammad Ali - Wikipedia, la enciclopedia libre",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://it.wikipedia.org/wiki/Muhammad_Ali",
+       "title": "Muhammad Ali - Wikipedia",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_of_Egypt",
+       "title": "Muhammad Ali of Egypt - Wikipedia",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://iclnoticias.com.br/conhecimento/muhammad-ali/",
+       "title": "Muhammad Ali: o boxeador que desafiou o racismo e mundo",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "portais de emprego veterinario porto alegre",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://portais.uri.br/",
+       "title": "PORTAIS | URI",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://pt.m.wikipedia.org/wiki/Portal_(internet)",
+       "title": "Portal (internet) – Wikipédia, a enciclopédia livre",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/receitafederal/pt-br/portais",
+       "title": "Portais Relacionados — Receita Federal",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/pt-br/",
+       "title": "GOV.BR",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.furb.br/pt/servicos/portais",
+       "title": "PORTAIS | FURB",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://redeportaisbrasil.com.br/",
+       "title": "Rede Portai Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.liferay.com/pt/blog/current-experiences/exemplos-de-portais-excelentes",
+       "title": "16 Exemplos Excelentes de Portais - Liferay",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.fimca.com.br/",
+       "title": "Portais Educacionais",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://esic.br/portais/",
+       "title": "Portais - ESIC Internacional",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.uel.br/portais/",
+       "title": "Portais - Universidade Estadual de Londrina",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "vagas veterinario clinica rs",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-goiania",
+       "title": "Vagas de emprego para goiania | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/go/goiania",
+       "title": "Vagas de emprego em Goiania, GO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+       "title": "+ de 4.000 vagas de Vagas em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+       "title": "2.750 vagas de emprego em Goiânia, GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+       "title": "Vagas de Emprego em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+       "title": "Vagas em Goiânia - GO | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%c3%a2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%C3%A2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "empresas que contratam veterinarios em porto alegre",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/porto-alegre-cl%C3%ADnica-veterin%C3%A1ria-vagas-SRCH_IL.0,12_IC2417359_KO13,32.htm",
+       "title": "29 vagas de clínica veterinária – Porto Alegre, RS | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-veterin%c3%a1rios-l-porto-alegre,-rs-vagas.html",
+       "title": "Vagas de Veterinários em Porto Alegre, RS | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.salario.com.br/empresas/atividades-veterinarias/porto-alegre-rs-7500100/",
+       "title": "Veterinárias em Porto Alegre, RS: cargos e salários 2026",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-veterin%C3%A1rios-l-porto-alegre,-rs-vagas.html",
+       "title": "Vagas de Veterinários em Porto Alegre, RS | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-veterin%C3%A1rio/Porto-Alegre%2C-RS",
+       "title": "Vagas de emprego Veterinário Porto Alegre, RS - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://procuracnpj.com.br/empresas/rs/porto-alegre/atividades-veterinarias-7500100",
+       "title": "Atividades veterinárias em Porto Alegre - RS: 1.140 empresas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.crmvrs.gov.br/emprego_empresas.php",
+       "title": "CRMV-RS - Conselho Regional de Medicina Veterinária do Rio Grande do Sul",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/veterinaria-vagas-porto-alegre-e-regi%C3%A3o",
+       "title": "Vagas de Veterinaria em Porto Alegre e Região (23 vagas) | LinkedIn",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.tutorcanino.com.br/guias/melhores-veterinarios-porto-alegre",
+       "title": "Melhores Veterinários em Porto Alegre, RS (2026): Top 15",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-veterin%c3%a1ria-l-porto-alegre,-rs-vagas.html",
+       "title": "Vagas de Veterinária em Porto Alegre, RS | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-veterin%C3%A1ria-l-porto-alegre,-rs-vagas.html",
+       "title": "Vagas de Veterinária em Porto Alegre, RS | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-porto-alegre-rs",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 80,
+      "vagas": 50,
+      "start_s": 15.373,
+      "end_s": 24.13
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-porto-alegre-rs",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-medico-veterinario-em-porto-alegre-rs",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.271,
+     "e5_end_s": 15.372,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 13.393,
+      "end_s": 19.9
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.272,
+     "e5_end_s": 13.392,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-rs/",
+     "queries": [
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas veterinario clinica rs"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 22,
+      "vagas": 22,
+      "start_s": 12.559,
+      "end_s": 17.113
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-rs/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-medico-veterinario-em-rs/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.272,
+     "e5_end_s": 12.559,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/medico-veterinario/porto-alegre-rs",
+     "queries": [
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas veterinario clinica rs"
+     ],
+     "status": "REJEITADO",
+     "motivo": "lista_montada_vazia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/medico-veterinario/porto-alegre-rs",
+     "detalhe": "lista montada sem vagas legiveis",
+     "promissora": true,
+     "paginas_lidas": 2,
+     "requisicoes_e5": 2,
+     "e5_start_s": 10.273,
+     "e5_end_s": 16.734,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagasflix.com",
+     "host": "vagasflix.com",
+     "origem": [
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": null,
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "TIMEOUT",
+      "detalhe": "orcamento de 8 s estourou (2 vagas parciais mantidas)",
+      "total_na_fonte": 2,
+      "vagas": 2,
+      "start_s": 18.314,
+      "end_s": 26.277
+     },
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": null,
+     "detalhe": "2 JobPosting em https://vagasflix.com/vaga/editor-video-o2-filmes-olinda/",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 6,
+     "e5_start_s": 10.273,
+     "e5_end_s": 18.313,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-em-goiania",
+     "queries": [
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas veterinario clinica rs",
+      "vagas veterinario clinica rs"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/go/goiania",
+     "queries": [
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas veterinario clinica rs"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/",
+     "queries": [
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas veterinario clinica rs",
+      "vagas veterinario clinica rs",
+      "vagas veterinario clinica rs",
+      "empresas que contratam veterinarios em porto alegre",
+      "empresas que contratam veterinarios em porto alegre",
+      "empresas que contratam veterinarios em porto alegre",
+      "empresas que contratam veterinarios em porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+     "queries": [
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas veterinario clinica rs",
+      "empresas que contratam veterinarios em porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+     "queries": [
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas veterinario clinica rs"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+     "queries": [
+      "vagas Veterinária Porto Alegre",
+      "vagas Veterinária Porto Alegre",
+      "vagas veterinario clinica rs"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "en.wikipedia.org",
+     "host": "en.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://en.wikipedia.org/wiki/Muhammad_Ali",
+     "queries": [
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "pt.wikipedia.org",
+     "host": "pt.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pt.wikipedia.org/wiki/Muhammad_Ali",
+     "queries": [
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ge.globo.com",
+     "host": "ge.globo.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ge.globo.com/boxe/noticia/muhammad-ali-faria-80-anos-hoje-entenda-por-que-e-apontado-como-o-maior-atleta-da-historia.ghtml",
+     "queries": [
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: noticias",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ebiografia.com",
+     "host": "ebiografia.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.ebiografia.com/muhammad_ali/",
+     "queries": [
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "cnnbrasil.com.br",
+     "host": "cnnbrasil.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.cnnbrasil.com.br/curiosidades/ha-66-anos-muhammad-ali-enfrentava-chefe-de-policia-aos-18-anos-em-sua-estreia-no-boxe-profissional/",
+     "queries": [
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: noticias",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "es.wikipedia.org",
+     "host": "es.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://es.wikipedia.org/wiki/Muhammad_Ali",
+     "queries": [
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "it.wikipedia.org",
+     "host": "it.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://it.wikipedia.org/wiki/Muhammad_Ali",
+     "queries": [
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "iclnoticias.com.br",
+     "host": "iclnoticias.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://iclnoticias.com.br/conhecimento/muhammad-ali/",
+     "queries": [
+      "trabalhe conosco Veterinária Porto Alegre",
+      "trabalhe conosco Veterinária Porto Alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: noticias",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portais.uri.br",
+     "host": "portais.uri.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portais.uri.br/",
+     "queries": [
+      "portais de emprego veterinario porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "pt.m.wikipedia.org",
+     "host": "pt.m.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pt.m.wikipedia.org/wiki/Portal_(internet)",
+     "queries": [
+      "portais de emprego veterinario porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/receitafederal/pt-br/portais",
+     "queries": [
+      "portais de emprego veterinario porto alegre",
+      "portais de emprego veterinario porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "furb.br",
+     "host": "furb.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.furb.br/pt/servicos/portais",
+     "queries": [
+      "portais de emprego veterinario porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "redeportaisbrasil.com.br",
+     "host": "redeportaisbrasil.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://redeportaisbrasil.com.br/",
+     "queries": [
+      "portais de emprego veterinario porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "liferay.com",
+     "host": "liferay.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.liferay.com/pt/blog/current-experiences/exemplos-de-portais-excelentes",
+     "queries": [
+      "portais de emprego veterinario porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.fimca.com.br",
+     "host": "portal.fimca.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.fimca.com.br/",
+     "queries": [
+      "portais de emprego veterinario porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "esic.br",
+     "host": "esic.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://esic.br/portais/",
+     "queries": [
+      "portais de emprego veterinario porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.uel.br",
+     "host": "portal.uel.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.uel.br/portais/",
+     "queries": [
+      "portais de emprego veterinario porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/porto-alegre-cl%C3%ADnica-veterin%C3%A1ria-vagas-SRCH_IL.0,12_IC2417359_KO13,32.htm",
+     "queries": [
+      "empresas que contratam veterinarios em porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "salario.com.br",
+     "host": "salario.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.salario.com.br/empresas/atividades-veterinarias/porto-alegre-rs-7500100/",
+     "queries": [
+      "empresas que contratam veterinarios em porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 7,
+      "vence": "2027-01-10T08:55:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-veterin%C3%A1rio/Porto-Alegre%2C-RS",
+     "queries": [
+      "empresas que contratam veterinarios em porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "procuracnpj.com.br",
+     "host": "procuracnpj.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://procuracnpj.com.br/empresas/rs/porto-alegre/atividades-veterinarias-7500100",
+     "queries": [
+      "empresas que contratam veterinarios em porto alegre"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 4,
+      "vence": "2027-01-10T08:31:26",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "crmvrs.gov.br",
+     "host": "crmvrs.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.crmvrs.gov.br/emprego_empresas.php",
+     "queries": [
+      "empresas que contratam veterinarios em porto alegre"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 7,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.crmvrs.gov.br/emprego_empresas.php",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 20.45,
+     "e5_end_s": 28.42,
+     "fonte_valida": false
+    },
+    {
+     "key": "tutorcanino.com.br",
+     "host": "tutorcanino.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.tutorcanino.com.br/guias/melhores-veterinarios-porto-alegre",
+     "queries": [
+      "empresas que contratam veterinarios em porto alegre"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 6,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.tutorcanino.com.br/guias/melhores-veterinarios-porto-alegre",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 20.45,
+     "e5_end_s": 28.988,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "PRECEPTOR - MEDICINA VETERINÁRIA - ESTÁCIO CENTRO (RS)",
+     "company": "Estácio",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://vempraestacio.gupy.io/job/eyJqb2JJZCI6MTMwMjA2MTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "VENHA TRANSFORMAR VIDAS. INCLUSIVE A SUA.A ESTÁCIO CENTRO (RS) é uma marca de ensino que atua na formação e transformação de vidas por meio da educação. Afinal, quando se promove acesso ao ensino de qualidade, em cada canto do País, é possível impactar toda a sociedade.Por aqui, nossos colaboradore…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 0,
+     "term": "veterinaria",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 1.189,
+     "e7_end_s": 2.149,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "TÉCNICO DE LABORATÓRIO (MEDICINA VETERINÁRIA)",
+     "company": "Centro Universitário Cesuca",
+     "location": "Cachoeirinha, Rio Grande do Sul",
+     "url": "https://cesuca.gupy.io/job/eyJqb2JJZCI6MTI5ODAyNTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Olá, somos a Cruzeiro do Sul Educacional! ⭐ Nós acreditamos no poder de transformação de vidas por meio da educação de qualidade e excelência! Aqui, nós buscamos conectar diferentes pessoas para que possam construir um mundo melhor a partir da educação, com muito trabalho, respeito e dedicação, pro…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Cachoeirinha",
+     "new_source": false,
+     "rank": 1,
+     "term": "veterinaria",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.75,
+     "e7_start_s": 1.189,
+     "e7_end_s": 2.195,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PROFESSOR AUXILIAR I - MEDICINA VETERINÁRIA- ESTÁCIO CENTRO (RS)",
+     "company": "Estácio",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://vempraestacio.gupy.io/job/eyJqb2JJZCI6MTI5NzU2ODksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "AQUI SUA CARREIRA COMEÇA GRANDE. VENHA SER UM PROFESSOR AUXILIAR I NA ESTÁCIO. Temos um projeto grandioso e que requer um time com disposição para pensar de forma original, disruptiva, e com objetivo de resolver as grandes questões de hoje na educação: acesso, tecnologia, customização e o sucesso d…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 2,
+     "term": "veterinaria",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.83,
+     "e7_start_s": 1.189,
+     "e7_end_s": 2.156,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio Auxiliar de Veterinária Imagem PoA - Unidade Mariante",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDc2NzQ4Miwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Estamos crescendo! Quer fazer parte deste crescimento também?Vem com a WeVets!Estamos em busca de um(a) estudante de medicina veterinária. Se você é apaixonado por pet, gosta de muitos desafios e é apaixonado por inovação, você já tem muitos motivos para se juntar a nós!Responsabilidades e atribuiç…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 3,
+     "term": "veterinaria",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.18,
+     "e7_start_s": 1.189,
+     "e7_end_s": 2.118,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.17,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico Veterinário (Clínico geral) - Seres Novo Hamburgo",
+     "company": "Seres - Prestadores",
+     "location": "Novo Hamburgo, Rio Grande do Sul",
+     "url": "https://prestadorseres.gupy.io/job/eyJqb2JJZCI6MTEzOTQ1ODksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O Grupo Petz tem como premissa a pluralidade. Por isso, as diferenças são essenciais para a construção de um ecossistema criativo, inovador e descomplicado. Não à toa, somos o maior ecossistema pet do Brasil. Pessoas e empresas diversas atuando juntas em prol do bem-estar animal. Se você se identif…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Novo Hamburgo",
+     "new_source": false,
+     "rank": 0,
+     "term": "medico veterinario",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 2.32,
+     "e7_end_s": 3.87,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Plantonista Noturno 12x36]",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDA3MTYwMiwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Não encontrou uma vaga aderente ao seu perfil e quer fazer parte do nosso time? Deixe seu currículo neste banco de talentos!Prezamos por nossos valores - aqui você sempre vai encontrar:Foco na ação e em resultadosObsessão pelo clienteAmbiente não hierárquico e inclusivoDesenvolvimento mútuo através…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 1,
+     "term": "medico veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 2.32,
+     "e7_end_s": 3.906,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Cardiologista]",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDA3MTU2Niwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Não encontrou uma vaga aderente ao seu perfil e quer fazer parte do nosso time? Deixe seu currículo neste banco de talentos!Prezamos por nossos valores - aqui você sempre vai encontrar:Foco na ação e em resultadosObsessão pelo clienteAmbiente não hierárquico e inclusivoDesenvolvimento mútuo através…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 2,
+     "term": "medico veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 2.32,
+     "e7_end_s": 3.984,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Plantonista]",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDA2MDc1OSwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Não encontrou uma vaga aderente ao seu perfil e quer fazer parte do nosso time? Deixe seu currículo neste banco de talentos!Prezamos por nossos valores - aqui você sempre vai encontrar:Foco na ação e em resultadosObsessão pelo clienteAmbiente não hierárquico e inclusivoDesenvolvimento mútuo através…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 3,
+     "term": "medico veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 2.321,
+     "e7_end_s": 3.974,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Diagnóstico por Imagem]",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDA2MDcxMSwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Não encontrou uma vaga aderente ao seu perfil e quer fazer parte do nosso time? Deixe seu currículo neste banco de talentos!Prezamos por nossos valores - aqui você sempre vai encontrar:Foco na ação e em resultadosObsessão pelo clienteAmbiente não hierárquico e inclusivoDesenvolvimento mútuo através…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 4,
+     "term": "medico veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 2.321,
+     "e7_end_s": 3.931,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Especialidades]",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDA2MDY3OCwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Não encontrou uma vaga aderente ao seu perfil e quer fazer parte do nosso time? Deixe seu currículo neste banco de talentos!Prezamos por nossos valores - aqui você sempre vai encontrar:Foco na ação e em resultadosObsessão pelo clienteAmbiente não hierárquico e inclusivoDesenvolvimento mútuo através…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 5,
+     "term": "medico veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 2.322,
+     "e7_end_s": 3.951,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Cirurgia]",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDA1OTkyMCwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Não encontrou uma vaga aderente ao seu perfil e quer fazer parte do nosso time? Deixe seu currículo neste banco de talentos!Prezamos por nossos valores - aqui você sempre vai encontrar:Foco na ação e em resultadosObsessão pelo clienteAmbiente não hierárquico e inclusivoDesenvolvimento mútuo através…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 6,
+     "term": "medico veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 2.322,
+     "e7_end_s": 3.876,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Laboratório]",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDA1OTg3NCwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Não encontrou uma vaga aderente ao seu perfil e quer fazer parte do nosso time? Deixe seu currículo neste banco de talentos!Prezamos por nossos valores - aqui você sempre vai encontrar:Foco na ação e em resultadosObsessão pelo clienteAmbiente não hierárquico e inclusivoDesenvolvimento mútuo através…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 7,
+     "term": "medico veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 2.325,
+     "e7_end_s": 3.889,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Internação]",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDA1OTg1MCwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Não encontrou uma vaga aderente ao seu perfil e quer fazer parte do nosso time? Deixe seu currículo neste banco de talentos!Prezamos por nossos valores - aqui você sempre vai encontrar:Foco na ação e em resultadosObsessão pelo clienteAmbiente não hierárquico e inclusivoDesenvolvimento mútuo através…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 8,
+     "term": "medico veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 3.87,
+     "e7_end_s": 4.746,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Banco de Talentos PoA - Médico(a) Veterinário(a) [Clínica Médica]",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDA1OTgzMCwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Não encontrou uma vaga aderente ao seu perfil e quer fazer parte do nosso time? Deixe seu currículo neste banco de talentos!Prezamos por nossos valores - aqui você sempre vai encontrar:Foco na ação e em resultadosObsessão pelo clienteAmbiente não hierárquico e inclusivoDesenvolvimento mútuo através…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 9,
+     "term": "medico veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 3.876,
+     "e7_end_s": 4.739,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar de Veterinário Noturno POA - Unidade Mariante",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDkyNDY2Miwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Estamos crescendo! Quer fazer parte deste crescimento também?Vem com a WeVets!Estamos oferecendo uma vaga de Auxiliar de Veterinário na nossa unidade Mariante.Se você é apaixonado por pet, gosta de muitos desafios e é apaixonado por inovação, você já tem muitos motivos para se juntar a nós!Responsa…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 1,
+     "term": "veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 5.11,
+     "e7_end_s": 5.938,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.14,
+     "fit_area_adjacente": 0.58,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Banco de Talentos POA - Gestor de Hospital Veterinário",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDgyMTAwMywic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Estamos crescendo! Quer fazer parte deste crescimento também?Vem com a WeVets!Estamos em busca de um(a) Gestor(a) de Hospital Veterinário em Porto Alegre. Se você é apaixonado por pet, gosta de muitos desafios e inovação, você já tem muitos motivos para se juntar a nós!Responsabilidades e atribuiçõ…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 2,
+     "term": "veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 5.11,
+     "e7_end_s": 5.943,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Banco de Talentos PoA - Enfermeiro(a) / Auxiliar Veterinário",
+     "company": "WeVets",
+     "location": "Porto Alegre, Rio Grande do Sul",
+     "url": "https://wevets&35650&inactive.gupy.io/job/eyJqb2JJZCI6NDA1OTc3Miwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Não encontrou uma vaga aderente ao seu perfil e quer fazer parte do nosso time? Deixe seu currículo neste banco de talentos!Prezamos por nossos valores - aqui você sempre vai encontrar:Foco na ação e em resultadosObsessão pelo clienteAmbiente não hierárquico e inclusivoDesenvolvimento mútuo através…",
+     "remote": false,
+     "uf": "Rio Grande do Sul",
+     "city": "Porto Alegre",
+     "new_source": false,
+     "rank": 12,
+     "term": "veterinario",
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.79,
+     "e7_start_s": 5.11,
+     "e7_end_s": 5.924,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico Veterinário (Clínico geral) - Seres Novo Hamburgo",
+     "company": "Empresa Confidencial",
+     "location": "Novo Hamburgo, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-clinico-geral-seres-novo-hamburgo/novo-hamburgo-rs/1160197/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário (Clínico geral) - Seres Novo Hamburgo em Novo Hamburgo.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Novo Hamburgo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 17.116,
+     "e7_end_s": 18.74,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário (Clínico geral) - Seres Porto Alegre e Região",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-clinico-geral-seres-porto-alegre-e-regiao/porto-alegre-rs/542366/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário (Clínico geral) - Seres Porto Alegre e Região em Porto Alegre.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 17.116,
+     "e7_end_s": 18.695,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário (Clínico geral) - Seres Rio Grande",
+     "company": "Empresa Confidencial",
+     "location": "Rio Grande, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-clinico-geral-seres-rio-grande/rio-grande-rs/330159/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário (Clínico geral) - Seres Rio Grande em Rio Grande.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Rio Grande",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 17.117,
+     "e7_end_s": 18.586,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Vaga para Médico(a) Veterinário(a)",
+     "company": "Empresa Confidencial",
+     "location": "São Lourenço do Sul, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/vaga-para-medico-a-veterinario-a/sao-lourenco-do-sul-rs/1280995/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Vaga para Médico(a) Veterinário(a) em São Lourenço do Sul.",
+     "remote": false,
+     "uf": "RS",
+     "city": "São Lourenço do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 17.117,
+     "e7_end_s": 18.571,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário - Pet Support/Novo Hamburgo",
+     "company": "Empresa Confidencial",
+     "location": "Novo Hamburgo, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-pet-support-novo-hamburgo/novo-hamburgo-rs/770515/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário - Pet Support/Novo Hamburgo em Novo Hamburgo.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Novo Hamburgo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 17.117,
+     "e7_end_s": 18.607,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário - Onco Support/Porto Alegre",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-onco-support-porto-alegre/porto-alegre-rs/386170/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário - Onco Support/Porto Alegre em Porto Alegre.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 17.117,
+     "e7_end_s": 18.617,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico(a) Veterinário(a) Promotor(a) - Passo Fundo e região",
+     "company": "Empresa Confidencial",
+     "location": "Passo Fundo, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-a-veterinario-a-promotor-a-passo-fundo-e-regiao/passo-fundo-rs/827534/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico(a) Veterinário(a) Promotor(a) - Passo Fundo e região em Passo Fundo.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Passo Fundo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 17.118,
+     "e7_end_s": 18.719,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário - Pet Support/Porto Alegre (Zona Norte)",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-pet-support-porto-alegre-zona-norte/porto-alegre-rs/527837/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário - Pet Support/Porto Alegre (Zona Norte) em Porto Alegre.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 17.118,
+     "e7_end_s": 18.766,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário - Pet Support/Porto Alegre (Zona Sul)",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-pet-support-porto-alegre-zona-sul/porto-alegre-rs/375765/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário - Pet Support/Porto Alegre (Zona Sul) em Porto Alegre.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 18.571,
+     "e7_end_s": 20.18,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Empresa Confidencial",
+     "location": "Novo Hamburgo, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario/novo-hamburgo-rs/485479/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário em Novo Hamburgo.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Novo Hamburgo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 18.586,
+     "e7_end_s": 20.145,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário UTI - Pet Support/Porto Alegre (Zona Norte)",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-uti-pet-support-porto-alegre-zona-norte/porto-alegre-rs/434080/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário UTI - Pet Support/Porto Alegre (Zona Norte) em Porto Alegre.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 18.607,
+     "e7_end_s": 20.266,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário - Pet Support/Xangri-lá",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-pet-support-xangri-la/porto-alegre-rs/433857/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário - Pet Support/Xangri-lá em Porto Alegre.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 18.617,
+     "e7_end_s": 20.158,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico(a) Veterinário(a) Promotor(a) - Porto Alegre e região",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-a-veterinario-a-promotor-a-porto-alegre-e-regiao/porto-alegre-rs/424653/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico(a) Veterinário(a) Promotor(a) - Porto Alegre e região em Porto Alegre.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 18.695,
+     "e7_end_s": 20.201,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Empresa Confidencial",
+     "location": "Igrejinha, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario/igrejinha-rs/701576/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário em Igrejinha.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Igrejinha",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 18.719,
+     "e7_end_s": 20.216,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário Responsável - Caxias do Sul/RS (Ana Rech) - Seara",
+     "company": "Empresa Confidencial",
+     "location": "Caxias do Sul, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-responsavel-caxias-do-sul-rs-ana-rech-seara/caxias-do-sul-rs/410285/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário Responsável - Caxias do Sul/RS (Ana Rech) - Seara em Caxias do Sul.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Caxias do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 18.74,
+     "e7_end_s": 20.209,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário Especialista - Seres Porto Alegre",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-especialista-seres-porto-alegre/porto-alegre-rs/195377/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário Especialista - Seres Porto Alegre em Porto Alegre.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.61,
+     "e7_start_s": 18.766,
+     "e7_end_s": 20.251,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.78,
+     "fit_nivel_acima": 0.87,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Médico Veterinário Especialista - Seres Caxias do Sul",
+     "company": "Empresa Confidencial",
+     "location": "Caxias do Sul, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-especialista-seres-caxias-do-sul/caxias-do-sul-rs/195366/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário Especialista - Seres Caxias do Sul em Caxias do Sul.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Caxias do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.54,
+     "e7_start_s": 20.145,
+     "e7_end_s": 22.175,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.71,
+     "fit_area_adjacente": 0.66,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Médico Veterinário Especialista - Seres Cavalhada",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-especialista-seres-cavalhada/porto-alegre-rs/195365/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário Especialista - Seres Cavalhada em Porto Alegre.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.66,
+     "e7_start_s": 20.158,
+     "e7_end_s": 22.164,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.83,
+     "fit_nivel_acima": 0.88,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Médico Veterinário Especialista - Seres Canoas",
+     "company": "Empresa Confidencial",
+     "location": "Canoas, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-especialista-seres-canoas/canoas-rs/195364/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário Especialista - Seres Canoas em Canoas.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Canoas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 20.18,
+     "e7_end_s": 22.12,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.71,
+     "fit_nivel_acima": 0.76,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Médico(a) Veterinário(a) Promotor(a) - Caxias do Sul e região",
+     "company": "Empresa Confidencial",
+     "location": "Caxias do Sul, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-a-veterinario-a-promotor-a-caxias-do-sul-e-regiao/caxias-do-sul-rs/520234/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico(a) Veterinário(a) Promotor(a) - Caxias do Sul e região em Caxias do Sul.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Caxias do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 20.201,
+     "e7_end_s": 22.32,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário Pleno Noturno - (POA)",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-pleno-noturno-poa/porto-alegre-rs/431956/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário Pleno Noturno - (POA) em Porto Alegre.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 20.209,
+     "e7_end_s": 22.314,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário Júnior 3 - Diurno (POA)",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.melhoresempregos.com/vaga/medico-veterinario-junior-3-diurno-poa/porto-alegre-rs/354077/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Médico Veterinário Júnior 3 - Diurno (POA) em Porto Alegre.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.41,
+     "e7_start_s": 20.216,
+     "e7_end_s": 22.383,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.57,
+     "fit_nivel_acima": 0.09,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Petmedic Hospital Veterinário",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario/13754757",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 20.251,
+     "e7_end_s": 22.364,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Divulga Vagas",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario/11356970",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Estágio",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 20.266,
+     "e7_end_s": 22.334,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.23,
+     "fit_nivel_acima": 0.07,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Kiana Da Costa Fagundes",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario/10216584",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 22.12,
+     "e7_end_s": 24.179,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario/7787454",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 22.164,
+     "e7_end_s": 24.245,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Sensecoaching",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario/6584622",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Estágio",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.17,
+     "e7_start_s": 22.175,
+     "e7_end_s": 24.305,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.2,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Sua Vaga Pet",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/medico-veterinario/13717467",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 22.314,
+     "e7_end_s": 24.209,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "2 Vagas de Médico Veterinário",
+     "company": "Clínica Veterinária Miados E Latidos 24H",
+     "location": "São Lourenço do Sul, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-sao-lourenco-do-sul-rs/medico-veterinario/10527641",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "RS",
+     "city": "São Lourenço do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 22.32,
+     "e7_end_s": 24.217,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Probem Clinica Veterinaria",
+     "location": "Caxias do Sul, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-caxias-do-sul-rs/medico-veterinario/10252511",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT +2",
+     "remote": false,
+     "uf": "RS",
+     "city": "Caxias do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 22.334,
+     "e7_end_s": 24.34,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Conduzze",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/veterinario/10969204",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 22.364,
+     "e7_end_s": 24.189,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Clínica Vethug",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/veterinario/11639649",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 22.384,
+     "e7_end_s": 24.187,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Vertrauen Contabilidade Ltda",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/veterinario/11379424",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 24.179,
+     "e7_end_s": 25.793,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Empresa Confidencial",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/veterinario/8658926",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 24.187,
+     "e7_end_s": 25.812,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Positiva Rh",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/veterinario/7788159",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 24.189,
+     "e7_end_s": 25.809,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Importadorabage",
+     "location": "Porto Alegre, RS, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-porto-alegre-rs/veterinario/5705494",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RS",
+     "city": "Porto Alegre",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 24.209,
+     "e7_end_s": 25.8,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "2 Vagas de Médico Veterinário",
+     "company": "Clinica Foz Pet",
+     "location": "Foz do Iguaçu, PR, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-foz-do-iguacu-pr/medico-veterinario/13707747",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Freelancer/MEI",
+     "remote": false,
+     "uf": "PR",
+     "city": "Foz do Iguaçu",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 29.518,
+     "e7_end_s": 31.133,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Prontovet",
+     "location": "Cascavel, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-cascavel-ce/medico-veterinario/10242565",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Cascavel",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 29.527,
+     "e7_end_s": 31.102,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Barcellos e Silva Barcellos",
+     "location": "Alvorada, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-alvorada-rs/medico-veterinario/5223892",
+     "source": "bne.com.br",
+     "snippet": "Atendimento de animais de pequeno porte",
+     "remote": false,
+     "uf": "RS",
+     "city": "Alvorada",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 24.217,
+     "e7_end_s": 25.827,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Gabriela Pires Morais",
+     "location": "Novo Hamburgo, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-novo-hamburgo-rs/medico-veterinario/4561017",
+     "source": "bne.com.br",
+     "snippet": "Área de atuação: Varejo Localização: Novo hamburgo-Rs Atribuições: Realizar visitas externas na região metropolitana, ações de merchandising, negociação e relacionamento com o clie",
+     "remote": false,
+     "uf": "RS",
+     "city": "Novo Hamburgo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 24.245,
+     "e7_end_s": 25.818,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.68,
+     "fit_nivel_acima": 0.23,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Serppar",
+     "location": "Lajeado, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-lajeado-rs/medico-veterinario/6009731",
+     "source": "bne.com.br",
+     "snippet": "Temos uma nova oportunidade! Estamos com uma vaga aberta para quem é apaixonado por animais de produção e tem perfil comercial! Se você gosta de trabalhar no campo, tem experiência",
+     "remote": false,
+     "uf": "RS",
+     "city": "Lajeado",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 24.306,
+     "e7_end_s": 25.802,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Infinitum Psicologia",
+     "location": "Erechim, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-erechim-rs/medico-veterinario/5965988",
+     "source": "bne.com.br",
+     "snippet": "oportunidades para você crescer! faça parte do nosso time e construa o seu futuro com a gente. cargos: comercial/licitações barão de cotegipe/rs auxiliar de escritório barão de c",
+     "remote": false,
+     "uf": "RS",
+     "city": "Erechim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.09,
+     "e7_start_s": 24.34,
+     "e7_end_s": 25.815,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.15,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Agromix Burica Agropecuária e Distribuidora",
+     "location": "Boa Vista do Buricá, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-boa-vista-do-burica-rs/medico-veterinario/6127715",
+     "source": "bne.com.br",
+     "snippet": "A agromix buricá está em expansão e em busca de um(a) médico veterinário. Requisitos: formação em medicina veterinária, cnh categoria b obrigatória, residar em boa vista do buricá",
+     "remote": false,
+     "uf": "RS",
+     "city": "Boa Vista do Buricá",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 25.793,
+     "e7_end_s": 27.562,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico Veterinário",
+     "company": "Empresa confidencial",
+     "location": "São Lourenço do Sul, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-lourenco-do-sul-rs/medico-veterinario/5846479",
+     "source": "bne.com.br",
+     "snippet": "Contrata-se médico(a) veterinário(a) para atuação na área clínica e cirúrgica de pequenos animais da miados e latidos, clínica veterinária 24h localizada na cidade São Lourenço do Disponibilidade de mudança de cidade e horários; Experiência na área clínica de pequenos (obrigatório), experiência na …",
+     "remote": false,
+     "uf": "RS",
+     "city": "São Lourenço do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 25.8,
+     "e7_end_s": 29.368,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Clinica Veterinária Miados e Latidos",
+     "location": "São Lourenço do Sul, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-lourenco-do-sul-rs/medico-veterinario/4558496",
+     "source": "bne.com.br",
+     "snippet": "Área de atuação: Medicina e saúde Localização: São lourenço do sul-Rs Atribuições: Contrata-Se médico(a) veterinário(a) para atuação na área clínica e cirúrgica de pequenos animais",
+     "remote": false,
+     "uf": "RS",
+     "city": "São Lourenço do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 25.802,
+     "e7_end_s": 27.541,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico(a) Veterinário(a) - 1177",
+     "company": "Rhf Assessoria Em Recursos Humanos Ltda",
+     "location": "São Lourenço do Sul, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-lourenco-do-sul-rs/medico-veterinario/4717632",
+     "source": "bne.com.br",
+     "snippet": "Buscamos por profissional dedicado(a) e compassivo(a) com experiência em medicina veterinária e que entregue cuidados de alta qualidade para cães e gatos. Características como: Amo",
+     "remote": false,
+     "uf": "RS",
+     "city": "São Lourenço do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 25.809,
+     "e7_end_s": 29.311,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "UNICRUZ Universidade de Cruz Alta",
+     "location": "Cruz Alta, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-cruz-alta-rs/medico-veterinario/4578580",
+     "source": "bne.com.br",
+     "snippet": "A unicruz universidade de cruz alta está com vagas abertas para médico veterinário em clínica de pequenos animais. até o dia para o e-Mail: (Email Confidencial) informando a vaga",
+     "remote": false,
+     "uf": "RS",
+     "city": "Cruz Alta",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 25.812,
+     "e7_end_s": 29.343,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "JBS",
+     "location": "Caxias do Sul, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-caxias-do-sul-rs/medico-veterinario/4425606",
+     "source": "bne.com.br",
+     "snippet": "Vaga de médico veterinário responsável para atuar em suínos na cidade de caxias do sul - Rs. Responsabilidades: avaliação e classificação dos animais no pré abate . Avaliação de c",
+     "remote": false,
+     "uf": "RS",
+     "city": "Caxias do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 25.815,
+     "e7_end_s": 27.52,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Cotrisoja",
+     "location": "Tapera, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-tapera-rs/medico-veterinario/4614116",
+     "source": "bne.com.br",
+     "snippet": "A cotrisoja busca um médico veterinário com ênfase em reprodução para sua unidade em tapera. Requisitos: - Possuir habilitação categoria b - Ter disponibilidade de horários - exper",
+     "remote": false,
+     "uf": "RS",
+     "city": "Tapera",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 25.818,
+     "e7_end_s": 27.406,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Medica Veterinária",
+     "company": "Petducheff",
+     "location": "Erechim, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-erechim-rs/medico-veterinario/3445130",
+     "source": "bne.com.br",
+     "snippet": "Médico veterinário período integral para ajudar na pet, realizar consultas, vacinas, procedimentos, exames, entre outras. Curso superior completo",
+     "remote": false,
+     "uf": "RS",
+     "city": "Erechim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 25.827,
+     "e7_end_s": 29.292,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Empresa confidencial",
+     "location": "Viamão, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-viamao-rs/veterinario/5816926",
+     "source": "bne.com.br",
+     "snippet": "Cuidado dos animais no canil e gatil; Cuidado dos animais na maternidade; Zelar pela limpeza dos locais mencionados.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Viamão",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 27.407,
+     "e7_end_s": 29.282,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Clinvet",
+     "location": "Canoas, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-canoas-rs/veterinario/4947894",
+     "source": "bne.com.br",
+     "snippet": "Vaga aberta para veterinário(a) para plantão.(Informação Confidencial) A clinvet é uma clínica veterinária 24 horas, que busca profissionais comprometidos e apaixonados por animais",
+     "remote": false,
+     "uf": "RS",
+     "city": "Canoas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 27.52,
+     "e7_end_s": 29.526,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Clinica Veterinária Arca de Noé",
+     "location": "Parobé, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-parobe-rs/veterinario/4758779",
+     "source": "bne.com.br",
+     "snippet": "A vaga consiste em auxiliar nos atendimentos clinicos, banhar e higienizar os animais na estética em como outras rotinas do auxiliar veterinário.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Parobé",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.47,
+     "e7_start_s": 27.542,
+     "e7_end_s": 29.518,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.57,
+     "fit_nivel_acima": 0.23,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Clínica Veterinária",
+     "location": "Canoas, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-canoas-rs/veterinario/4621277",
+     "source": "bne.com.br",
+     "snippet": "A vaga de recepcionista/ atendente veterinário exige que o profissional atue nas rotinas relacionadas ao atendimento de clientes e médicos veterinários que envolvem processos admin",
+     "remote": false,
+     "uf": "RS",
+     "city": "Canoas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.21,
+     "e7_start_s": 27.562,
+     "e7_end_s": 29.511,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.2,
+     "fit_nivel_acima": 0.07,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Veterinário",
+     "company": "Empresa confidencial",
+     "location": "São Lourenço do Sul, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-lourenco-do-sul-rs/veterinario/5846236",
+     "source": "bne.com.br",
+     "snippet": "Atuar na área clínica e cirúrgica de pequenos animais em clínica veterinária 24h no rio grande do sul. Experiência em ambas as áreas, disponibilidade de mudança de cidade e horários.",
+     "remote": false,
+     "uf": "RS",
+     "city": "São Lourenço do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 29.282,
+     "e7_end_s": 31.056,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Empresa confidencial",
+     "location": "Butiá, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-butia-rs/veterinario/5838393",
+     "source": "bne.com.br",
+     "snippet": "Realizar cirurgias em cães e gatos. Ter experiência como cirurgião veterinário.",
+     "remote": false,
+     "uf": "RS",
+     "city": "Butiá",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 29.292,
+     "e7_end_s": 31.251,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Hartwig",
+     "location": "Pelotas, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-pelotas-rs/veterinario/4947883",
+     "source": "bne.com.br",
+     "snippet": "Veterinário(a) pleno para atuar no programa de receptoras. Requisitos: Pelo menos 2 temporadas de experiência atuando em programas de te Disponibilidade para início imediato Residi",
+     "remote": false,
+     "uf": "RS",
+     "city": "Pelotas",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 29.311,
+     "e7_end_s": 31.243,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Clinica Veterinária Miados e Latidos",
+     "location": "São Lourenço do Sul, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-sao-lourenco-do-sul-rs/veterinario/4651795",
+     "source": "bne.com.br",
+     "snippet": "Área de atuação: Medicina e saúde Localização: São lourenço do sul-Rs Atribuições: Atuar na área clínica e cirúrgica de pequenos animais em clínica veterinária 24h no rio grande do",
+     "remote": false,
+     "uf": "RS",
+     "city": "São Lourenço do Sul",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 29.343,
+     "e7_end_s": 31.258,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Clinica Veterinária Arca de Noé",
+     "location": "Igrejinha, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-igrejinha-rs/veterinario/4758772",
+     "source": "bne.com.br",
+     "snippet": "A prestação de serviço ofertada é para atendimento clínico para pequenos animais ( cães e gatos )",
+     "remote": false,
+     "uf": "RS",
+     "city": "Igrejinha",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 29.368,
+     "e7_end_s": 31.273,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Veterinário",
+     "company": "Gabriela Pires Morais",
+     "location": "Lajeado, RS, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-lajeado-rs/veterinario/4558733",
+     "source": "bne.com.br",
+     "snippet": "Área de atuação: Comercial Localização: Lajeado-To Atribuições: Profissional para abrir o mercado de to na venda de equipamentos de diagnóstico veterinário Abordagem online Visitas",
+     "remote": false,
+     "uf": "RS",
+     "city": "Lajeado",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.3,
+     "e7_start_s": 29.511,
+     "e7_end_s": 31.093,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.1,
+     "fit_area_adjacente": 0.59,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "Hospital Chatterjee",
+     "location": "Porto, PI, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-porto-pi/medico-veterinario/6290953",
+     "source": "bne.com.br",
+     "snippet": "Confira as vagas Médico-Veterinário plantonista 1 dia fixo por semana 1 sábado e 1 domingo por mês O hospital chatterjee está com vagas abertas para a posição de médico-Veterinário",
+     "remote": false,
+     "uf": "PI",
+     "city": "Porto",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 31.056,
+     "e7_end_s": 32.268,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Médico veterinário",
+     "company": "HUH Hospital Veterinário Harmonia",
+     "location": "Igarassu, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-igarassu-pe/medico-veterinario/6226350",
+     "source": "bne.com.br",
+     "snippet": "O hospital veterinário harmonia (hvh) está oferecendo uma oportunidade de vaga para médico veterinário patologista clínico, com experiência. Faça parte da nossa equipe! Até o dia 1",
+     "remote": false,
+     "uf": "PE",
+     "city": "Igarassu",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 31.093,
+     "e7_end_s": 32.291,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Operador de Caixa Bancário",
+     "company": "Supermercado do Amigo Biá III",
+     "location": "Olinda, PE, Pernambuco, BR",
+     "url": "https://vagasflix.com/vaga/operador-caixa-bancario-supermercado-amigo-bia-iii-olinda/",
+     "source": "vagasflix.com",
+     "snippet": "O Supermercado do Amigo Biá III é líder de mercado em Olinda, PE, valorizando a excelência no atendimento e a satisfação dos nossos clientes. Estamos em busca de um profissional dedicado para a vaga de Operador de Caixa Bancário . Responsabilidades: Atendimento ao Cliente: Realizar atendimento cort…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda, PE",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Editor de Vídeo",
+     "company": "O2 Filmes",
+     "location": "Olinda, PE, Pernambuco, BR",
+     "url": "https://vagasflix.com/vaga/editor-video-o2-filmes-olinda/",
+     "source": "vagasflix.com",
+     "snippet": "Na vanguarda da produção audiovisual no Brasil, a O2 Filmes convida talentos criativos para integrar nossa equipe de excelência. Se você é apaixonado por contar histórias através das lentes e deseja trabalhar em um ambiente que valoriza a inovação e a qualidade, esta oportunidade é para você! Respo…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda, PE",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 31,
+    "pos_filtro": 7,
+    "sondados": 7,
+    "em_espera": 0,
+    "aceitos": 4,
+    "aceitos_com_vagas": 4,
+    "vagas_e3a": 17,
+    "vagas_e6": 124,
+    "vagas_coletadas": 141,
+    "vagas_unicas": 81,
+    "classificadas": 79,
+    "relevantes": 52,
+    "borderline": 8,
+    "banco_talentos": 11,
+    "banco_talentos_relevantes": 10,
+    "relevantes_local_ok": 48,
+    "relevantes_incompativeis": 4,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 2,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 1,
+    "rebaixadas_patamar": 3,
+    "relevantes_fonte_nova": 50,
+    "duplicados": 43,
+    "ignorados_politica": 14,
+    "ignorados_ranking": 4,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 9,
+    "consultas_degradadas": 4,
+    "fontes_aprendidas": {
+     "usadas": 4,
+     "chaves": [
+      "bne.com.br",
+      "trabalhabrasil.com.br",
+      "melhoresempregos.com",
+      "vagasflix.com"
+     ],
+     "com_vagas": 4,
+     "relevantes": 50,
+     "compativeis": 46
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br"
+    ],
+    "fase1": {
+     "fim_s": 18.766,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000453,
+     "compativeis_fim_trabalho": 48,
+     "fim_trabalho_s": 32.291,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 25,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      48,
+      0,
+      4,
+      4,
+      5
+     ],
+     "total": 61,
+     "usd": 0.000475,
+     "duracao_s": 6.29,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 43232,
+    "usd": 0.001816,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 10.271,
+    "primeira_fonte_aceita_s": 12.559,
+    "primeira_vaga_relevante_s": 2.149,
+    "fim_s": 18.766,
+    "fase2_fim_s": 38.604
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 4,
+     "E3b": 5,
+     "E5": 24,
+     "E6": 11
+    },
+    "total": 44
+   },
+   "alucinacao": {
+    "employers_plano": 3,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 3,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1850,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

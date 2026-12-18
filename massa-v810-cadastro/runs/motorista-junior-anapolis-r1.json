@@ -1,0 +1,5247 @@
+{
+ "gerado_em": "2026-12-17T09:57:21",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": false,
+  "sem_prioridade_area": true,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 37047,
+  "usd": 0.001556,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "motorista-junior-anapolis#rodada 1",
+   "nicho": "motorista-junior-anapolis",
+   "run": "rodada 1",
+   "titulo": "motorista-junior-anapolis",
+   "profile": {
+    "area": "Motorista",
+    "nivel": "JUNIOR",
+    "modo": "PRESENCIAL",
+    "local": "Anápolis, GO",
+    "uf": "GO",
+    "cidade": "Anápolis",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "driver junior",
+     "junior trucker"
+    ],
+    "web_queries": [
+     "site:empregos.com.br vagas para motorista em Marabá PA",
+     "empresas de transporte contratação de motoristas em Pará",
+     "vagas presenciais para motorista junior em Marabá"
+    ],
+    "employers": [
+     {
+      "name": "JSL",
+      "domain_hint": "jsl.com.br"
+     },
+     {
+      "name": "Rota Transportes",
+      "domain_hint": "rotatransportes.com.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "Logistica",
+     "Transporte",
+     "Carga e Descarga"
+    ],
+    "source_types": [
+     "sites corporativos",
+     "portais regionais de emprego",
+     "sindicatos de transporte"
+    ],
+    "terms_pt": [
+     "motorista",
+     "motorista carreteiro",
+     "motorista entregador",
+     "motorista urbano",
+     "motorista escolar",
+     "motorista coletivo",
+     "motorista basico",
+     "motorista linha",
+     "motorista rodoviario",
+     "motorista passageiro"
+    ],
+    "terms_pt_prioritarios": [
+     "motorista",
+     "motorista carreteiro",
+     "motorista entregador",
+     "motorista urbano"
+    ],
+    "terms_pt_reserva": [
+     "motorista escolar",
+     "motorista coletivo",
+     "motorista basico",
+     "motorista linha",
+     "motorista rodoviario",
+     "motorista passageiro"
+    ],
+    "terms_cache": [
+     "motorista carreteiro",
+     "motorista entregador"
+    ],
+    "terms_curados": [
+     "motorista"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 4,
+    "gupy_por_termo": {
+     "motorista": {
+      "vagas": 24,
+      "relevantes": 18
+     },
+     "motorista carreteiro": {
+      "vagas": 3,
+      "relevantes": 3
+     },
+     "motorista entregador": {
+      "vagas": 1,
+      "relevantes": 1
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 0,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.063,
+     "end_s": 0.096,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 1 curados), 2 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "motorista p1",
+     "lane": 0,
+     "start_s": 0.06,
+     "end_s": 1.255,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 36",
+     "filtros": {
+      "jobName": "motorista",
+      "offset": 0,
+      "state": "Goiás"
+     },
+     "total_api": 36,
+     "vagas": [
+      {
+       "t": "Motorista Carreteiro",
+       "e": "Flora Cosméticos e Limpeza",
+       "l": "Luziânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "MOTORISTA DE VAN - GOIANIA",
+       "e": "Movida Aluguel de Carros",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista (Temporário)",
+       "e": "Vagas Grupo Sabin",
+       "l": "Anápolis, Goiás",
+       "nova": true
+      },
+      {
+       "t": "MOTORISTA COMBOIO",
+       "e": "Inpasa Brasil",
+       "l": "Rio Verde, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista Entregador | Goiânia - GO",
+       "e": "Baterias Moura",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista Entregador (Categoria D) | Anápolis - GO",
+       "e": "Baterias Moura",
+       "l": "Anápolis, Goiás",
+       "nova": true
+      },
+      {
+       "t": "2306446 - MOTORISTA SOCORRISTA - CRISTALINA - GO",
+       "e": "Administração",
+       "l": "Cristalina, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista Granel - CO Goiânia/GO",
+       "e": "Copa Energia",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "MOTORISTA DE TRANSPORTE RODOVIARIO",
+       "e": "Aviva",
+       "l": "Rio Quente, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista Ultrasystem",
+       "e": "Ultragaz",
+       "l": "Rio Verde, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista Ultrasystem",
+       "e": "Ultragaz",
+       "l": "Rio Verde, Goiás",
+       "nova": true
+      },
+      {
+       "t": "MOTORISTA DE VAN - PV",
+       "e": "Movida Aluguel de Carros",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3a",
+     "item": "motorista p2",
+     "lane": 0,
+     "start_s": 1.256,
+     "end_s": 2.265,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 36",
+     "filtros": {
+      "jobName": "motorista",
+      "offset": 12,
+      "state": "Goiás"
+     },
+     "total_api": 36,
+     "vagas": [
+      {
+       "t": "Motorista Granel - CO Goiânia/GO",
+       "e": "Copa Energia",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista Borracheiro",
+       "e": "Nardini Agroindustrial",
+       "l": "Aporé, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista de Caminhão",
+       "e": "Raízen",
+       "l": "Jataí, Goiás",
+       "nova": true
+      },
+      {
+       "t": "MOTORISTA",
+       "e": "JSL",
+       "l": "Crixas, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Ajudante de Motorista - Aparecida de Goiânia/GO | Autoglass",
+       "e": "Grupo Autoglass Lojas e Centros de Dist…",
+       "l": "Aparecida de Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista Carreteiro",
+       "e": "Grupo BAUMINAS",
+       "l": "Luziânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "MOTORISTA",
+       "e": "Aviva",
+       "l": "Rio Quente, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista Borracheiro",
+       "e": "Raízen",
+       "l": "Jataí, Goiás",
+       "nova": true
+      },
+      {
+       "t": "MOTORISTA | ITUMBIARA - GO",
+       "e": "Allrede Telecom",
+       "l": "Itumbiara, Goiás",
+       "nova": true
+      },
+      {
+       "t": "CDs - Motorista Entregador",
+       "e": "Brasal",
+       "l": "Catalão, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista Entregador | Goiânia - GO",
+       "e": "Baterias Moura",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Motorista Entregador (Categoria D) | Anápolis - GO",
+       "e": "Baterias Moura",
+       "l": "Anápolis, Goiás",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Entregador | Goiânia - GO",
+     "lane": 4,
+     "start_s": 2.269,
+     "end_s": 3.737,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA DE VAN - GOIANIA",
+     "lane": 0,
+     "start_s": 2.268,
+     "end_s": 3.75,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Carreteiro",
+     "lane": 1,
+     "start_s": 2.268,
+     "end_s": 3.782,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA COMBOIO",
+     "lane": 2,
+     "start_s": 2.268,
+     "end_s": 3.814,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Entregador (Categoria D) | Anápolis - GO",
+     "lane": 5,
+     "start_s": 2.269,
+     "end_s": 3.82,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "2306446 - MOTORISTA SOCORRISTA - CRISTALINA - GO",
+     "lane": 6,
+     "start_s": 2.269,
+     "end_s": 3.84,
+     "ok": true,
+     "detail": "fit 0.57"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Granel - CO Goiânia/GO",
+     "lane": 7,
+     "start_s": 2.269,
+     "end_s": 3.848,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista (Temporário)",
+     "lane": 3,
+     "start_s": 2.268,
+     "end_s": 3.864,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA DE TRANSPORTE RODOVIARIO",
+     "lane": 4,
+     "start_s": 3.737,
+     "end_s": 4.9,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Ultrasystem",
+     "lane": 0,
+     "start_s": 3.75,
+     "end_s": 4.918,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA DE VAN - PV",
+     "lane": 1,
+     "start_s": 3.782,
+     "end_s": 4.987,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista de Caminhão",
+     "lane": 5,
+     "start_s": 3.82,
+     "end_s": 5.012,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA",
+     "lane": 6,
+     "start_s": 3.84,
+     "end_s": 5.122,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Borracheiro",
+     "lane": 2,
+     "start_s": 3.814,
+     "end_s": 5.129,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "Ajudante de Motorista - Aparecida de Goiânia/GO |…",
+     "lane": 7,
+     "start_s": 3.848,
+     "end_s": 5.143,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Carreteiro",
+     "lane": 3,
+     "start_s": 3.865,
+     "end_s": 5.153,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA",
+     "lane": 4,
+     "start_s": 4.9,
+     "end_s": 5.765,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Borracheiro",
+     "lane": 0,
+     "start_s": 4.918,
+     "end_s": 5.814,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA | ITUMBIARA - GO",
+     "lane": 1,
+     "start_s": 4.987,
+     "end_s": 5.843,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "CDs - Motorista Entregador",
+     "lane": 5,
+     "start_s": 5.012,
+     "end_s": 5.862,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas júnior Motorista Anápolis",
+     "lane": 0,
+     "start_s": 0.064,
+     "end_s": 10.142,
+     "ok": true,
+     "detail": "9 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Motorista Anápolis",
+     "lane": 1,
+     "start_s": 0.066,
+     "end_s": 10.156,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 10.158,
+     "end_s": 10.176,
+     "ok": true,
+     "detail": "9 dominios brutos, 5 apos politica, 5 a sondar, 10 duplicados, 2 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 10.177,
+     "end_s": 10.186,
+     "ok": true,
+     "detail": "9 dominios brutos, 0 apos politica, 0 a sondar, 19 duplicados"
+    },
+    {
+     "stage": "E3a",
+     "item": "motorista carreteiro p1",
+     "lane": 0,
+     "start_s": 10.19,
+     "end_s": 11.676,
+     "ok": true,
+     "detail": "5 vagas (3 novas), total na API 5",
+     "filtros": {
+      "jobName": "motorista carreteiro",
+      "offset": 0,
+      "state": "Goiás"
+     },
+     "total_api": 5,
+     "vagas": [
+      {
+       "t": "Motorista Carreteiro",
+       "e": "Flora Cosméticos e Limpeza",
+       "l": "Luziânia, Goiás",
+       "nova": false
+      },
+      {
+       "t": "Motorista Carreteiro",
+       "e": "Grupo BAUMINAS",
+       "l": "Luziânia, Goiás",
+       "nova": false
+      },
+      {
+       "t": "MOTORISTA CARRETEIRO INTERESTADUAL - GOIÂNIA/GO",
+       "e": "CARVALIMA TRANSPORTES",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      },
+      {
+       "t": "MOTORISTA CARRETEIRO OPERADOR",
+       "e": "MRO",
+       "l": "Abadia de Goiás, Goiás",
+       "nova": true
+      },
+      {
+       "t": "Rede de talentos - MOTORISTA CARRETEIRO - ITUMBIARA TRANSPORTE",
+       "e": "Emergent Cold LatAm",
+       "l": "Itumbiara, Goiás",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 10.188,
+     "end_s": 13.0,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA CARRETEIRO OPERADOR",
+     "lane": 0,
+     "start_s": 11.677,
+     "end_s": 13.674,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA CARRETEIRO INTERESTADUAL - GOIÂNIA/GO",
+     "lane": 1,
+     "start_s": 11.677,
+     "end_s": 13.766,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Rede de talentos - MOTORISTA CARRETEIRO - ITUMBIA…",
+     "lane": 2,
+     "start_s": 11.678,
+     "end_s": 13.943,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E3a",
+     "item": "motorista entregador p1",
+     "lane": 0,
+     "start_s": 11.677,
+     "end_s": 14.277,
+     "ok": true,
+     "detail": "6 vagas (1 novas), total na API 6",
+     "filtros": {
+      "jobName": "motorista entregador",
+      "offset": 0,
+      "state": "Goiás"
+     },
+     "total_api": 6,
+     "vagas": [
+      {
+       "t": "Motorista Entregador | Goiânia - GO",
+       "e": "Baterias Moura",
+       "l": "Goiânia, Goiás",
+       "nova": false
+      },
+      {
+       "t": "Motorista Entregador (Categoria D) | Anápolis - GO",
+       "e": "Baterias Moura",
+       "l": "Anápolis, Goiás",
+       "nova": false
+      },
+      {
+       "t": "CDs - Motorista Entregador",
+       "e": "Brasal",
+       "l": "Catalão, Goiás",
+       "nova": false
+      },
+      {
+       "t": "Motorista Entregador | Goiânia - GO",
+       "e": "Baterias Moura",
+       "l": "Goiânia, Goiás",
+       "nova": false
+      },
+      {
+       "t": "Motorista Entregador (Categoria D) | Anápolis - GO",
+       "e": "Baterias Moura",
+       "l": "Anápolis, Goiás",
+       "nova": false
+      },
+      {
+       "t": "Motorista de Entrega e Coleta | Logística Delivery",
+       "e": "Brisanet",
+       "l": "Goiânia, Goiás",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 2,
+     "start_s": 10.188,
+     "end_s": 15.109,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "dametrabajo.com",
+     "lane": 3,
+     "start_s": 10.189,
+     "end_s": 15.395,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (2 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 10.186,
+     "end_s": 16.257,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista de Entrega e Coleta | Logística Delivery",
+     "lane": 0,
+     "start_s": 14.301,
+     "end_s": 16.486,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E3a",
+     "item": "motorista urbano p1",
+     "lane": 0,
+     "start_s": 14.278,
+     "end_s": 16.579,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "motorista urbano",
+      "offset": 0,
+      "state": "Goiás"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 4,
+     "start_s": 10.189,
+     "end_s": 16.865,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 4,
+     "start_s": 16.866,
+     "end_s": 16.866,
+     "ok": true,
+     "detail": "OK: 1 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Categoria D",
+     "lane": 0,
+     "start_s": 16.866,
+     "end_s": 17.906,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 13.005,
+     "end_s": 18.541,
+     "ok": true,
+     "detail": "OK: 40 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E6",
+     "item": "dametrabajo.com",
+     "lane": 2,
+     "start_s": 15.396,
+     "end_s": 18.615,
+     "ok": true,
+     "detail": "OK: 1 vagas. 2 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Entregador | Goiânia - GO",
+     "lane": 0,
+     "start_s": 18.549,
+     "end_s": 19.99,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Entregador (Goiânia) - EBEG Embalagens",
+     "lane": 7,
+     "start_s": 18.551,
+     "end_s": 19.994,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Entregador (Categoria D) | Anápolis - GO",
+     "lane": 1,
+     "start_s": 18.549,
+     "end_s": 20.045,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Carreteiro - Boiadeiro - JBS Novos Negó…",
+     "lane": 2,
+     "start_s": 18.55,
+     "end_s": 20.125,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA CARRETEIRO INTERESTADUAL - GOIÂNIA/GO",
+     "lane": 3,
+     "start_s": 18.55,
+     "end_s": 20.144,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Carreteiro",
+     "lane": 4,
+     "start_s": 18.55,
+     "end_s": 20.152,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "CDs - Motorista Entregador",
+     "lane": 5,
+     "start_s": 18.55,
+     "end_s": 20.16,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA DE TRANSPORTE RODOVIARIO",
+     "lane": 6,
+     "start_s": 18.55,
+     "end_s": 20.168,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E3b",
+     "item": "empresas de transporte contratação de motoristas em Pará",
+     "lane": 1,
+     "start_s": 10.195,
+     "end_s": 20.296,
+     "ok": true,
+     "detail": "12 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas presenciais para motorista junior em Marabá",
+     "lane": 2,
+     "start_s": 10.203,
+     "end_s": 20.301,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:empregos.com.br vagas para motorista em Marabá PA",
+     "lane": 0,
+     "start_s": 10.19,
+     "end_s": 20.318,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 20.319,
+     "end_s": 20.336,
+     "ok": true,
+     "detail": "13 dominios brutos, 1 apos politica, 1 a sondar, 28 duplicados"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 15.111,
+     "end_s": 20.847,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "2306446 - MOTORISTA SOCORRISTA - CRISTALINA - GO",
+     "lane": 7,
+     "start_s": 19.994,
+     "end_s": 21.383,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA COMBOIO",
+     "lane": 0,
+     "start_s": 19.99,
+     "end_s": 21.386,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Granel - CO Goiânia/GO",
+     "lane": 1,
+     "start_s": 20.046,
+     "end_s": 21.451,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA DE VAN - PV",
+     "lane": 6,
+     "start_s": 20.168,
+     "end_s": 21.58,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Ultrasystem",
+     "lane": 3,
+     "start_s": 20.144,
+     "end_s": 21.923,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Operacional - Roll On/Ron Off Externo -…",
+     "lane": 2,
+     "start_s": 20.126,
+     "end_s": 21.928,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Ajudante de Motorista - Aparecida de Goiânia/GO |…",
+     "lane": 4,
+     "start_s": 20.152,
+     "end_s": 21.931,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista de Caminhão",
+     "lane": 5,
+     "start_s": 20.16,
+     "end_s": 21.939,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Borracheiro",
+     "lane": 0,
+     "start_s": 21.386,
+     "end_s": 22.779,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista de Ônibus",
+     "lane": 7,
+     "start_s": 21.383,
+     "end_s": 22.798,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA",
+     "lane": 1,
+     "start_s": 21.451,
+     "end_s": 22.822,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA",
+     "lane": 6,
+     "start_s": 21.58,
+     "end_s": 22.943,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista | Coleta de Subprodutos",
+     "lane": 2,
+     "start_s": 21.928,
+     "end_s": 23.493,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Borracheiro",
+     "lane": 3,
+     "start_s": 21.924,
+     "end_s": 23.501,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA I - TRANSPORTES - BVG",
+     "lane": 5,
+     "start_s": 21.939,
+     "end_s": 23.509,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "MOTORISTA",
+     "lane": 4,
+     "start_s": 21.931,
+     "end_s": 23.517,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Comboista",
+     "lane": 0,
+     "start_s": 22.779,
+     "end_s": 23.951,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista de Viagem - Aparecida de Goiânia",
+     "lane": 1,
+     "start_s": 22.822,
+     "end_s": 23.977,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 7,
+     "start_s": 22.798,
+     "end_s": 23.984,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Centro de Distribuição - Aparecida de G…",
+     "lane": 6,
+     "start_s": 22.943,
+     "end_s": 24.232,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "2290226 - MOTORISTA SOCORRISTA - SANTA RITA DO AR…",
+     "lane": 5,
+     "start_s": 23.509,
+     "end_s": 24.873,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Ajudante de Motorista - Aparecida de Goiânia",
+     "lane": 2,
+     "start_s": 23.493,
+     "end_s": 24.881,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista de Truck - Goiânia",
+     "lane": 4,
+     "start_s": 23.518,
+     "end_s": 24.908,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista de Entrega e Coleta | Logística Delivery",
+     "lane": 3,
+     "start_s": 23.501,
+     "end_s": 24.916,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 7,
+     "start_s": 23.984,
+     "end_s": 25.134,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 0,
+     "start_s": 23.951,
+     "end_s": 25.142,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 1,
+     "start_s": 23.977,
+     "end_s": 25.245,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 3,
+     "start_s": 16.258,
+     "end_s": 25.429,
+     "ok": false,
+     "detail": "TIMEOUT: 50 vagas. orcamento de 8 s estourou (60 vagas parciais mantidas)"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 6,
+     "start_s": 24.232,
+     "end_s": 25.66,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 0,
+     "start_s": 25.143,
+     "end_s": 26.501,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 5,
+     "start_s": 24.873,
+     "end_s": 26.511,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 7,
+     "start_s": 25.134,
+     "end_s": 26.518,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 2,
+     "start_s": 24.881,
+     "end_s": 26.547,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 4,
+     "start_s": 24.908,
+     "end_s": 26.596,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 3,
+     "start_s": 24.916,
+     "end_s": 26.61,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 1,
+     "start_s": 25.246,
+     "end_s": 26.625,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 6,
+     "start_s": 25.66,
+     "end_s": 27.087,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 7,
+     "start_s": 26.519,
+     "end_s": 27.78,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 0,
+     "start_s": 26.501,
+     "end_s": 27.789,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 1,
+     "start_s": 26.625,
+     "end_s": 27.93,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 4,
+     "start_s": 26.596,
+     "end_s": 28.757,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 3,
+     "start_s": 26.61,
+     "end_s": 28.907,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 6,
+     "start_s": 27.087,
+     "end_s": 28.971,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 2,
+     "start_s": 26.547,
+     "end_s": 28.978,
+     "ok": true,
+     "detail": "fit 0.95"
+    },
+    {
+     "stage": "E5",
+     "item": "empregos.com.br",
+     "lane": 0,
+     "start_s": 20.338,
+     "end_s": 29.158,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (6 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "empregos.com.br",
+     "lane": 0,
+     "start_s": 29.159,
+     "end_s": 29.16,
+     "ok": true,
+     "detail": "OK: 2 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 5,
+     "start_s": 26.511,
+     "end_s": 29.166,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 0,
+     "start_s": 27.789,
+     "end_s": 29.359,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 1,
+     "start_s": 27.93,
+     "end_s": 29.38,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 7,
+     "start_s": 27.78,
+     "end_s": 29.396,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista",
+     "lane": 6,
+     "start_s": 28.971,
+     "end_s": 30.232,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista de Caminhão",
+     "lane": 2,
+     "start_s": 29.161,
+     "end_s": 30.24,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista de Automóveis",
+     "lane": 4,
+     "start_s": 28.758,
+     "end_s": 30.244,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "3 Vagas de Motorista",
+     "lane": 3,
+     "start_s": 28.907,
+     "end_s": 30.266,
+     "ok": true,
+     "detail": "fit 0.75"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.06,
+     "ms": 1191,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=motorista&limit=12&offset=0&state=Goi%C3%A1s",
+     "status": 200,
+     "bytes": 44073,
+     "como": "consulta ao portal Gupy: motorista p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Motorista Carreteiro",
+       "MOTORISTA DE VAN - GOIANIA ",
+       "Motorista (Temporário)",
+       "MOTORISTA COMBOIO "
+      ]
+     }
+    },
+    {
+     "t": 1.256,
+     "ms": 1007,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=motorista&limit=12&offset=12&state=Goi%C3%A1s",
+     "status": 200,
+     "bytes": 36256,
+     "como": "consulta ao portal Gupy: motorista p2",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Motorista Granel - CO Goiânia/GO ",
+       "Motorista Borracheiro",
+       "Motorista de Caminhão",
+       "MOTORISTA"
+      ]
+     }
+    },
+    {
+     "t": 0.065,
+     "ms": 10077,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+j%C3%BAnior+Motorista+An%C3%A1polis&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6237
+    },
+    {
+     "t": 0.066,
+     "ms": 10089,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Motorista+An%C3%A1polis&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 56425
+    },
+    {
+     "t": 10.188,
+     "ms": 1078,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 10.189,
+     "ms": 1125,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 10.188,
+     "ms": 1159,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 10.187,
+     "ms": 1293,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 10.193,
+     "ms": 1335,
+     "etapa": "E5",
+     "fonte": "dametrabajo.com",
+     "url": "https://dametrabajo.com/robots.txt",
+     "status": 200,
+     "bytes": 671
+    },
+    {
+     "t": 10.19,
+     "ms": 1485,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=motorista+carreteiro&limit=12&offset=0&state=Goi%C3%A1s",
+     "status": 200,
+     "bytes": 11986,
+     "como": "consulta ao portal Gupy: motorista carreteiro p1",
+     "achou": {
+      "vagas": 5,
+      "amostra": [
+       "Motorista Carreteiro",
+       "Motorista Carreteiro",
+       "MOTORISTA CARRETEIRO INTERESTADUAL - GOIÂNIA/GO ",
+       "MOTORISTA CARRETEIRO OPERADOR"
+      ]
+     }
+    },
+    {
+     "t": 11.268,
+     "ms": 1419,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-motorista-em-go/",
+     "status": 200,
+     "bytes": 68367,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE MOTORISTA EM Goiás / GO",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 60,
+      "links": 161,
+      "amostra": [
+       "MOTORISTA COMBOIO",
+       "Motorista Entregador | Goiânia - GO",
+       "Motorista Entregador (Categoria D) | Anápolis - GO",
+       "2306446 - MOTORISTA SOCORRISTA - CRISTALINA - GO"
+      ]
+     }
+    },
+    {
+     "t": 11.528,
+     "ms": 1373,
+     "etapa": "E5",
+     "fonte": "dametrabajo.com",
+     "url": "https://dametrabajo.com/aviso/motorista-35776-e9987e59e8d3363e",
+     "status": 200,
+     "bytes": 33648,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Motorista em Anápolis · 35776 | Vaga · DameTrabajo",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 19,
+      "amostra": [
+       "Motorista"
+      ]
+     }
+    },
+    {
+     "t": 11.347,
+     "ms": 2052,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista",
+     "status": 200,
+     "bytes": 372637,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Motorista em Anápolis | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 18,
+      "links": 52,
+      "amostra": [
+       "Motorista",
+       "Motorista",
+       "Motorista",
+       "Motorista"
+      ]
+     }
+    },
+    {
+     "t": 11.481,
+     "ms": 2355,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-motorista-em-anapolis-go",
+     "status": 200,
+     "bytes": 496461,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Motorista em Anápolis / GO",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 247,
+      "amostra": [
+       "Motorista",
+       "Motorista",
+       "Motorista",
+       "Motorista"
+      ]
+     }
+    },
+    {
+     "t": 11.677,
+     "ms": 2599,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=motorista+entregador&limit=12&offset=0&state=Goi%C3%A1s",
+     "status": 200,
+     "bytes": 16291,
+     "como": "consulta ao portal Gupy: motorista entregador p1",
+     "achou": {
+      "vagas": 6,
+      "amostra": [
+       "Motorista Entregador | Goiânia - GO   ",
+       "Motorista Entregador (Categoria D) | Anápolis - GO    ",
+       "CDs - Motorista Entregador ",
+       "Motorista Entregador | Goiânia - GO  "
+      ]
+     }
+    },
+    {
+     "t": 11.929,
+     "ms": 2499,
+     "etapa": "E5",
+     "fonte": "dametrabajo.com",
+     "url": "https://dametrabajo.com/",
+     "status": 200,
+     "bytes": 74080,
+     "como": "home do site",
+     "achou": {
+      "titulo": "DameTrabajo · Todos los avisos en un lugar, y a cuáles apuntar",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 27,
+      "amostra": []
+     }
+    },
+    {
+     "t": 13.011,
+     "ms": 3159,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-motorista-em-go/2/",
+     "status": 200,
+     "bytes": 69207,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Motorista Borracheiro",
+       "Motorista | Coleta de Subprodutos",
+       "MOTORISTA",
+       "Motorista Entregador | Goiânia - GO"
+      ]
+     }
+    },
+    {
+     "t": 14.278,
+     "ms": 2301,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=motorista+urbano&limit=12&offset=0&state=Goi%C3%A1s",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: motorista urbano p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.315,
+     "ms": 5363,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/motorista/anapolis-go",
+     "status": 200,
+     "bytes": 100643,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de motorista em Anápolis - GO | Sólides Vagas",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "Motorista Categoria D"
+      ]
+     }
+    },
+    {
+     "t": 15.117,
+     "ms": 1753,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista?Pagina=2",
+     "status": 200,
+     "bytes": 352538,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Motorista",
+       "Motorista",
+       "Motorista",
+       "Motorista"
+      ]
+     }
+    },
+    {
+     "t": 15.398,
+     "ms": 1913,
+     "etapa": "E6",
+     "fonte": "dametrabajo.com",
+     "url": "https://dametrabajo.com/vagas/brasil",
+     "status": 200,
+     "bytes": 47503,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 16.476,
+     "ms": 958,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-motorista-em-go/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 16.268,
+     "ms": 1888,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-motorista-em-anapolis-go?Page=2",
+     "status": 200,
+     "bytes": 496379,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Motorista",
+       "Motorista",
+       "Motorista",
+       "Motorista"
+      ]
+     }
+    },
+    {
+     "t": 17.351,
+     "ms": 1182,
+     "etapa": "E6",
+     "fonte": "dametrabajo.com",
+     "url": "https://dametrabajo.com/vagas/logistica/brasil",
+     "status": 200,
+     "bytes": 42327,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 17.477,
+     "ms": 1062,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-motorista-em-go/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 17.07,
+     "ms": 1620,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista?Pagina=3",
+     "status": 200,
+     "bytes": 352665,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Motorista",
+       "Motorista",
+       "Motorista",
+       "Motorista"
+      ]
+     }
+    },
+    {
+     "t": 10.195,
+     "ms": 10100,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=empresas+de+transporte+contrata%C3%A7%C3%A3o+de+motoristas+em+Par%C3%A1&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8387
+    },
+    {
+     "t": 10.203,
+     "ms": 10097,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+presenciais+para+motorista+junior+em+Marab%C3%A1&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7690
+    },
+    {
+     "t": 10.19,
+     "ms": 10128,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Aempregos.com.br+vagas+para+motorista+em+Marab%C3%A1+PA&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6840
+    },
+    {
+     "t": 18.988,
+     "ms": 1552,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/motorista-particular",
+     "status": 200,
+     "bytes": 391433,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Motorista de Automóveis",
+       "3 Vagas de Motorista",
+       "Motorista",
+       "10 Vagas de Motorista"
+      ]
+     }
+    },
+    {
+     "t": 18.335,
+     "ms": 3085,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-motorista-em-anapolis-go?Page=3",
+     "status": 200,
+     "bytes": 497488,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Motorista",
+       "Motorista",
+       "Motorista",
+       "Motorista"
+      ]
+     }
+    },
+    {
+     "t": 20.347,
+     "ms": 1538,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/robots.txt",
+     "status": 200,
+     "bytes": 900
+    },
+    {
+     "t": 21.885,
+     "ms": 2033,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas/motorista-em-maraba-pa",
+     "status": 200,
+     "bytes": 243855,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "3 vagas de emprego para Motorista em Marabá, PA",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 16,
+      "links": 124,
+      "amostra": [
+       "motorista-de-caminhao-em-maraba-pa",
+       "auxiliar-administrativo-em-maraba-pa",
+       "ajudante-de-distribuicao-em-maraba-pa"
+      ]
+     }
+    },
+    {
+     "t": 24.512,
+     "ms": 64,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "http://www.empregos.com.br/sitemap-index.xml",
+     "status": 301,
+     "bytes": 194,
+     "para": "https://www.empregos.com.br/sitemap-index.xml"
+    },
+    {
+     "t": 21.664,
+     "ms": 3762,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-motorista-em-anapolis-go?Page=10",
+     "status": null,
+     "bytes": 0,
+     "erro": "timeout"
+    },
+    {
+     "t": 24.916,
+     "ms": 1217,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vaga/12019020/motorista-de-caminhao-em-maraba-pa",
+     "status": 200,
+     "bytes": 40462,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Motorista de Caminhão na Grupo EBD - Marabá, PA | Empregos.com.br",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 18,
+      "amostra": [
+       "Motorista de Caminhão"
+      ]
+     }
+    },
+    {
+     "t": 25.313,
+     "ms": 1839,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vaga/12085737/auxiliar-administrativo-em-maraba-pa",
+     "status": 200,
+     "bytes": 53921,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Auxiliar Administrativo na PMLUZ - Marabá, PA | Empregos.com.br",
+      "jsonld_vagas": 1,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 1,
+      "links": 23,
+      "amostra": [
+       "Auxiliar Administrativo"
+      ]
+     }
+    },
+    {
+     "t": 25.713,
+     "ms": 1947,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/vagas",
+     "status": 200,
+     "bytes": 650312,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "281.906 vagas de emprego em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 415,
+      "amostra": [
+       "soldador-em-mogi-das-cruzes-sp",
+       "vendedora-em-araguainha-mt",
+       "estoquista-em-araguainha-mt"
+      ]
+     }
+    },
+    {
+     "t": 26.113,
+     "ms": 1820,
+     "etapa": "E5",
+     "fonte": "empregos.com.br",
+     "url": "https://www.empregos.com.br/sitemap-index.xml",
+     "status": 404,
+     "bytes": 16995
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-motorista-em-anapolis-go",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-motorista-em-go/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/motorista/anapolis-go"
+   },
+   "consultas": [
+    {
+     "query": "vagas júnior Motorista Anápolis",
+     "status": "OK",
+     "n_resultados": 9,
+     "detalhe": "9 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.indeed.com/q-motoristas-l-an%C3%A1polis,-go-vagas.html?vjk=88eed713fb42bb8f",
+       "title": "Vagas de Motoristas em Anápolis, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-motorista/An%C3%A1polis%2C-GO",
+       "title": "Vagas de Motorista em Anápolis, GO (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-motorista-em-anapolis,-go.aspx",
+       "title": "Vagas de Emprego de Motorista em Anápolis - GO | Infojobs",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-motorista-l-an%c3%a1polis,-go-vagas.html",
+       "title": "Vagas de Motorista em Anápolis, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/an%C3%A1polis-motorista-vagas-SRCH_IL.0,8_IC2395363_KO9,18.htm",
+       "title": "44 vagas de motorista – Anápolis, GO | Glassdoor",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/motorista-vagas-an%C3%A1polis",
+       "title": "Vagas de Motorista em Anápolis, Goiás, Brasil (21 vagas) | LinkedIn",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-motorista-de-caminh%C3%A3o/An%C3%A1polis%2C-GO",
+       "title": "Vagas de emprego Motorista de caminhão Anápolis, GO - Jooble",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/an%C3%A1polis-goi%C3%A1s/motorista",
+       "title": "Anápolis, Goiás - 50 vagas para motorista - Adzuna.com.br",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://dametrabajo.com/aviso/motorista-35776-e9987e59e8d3363e",
+       "title": "Motorista em Anápolis · 35776 | Vaga · DameTrabajo",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Motorista Anápolis",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://br.mail.yahoo.com/",
+       "title": "Yahoo Mail — E-mail gratuito com 1000 GB de armazenamento",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.answers.microsoft.com/ja-jp/windows/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡/c431376e-21af-41e6-8cf5-eb47fe618c05",
+       "title": "Microsoft Community",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.answers.microsoft.com/ja-jp/windows/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â­ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¥ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚ÂºÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â½ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂªÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¾ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â°ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚ÂºÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸/c12a6eb2-6b2d-47f8-bb93-afde22ed24de",
+       "title": "Microsoft Community",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.answers.microsoft.com/ja-jp/outlook_com/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¿ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¹Ã…â€œÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â«/e7c32c21-cbda-456c-a400-7675d3bfaf0f",
+       "title": "Microsoft Community",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.answers.microsoft.com/ja-jp/outlook_com/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â«ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â /ecef7562-12cc-401e-9c6d-bff974de0411",
+       "title": "Microsoft Community",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.answers.microsoft.com/ja-jp/msoffice/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â©ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¤ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·/668daab6-3e75-46a2-af99-896c67b3dd31",
+       "title": "Microsoft Community",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.answers.microsoft.com/ja-jp/windows/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Â¹ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âª/9ba29c93-2d4c-4394-9ff4-1798fe283b73",
+       "title": "Microsoft Community",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.answers.microsoft.com/ja-jp/msoffice/forum/all/microsofto365ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¹Ãƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â½ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â /57a94961-3290-421a-8bad-8bce8d925138",
+       "title": "Microsoft Community",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.answers.microsoft.com/ja-jp/windows/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¤ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼/d4cbb701-88d2-4844-8e0a-f102f35ce9be",
+       "title": "Microsoft Community",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.answers.microsoft.com/ja-jp/windows/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â­ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¤ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â­ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â½ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼/3367c8df-4165-43b9-8538-de62b75a03d4",
+       "title": "Microsoft Community",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "site:empregos.com.br vagas para motorista em Marabá PA",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 1,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.empregos.com.br/vagas/motorista-em-maraba-pa",
+       "title": "3 vagas de emprego para Motorista em Marabá, PA",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/motorista-categoria-e-em-maraba-pa",
+       "title": "6 vagas de emprego para Motorista Categoria E em Marabá, PA",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://candidato.empregos.com.br/oportunidades/cargos/e/estagio-em-comercio-exterior/pa",
+       "title": "Vagas de Estágio em comércio exterior em Pará (PA) | Empregos.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/motorista/auxiliar-administrativo/maraba/pa",
+       "title": "Vagas de Motorista em Marabá - PA | Empregos.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vaga/12019020/motorista-de-caminhao-em-maraba-pa",
+       "title": "Motorista de Caminhão na Grupo EBD - Marabá, PA | Empregos.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/motorista-de-onibus-urbano-em-maraba-pa",
+       "title": "6 vagas de emprego para Motorista de Onibus Urbano em Marabá, PA",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vaga/10709822/motorista-em-maraba-pa",
+       "title": "MOTORISTA na FADEL TRANSPORTES - Marabá, PA | Empregos.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/motorista-de-ambulancia/motorista/maraba/pa",
+       "title": "Vagas de Motorista de Ambulância em Marabá - PA | Empregos.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/motorista/motorista-de-caminhao/maraba/pa/motorista-para-transportadora",
+       "title": "9.351 vagas de emprego para Motorista,motorista De Caminhao,maraba,pa ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/motoristas-em-pa",
+       "title": "15 vagas de emprego para Motoristas no estado do Pará",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "empresas de transporte contratação de motoristas em Pará",
+     "status": "OK",
+     "n_resultados": 12,
+     "detalhe": "12 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-motorista/Par%C3%A1",
+       "title": "Vagas de Motorista em Pará (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-motorista-caminh%C3%A3o/Par%C3%A1",
+       "title": "Vagas de Motorista caminhão em Pará (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.adzuna.com.br/par%C3%A1/motorista",
+       "title": "Pará - 197 vagas para motorista | Dezembro 2026 | Adzuna.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/pa-motorista-vagas-SRCH_IL.0,2_IS3927_KO3,12.htm",
+       "title": "119 vagas de motorista – Pará | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-motorista-em-para.aspx",
+       "title": "Vagas de Emprego de Motorista em Pará - Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/motorista/pa/",
+       "title": "Vagas de emprego de Motorista em Pará | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://portal.gupy.io/job-search/term=motorista&state=Par%C3%A1",
+       "title": "Vagas de motorista em Pará | Encontre oportunidades",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/bel%C3%A9m-motoristas-vagas-SRCH_IL.0,5_IC2465757_KO6,16.htm",
+       "title": "46 vagas de motoristas – Belém, PA | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-motorista-l-par%c3%a1-vagas.html?vjk=e9523e9372297a94",
+       "title": "Vagas de Motorista em Pará | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-motorista-l-par%C3%A1-vagas.html?vjk=e9523e9372297a94",
+       "title": "Vagas de Motorista em Pará | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-motorista-de-caminh%c3%a3o-l-par%c3%a1-vagas.html",
+       "title": "Vagas de Motorista De Caminhão em Pará | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-motorista-de-caminh%C3%A3o-l-par%C3%A1-vagas.html",
+       "title": "Vagas de Motorista De Caminhão em Pará | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "vagas presenciais para motorista junior em Marabá",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 4,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-goiania",
+       "title": "Vagas de emprego para goiania | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/go/goiania",
+       "title": "Vagas de emprego em Goiania, GO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+       "title": "+ de 4.000 vagas de Vagas em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+       "title": "2.750 vagas de emprego em Goiânia, GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+       "title": "Vagas de Emprego em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+       "title": "Vagas em Goiânia - GO | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%c3%a2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%C3%A2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-motorista-em-anapolis-go",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "TIMEOUT",
+      "detalhe": "orcamento de 8 s estourou (60 vagas parciais mantidas)",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 16.258,
+      "end_s": 25.429
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-motorista-em-anapolis-go",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-motorista-em-anapolis-go",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.186,
+     "e5_end_s": 16.257,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 15.111,
+      "end_s": 20.847
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.188,
+     "e5_end_s": 15.109,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-motorista-em-go/",
+     "queries": [
+      "vagas presenciais para motorista junior em Marabá"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 13.005,
+      "end_s": 18.541
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-motorista-em-go/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-motorista-em-go/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.188,
+     "e5_end_s": 13.0,
+     "url_busca": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/motorista/anapolis-go",
+     "queries": [
+      "vagas presenciais para motorista junior em Marabá"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 1,
+      "vagas": 1,
+      "start_s": 16.866,
+      "end_s": 16.866
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/motorista/anapolis-go",
+     "detalhe": "1 JobPosting em https://vagas.solides.com.br/vagas/motorista/anapolis-go",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.189,
+     "e5_end_s": 16.865,
+     "url_busca": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+     "fonte_valida": true
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/q-motoristas-l-an%C3%A1polis,-go-vagas.html?vjk=88eed713fb42bb8f",
+     "queries": [
+      "vagas júnior Motorista Anápolis",
+      "vagas júnior Motorista Anápolis",
+      "vagas júnior Motorista Anápolis",
+      "vagas júnior Motorista Anápolis",
+      "empresas de transporte contratação de motoristas em Pará",
+      "empresas de transporte contratação de motoristas em Pará",
+      "empresas de transporte contratação de motoristas em Pará",
+      "empresas de transporte contratação de motoristas em Pará",
+      "vagas presenciais para motorista junior em Marabá",
+      "vagas presenciais para motorista junior em Marabá",
+      "vagas presenciais para motorista junior em Marabá"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-motorista/An%C3%A1polis%2C-GO",
+     "queries": [
+      "vagas júnior Motorista Anápolis",
+      "vagas júnior Motorista Anápolis",
+      "vagas júnior Motorista Anápolis",
+      "vagas júnior Motorista Anápolis",
+      "empresas de transporte contratação de motoristas em Pará",
+      "empresas de transporte contratação de motoristas em Pará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/vagas-de-motorista-em-anapolis,-go.aspx",
+     "queries": [
+      "vagas júnior Motorista Anápolis",
+      "vagas júnior Motorista Anápolis",
+      "empresas de transporte contratação de motoristas em Pará",
+      "vagas presenciais para motorista junior em Marabá"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/an%C3%A1polis-motorista-vagas-SRCH_IL.0,8_IC2395363_KO9,18.htm",
+     "queries": [
+      "vagas júnior Motorista Anápolis",
+      "vagas júnior Motorista Anápolis",
+      "empresas de transporte contratação de motoristas em Pará",
+      "empresas de transporte contratação de motoristas em Pará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/motorista-vagas-an%C3%A1polis",
+     "queries": [
+      "vagas júnior Motorista Anápolis",
+      "vagas júnior Motorista Anápolis",
+      "vagas presenciais para motorista junior em Marabá"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "adzuna.com.br",
+     "host": "adzuna.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.adzuna.com.br/an%C3%A1polis-goi%C3%A1s/motorista",
+     "queries": [
+      "vagas júnior Motorista Anápolis",
+      "vagas júnior Motorista Anápolis",
+      "empresas de transporte contratação de motoristas em Pará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 160,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "dametrabajo.com",
+     "host": "dametrabajo.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://dametrabajo.com/aviso/motorista-35776-e9987e59e8d3363e",
+     "queries": [
+      "vagas júnior Motorista Anápolis",
+      "vagas júnior Motorista Anápolis"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "2 paginas de vaga lidas",
+      "total_na_fonte": 1,
+      "vagas": 1,
+      "start_s": 15.396,
+      "end_s": 18.615
+     },
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://dametrabajo.com/aviso/motorista-35776-e9987e59e8d3363e",
+     "detalhe": "1 JobPosting em https://dametrabajo.com/aviso/motorista-35776-e9987e59e8d3363e",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 2,
+     "e5_start_s": 10.189,
+     "e5_end_s": 15.395,
+     "fonte_valida": true
+    },
+    {
+     "key": "br.mail.yahoo.com",
+     "host": "br.mail.yahoo.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.mail.yahoo.com/",
+     "queries": [
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: buscador",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "answers.microsoft.com",
+     "host": "answers.microsoft.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.answers.microsoft.com/ja-jp/windows/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡/c431376e-21af-41e6-8cf5-eb47fe618c05",
+     "queries": [
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis",
+      "trabalhe conosco Motorista Anápolis"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/vagas/motorista-em-maraba-pa",
+     "queries": [
+      "site:empregos.com.br vagas para motorista em Marabá PA",
+      "site:empregos.com.br vagas para motorista em Marabá PA",
+      "site:empregos.com.br vagas para motorista em Marabá PA",
+      "site:empregos.com.br vagas para motorista em Marabá PA",
+      "site:empregos.com.br vagas para motorista em Marabá PA",
+      "site:empregos.com.br vagas para motorista em Marabá PA",
+      "site:empregos.com.br vagas para motorista em Marabá PA",
+      "site:empregos.com.br vagas para motorista em Marabá PA",
+      "site:empregos.com.br vagas para motorista em Marabá PA",
+      "vagas presenciais para motorista junior em Marabá"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 2,
+      "vagas": 2,
+      "start_s": 29.159,
+      "end_s": 29.16
+     },
+     "guess_gupy": false,
+     "posicao": 6,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.empregos.com.br/vagas/motorista-em-maraba-pa",
+     "detalhe": "2 JobPosting em https://www.empregos.com.br/vaga/12085737/auxiliar-administrativo-em-maraba-pa",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 6,
+     "e5_start_s": 20.338,
+     "e5_end_s": 29.158,
+     "fonte_valida": true
+    },
+    {
+     "key": "candidato.empregos.com.br",
+     "host": "candidato.empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://candidato.empregos.com.br/oportunidades/cargos/e/estagio-em-comercio-exterior/pa",
+     "queries": [
+      "site:empregos.com.br vagas para motorista em Marabá PA"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/motorista/pa/",
+     "queries": [
+      "empresas de transporte contratação de motoristas em Pará",
+      "vagas presenciais para motorista junior em Marabá"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.gupy.io",
+     "host": "portal.gupy.io",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.gupy.io/job-search/term=motorista&state=Par%C3%A1",
+     "queries": [
+      "empresas de transporte contratação de motoristas em Pará"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ja conectada (E3a: Gupy portal)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-em-goiania",
+     "queries": [
+      "vagas presenciais para motorista junior em Marabá",
+      "vagas presenciais para motorista junior em Marabá"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Motorista Carreteiro",
+     "company": "Flora Cosméticos e Limpeza",
+     "location": "Luziânia, Goiás",
+     "url": "https://flora.gupy.io/job/eyJqb2JJZCI6MTI5ODIwMzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Flora é uma empresa que tem o cuidado como essência. Trabalhamos todos os dias com carinho e dedicação e temos orgulho em distribuir por todo o país nossos produtos, presentes no dia a dia de milhares de brasileirosSomos guiados por nossos valores, temos atitude de dono, determinação, disciplina,…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Luziânia",
+     "new_source": false,
+     "rank": 0,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 2.268,
+     "e7_end_s": 3.782,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA DE VAN - GOIANIA",
+     "company": "Movida Aluguel de Carros",
+     "location": "Goiânia, Goiás",
+     "url": "https://movida.gupy.io/job/eyJqb2JJZCI6MTMwMjAzNDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Movida é uma empresa de soluções inovadoras em mobilidade urbana e modelo de negócios com forte direcionamento para desenvolvimento socioambiental. Desde 2006 no mercado, conta hoje com a frota mais nova do Brasil e dispõe de lojas nas principais cidades e aeroportos do país. A companhia é reconh…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 1,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 2.268,
+     "e7_end_s": 3.75,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista (Temporário)",
+     "company": "Vagas Grupo Sabin",
+     "location": "Anápolis, Goiás",
+     "url": "https://gruposabin.gupy.io/job/eyJqb2JJZCI6MTMwMjA5NjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se o seu propósito é inspirar pessoas a cuidar de pessoas, você está no lugar certo!Fundado em Brasília pelas bioquímicas Janete Vaz e Sandra Soares Costa, o Grupo Sabin está há 40 anos no mercado. Nos tornamos um grupo de referência em Medicina Diagnóstica, com mais de 7.300 serviços de saúde, des…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Anápolis",
+     "new_source": false,
+     "rank": 2,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 2.268,
+     "e7_end_s": 3.864,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA COMBOIO",
+     "company": "Inpasa Brasil",
+     "location": "Rio Verde, Goiás",
+     "url": "https://inpasabrasil.gupy.io/job/eyJqb2JJZCI6MTMwMTc2NDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Responsável por conduzir caminhão e/ou máquina de comboio para realização de atividades de abastecimento e lubrificação de equipamentos agrícolas e automotivos, geradores e motores estacionários, entre outras atividades inerentes do cargo.Responsabilidades e atribuiçõesDirigir caminhão e/ou máquina…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Rio Verde",
+     "new_source": false,
+     "rank": 3,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 2.268,
+     "e7_end_s": 3.814,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Entregador | Goiânia - GO",
+     "company": "Baterias Moura",
+     "location": "Goiânia, Goiás",
+     "url": "https://redemoura.gupy.io/job/eyJqb2JJZCI6MTMwMTQ1NDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Há mais de 65 anos a Moura contribuí com novas ideias e tecnologias para termos as melhores soluções em energia e mover o futuro.Aqui, respeitamos e incentivamos a diversidade, acreditando nas pessoas e em sua capacidade de realização e desenvolvimento.Se você se identifica com um clima inovador qu…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 4,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 2.269,
+     "e7_end_s": 3.737,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Entregador (Categoria D) | Anápolis - GO",
+     "company": "Baterias Moura",
+     "location": "Anápolis, Goiás",
+     "url": "https://redemoura.gupy.io/job/eyJqb2JJZCI6MTMwMTQ0NzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Há mais de 65 anos a Moura contribui com novas ideias e tecnologias para termos as melhores soluções em energia e mover o futuro. Aqui, respeitamos e incentivamos a diversidade, acreditando nas pessoas e em sua capacidade de realização e desenvolvimento. Se você se identifica com um clima inovador …",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Anápolis",
+     "new_source": false,
+     "rank": 5,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 2.269,
+     "e7_end_s": 3.82,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "2306446 - MOTORISTA SOCORRISTA - CRISTALINA - GO",
+     "company": "Administração",
+     "location": "Cristalina, Goiás",
+     "url": "https://medmais.gupy.io/job/eyJqb2JJZCI6MTMwMTE1NjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Faça Parte do Time Med+ e Transforme Vidas! Se você é um profissional comprometido, apaixonado pela área da saúde e segurança e deseja fazer a diferença, o Grupo Med+ é o lugar certo para você!Somos movidos pela missão de salvar vidas e acreditamos profundamente em nosso propósito de transformar a …",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Cristalina",
+     "new_source": false,
+     "rank": 6,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.57,
+     "e7_start_s": 2.269,
+     "e7_end_s": 3.84,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.43,
+     "fit_area_adjacente": 0.48,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Motorista Granel - CO Goiânia/GO",
+     "company": "Copa Energia",
+     "location": "Goiânia, Goiás",
+     "url": "https://carreirascopaenergia.gupy.io/job/eyJqb2JJZCI6MTMwMDg2NTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos a Copa Energia, uma empresa brasileira que nasceu da vontade e do esforço de empreendedores em inovar de forma sustentável, valorizando a vida e oferecendo produtos e serviços que aquecem, alimentam e movem o país inteiro. Vamos construir um amanhã melhor, energizando o Brasil inteiro a parti…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 7,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 2.269,
+     "e7_end_s": 3.848,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA DE TRANSPORTE RODOVIARIO",
+     "company": "Aviva",
+     "location": "Rio Quente, Goiás",
+     "url": "https://avivacarreiras.gupy.io/job/eyJqb2JJZCI6MTI5Mjg3NzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Bons ventos trouxeram seu talento até nós...Somos a Aviva, uma empresa feita por pessoas e para pessoas. Detentora do Rio Quente Resorts, Costa do Sauípe e Hot Park, grandes destinos turísticos do Brasil.Nosso propósito é fazer famílias felizes. Oferecemos mais do que hospedagem, mas sim, momentos …",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Rio Quente",
+     "new_source": false,
+     "rank": 8,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 3.737,
+     "e7_end_s": 4.9,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Ultrasystem",
+     "company": "Ultragaz",
+     "location": "Rio Verde, Goiás",
+     "url": "https://vagasultragaz.gupy.io/job/eyJqb2JJZCI6MTI5NTk5MDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A gente está lá, todo dia, toda hora, onde e quando o brasileiro precisa. Azul para que seja vista. Forte para que seja reconhecida. É a energia presente na vida das pessoas. A Ultragaz é guerreira, brasileira! Cresceu e quem está com ela, cresce junto. Isso é o que vale, ser essa energia capaz de …",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Rio Verde",
+     "new_source": false,
+     "rank": 9,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 3.75,
+     "e7_end_s": 4.918,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA DE VAN - PV",
+     "company": "Movida Aluguel de Carros",
+     "location": "Goiânia, Goiás",
+     "url": "https://movida.gupy.io/job/eyJqb2JJZCI6MTI3NTgwOTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Movida é uma empresa de soluções inovadoras em mobilidade urbana e modelo de negócios com forte direcionamento para desenvolvimento socioambiental. Desde 2006 no mercado, conta hoje com a frota mais nova do Brasil e dispõe de lojas nas principais cidades e aeroportos do país. A companhia é reconh…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 11,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 3.782,
+     "e7_end_s": 4.987,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Borracheiro",
+     "company": "Nardini Agroindustrial",
+     "location": "Aporé, Goiás",
+     "url": "https://nardini.gupy.io/job/eyJqb2JJZCI6MTI5MzYxOTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "RESPONSÁVEL POR CONDUZIR CAMINHÃO BORRACHEIRO, REALIZAR INSPEÇÕES E MANUTENÇÃO BÁSICA NO VEÍCULO, MOVIMENTAR E TRANSPORTAR CARGAS DE PNEUS; OPERAR OS EQUIPAMENTOS PERTENCENTES A CARROCERIA DO CAMINHÃO BORRACHEIRO. Responsabilidades e atribuições CONDUZIR O CAMINHÃO BORRACHEIRO ATÉ O LOCAL DE ATENDI…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Aporé",
+     "new_source": false,
+     "rank": 13,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 3.814,
+     "e7_end_s": 5.129,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista de Caminhão",
+     "company": "Raízen",
+     "location": "Jataí, Goiás",
+     "url": "https://genteraizen.gupy.io/job/eyJqb2JJZCI6MTI5MjkyMDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos uma empresa brasileira presente no seu dia a dia. Dos postos e produtos Shell, sempre no seu caminho, até a produção de açúcar, etanol e energia renovável.Aqui, segurança, integridade, colaboração e simplificação são a forma como a gente trabalha. Com mais de 30 mil pessoas, construímos junto…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Jataí",
+     "new_source": false,
+     "rank": 14,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 3.82,
+     "e7_end_s": 5.012,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA",
+     "company": "JSL",
+     "location": "Crixas, Goiás",
+     "url": "https://jsl.gupy.io/job/eyJqb2JJZCI6MTI4NzgxNTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "FAÇA PARTE DA EMPRESA QUE TEM O MAIOR E MAIS INTEGRADO PORTFÓLIO LOGÍSTICO DO PAÍS!Olá, somos a JSL, uma empresa brasileira que tem como missão oferecer serviços e soluções em logística. Nós planejamos, executamos e gerenciamos de forma eficiente, desde a movimentação e o armazenamento de produtos,…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Crixas",
+     "new_source": false,
+     "rank": 15,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 3.84,
+     "e7_end_s": 5.122,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Ajudante de Motorista - Aparecida de Goiânia/GO | Autoglass",
+     "company": "Grupo Autoglass Lojas e Centros de Distribuição",
+     "location": "Aparecida de Goiânia, Goiás",
+     "url": "https://autoglasslojas.gupy.io/job/eyJqb2JJZCI6MTI3NzE1NjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um Ajudante de Motorista para fazer parte do Grupo Autoglass! Queremos alguém com muita disposição e vontade de fazer a diferença nas entregas dos nossos produtos, garantindo sempre a melhor qualidade e atendimento aos nossos clientes.Se você é uma pessoa dinâmica, atenta aos de…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Aparecida de Goiânia",
+     "new_source": false,
+     "rank": 16,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 3.848,
+     "e7_end_s": 5.143,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Carreteiro",
+     "company": "Grupo BAUMINAS",
+     "location": "Luziânia, Goiás",
+     "url": "https://grupobauminas.gupy.io/job/eyJqb2JJZCI6MTI4ODgyMTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de Motorista Carreteiro para integrar nosso time de logística e desempenhar um papel essencial na nossa missão de levar água tratada com qualidade à população, contribuindo diariamente para a transformação positiva da sociedade. Responsabilidades e atribuiçõesConduzir veículo pesad…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Luziânia",
+     "new_source": false,
+     "rank": 17,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 3.865,
+     "e7_end_s": 5.154,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA",
+     "company": "Aviva",
+     "location": "Rio Quente, Goiás",
+     "url": "https://avivacarreiras.gupy.io/job/eyJqb2JJZCI6MTI4NTYzMTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Bons ventos trouxeram seu talento até nós...Somos a Aviva, uma empresa feita por pessoas e para pessoas. Detentora do Rio Quente Resorts, Costa do Sauípe e Hot Park, grandes destinos turísticos do Brasil.Nosso propósito é fazer famílias felizes. Oferecemos mais do que hospedagem, mas sim, momentos …",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Rio Quente",
+     "new_source": false,
+     "rank": 18,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 4.9,
+     "e7_end_s": 5.765,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Borracheiro",
+     "company": "Raízen",
+     "location": "Jataí, Goiás",
+     "url": "https://genteraizen.gupy.io/job/eyJqb2JJZCI6MTI4NjUwMjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos uma empresa brasileira presente no seu dia a dia. Dos postos e produtos Shell, sempre no seu caminho, até a produção de açúcar, etanol e energia renovável.Aqui, segurança, integridade, colaboração e simplificação são a forma como a gente trabalha. Com mais de 30 mil pessoas, construímos junto…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Jataí",
+     "new_source": false,
+     "rank": 19,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 4.918,
+     "e7_end_s": 5.814,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.26,
+     "fit_area_adjacente": 0.55,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "MOTORISTA | ITUMBIARA - GO",
+     "company": "Allrede Telecom",
+     "location": "Itumbiara, Goiás",
+     "url": "https://allrede.gupy.io/job/eyJqb2JJZCI6MTI3ODc5ODYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos a Allrede Telecom, a maior empresa de telecomunicações do Centro-Oeste. Somos referência no mercado de provedores, e ocupamos posição de destaque no cenário nacional, ficando entre as 20 maiores desse segmento.Acreditamos que as pessoas certas nos lugares certos são o maior ativo de nossa org…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Itumbiara",
+     "new_source": false,
+     "rank": 20,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 4.987,
+     "e7_end_s": 5.844,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "CDs - Motorista Entregador",
+     "company": "Brasal",
+     "location": "Catalão, Goiás",
+     "url": "https://brasal.gupy.io/job/eyJqb2JJZCI6MTI4NjgwMTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Brasal Refrigerantes, uma das empresas mais admiradas do Brasil, reconhecida pela comercialização e distribuição dos produtos da marca Coca-Cola, todo o portfólio da Cervejaria Heineken do Brasil e Leão Alimentos e Bebidas, está em busca de profissionais para integrar sua equipe.Nosso propósito é…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Catalão",
+     "new_source": false,
+     "rank": 21,
+     "term": "motorista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 5.012,
+     "e7_end_s": 5.862,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA CARRETEIRO INTERESTADUAL - GOIÂNIA/GO",
+     "company": "CARVALIMA TRANSPORTES",
+     "location": "Goiânia, Goiás",
+     "url": "https://carvalima.gupy.io/job/eyJqb2JJZCI6MTI4NDcxNzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um (a) Motorista Carreteiro para realizar viagens em horário alternado com destino às nossas filiais, unidades e outros locais, em todo o Brasil. Responsabilidades e atribuiçõesAtribuições:- Realizar o transporte seguro de cargas diversas entre diferentes estados, respeitando os…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 2,
+     "term": "motorista carreteiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 11.677,
+     "e7_end_s": 13.766,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA CARRETEIRO OPERADOR",
+     "company": "MRO",
+     "location": "Abadia de Goiás, Goiás",
+     "url": "https://mroativa.gupy.io/job/eyJqb2JJZCI6MTI2NjE4MDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Conduzir caminhão ou carreta, transportando peças, equipamentos e materiais. Operar a empilhadeira e guindauto para movimentação de materiais. Zelar pela conservação dos equipamentos, materiais e peças conforme as normas de segurança. Responsabilidades e atribuiçõesTransportar, coletar e entregar c…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Abadia de Goiás",
+     "new_source": false,
+     "rank": 3,
+     "term": "motorista carreteiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 11.677,
+     "e7_end_s": 13.674,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Rede de talentos - MOTORISTA CARRETEIRO - ITUMBIARA TRANSPORTE",
+     "company": "Emergent Cold LatAm",
+     "location": "Itumbiara, Goiás",
+     "url": "https://emergentcoldlatam.gupy.io/job/eyJqb2JJZCI6MTA4NzI3MDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Faça parte do nosso timeSe você gosta de crescimento acelerado e de trabalhar em equipe, com pessoas entusiasmadas e que buscam sempre a excelência, você vai adorar sua carreira conosco!Faz parte dos nossos valores e código de conduta da Emergent Cold oferecer igualdade de oportunidades de emprego …",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Itumbiara",
+     "new_source": false,
+     "rank": 4,
+     "term": "motorista carreteiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 11.678,
+     "e7_end_s": 13.943,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista de Entrega e Coleta | Logística Delivery",
+     "company": "Brisanet",
+     "location": "Goiânia, Goiás",
+     "url": "https://brisanet.gupy.io/job/eyJqb2JJZCI6MTI3ODg2NzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos à procura de um(a) Motorista de Entrega e Coleta para conduzir veículos da empresa para transporte seguro de materiais, equipamentos e documentos. Realizar coletas e conferência de documentos, equipamentos e materiais necessários para instalação ou manutenção de serviços, manipulandocorreta…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Goiânia",
+     "new_source": false,
+     "rank": 5,
+     "term": "motorista entregador",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 14.301,
+     "e7_end_s": 16.486,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Categoria D",
+     "company": "Vegetal Agro",
+     "location": "Anápolis, GO, BR",
+     "url": "https://vegetalagro.vagas.solides.com.br/vaga/IW5d6fa7RI",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; - Realizar o transporte de insumos agrícolas. - Atender às condições de entregas e coletas, seguindo o cronograma estabelecido. - Zelar pela integridade da carga. - Realizar inspeções no veículo e sinalizar a necessidade de manutenções preventivas.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 16.866,
+     "e7_end_s": 17.906,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Entregador | Goiânia - GO",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-entregador-goiania-go/goiania-go/1512219/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Entregador | Goiânia - GO em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 18.549,
+     "e7_end_s": 19.99,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Entregador (Categoria D) | Anápolis - GO",
+     "company": "Empresa Confidencial",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-entregador-categoria-d-anapolis-go/anapolis-go/1512218/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Entregador (Categoria D) | Anápolis - GO em Anápolis.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 18.549,
+     "e7_end_s": 20.045,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA DE TRANSPORTE RODOVIARIO",
+     "company": "Empresa Confidencial",
+     "location": "Rio Quente, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-de-transporte-rodoviario/rio-quente-go/1509580/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MOTORISTA DE TRANSPORTE RODOVIARIO em Rio Quente.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Rio Quente",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 18.55,
+     "e7_end_s": 20.168,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Carreteiro",
+     "company": "Empresa Confidencial",
+     "location": "Luziânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-carreteiro/luziania-go/1491590/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Carreteiro em Luziânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Luziânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 18.55,
+     "e7_end_s": 20.152,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA CARRETEIRO INTERESTADUAL - GOIÂNIA/GO",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-carreteiro-interestadual-goiania-go/goiania-go/1472320/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MOTORISTA CARRETEIRO INTERESTADUAL - GOIÂNIA/GO em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.73,
+     "e7_start_s": 18.55,
+     "e7_end_s": 20.144,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Carreteiro - Boiadeiro - JBS Novos Negócios | TRS Mozarlândia/GO",
+     "company": "Empresa Confidencial",
+     "location": "Mozarlândia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-carreteiro-boiadeiro-jbs-novos-negocios-trs-mozarlandia-go/mozarlandia-go/1469868/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Carreteiro - Boiadeiro - JBS Novos Negócios | TRS Mozarlândia/GO em Mozarlândia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Mozarlândia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 18.55,
+     "e7_end_s": 20.126,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "CDs - Motorista Entregador",
+     "company": "Empresa Confidencial",
+     "location": "Catalão, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/cds-motorista-entregador/catalao-go/1469076/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para CDs - Motorista Entregador em Catalão.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Catalão",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 18.55,
+     "e7_end_s": 20.16,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Entregador (Goiânia) - EBEG Embalagens",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-entregador-goiania-ebeg-embalagens/goiania-go/1463223/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Entregador (Goiânia) - EBEG Embalagens em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 18.551,
+     "e7_end_s": 19.994,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA COMBOIO",
+     "company": "Empresa Confidencial",
+     "location": "Rio Verde, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-comboio/rio-verde-go/1513676/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MOTORISTA COMBOIO em Rio Verde.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Rio Verde",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 19.99,
+     "e7_end_s": 21.386,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "2306446 - MOTORISTA SOCORRISTA - CRISTALINA - GO",
+     "company": "Empresa Confidencial",
+     "location": "Cristalina, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/2306446-motorista-socorrista-cristalina-go/cristalina-go/1511072/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para 2306446 - MOTORISTA SOCORRISTA - CRISTALINA - GO em Cristalina.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Cristalina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 19.994,
+     "e7_end_s": 21.383,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Granel - CO Goiânia/GO",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-granel-co-goiania-go/goiania-go/1509649/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Granel - CO Goiânia/GO em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 20.046,
+     "e7_end_s": 21.451,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Operacional - Roll On/Ron Off Externo - Itaberaí GO",
+     "company": "Empresa Confidencial",
+     "location": "Itaberaí, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-operacional-roll-on-ron-off-externo-itaberai-go/itaberai-go/1505798/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Operacional - Roll On/Ron Off Externo - Itaberaí GO em Itaberaí.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Itaberaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 20.126,
+     "e7_end_s": 21.928,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Ultrasystem",
+     "company": "Empresa Confidencial",
+     "location": "Rio Verde, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-ultrasystem/rio-verde-go/1503515/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Ultrasystem em Rio Verde.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Rio Verde",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 20.144,
+     "e7_end_s": 21.923,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Ajudante de Motorista - Aparecida de Goiânia/GO | Autoglass",
+     "company": "Empresa Confidencial",
+     "location": "Aparecida de Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/ajudante-de-motorista-aparecida-de-goiania-go-autoglass/aparecida-de-goiania-go/1501580/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Ajudante de Motorista - Aparecida de Goiânia/GO | Autoglass em Aparecida de Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Aparecida de Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 20.152,
+     "e7_end_s": 21.931,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista de Caminhão",
+     "company": "Empresa Confidencial",
+     "location": "Jataí, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-de-caminhao/jatai-go/1500807/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista de Caminhão em Jataí.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Jataí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 20.16,
+     "e7_end_s": 21.939,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA DE VAN - PV",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-de-van-pv/goiania-go/1499602/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MOTORISTA DE VAN - PV em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 20.168,
+     "e7_end_s": 21.58,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista de Ônibus",
+     "company": "Empresa Confidencial",
+     "location": "Aporé, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-de-onibus/apore-go/1493292/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista de Ônibus em Aporé.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Aporé",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 21.383,
+     "e7_end_s": 22.798,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Borracheiro",
+     "company": "Empresa Confidencial",
+     "location": "Aporé, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-borracheiro/apore-go/1493291/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Borracheiro em Aporé.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Aporé",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 21.386,
+     "e7_end_s": 22.779,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.37,
+     "fit_area_adjacente": 0.59,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "MOTORISTA",
+     "company": "Empresa Confidencial",
+     "location": "Rio Quente, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista/rio-quente-go/1490273/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MOTORISTA em Rio Quente.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Rio Quente",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 21.451,
+     "e7_end_s": 22.822,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA",
+     "company": "Empresa Confidencial",
+     "location": "Crixás, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista/crixas-go/1487936/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MOTORISTA em Crixás.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Crixás",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 21.58,
+     "e7_end_s": 22.943,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Borracheiro",
+     "company": "Empresa Confidencial",
+     "location": "Jataí, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-borracheiro/jatai-go/1481946/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Borracheiro em Jataí.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Jataí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 21.924,
+     "e7_end_s": 23.501,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.37,
+     "fit_area_adjacente": 0.55,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Motorista | Coleta de Subprodutos",
+     "company": "Empresa Confidencial",
+     "location": "Luziânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-coleta-de-subprodutos/luziania-go/1480519/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista | Coleta de Subprodutos em Luziânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Luziânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 21.928,
+     "e7_end_s": 23.493,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA",
+     "company": "Empresa Confidencial",
+     "location": "Itumbiara, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista/itumbiara-go/1477419/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MOTORISTA em Itumbiara.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Itumbiara",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 21.931,
+     "e7_end_s": 23.517,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "MOTORISTA I - TRANSPORTES - BVG",
+     "company": "Empresa Confidencial",
+     "location": "Bela Vista de Goiás, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-i-transportes-bvg/bela-vista-de-goias-go/1471009/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para MOTORISTA I - TRANSPORTES - BVG em Bela Vista de Goiás.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Bela Vista de Goiás",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 21.939,
+     "e7_end_s": 23.509,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Comboista",
+     "company": "Empresa Confidencial",
+     "location": "Aporé, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-comboista/apore-go/1470914/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Comboista em Aporé.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Aporé",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 22.779,
+     "e7_end_s": 23.951,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Empresa Confidencial",
+     "location": "Nerópolis, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista/neropolis-go/1469242/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista em Nerópolis.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Nerópolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 22.798,
+     "e7_end_s": 23.984,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista de Viagem - Aparecida de Goiânia",
+     "company": "Empresa Confidencial",
+     "location": "Aparecida de Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-de-viagem-aparecida-de-goiania/aparecida-de-goiania-go/1454998/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista de Viagem - Aparecida de Goiânia em Aparecida de Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Aparecida de Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 22.822,
+     "e7_end_s": 23.977,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista Centro de Distribuição - Aparecida de Goiânia",
+     "company": "Empresa Confidencial",
+     "location": "Aparecida de Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-centro-de-distribuicao-aparecida-de-goiania/aparecida-de-goiania-go/1454983/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista Centro de Distribuição - Aparecida de Goiânia em Aparecida de Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Aparecida de Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 22.943,
+     "e7_end_s": 24.232,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Ajudante de Motorista - Aparecida de Goiânia",
+     "company": "Empresa Confidencial",
+     "location": "Aparecida de Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/ajudante-de-motorista-aparecida-de-goiania/aparecida-de-goiania-go/1454917/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Ajudante de Motorista - Aparecida de Goiânia em Aparecida de Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Aparecida de Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 23.493,
+     "e7_end_s": 24.881,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista de Entrega e Coleta | Logística Delivery",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-de-entrega-e-coleta-logistica-delivery/goiania-go/1452135/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista de Entrega e Coleta | Logística Delivery em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 23.501,
+     "e7_end_s": 24.916,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "2290226 - MOTORISTA SOCORRISTA - SANTA RITA DO ARAGUAIA",
+     "company": "Empresa Confidencial",
+     "location": "Santa Rita do Araguaia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/2290226-motorista-socorrista-santa-rita-do-araguaia/santa-rita-do-araguaia-go/1449428/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para 2290226 - MOTORISTA SOCORRISTA - SANTA RITA DO ARAGUAIA em Santa Rita do Araguaia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Santa Rita do Araguaia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 23.509,
+     "e7_end_s": 24.873,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista de Truck - Goiânia",
+     "company": "Empresa Confidencial",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.melhoresempregos.com/vaga/motorista-de-truck-goiania/goiania-go/1440546/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Motorista de Truck - Goiânia em Goiânia.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 23.518,
+     "e7_end_s": 24.908,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "35776",
+     "location": "Anápolis, Goiás, BR",
+     "url": "https://dametrabajo.com/aviso/motorista-35776-e9987e59e8d3363e",
+     "source": "dametrabajo.com",
+     "snippet": "Se o seu propósito é inspirar pessoas a cuidar de pessoas, você está no lugar certo!Fundado em Brasília pelas bioquímicas Janete Vaz e Sandra Soares Costa, o Grupo Sabin está há 40 anos no mercado. Nos tornamos um grupo de referência em Medicina Diagnóstica, com mais de 7.300 serviços de saúde, des…",
+     "remote": false,
+     "uf": "Goiás",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 23.951,
+     "e7_end_s": 25.143,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Pesquisando Na Net",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/11703777",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 23.977,
+     "e7_end_s": 25.245,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Du Gregório",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13817782",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 23.984,
+     "e7_end_s": 25.134,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Porto E Pereira",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13814046",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 24.232,
+     "e7_end_s": 25.66,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Trp Operador Logístico",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13814043",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 24.873,
+     "e7_end_s": 26.511,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Inovegreen Soluções Ambientais",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13808434",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 24.881,
+     "e7_end_s": 26.547,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Ambev",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13798794",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 24.908,
+     "e7_end_s": 26.596,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Biscoito Delicioso",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13782002",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 24.916,
+     "e7_end_s": 26.61,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "A Sementeira Produtos Agropecuários",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13781737",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 25.134,
+     "e7_end_s": 26.518,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Cumpralogistica",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13759035",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 25.143,
+     "e7_end_s": 26.501,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Mag Mineração",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13747103",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 25.246,
+     "e7_end_s": 26.625,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Odonto Company",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13746960",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 25.66,
+     "e7_end_s": 27.087,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Incoferl Distribuição",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13713340",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 26.501,
+     "e7_end_s": 27.789,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Zoo Flora Nutrição Animal",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13686608",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 26.511,
+     "e7_end_s": 29.166,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Mobi Transporte",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13651145",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 26.519,
+     "e7_end_s": 27.78,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Apae",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-anapolis-go/motorista/13579928",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 26.547,
+     "e7_end_s": 28.978,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Distribuidora Central",
+     "location": "Goiânia, GO, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-goiania-go/motorista/10272965",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "GO",
+     "city": "Goiânia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 26.596,
+     "e7_end_s": 28.758,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista de Automóveis",
+     "company": "Jr Palestras",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/motorista-de-automoveis/13822921",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 28.758,
+     "e7_end_s": 30.244,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "3 Vagas de Motorista",
+     "company": "Sps Entregas Inteligentes",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/motorista/13814761",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Freelancer/MEI +1",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 28.907,
+     "e7_end_s": 30.266,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Motorista",
+     "company": "Airfood Catering Service",
+     "location": "Lauro de Freitas, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-lauro-de-freitas-ba/motorista/13814616",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Temporário",
+     "remote": false,
+     "uf": "BA",
+     "city": "Lauro de Freitas",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 28.971,
+     "e7_end_s": 30.232,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Motorista",
+     "company": "Sabor e Arte",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-anapolis-go/motorista/5766464",
+     "source": "bne.com.br",
+     "snippet": "Realizar o transporte de cargas, garantir a segurança e a integridade dos produtos transportados, cumprir os roteiros e horários programados pela empresa, demonstrar profissionalis",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.95,
+     "e7_start_s": 26.61,
+     "e7_end_s": 28.907,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "AgRoss",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-anapolis-go/motorista/6014572",
+     "source": "bne.com.br",
+     "snippet": "Vagas de motorista em anápolis/go. Requisitos: Ensino médio completo experiência na função experiência em carga fracionada Cnh categoria d Mopp averba do em cnh digital Disponibili",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 26.625,
+     "e7_end_s": 27.93,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Emprego Anápolis",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-anapolis-go/motorista/5951139",
+     "source": "bne.com.br",
+     "snippet": "Responsabilidades: Transportar cargas com segurança e responsabilidade Realizar inspeções regulares e manutenção básica Seguir rotas estabelecidas e instruções do coordenador respo",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 27.087,
+     "e7_end_s": 28.971,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Zoocria",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-anapolis-go/motorista/5844416",
+     "source": "bne.com.br",
+     "snippet": "Vaga para motorista, com experiência em carga e descarga, disponibilidade de horário e cnh a partir da categoria c.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 27.78,
+     "e7_end_s": 29.396,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Conexão",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-anapolis-go/motorista/5844419",
+     "source": "bne.com.br",
+     "snippet": "Vaga para motorista, com os seguintes requisitos: Requisitos: - - Carteira de habilitação categoria d - experiência na área.",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 27.789,
+     "e7_end_s": 29.359,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista",
+     "company": "Transdovalle",
+     "location": "Anápolis, GO, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-logistica-em-anapolis-go/motorista/6095938",
+     "source": "bne.com.br",
+     "snippet": "Vaga de emprego para motorista categoria d na transportadora transdovalle em anápolis - Go. Pré-Requisitos: - experiência comprovada em carteira no mínimo . - Possuir o curso de m",
+     "remote": false,
+     "uf": "GO",
+     "city": "Anápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 27.93,
+     "e7_end_s": 29.38,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Motorista de Caminhão",
+     "company": "Grupo EBD",
+     "location": "Marabá, PA, BR",
+     "url": "https://www.empregos.com.br/vaga/12019020/motorista-de-caminhao-em-maraba-pa",
+     "source": "empregos.com.br",
+     "snippet": "Sobre a vaga:Se você é um profissional atento a detalhes, comprometido e preza pela segurança. Você se encaixará perfeitamente nessa posição!Buscamos um profissional para transportar, coletar e entregar as cargas, de acordo com a rota pré-definida pela roteirização de forma segura, seguindo as orie…",
+     "remote": false,
+     "uf": "PA",
+     "city": "Marabá",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 29.161,
+     "e7_end_s": 30.24,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "Auxiliar Administrativo",
+     "company": "PMLUZ",
+     "location": "Marabá, PA, BR",
+     "url": "https://www.empregos.com.br/vaga/12085737/auxiliar-administrativo-em-maraba-pa",
+     "source": "empregos.com.br",
+     "snippet": "Executar atividades administrativas envolvendo recebimento, armazenagem e entregas de produto, bem como atividades de apoio ao negócio, garantindo registro, controle e monitoramento dentro dos padrões e instruções da Empresa.Realizar a gestão, guarda, classificação e organização dos documentos do t…",
+     "remote": false,
+     "uf": "PA",
+     "city": "Marabá",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": false,
+     "pre_filtrada": "fase 1: titulo sem palavra da area e local incompativel ou desconhecido",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 16,
+    "pos_filtro": 6,
+    "sondados": 6,
+    "em_espera": 0,
+    "aceitos": 6,
+    "aceitos_com_vagas": 6,
+    "vagas_e3a": 28,
+    "vagas_e6": 144,
+    "vagas_coletadas": 172,
+    "vagas_unicas": 85,
+    "classificadas": 84,
+    "relevantes": 80,
+    "borderline": 4,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 76,
+    "relevantes_incompativeis": 4,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 1,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 5,
+    "rebaixadas_patamar": 0,
+    "relevantes_fonte_nova": 58,
+    "duplicados": 52,
+    "ignorados_politica": 8,
+    "ignorados_ranking": 2,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 2,
+    "consultas_degradadas": 1,
+    "fontes_aprendidas": {
+     "usadas": 0,
+     "chaves": [],
+     "com_vagas": 0,
+     "relevantes": 0,
+     "compativeis": 0
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "dametrabajo.com",
+     "empregos.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 4.987,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000202,
+     "compativeis_fim_trabalho": 76,
+     "fim_trabalho_s": 30.267,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 8,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      76,
+      0,
+      0,
+      4,
+      3
+     ],
+     "total": 83,
+     "usd": 0.000148,
+     "duracao_s": 1.78,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 37047,
+    "usd": 0.001556,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 10.186,
+    "primeira_fonte_aceita_s": 13.0,
+    "primeira_vaga_relevante_s": 3.737,
+    "fim_s": 4.987,
+    "fase2_fim_s": 32.061
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 5,
+     "E3b": 5,
+     "E5": 18,
+     "E6": 11
+    },
+    "total": 39
+   },
+   "alucinacao": {
+    "employers_plano": 2,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 2,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1552,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

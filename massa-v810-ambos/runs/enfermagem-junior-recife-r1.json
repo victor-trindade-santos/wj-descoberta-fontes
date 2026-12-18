@@ -1,0 +1,6263 @@
+{
+ "gerado_em": "2026-12-17T14:49:01",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": true,
+  "sem_prioridade_area": false,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b",
+  "semente_filtro_titulo": "estrito"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 42466,
+  "usd": 0.001784,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "enfermagem-junior-recife#rodada 1",
+   "nicho": "enfermagem-junior-recife",
+   "run": "rodada 1",
+   "titulo": "enfermagem-junior-recife",
+   "profile": {
+    "area": "Enfermagem",
+    "nivel": "JUNIOR",
+    "modo": "PRESENCIAL",
+    "local": "Recife, PE",
+    "uf": "PE",
+    "cidade": "Recife",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "junior nurse",
+     "junior clinical"
+    ],
+    "web_queries": [
+     "vagas para enfermeiro junior em Recife PE",
+     "emprego enfermeiro clinico Pernambuco",
+     "contratacao enfermeiro hospitalar Recife"
+    ],
+    "employers": [
+     {
+      "name": "Unimed Recife",
+      "domain_hint": "unimedrecife.com.br"
+     },
+     {
+      "name": "Rede D'Or São Luiz",
+      "domain_hint": "rededorsaoluiz.com.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "tecnologia da saude",
+     "fisioterapia",
+     "gestao hospitalar"
+    ],
+    "source_types": [
+     "sites de hospitais",
+     "sites de cooperativas medicas",
+     "portais regionais de saude"
+    ],
+    "terms_pt": [
+     "enfermagem",
+     "enfermeiro",
+     "enfermeiro pediatrico",
+     "enfermeiro clinico",
+     "enfermeiro urgente",
+     "enfermeiro cirurgico",
+     "enfermeiro hospitalar",
+     "junior clinico",
+     "junior urgente",
+     "junior oncologico"
+    ],
+    "terms_pt_prioritarios": [
+     "enfermagem",
+     "enfermeiro",
+     "enfermeiro pediatrico",
+     "enfermeiro clinico"
+    ],
+    "terms_pt_reserva": [
+     "enfermeiro urgente",
+     "enfermeiro cirurgico",
+     "enfermeiro hospitalar",
+     "junior clinico",
+     "junior urgente",
+     "junior oncologico"
+    ],
+    "terms_cache": [
+     "enfermeiro pediatrico"
+    ],
+    "terms_curados": [
+     "enfermagem",
+     "enfermeiro"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 4,
+    "gupy_por_termo": {
+     "enfermagem": {
+      "vagas": 24,
+      "relevantes": 0
+     },
+     "enfermeiro": {
+      "vagas": 24,
+      "relevantes": 23
+     },
+     "enfermeiro pediatrico": {
+      "vagas": 3,
+      "relevantes": 3
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 0,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.059,
+     "end_s": 0.078,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 2 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermagem p1",
+     "lane": 0,
+     "start_s": 0.053,
+     "end_s": 1.205,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 41",
+     "filtros": {
+      "jobName": "enfermagem",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 41,
+     "vagas": [
+      {
+       "t": "Técnico de Enfermagem Centro Cirúrgico | Hospital Memorial Star",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico Enfermagem | CME | Hospital Memorial Star",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico de Enfermagem | Hemodinâmica | Hospital Memorial Star",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "PRECEPTOR - ENFERMAGEM - ESTÁCIO ABDIAS DE CARVALHO",
+       "e": "Estácio",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "PRECEPTOR - ENFERMAGEM - ESTÁCIO ABDIAS DE CARVALHO",
+       "e": "Estácio",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "TECNICO ENFERMAGEM AMBULATORIAL - HAPCLINICA CONSELHEIRO AGUIAR",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico Enfermagem Crônico",
+       "e": "DaVita Tratamento Renal - Serviços Assi…",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "TECNICO ENFERMAGEM HOSPITALAR - PRONTO SOCORRO ADULTO | RECIFE (PE)",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "TÉCNICO ENFERMAGEM HOSPITALAR - CLINICA MÉDICA | RECIFE (PE)",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "TECNICO ENFERMAGEM HOSPITALAR - INTERNAÇÃO (UI) HOSPITAL ARIANO SUASSUNA - RECI…",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico Enfermagem | UTI Adulto | Hospital Esperança Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "TÉCNICO(A) DE ENFERMAGEM | CADASTRO DE RESERVA | RECIFE",
+       "e": "Florence Hospital de Transição",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermagem p2",
+     "lane": 0,
+     "start_s": 1.205,
+     "end_s": 2.606,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 41",
+     "filtros": {
+      "jobName": "enfermagem",
+      "offset": 12,
+      "state": "Pernambuco"
+     },
+     "total_api": 41,
+     "vagas": [
+      {
+       "t": "Técnico de Enfermagem do Trabalho | Esperança Recife (Vaga temporária)",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico de Enfermagem Centro Cirúrgico | Recife - PE",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico Enfermagem Crônico",
+       "e": "DaVita Tratamento Renal - Serviços Assi…",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico(a) de Enfermagem | Hemodinâmica | Hospital Esperança Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "TÉCNICO DE ENFERMAGEM HOSPITALAR - CENTRO CIRÚRGICO",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico de Enfermagem | Memorial Star - Recife",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico de Enfermagem | Hemodinâmica | Hospital Memorial Star",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de Enfermagem | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico de Enfermagem Centro Cirúrgico | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico de Enfermagem SADT/CEMED | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico de Enfermagem UNI Pediátrica | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Técnico de Enfermagem UNI Adulto | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Enfermagem Recife",
+     "lane": 1,
+     "start_s": 0.067,
+     "end_s": 3.222,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas júnior Enfermagem Recife",
+     "lane": 0,
+     "start_s": 0.06,
+     "end_s": 3.28,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 3.281,
+     "end_s": 3.295,
+     "ok": true,
+     "detail": "7 dominios brutos, 4 apos politica, 4 a sondar, 14 duplicados"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 3.296,
+     "end_s": 3.3,
+     "ok": true,
+     "detail": "7 dominios brutos, 0 apos politica, 0 a sondar, 20 duplicados"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO ENFERMAGEM HOSPITALAR - CLINICA MÉDICA | …",
+     "lane": 6,
+     "start_s": 2.614,
+     "end_s": 3.977,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.91)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem | Hemodinâmica | Hospital M…",
+     "lane": 2,
+     "start_s": 2.613,
+     "end_s": 3.986,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.90)"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO ENFERMAGEM HOSPITALAR - PRONTO SOCORRO AD…",
+     "lane": 7,
+     "start_s": 2.614,
+     "end_s": 3.994,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.93)"
+    },
+    {
+     "stage": "E7",
+     "item": "PRECEPTOR - ENFERMAGEM - ESTÁCIO ABDIAS DE CARVAL…",
+     "lane": 3,
+     "start_s": 2.613,
+     "end_s": 4.044,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem Centro Cirúrgico | Hospital…",
+     "lane": 0,
+     "start_s": 2.612,
+     "end_s": 4.165,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.89)"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO ENFERMAGEM AMBULATORIAL - HAPCLINICA CONS…",
+     "lane": 4,
+     "start_s": 2.613,
+     "end_s": 4.173,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.88)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico Enfermagem Crônico",
+     "lane": 5,
+     "start_s": 2.613,
+     "end_s": 4.215,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.90)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico Enfermagem | CME | Hospital Memorial Star",
+     "lane": 1,
+     "start_s": 2.612,
+     "end_s": 4.263,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.91)"
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermeiro p1",
+     "lane": 0,
+     "start_s": 2.612,
+     "end_s": 4.306,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 34",
+     "filtros": {
+      "jobName": "enfermeiro",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 34,
+     "vagas": [
+      {
+       "t": "Enfermeiro (a) do Trabalho | Sesmt | Hospital Memorial São José",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ENFERMEIRO AMBULATORIAL - RECIFE (PE) - HEMODIALISE",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ENFERMEIRO AMBULATORIAL - HOME CARE",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ENFERMEIRO HOSPITALAR - PRONTO SOCORRO ADULTO | RECIFE (PE)",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ENFERMEIRO HOSPITALAR - CLINICA MEDICA | RECIFE (PE)",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro UTI Pediátrica | Esperança Olinda - PE",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ENFERMEIRO AMBULATORIAL - ONCOLOGIA",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) Emergência Adulto | Esperança - Olinda (CÓPIA)",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ENFERMEIRO AMBULATORIAL - HAPCLINICA ARIANO SUASSUNA",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro Nefrologista",
+       "e": "DaVita Tratamento Renal - Serviços Assi…",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro (a) | Centro Cirúrgico | Hospital Memorial Star",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro (a) | CME | Hospital Memorial São José e Hospital Esperança Recife",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico Enfermagem | UTI Adulto | Hospital Espera…",
+     "lane": 2,
+     "start_s": 3.986,
+     "end_s": 5.274,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.91)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem do Trabalho | Esperança Rec…",
+     "lane": 3,
+     "start_s": 4.044,
+     "end_s": 5.311,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.92)"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO(A) DE ENFERMAGEM | CADASTRO DE RESERVA | …",
+     "lane": 7,
+     "start_s": 3.994,
+     "end_s": 5.36,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.92)"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO ENFERMAGEM HOSPITALAR - INTERNAÇÃO (UI) H…",
+     "lane": 6,
+     "start_s": 3.977,
+     "end_s": 5.363,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.92)"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO DE ENFERMAGEM HOSPITALAR - CENTRO CIRÚRGI…",
+     "lane": 5,
+     "start_s": 4.215,
+     "end_s": 6.041,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.90)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico(a) de Enfermagem | Hemodinâmica | Hospita…",
+     "lane": 4,
+     "start_s": 4.173,
+     "end_s": 6.178,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.91)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem Centro Cirúrgico | Recife -…",
+     "lane": 0,
+     "start_s": 4.165,
+     "end_s": 6.242,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.92)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem | Memorial Star - Recife",
+     "lane": 1,
+     "start_s": 4.263,
+     "end_s": 6.259,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.92)"
+    },
+    {
+     "stage": "E3b",
+     "item": "emprego enfermeiro clinico Pernambuco",
+     "lane": 1,
+     "start_s": 3.33,
+     "end_s": 6.315,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "contratacao enfermeiro hospitalar Recife",
+     "lane": 2,
+     "start_s": 3.34,
+     "end_s": 6.334,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas para enfermeiro junior em Recife PE",
+     "lane": 0,
+     "start_s": 3.314,
+     "end_s": 6.389,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 6.392,
+     "end_s": 6.401,
+     "ok": true,
+     "detail": "18 dominios brutos, 1 apos politica, 1 a sondar, 19 duplicados, 4 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermeiro p2",
+     "lane": 0,
+     "start_s": 4.306,
+     "end_s": 6.652,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 34",
+     "filtros": {
+      "jobName": "enfermeiro",
+      "offset": 12,
+      "state": "Pernambuco"
+     },
+     "total_api": 34,
+     "vagas": [
+      {
+       "t": "Enfermeiro (a) | Centro Obstétrico | Hospital Memorial São José",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) Centro Cirúrgico | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) SADT/CEMED | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro UNI Pediátrica | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro | UNI Adulto | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) Emergência Pediátrica | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) Emergência Adulto | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) Emergência Pediátrica | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro UTI Adulto | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) Centro Cirúrgico | Recife - PE",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) Maternidade e Obstetrícia | Recife - PE",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) SADT/CEMED | Recife - PE",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Enfermagem | Esperança - Olinda",
+     "lane": 2,
+     "start_s": 5.274,
+     "end_s": 7.169,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.91)"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 3.302,
+     "end_s": 7.285,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem Centro Cirúrgico | Esperanç…",
+     "lane": 3,
+     "start_s": 5.311,
+     "end_s": 7.517,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.90)"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 2,
+     "start_s": 3.302,
+     "end_s": 7.524,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem SADT/CEMED | Esperança - Ol…",
+     "lane": 7,
+     "start_s": 5.36,
+     "end_s": 7.531,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.89)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem UNI Adulto | Esperança - Ol…",
+     "lane": 5,
+     "start_s": 6.041,
+     "end_s": 7.534,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.89)"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem UNI Pediátrica | Esperança …",
+     "lane": 6,
+     "start_s": 5.363,
+     "end_s": 7.539,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.88)"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (a) do Trabalho | Sesmt | Hospital Mem…",
+     "lane": 0,
+     "start_s": 6.659,
+     "end_s": 8.539,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 3.3,
+     "end_s": 8.764,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 3.302,
+     "end_s": 9.093,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 9.094,
+     "end_s": 9.095,
+     "ok": true,
+     "detail": "OK: 5 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL - ONCOLOGIA",
+     "lane": 5,
+     "start_s": 7.534,
+     "end_s": 9.098,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR - PRONTO SOCORRO ADULTO | R…",
+     "lane": 2,
+     "start_s": 7.169,
+     "end_s": 9.1,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR - CLINICA MEDICA | RECIFE (…",
+     "lane": 3,
+     "start_s": 7.517,
+     "end_s": 9.104,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL - HOME CARE",
+     "lane": 1,
+     "start_s": 6.66,
+     "end_s": 9.107,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL - RECIFE (PE) - HEMODIALI…",
+     "lane": 4,
+     "start_s": 6.66,
+     "end_s": 9.11,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro UTI Pediátrica | Esperança Olinda - PE",
+     "lane": 7,
+     "start_s": 7.531,
+     "end_s": 9.111,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Emergência Adulto | Esperança - Oli…",
+     "lane": 6,
+     "start_s": 7.539,
+     "end_s": 9.114,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermeiro pediatrico p1",
+     "lane": 0,
+     "start_s": 6.739,
+     "end_s": 9.319,
+     "ok": true,
+     "detail": "7 vagas (3 novas), total na API 7",
+     "filtros": {
+      "jobName": "enfermeiro pediatrico",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 7,
+     "vagas": [
+      {
+       "t": "Enfermeiro UTI Pediátrica | Esperança Olinda - PE",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": false
+      },
+      {
+       "t": "Enfermeiro UNI Pediátrica | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": false
+      },
+      {
+       "t": "Enfermeiro(a) Emergência Pediátrica | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": false
+      },
+      {
+       "t": "Enfermeiro(a) Emergência Pediátrica | Esperança - Olinda",
+       "e": "Rede D'Or",
+       "l": "Olinda, Pernambuco",
+       "nova": false
+      },
+      {
+       "t": "Enfermeiro UNI Pediátrica | Recife - PE",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro(a) Emergência Pediátrica | Recife - PE",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro UTI Pediátrica | Recife - PE",
+       "e": "Rede D'Or",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E5",
+     "item": "agenciasertao.com",
+     "lane": 4,
+     "start_s": 6.402,
+     "end_s": 9.861,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL - HAPCLINICA ARIANO SUASS…",
+     "lane": 0,
+     "start_s": 8.539,
+     "end_s": 9.87,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "TÉCNICO(A) DE ENFERMAGEM (GEARE PE)",
+     "lane": 5,
+     "start_s": 9.098,
+     "end_s": 10.248,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.87)"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO (A) RECIFE II (CADASTRO RESERVA)",
+     "lane": 1,
+     "start_s": 9.107,
+     "end_s": 10.253,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRA",
+     "lane": 4,
+     "start_s": 9.11,
+     "end_s": 10.357,
+     "ok": true,
+     "detail": "fit 0.27"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (a) | Centro Cirúrgico | Hospital Memo…",
+     "lane": 6,
+     "start_s": 9.114,
+     "end_s": 10.961,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO (A) RECIFE (CADASTRO RESERVA)",
+     "lane": 3,
+     "start_s": 9.104,
+     "end_s": 11.119,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro UNI Pediátrica | Recife - PE",
+     "lane": 0,
+     "start_s": 9.87,
+     "end_s": 11.186,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro Nefrologista",
+     "lane": 7,
+     "start_s": 9.111,
+     "end_s": 11.219,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Enfermagem",
+     "lane": 2,
+     "start_s": 9.1,
+     "end_s": 11.26,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.92)"
+    },
+    {
+     "stage": "E3a",
+     "item": "enfermeiro clinico p1",
+     "lane": 0,
+     "start_s": 9.321,
+     "end_s": 11.689,
+     "ok": true,
+     "detail": "1 vagas (0 novas), total na API 1",
+     "filtros": {
+      "jobName": "enfermeiro clinico",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "ENFERMEIRO HOSPITALAR - CLINICA MEDICA | RECIFE (PE)",
+       "e": "Página de Carreira",
+       "l": "Recife, Pernambuco",
+       "nova": false
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Emergência Pediátrica | Recife - PE",
+     "lane": 5,
+     "start_s": 10.248,
+     "end_s": 11.705,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro UTI Pediátrica | Recife - PE",
+     "lane": 1,
+     "start_s": 10.253,
+     "end_s": 11.713,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (a) | CME | Hospital Memorial São José…",
+     "lane": 4,
+     "start_s": 10.357,
+     "end_s": 11.726,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) SADT/CEMED | Esperança - Olinda",
+     "lane": 0,
+     "start_s": 11.186,
+     "end_s": 12.414,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (a) | Centro Obstétrico | Hospital Mem…",
+     "lane": 6,
+     "start_s": 10.961,
+     "end_s": 12.57,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Emergência Pediátrica | Esperança -…",
+     "lane": 5,
+     "start_s": 11.705,
+     "end_s": 12.878,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro UNI Pediátrica | Esperança - Olinda",
+     "lane": 7,
+     "start_s": 11.219,
+     "end_s": 12.886,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Emergência Adulto | Esperança - Oli…",
+     "lane": 1,
+     "start_s": 11.713,
+     "end_s": 12.889,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro UTI Adulto | Esperança - Olinda",
+     "lane": 4,
+     "start_s": 11.726,
+     "end_s": 12.891,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Centro Cirúrgico | Esperança - Olin…",
+     "lane": 3,
+     "start_s": 11.119,
+     "end_s": 12.944,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro | UNI Adulto | Esperança - Olinda",
+     "lane": 2,
+     "start_s": 11.26,
+     "end_s": 12.947,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 7.552,
+     "end_s": 13.322,
+     "ok": true,
+     "detail": "OK: 40 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Centro Cirúrgico | Recife - PE",
+     "lane": 0,
+     "start_s": 12.414,
+     "end_s": 13.447,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Maternidade e Obstetrícia | Recife …",
+     "lane": 6,
+     "start_s": 12.571,
+     "end_s": 13.566,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) SADT/CEMED | Recife - PE",
+     "lane": 5,
+     "start_s": 12.878,
+     "end_s": 13.907,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 0,
+     "start_s": 7.286,
+     "end_s": 14.234,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR I RECIFE (PE)",
+     "lane": 1,
+     "start_s": 13.328,
+     "end_s": 14.443,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR - CLINICA MEDICA | RECIFE (…",
+     "lane": 2,
+     "start_s": 13.328,
+     "end_s": 14.448,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR - UTI PEDIATRICA",
+     "lane": 0,
+     "start_s": 13.447,
+     "end_s": 14.541,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR",
+     "lane": 4,
+     "start_s": 13.329,
+     "end_s": 14.546,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO HOSPITALAR - PRONTO SOCORRO ADULTO | R…",
+     "lane": 3,
+     "start_s": 13.328,
+     "end_s": 14.556,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Centro Cirúrgico | Recife - PE",
+     "lane": 7,
+     "start_s": 13.329,
+     "end_s": 14.643,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL - RECIFE (PE) - HEMODIALI…",
+     "lane": 6,
+     "start_s": 13.566,
+     "end_s": 14.772,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL - HOME CARE",
+     "lane": 5,
+     "start_s": 13.907,
+     "end_s": 15.02,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Ambulatorial",
+     "lane": 2,
+     "start_s": 14.448,
+     "end_s": 15.522,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "[FPPM] ENFERMEIRO(A)",
+     "lane": 1,
+     "start_s": 14.443,
+     "end_s": 15.559,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AUDITOR I RECIFE (PE)",
+     "lane": 0,
+     "start_s": 14.541,
+     "end_s": 15.651,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL - HAPCLINICA ARIANO SUASS…",
+     "lane": 3,
+     "start_s": 14.556,
+     "end_s": 15.785,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL - ONCOLOGIA",
+     "lane": 4,
+     "start_s": 14.546,
+     "end_s": 15.815,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO(A) OBSTETRA | RECIFE (PE)",
+     "lane": 7,
+     "start_s": 14.643,
+     "end_s": 15.877,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO(A)",
+     "lane": 6,
+     "start_s": 14.772,
+     "end_s": 16.098,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro Nefrologista",
+     "lane": 5,
+     "start_s": 15.021,
+     "end_s": 16.174,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO(A) | CADASTRO RESERVA | RECIFE",
+     "lane": 2,
+     "start_s": 15.522,
+     "end_s": 16.598,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro Administrativo JR",
+     "lane": 1,
+     "start_s": 15.559,
+     "end_s": 16.614,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO (A) - JABOATÃO DOS GUARARAPES/PE",
+     "lane": 0,
+     "start_s": 15.651,
+     "end_s": 16.741,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL | PE",
+     "lane": 3,
+     "start_s": 15.785,
+     "end_s": 17.015,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO AMBULATORIAL - RECIFE (PE) - PACIENTES…",
+     "lane": 4,
+     "start_s": 15.815,
+     "end_s": 17.06,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) CME | Esperança - Olinda",
+     "lane": 7,
+     "start_s": 15.877,
+     "end_s": 17.084,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO (PRAZO DETERMINADO - INCLUSIVO PARA PE…",
+     "lane": 6,
+     "start_s": 16.099,
+     "end_s": 17.234,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO (A) - JABOATÃO DOS GUARARAPES",
+     "lane": 5,
+     "start_s": 16.175,
+     "end_s": 17.37,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro | UNI Adulto | Esperança - Olinda",
+     "lane": 1,
+     "start_s": 16.614,
+     "end_s": 17.587,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO TRABALHO",
+     "lane": 2,
+     "start_s": 16.599,
+     "end_s": 17.599,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (a) - Atendimento domiciliar - Recife,…",
+     "lane": 0,
+     "start_s": 16.741,
+     "end_s": 17.754,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 2,
+     "start_s": 8.766,
+     "end_s": 17.875,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (a)",
+     "lane": 4,
+     "start_s": 17.061,
+     "end_s": 18.139,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro UNI Pediátrica | Esperança - Olinda",
+     "lane": 3,
+     "start_s": 17.015,
+     "end_s": 18.147,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro(a) Emergência Pediátrica | Esperança -…",
+     "lane": 7,
+     "start_s": 17.084,
+     "end_s": 18.159,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro UTI Pediátrica | Recife - PE",
+     "lane": 6,
+     "start_s": 17.234,
+     "end_s": 18.427,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO(A) PETROLINA (CADASTRO RESERVA)",
+     "lane": 5,
+     "start_s": 17.37,
+     "end_s": 18.551,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "ENFERMEIRO DO TRABALHO - atuação RNEST PE",
+     "lane": 1,
+     "start_s": 17.588,
+     "end_s": 18.618,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "7 Vagas de Enfermeiro",
+     "lane": 2,
+     "start_s": 17.599,
+     "end_s": 18.629,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 0,
+     "start_s": 17.754,
+     "end_s": 18.703,
+     "ok": true,
+     "detail": "fit 0.94"
+    },
+    {
+     "stage": "E6",
+     "item": "agenciasertao.com",
+     "lane": 3,
+     "start_s": 9.863,
+     "end_s": 18.802,
+     "ok": false,
+     "detail": "TIMEOUT: 5 vagas. orcamento de 8 s estourou (5 vagas parciais mantidas)"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 4,
+     "start_s": 18.14,
+     "end_s": 19.07,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 3,
+     "start_s": 18.147,
+     "end_s": 19.079,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 6,
+     "start_s": 18.427,
+     "end_s": 19.378,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 5,
+     "start_s": 18.551,
+     "end_s": 19.525,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 1,
+     "start_s": 18.618,
+     "end_s": 19.615,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 2,
+     "start_s": 18.629,
+     "end_s": 19.644,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 0,
+     "start_s": 18.704,
+     "end_s": 19.707,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 3,
+     "start_s": 19.079,
+     "end_s": 20.168,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 4,
+     "start_s": 19.07,
+     "end_s": 20.171,
+     "ok": true,
+     "detail": "fit 0.93"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 7,
+     "start_s": 18.159,
+     "end_s": 20.282,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 6,
+     "start_s": 19.378,
+     "end_s": 20.479,
+     "ok": true,
+     "detail": "fit 0.92"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 5,
+     "start_s": 19.525,
+     "end_s": 20.572,
+     "ok": true,
+     "detail": "fit 0.90"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro",
+     "lane": 1,
+     "start_s": 19.615,
+     "end_s": 20.575,
+     "ok": true,
+     "detail": "fit 0.92"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.053,
+     "ms": 1149,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermagem&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 38375,
+     "como": "consulta ao portal Gupy: enfermagem p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Técnico de Enfermagem Centro Cirúrgico | Hospital Memorial Star",
+       "Técnico Enfermagem | CME | Hospital Memorial Star",
+       "Técnico de Enfermagem | Hemodinâmica | Hospital Memorial Star ",
+       "PRECEPTOR - ENFERMAGEM - ESTÁCIO ABDIAS DE CARVALHO"
+      ]
+     }
+    },
+    {
+     "t": 1.205,
+     "ms": 1396,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermagem&limit=12&offset=12&state=Pernambuco",
+     "status": 200,
+     "bytes": 31124,
+     "como": "consulta ao portal Gupy: enfermagem p2",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Técnico de Enfermagem do Trabalho | Esperança Recife (Vaga temporária)",
+       "Técnico de Enfermagem Centro Cirúrgico | Recife - PE",
+       "Técnico Enfermagem Crônico",
+       "Técnico(a) de Enfermagem | Hemodinâmica | Hospital Esperança Olinda"
+      ]
+     }
+    },
+    {
+     "t": 0.067,
+     "ms": 3154,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Enfermagem+Recife&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8734
+    },
+    {
+     "t": 0.061,
+     "ms": 3219,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+j%C3%BAnior+Enfermagem+Recife&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8125
+    },
+    {
+     "t": 2.612,
+     "ms": 1690,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermeiro&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 37518,
+     "como": "consulta ao portal Gupy: enfermeiro p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Enfermeiro (a) do Trabalho | Sesmt | Hospital Memorial São José",
+       "ENFERMEIRO AMBULATORIAL - RECIFE (PE) - HEMODIALISE  ",
+       "ENFERMEIRO AMBULATORIAL - HOME CARE",
+       "ENFERMEIRO HOSPITALAR - PRONTO SOCORRO ADULTO | RECIFE (PE)"
+      ]
+     }
+    },
+    {
+     "t": 3.302,
+     "ms": 1179,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 3.303,
+     "ms": 1286,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 3.302,
+     "ms": 1452,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 3.301,
+     "ms": 1506,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 4.481,
+     "ms": 1723,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro",
+     "status": 200,
+     "bytes": 352338,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Enfermeiro em Recife | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 16,
+      "links": 50,
+      "amostra": [
+       "7 Vagas de Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 3.33,
+     "ms": 2984,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=emprego+enfermeiro+clinico+Pernambuco&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6168
+    },
+    {
+     "t": 3.34,
+     "ms": 2993,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=contratacao+enfermeiro+hospitalar+Recife&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7426
+    },
+    {
+     "t": 3.314,
+     "ms": 3075,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+para+enfermeiro+junior+em+Recife+PE&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8131
+    },
+    {
+     "t": 4.306,
+     "ms": 2341,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermeiro&limit=12&offset=12&state=Pernambuco",
+     "status": 200,
+     "bytes": 30405,
+     "como": "consulta ao portal Gupy: enfermeiro p2",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Enfermeiro (a) | Centro Obstétrico | Hospital Memorial São José",
+       "Enfermeiro(a) Centro Cirúrgico | Esperança - Olinda",
+       "Enfermeiro(a) SADT/CEMED | Esperança - Olinda",
+       "Enfermeiro UNI Pediátrica | Esperança - Olinda"
+      ]
+     }
+    },
+    {
+     "t": 4.754,
+     "ms": 2412,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-pe/",
+     "status": 200,
+     "bytes": 68727,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE ENFERMEIRO EM Pernambuco / PE",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 52,
+      "links": 161,
+      "amostra": [
+       "ENFERMEIRO AMBULATORIAL - RECIFE (PE) - HEMODIALISE",
+       "ENFERMEIRO AMBULATORIAL - HOME CARE",
+       "[FPPM] ENFERMEIRO(A)",
+       "Enfermeiro(a) Ambulatorial"
+      ]
+     }
+    },
+    {
+     "t": 6.409,
+     "ms": 919,
+     "etapa": "E5",
+     "fonte": "agenciasertao.com",
+     "url": "https://agenciasertao.com/robots.txt",
+     "status": 200,
+     "bytes": 2282
+    },
+    {
+     "t": 4.808,
+     "ms": 2952,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-recife-pe",
+     "status": 200,
+     "bytes": 494841,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Enfermeiro em Recife / PE",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 158,
+      "links": 247,
+      "amostra": [
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 4.589,
+     "ms": 4164,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/enfermeiro/recife-pe",
+     "status": 200,
+     "bytes": 165081,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de enfermeiro em Recife - PE | Sólides Vagas",
+      "jsonld_vagas": 5,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 72,
+      "amostra": [
+       "TÉCNICO(A) DE ENFERMAGEM (GEARE PE)",
+       "Técnico de Enfermagem",
+       "ENFERMEIRA",
+       "ENFERMEIRO (A) RECIFE (CADASTRO RESERVA)"
+      ]
+     }
+    },
+    {
+     "t": 7.288,
+     "ms": 1947,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro?Pagina=2",
+     "status": 200,
+     "bytes": 350689,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 6.739,
+     "ms": 2577,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermeiro+pediatrico&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 17626,
+     "como": "consulta ao portal Gupy: enfermeiro pediatrico p1",
+     "achou": {
+      "vagas": 7,
+      "amostra": [
+       "Enfermeiro UTI Pediátrica | Esperança Olinda - PE",
+       "Enfermeiro UNI Pediátrica | Esperança - Olinda",
+       "Enfermeiro(a) Emergência Pediátrica | Esperança - Olinda ",
+       "Enfermeiro(a) Emergência Pediátrica | Esperança - Olinda"
+      ]
+     }
+    },
+    {
+     "t": 7.556,
+     "ms": 1774,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-pe/2/",
+     "status": 200,
+     "bytes": 68343,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Enfermeiro Nefrologista",
+       "ENFERMEIRO AMBULATORIAL - RECIFE (PE) - PACIENTES CRONICOS",
+       "Enfermeiro(a) CME | Esperança - Olinda",
+       "ENFERMEIRO (PRAZO DETERMINADO - INCLUSIVO PARA PESSOA COM DEFICIÊNCIA…"
+      ]
+     }
+    },
+    {
+     "t": 7.328,
+     "ms": 2273,
+     "etapa": "E5",
+     "fonte": "agenciasertao.com",
+     "url": "https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-recife-pe-fqx467wggpfolcoxvaaa/",
+     "status": 200,
+     "bytes": 71726,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Enfermeiro Hospitalar — Hapvida NotreDame Intermédica em Recife - PE | Agência S",
+      "jsonld_vagas": 1,
+      "ats": "pandape",
+      "feeds": 0,
+      "links_de_vaga": 10,
+      "links": 63,
+      "amostra": [
+       "Enfermeiro Hospitalar"
+      ]
+     }
+    },
+    {
+     "t": 8.777,
+     "ms": 2431,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-recife-pe?Page=2",
+     "status": 200,
+     "bytes": 496175,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 9.321,
+     "ms": 2368,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=enfermeiro+clinico&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 3061,
+     "como": "consulta ao portal Gupy: enfermeiro clinico p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "ENFERMEIRO HOSPITALAR - CLINICA MEDICA | RECIFE (PE)"
+      ]
+     }
+    },
+    {
+     "t": 9.593,
+     "ms": 2205,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-pe/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 9.865,
+     "ms": 2221,
+     "etapa": "E6",
+     "fonte": "agenciasertao.com",
+     "url": "https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-pronto-socorro-adulto-recife-pe-recife-pe-kbikgljw4ys6vzjlfgrq/",
+     "status": 200,
+     "bytes": 72096,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Enfermeiro Hospitalar - Pronto Socorro Adulto"
+      ]
+     }
+    },
+    {
+     "t": 9.642,
+     "ms": 2509,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro?Pagina=3",
+     "status": 200,
+     "bytes": 350439,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 11.799,
+     "ms": 1521,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-pe/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 11.53,
+     "ms": 2170,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-recife-pe?Page=3",
+     "status": 200,
+     "bytes": 499973,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 12.36,
+     "ms": 1423,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/enfermeiro-de-centro-cirurgico",
+     "status": 200,
+     "bytes": 366891,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "5 Vagas de Enfermeiro",
+       "2 Vagas de Enfermeiro",
+       "Enfermeiro",
+       "Enfermeiro"
+      ]
+     }
+    },
+    {
+     "t": 12.109,
+     "ms": 1911,
+     "etapa": "E6",
+     "fonte": "agenciasertao.com",
+     "url": "https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-recife-pe-uyj33l2zzp7ndt4ckfaq/",
+     "status": 200,
+     "bytes": 72291,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Enfermeiro Hospitalar"
+      ]
+     }
+    },
+    {
+     "t": 14.165,
+     "ms": 1636,
+     "etapa": "E6",
+     "fonte": "agenciasertao.com",
+     "url": "https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-clinica-medica-recife-pe-recife-pe-pw5dejsjmu3wvz4gtduq/",
+     "status": 200,
+     "bytes": 74992,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Enfermeiro Hospitalar - Clinica Medica"
+      ]
+     }
+    },
+    {
+     "t": 15.836,
+     "ms": 1513,
+     "etapa": "E6",
+     "fonte": "agenciasertao.com",
+     "url": "https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-recife-pe-depvvz7akeg3wu37d5xq/",
+     "status": 200,
+     "bytes": 73965,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Enfermeiro Hospitalar"
+      ]
+     }
+    },
+    {
+     "t": 14.159,
+     "ms": 3691,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-recife-pe?Page=10",
+     "status": 200,
+     "bytes": 65536,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 17.381,
+     "ms": 1420,
+     "etapa": "E6",
+     "fonte": "agenciasertao.com",
+     "url": "https://agenciasertao.com/empregos/vaga/analista-fiscal-junior-recife-pe-recife-pe-yhnhkim3gtwrls5pg64q/",
+     "status": null,
+     "bytes": 0,
+     "erro": "timeout"
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-recife-pe",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-pe/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/enfermeiro/recife-pe"
+   },
+   "consultas": [
+    {
+     "query": "vagas júnior Enfermagem Recife",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-emprego",
+       "title": "Vagas de emprego para emprego | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/",
+       "title": "Vagas de Emprego: +1 Milhão de Oportunidades | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/sp/ferraz-de-vasconcelos/",
+       "title": "Vagas de emprego em Ferraz de Vasconcelos, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/",
+       "title": "Portal Gupy | Encontre Vagas de Emprego que Impulsionam sua Carreira",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/",
+       "title": "Empregos e Vagas de Empregos em todo o Brasil | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-ferraz-de-vasconcelos,-sp-vagas.html?vjk=f21c8e39d3784787",
+       "title": "Vagas em Ferraz de Vasconcelos, SP | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.jobbol.com.br/",
+       "title": "Vagas de emprego em todo o Brasil | Jobbol",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Enfermagem Recife",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.agenciakombi.com.br/boleto/204957",
+       "title": "www.agenciakombi.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/fale-conosco",
+       "title": "Agência de Publicidade e Marketing Digital Kombi – Contato",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/blog/websites-e-recursos",
+       "title": "Websites e recursos | Blog da Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/solucoes",
+       "title": "Serviços de Agência de Publicidade e Marketing Digital – Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/sobre",
+       "title": "Kombi Agência Digital, marketing e web – Quem Somos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/solucoes/captacao-e-edicao-de-fotos-e-videos",
+       "title": "Agência de Captação e edição de Fotos e Vídeos é com a Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.agenciakombi.com.br/blog/o-que-um-site-b2b-precisa-ter-para-gerar-pedidos-de-orcamento",
+       "title": "O que um site B2B precisa ter para gerar pedidos de orçamento?",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/orcamento",
+       "title": "Solicite um orçamento - Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/blog/17-anos-de-kombi-uma-trajetria-construda-por-muitas-mos",
+       "title": "17 anos de Kombi: uma trajetória construída por muitas mãos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://agenciakombi.com.br/politicas/politica-de-privacidade",
+       "title": "Política de Privacidade - Agência Kombi",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "vagas para enfermeiro junior em Recife PE",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-emprego",
+       "title": "Vagas de emprego para emprego | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/",
+       "title": "Vagas de Emprego: +1 Milhão de Oportunidades | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/sp/ferraz-de-vasconcelos/",
+       "title": "Vagas de emprego em Ferraz de Vasconcelos, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.gupy.io/",
+       "title": "Portal Gupy | Encontre Vagas de Emprego que Impulsionam sua Carreira",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/",
+       "title": "Empregos e Vagas de Empregos em todo o Brasil | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-ferraz-de-vasconcelos,-sp-vagas.html?vjk=f21c8e39d3784787",
+       "title": "Vagas em Ferraz de Vasconcelos, SP | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.jobbol.com.br/",
+       "title": "Vagas de emprego em todo o Brasil | Jobbol",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "emprego enfermeiro clinico Pernambuco",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-brasilia",
+       "title": "Vagas de emprego para brasilia | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.horadoempregodf.com.br/",
+       "title": "Hora do Emprego DF | Vagas de emprego em Brasília-DF",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagasbsb.com.br/",
+       "title": "Vagas BSB | Vagas de Emprego em Brasília-DF",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/empregos-de-vagas-df-em-bras%C3%ADlia,-df",
+       "title": "Vagas de Df em Brasília, DF | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://emprego.com/pt-BR/jobs/location/brasilia",
+       "title": "Vagas em Brasília - emprego.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregare.com/pt-br/vagas-em-df",
+       "title": "Vagas de Emprego em Brasília, DF | EMPREGARE.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://brasiliaempregos.com.br/",
+       "title": "Vagas de Emprego em Brasília e Entorno (DF) Hoje | Brasília Empregos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/",
+       "title": "Site de Empregos e Vagas de trabalho | Empregos.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/df/brasilia/",
+       "title": "Vagas de emprego em Brasilia, DF | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "contratacao enfermeiro hospitalar Recife",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-enfermeiro-hospitalar/Recife%2c-PE",
+       "title": "Vagas de emprego Enfermeiro hospitalar Recife, PE - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-hospitalar-em-recife-pe/",
+       "title": "Vagas de Emprego de ENFERMEIRO HOSPITALAR em RECIFE - PE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-enfermeiro/Recife%2c-PE",
+       "title": "Vagas de Enfermeiro em Recife, PE (Urgente!) - 2026 - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/enfermeiro-hospitalar-contratos-mese/recife-pe/",
+       "title": "Vagas de Enfermeiro hospitalar contratos mese em Recife, PE - Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.meuemprego.com.br/buscar-candidatos/Enfermeiro-em-Recife-PE",
+       "title": "Contratar Enfermeiro em Recife PE Agora! | Meu Emprego",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-enfermeira-hospitalar-recife-pe",
+       "title": "Vagas de emprego Enfermeira Hospitalar Recife, PE - Jobsora",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-enfermeira-hospitalar-l-recife,-pe-vagas.html",
+       "title": "Vagas: enfermeira hospitalar - Recife, PE - Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-enfermeiros-l-recife,-pe-vagas.html?vjk=2b8d52521cf1bf2f",
+       "title": "Vagas de Enfermeiros em Recife, PE | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://employed.com.br/vagas-de/enfermeiro/recife/",
+       "title": "Vagas de Enfermeiro em Recife: 19 vagas abertas hoje | Employed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-recife-pe-fqx467wggpfolcoxvaaa/",
+       "title": "Enfermeiro Hospitalar — Hapvida NotreDame Intermédica em Recife - PE ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-recife-pe",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 8.766,
+      "end_s": 17.875
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-recife-pe",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-enfermeiro-em-recife-pe",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.3,
+     "e5_end_s": 8.764,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 7.286,
+      "end_s": 14.234
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.302,
+     "e5_end_s": 7.285,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-pe/",
+     "queries": [
+      "contratacao enfermeiro hospitalar Recife"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 7.552,
+      "end_s": 13.322
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-enfermeiro-em-pe/",
+     "url_busca": "https://www.melhoresempregos.com/vagas-de-enfermeiro-hospitalar-em-recife-pe/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-enfermeiro-em-pe/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.302,
+     "e5_end_s": 7.524,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/enfermeiro/recife-pe",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 5,
+      "vagas": 5,
+      "start_s": 9.094,
+      "end_s": 9.095
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/enfermeiro/recife-pe",
+     "detalhe": "5 JobPosting em https://vagas.solides.com.br/vagas/enfermeiro/recife-pe",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 3.302,
+     "e5_end_s": 9.093,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/login-candidatos",
+     "queries": [
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas para enfermeiro junior em Recife PE",
+      "vagas para enfermeiro junior em Recife PE",
+      "emprego enfermeiro clinico Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/",
+     "queries": [
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas para enfermeiro junior em Recife PE",
+      "vagas para enfermeiro junior em Recife PE",
+      "emprego enfermeiro clinico Pernambuco",
+      "emprego enfermeiro clinico Pernambuco",
+      "contratacao enfermeiro hospitalar Recife",
+      "contratacao enfermeiro hospitalar Recife"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/",
+     "queries": [
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas para enfermeiro junior em Recife PE",
+      "vagas para enfermeiro junior em Recife PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/sp/ferraz-de-vasconcelos/",
+     "queries": [
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas para enfermeiro junior em Recife PE",
+      "vagas para enfermeiro junior em Recife PE",
+      "emprego enfermeiro clinico Pernambuco",
+      "contratacao enfermeiro hospitalar Recife"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.gupy.io",
+     "host": "portal.gupy.io",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.gupy.io/",
+     "queries": [
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas para enfermeiro junior em Recife PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ja conectada (E3a: Gupy portal)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "jobbol.com.br",
+     "host": "jobbol.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.jobbol.com.br/",
+     "queries": [
+      "vagas júnior Enfermagem Recife",
+      "vagas júnior Enfermagem Recife",
+      "vagas para enfermeiro junior em Recife PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "agenciakombi.com.br",
+     "host": "agenciakombi.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.agenciakombi.com.br/boleto/204957",
+     "queries": [
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife",
+      "trabalhe conosco Enfermagem Recife"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "horadoempregodf.com.br",
+     "host": "horadoempregodf.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.horadoempregodf.com.br/",
+     "queries": [
+      "emprego enfermeiro clinico Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagasbsb.com.br",
+     "host": "vagasbsb.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagasbsb.com.br/",
+     "queries": [
+      "emprego enfermeiro clinico Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "emprego.com",
+     "host": "emprego.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://emprego.com/pt-BR/jobs/location/brasilia",
+     "queries": [
+      "emprego enfermeiro clinico Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empregare.com",
+     "host": "empregare.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregare.com/pt-br/vagas-em-df",
+     "queries": [
+      "emprego enfermeiro clinico Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 4,
+      "vence": "2027-01-10T08:47:51"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "brasiliaempregos.com.br",
+     "host": "brasiliaempregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://brasiliaempregos.com.br/",
+     "queries": [
+      "emprego enfermeiro clinico Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/",
+     "queries": [
+      "emprego enfermeiro clinico Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-enfermeiro-hospitalar/Recife%2c-PE",
+     "queries": [
+      "contratacao enfermeiro hospitalar Recife",
+      "contratacao enfermeiro hospitalar Recife"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "meuemprego.com.br",
+     "host": "meuemprego.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.meuemprego.com.br/buscar-candidatos/Enfermeiro-em-Recife-PE",
+     "queries": [
+      "contratacao enfermeiro hospitalar Recife"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 13,
+      "vence": "2027-01-10T08:56:29",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jobsora.com",
+     "host": "br.jobsora.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jobsora.com/empregos-enfermeira-hospitalar-recife-pe",
+     "queries": [
+      "contratacao enfermeiro hospitalar Recife"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 231,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "employed.com.br",
+     "host": "employed.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://employed.com.br/vagas-de/enfermeiro/recife/",
+     "queries": [
+      "contratacao enfermeiro hospitalar Recife"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 3,
+      "vence": "2027-01-09T23:54:28",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "agenciasertao.com",
+     "host": "agenciasertao.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-recife-pe-fqx467wggpfolcoxvaaa/",
+     "queries": [
+      "contratacao enfermeiro hospitalar Recife"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "TIMEOUT",
+      "detalhe": "orcamento de 8 s estourou (5 vagas parciais mantidas)",
+      "total_na_fonte": 5,
+      "vagas": 5,
+      "start_s": 9.863,
+      "end_s": 18.802
+     },
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-recife-pe-fqx467wggpfolcoxvaaa/",
+     "detalhe": "1 JobPosting em https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-recife-pe-fqx467wggpfolcoxvaaa/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 6.402,
+     "e5_end_s": 9.861,
+     "fonte_valida": true
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Técnico de Enfermagem Centro Cirúrgico | Hospital Memorial Star",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTMwMjI1NjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de Centro Cirúrgico, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, a…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 0,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.89,
+     "e7_start_s": 2.612,
+     "e7_end_s": 4.165,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico Enfermagem | CME | Hospital Memorial Star",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTMwMjIzNzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 1,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.91,
+     "e7_start_s": 2.612,
+     "e7_end_s": 4.263,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Enfermagem | Hemodinâmica | Hospital Memorial Star",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTMwMjE4NjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 2,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.9,
+     "e7_start_s": 2.613,
+     "e7_end_s": 3.986,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "PRECEPTOR - ENFERMAGEM - ESTÁCIO ABDIAS DE CARVALHO",
+     "company": "Estácio",
+     "location": "Recife, Pernambuco",
+     "url": "https://vempraestacio.gupy.io/job/eyJqb2JJZCI6MTMwMjA0MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "VENHA TRANSFORMAR VIDAS. INCLUSIVE A SUA.A ESTÁCIO ABDIAS DE CARVALHO é uma marca de ensino que atua na formação e transformação de vidas por meio da educação. Afinal, quando se promove acesso ao ensino de qualidade, em cada canto do País, é possível impactar toda a sociedade.Por aqui, nossos colab…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 3,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 2.613,
+     "e7_end_s": 4.044,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.73,
+     "fit_area_adjacente": 0.78,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "TECNICO ENFERMAGEM AMBULATORIAL - HAPCLINICA CONSELHEIRO AGUIAR",
+     "company": "Página de Carreira",
+     "location": "Recife, Pernambuco",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwMDg3MDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Venha fazer parte de um time comprometido e acolhedor! 💙 Buscamos profissionais apaixonados pelo cuidado e por novos desafios.Principais atividades: prestar assistência de enfermagem aos pacientes do Pronto Atendimento, realizando cuidados, acompanhamento clínico e suporte às demandas de urgência, …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 5,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.88,
+     "e7_start_s": 2.613,
+     "e7_end_s": 4.173,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico Enfermagem Crônico",
+     "company": "DaVita Tratamento Renal - Serviços Assistenciais aos Pacientes",
+     "location": "Recife, Pernambuco",
+     "url": "https://servicosassistenciais.gupy.io/job/eyJqb2JJZCI6MTI4Mzk3ODQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Jeito DaVita O Jeito de Ser DaVita significa que nós dedicamos nossas Mentes, Corações e Mãos para atingir a Missão, vivenciar os Valores e construir uma Aldeia saudável. Cuidamos uns dos outros com a mesma intensidade com que cuidamos dos nossos pacientes.Gostou? Junte-se a nós e faça a diferença …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 6,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.9,
+     "e7_start_s": 2.613,
+     "e7_end_s": 4.215,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO ENFERMAGEM HOSPITALAR - PRONTO SOCORRO ADULTO | RECIFE (PE)",
+     "company": "Página de Carreira",
+     "location": "Recife, Pernambuco",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5NzY1MDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 7,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.93,
+     "e7_start_s": 2.614,
+     "e7_end_s": 3.994,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TÉCNICO ENFERMAGEM HOSPITALAR - CLINICA MÉDICA | RECIFE (PE)",
+     "company": "Página de Carreira",
+     "location": "Recife, Pernambuco",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5NzYyMjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 8,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.91,
+     "e7_start_s": 2.614,
+     "e7_end_s": 3.977,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TECNICO ENFERMAGEM HOSPITALAR - INTERNAÇÃO (UI) HOSPITAL ARIANO SUASSUNA - RECIFE PE",
+     "company": "Página de Carreira",
+     "location": "Recife, Pernambuco",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5MjM3MjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 9,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.92,
+     "e7_start_s": 3.977,
+     "e7_end_s": 5.363,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico Enfermagem | UTI Adulto | Hospital Esperança Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI5MjExNzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 10,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.91,
+     "e7_start_s": 3.986,
+     "e7_end_s": 5.274,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TÉCNICO(A) DE ENFERMAGEM | CADASTRO DE RESERVA | RECIFE",
+     "company": "Florence Hospital de Transição",
+     "location": "Recife, Pernambuco",
+     "url": "https://clinicaflorence.gupy.io/job/eyJqb2JJZCI6MTI5MDAyNzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O(A) Técnico(a) de Enfermagem é o elo de ligação constante entre os pacientes, seus familiares e a equipe assistencial. Esse(a) profissional tem um papel fundamental no cuidado e no entendimento das necessidades dos nossos pacientes. É o(a) responsável pela prestação de serviços de enfermagem, sob …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 11,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.92,
+     "e7_start_s": 3.994,
+     "e7_end_s": 5.36,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Enfermagem do Trabalho | Esperança Recife (Vaga temporária)",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI4NTYxNDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na posição de Técn…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 12,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.92,
+     "e7_start_s": 4.044,
+     "e7_end_s": 5.311,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Enfermagem Centro Cirúrgico | Recife - PE",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI4Mzk3OTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de Centro Cirúrgico, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, a…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 13,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.92,
+     "e7_start_s": 4.165,
+     "e7_end_s": 6.242,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico(a) de Enfermagem | Hemodinâmica | Hospital Esperança Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI3OTYzNDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 15,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.91,
+     "e7_start_s": 4.173,
+     "e7_end_s": 6.178,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "TÉCNICO DE ENFERMAGEM HOSPITALAR - CENTRO CIRÚRGICO",
+     "company": "Página de Carreira",
+     "location": "Recife, Pernambuco",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI3ODQ5MjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 16,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.9,
+     "e7_start_s": 4.215,
+     "e7_end_s": 6.041,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Enfermagem | Memorial Star - Recife",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI1NjQxMDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de SADT, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, atuando de fo…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 17,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.92,
+     "e7_start_s": 4.263,
+     "e7_end_s": 6.259,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar de Enfermagem | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDU2MjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar como Auxiliar de Enfermagem, prestando assistência direta ao paciente e apoiando a equipe de enfermagem na execução dos cuidados, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprom…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 19,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.91,
+     "e7_start_s": 5.274,
+     "e7_end_s": 7.169,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Enfermagem Centro Cirúrgico | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDI5MjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de Centro Cirúrgico, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, a…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 20,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.9,
+     "e7_start_s": 5.311,
+     "e7_end_s": 7.517,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Enfermagem SADT/CEMED | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDI2OTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de SADT e CEMED (Centro Médico), contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 21,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.89,
+     "e7_start_s": 5.36,
+     "e7_end_s": 7.531,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Enfermagem UNI Pediátrica | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDEzMzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de Unidade de Internação Pediátrica, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiênci…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 22,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.88,
+     "e7_start_s": 5.363,
+     "e7_end_s": 7.539,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Enfermagem UNI Adulto | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDExMzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de Unidade de Internação Adulto, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 23,
+     "term": "enfermagem",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.89,
+     "e7_start_s": 6.041,
+     "e7_end_s": 7.534,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro (a) do Trabalho | Sesmt | Hospital Memorial São José",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTMwNDE1NjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 0,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 6.659,
+     "e7_end_s": 8.539,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL - RECIFE (PE) - HEMODIALISE",
+     "company": "Página de Carreira",
+     "location": "Recife, Pernambuco",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwMjQwOTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 1,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 6.66,
+     "e7_end_s": 9.11,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL - HOME CARE",
+     "company": "Página de Carreira",
+     "location": "Recife, Pernambuco",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTMwMTE1ODEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 2,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 6.66,
+     "e7_end_s": 9.107,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR - PRONTO SOCORRO ADULTO | RECIFE (PE)",
+     "company": "Página de Carreira",
+     "location": "Recife, Pernambuco",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5NzY2MDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo! Responsab…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 3,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 7.169,
+     "e7_end_s": 9.1,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR - CLINICA MEDICA | RECIFE (PE)",
+     "company": "Página de Carreira",
+     "location": "Recife, Pernambuco",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5NzYyNzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 4,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 7.517,
+     "e7_end_s": 9.104,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro UTI Pediátrica | Esperança Olinda - PE",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI5NzQ3MDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado em UTI Pediátrica, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, atuando de …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 5,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 7.531,
+     "e7_end_s": 9.111,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL - ONCOLOGIA",
+     "company": "Página de Carreira",
+     "location": "Recife, Pernambuco",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5NzAwNTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 6,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 7.534,
+     "e7_end_s": 9.098,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) Emergência Adulto | Esperança - Olinda (CÓPIA)",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI5NTg1NjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado em Emergência Adulto, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, atuando …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 7,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 7.539,
+     "e7_end_s": 9.114,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL - HAPCLINICA ARIANO SUASSUNA",
+     "company": "Página de Carreira",
+     "location": "Recife, Pernambuco",
+     "url": "https://hapvidandi.gupy.io/job/eyJqb2JJZCI6MTI5NTYxMDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Venha fazer parte de um time comprometido e acolhedor! 💙 Buscamos profissionais apaixonados pelo cuidado e por novos desafios.Principais atividades: prestar assistência de enfermagem aos pacientes do Pronto Atendimento, realizando cuidados, acompanhamento clínico e suporte às demandas de urgência, …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 8,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 8.539,
+     "e7_end_s": 9.87,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro Nefrologista",
+     "company": "DaVita Tratamento Renal - Serviços Assistenciais aos Pacientes",
+     "location": "Recife, Pernambuco",
+     "url": "https://servicosassistenciais.gupy.io/job/eyJqb2JJZCI6MTI3ODUxNTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Jeito DaVita O Jeito de Ser DaVita significa que nós dedicamos nossas Mentes, Corações e Mãos para atingir a Missão, vivenciar os Valores e construir uma Aldeia saudável. Cuidamos uns dos outros com a mesma intensidade com que cuidamos dos nossos pacientes.Gostou? Junte-se a nós e faça a diferença …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 9,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 9.111,
+     "e7_end_s": 11.219,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro (a) | Centro Cirúrgico | Hospital Memorial Star",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzOTg5MzQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 10,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 9.114,
+     "e7_end_s": 10.961,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro (a) | CME | Hospital Memorial São José e Hospital Esperança Recife",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzOTg1NjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 11,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 10.357,
+     "e7_end_s": 11.726,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro (a) | Centro Obstétrico | Hospital Memorial São José",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzOTc5NTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 12,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 10.961,
+     "e7_end_s": 12.57,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) Centro Cirúrgico | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDU0MDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de Centro Cirúrgico, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, a…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 13,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 11.119,
+     "e7_end_s": 12.944,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) SADT/CEMED | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDUyODksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de SADT e CEMED (Centro Médico) Adulto, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiê…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 14,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 11.186,
+     "e7_end_s": 12.414,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro UNI Pediátrica | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDUxNzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado em Unidade de Internação Pediátrica, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do pac…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 15,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 11.219,
+     "e7_end_s": 12.886,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro | UNI Adulto | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDQ4NzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado em Unidade de Internação Adulto, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do pacient…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 16,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 11.26,
+     "e7_end_s": 12.947,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) Emergência Pediátrica | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDQ2ODgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado em Emergência Pediátrica, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, atua…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 17,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 11.705,
+     "e7_end_s": 12.878,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) Emergência Adulto | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDM3NTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado em Emergência Adulto, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, atuando …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 18,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 11.713,
+     "e7_end_s": 12.889,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro UTI Adulto | Esperança - Olinda",
+     "company": "Rede D'Or",
+     "location": "Olinda, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIzMDMxNzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado em UTI Adulto, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, atuando de form…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 20,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 11.726,
+     "e7_end_s": 12.891,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) Centro Cirúrgico | Recife - PE",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIyODQ1MTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de Centro Cirúrgico, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, a…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 21,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 12.414,
+     "e7_end_s": 13.447,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) Maternidade e Obstetrícia | Recife - PE",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIyODQyODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de Maternidade e Obstetrícia, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do pa…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 22,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 12.571,
+     "e7_end_s": 13.566,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) SADT/CEMED | Recife - PE",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIyODQwOTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado na área de SADT e CEMED (Centro Médico) Adulto, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiê…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 23,
+     "term": "enfermeiro",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 12.878,
+     "e7_end_s": 13.907,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "TÉCNICO(A) DE ENFERMAGEM (GEARE PE)",
+     "company": "FERTGROUP S.A.",
+     "location": "Recife, PE, BR",
+     "url": "https://fertgroupselecao.vagas.solides.com.br/vaga/960397",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.87,
+     "e7_start_s": 9.098,
+     "e7_end_s": 10.248,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Enfermagem",
+     "company": "M4PAR",
+     "location": "Recife, PE, BR",
+     "url": "https://m4par.vagas.solides.com.br/vaga/944734",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Principal",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.92,
+     "e7_start_s": 9.1,
+     "e7_end_s": 11.26,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ENFERMEIRO (A) RECIFE (CADASTRO RESERVA)",
+     "company": "ASSOCIACAO BENEFICENTE CISNE",
+     "location": "Recife, PE, BR",
+     "url": "https://institutocisne.vagas.solides.com.br/vaga/h6CNvBOqTV",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 9.104,
+     "e7_end_s": 11.119,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO (A) RECIFE II (CADASTRO RESERVA)",
+     "company": "ASSOCIACAO BENEFICENTE CISNE",
+     "location": "Recife, PE, BR",
+     "url": "https://institutocisne.vagas.solides.com.br/vaga/vy7oFR9W3d",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 9.107,
+     "e7_end_s": 10.253,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRA",
+     "company": "Empresa confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://vagas.solides.com.br/vaga/884104",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Pleno; Experiência em Urgência/ Emergência/UTI; Experiência em Saúde Mental/ ou Dependência Química será um diferencial; Possuir disponibilidade e flexibilidade de horário; Especialização em Saúde Mental/ ou Dependência; Química será um diferencial. Prestar assistência ao paciente e/ou …",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.27,
+     "e7_start_s": 9.11,
+     "e7_end_s": 10.357,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.22,
+     "fit_nivel_acima": 0.97,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Enfermeiro UNI Pediátrica | Recife - PE",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIyODIxOTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado em Unidade de Internação Pediátrica, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do pac…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 4,
+     "term": "enfermeiro pediatrico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 9.87,
+     "e7_end_s": 11.186,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) Emergência Pediátrica | Recife - PE",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIyODExODcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado em Emergência Pediátrica, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, atua…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 5,
+     "term": "enfermeiro pediatrico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 10.248,
+     "e7_end_s": 11.705,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro UTI Pediátrica | Recife - PE",
+     "company": "Rede D'Or",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTIyODA2MDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de profissionais para atuar na assistência e na gestão do cuidado em UTI Pediátrica, contribuindo para um atendimento seguro, humanizado e alinhado às melhores práticas.Aqui, você fará parte de um time comprometido com a qualidade do cuidado e a experiência do paciente, atuando de …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 6,
+     "term": "enfermeiro pediatrico",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 10.253,
+     "e7_end_s": 11.713,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR - PRONTO SOCORRO ADULTO | RECIFE (PE)",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-hospitalar-pronto-socorro-adulto-recife-pe/recife-pe/1492110/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO HOSPITALAR - PRONTO SOCORRO ADULTO | RECIFE (PE) em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 13.328,
+     "e7_end_s": 14.556,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR I RECIFE (PE)",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-hospitalar-i-recife-pe/recife-pe/1492101/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO HOSPITALAR I RECIFE (PE) em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 13.328,
+     "e7_end_s": 14.443,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR - CLINICA MEDICA | RECIFE (PE)",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-hospitalar-clinica-medica-recife-pe/recife-pe/1492092/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO HOSPITALAR - CLINICA MEDICA | RECIFE (PE) em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 13.328,
+     "e7_end_s": 14.448,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-hospitalar/recife-pe/1448000/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO HOSPITALAR em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 13.329,
+     "e7_end_s": 14.546,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) Centro Cirúrgico | Recife - PE",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-centro-cirurgico-recife-pe/recife-pe/1161102/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) Centro Cirúrgico | Recife - PE em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 13.329,
+     "e7_end_s": 14.643,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO HOSPITALAR - UTI PEDIATRICA",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-hospitalar-uti-pediatrica/recife-pe/1155647/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO HOSPITALAR - UTI PEDIATRICA em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 13.447,
+     "e7_end_s": 14.541,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL - RECIFE (PE) - HEMODIALISE",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-ambulatorial-recife-pe-hemodialise/recife-pe/1515221/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO AMBULATORIAL - RECIFE (PE) - HEMODIALISE em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 13.566,
+     "e7_end_s": 14.772,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL - HOME CARE",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-ambulatorial-home-care/recife-pe/1515220/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO AMBULATORIAL - HOME CARE em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 13.907,
+     "e7_end_s": 15.02,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "[FPPM] ENFERMEIRO(A)",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/fppm-enfermeiro-a/recife-pe/1505388/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para [FPPM] ENFERMEIRO(A) em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 14.443,
+     "e7_end_s": 15.559,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) Ambulatorial",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-ambulatorial/recife-pe/1484724/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) Ambulatorial em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 14.448,
+     "e7_end_s": 15.522,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AUDITOR I RECIFE (PE)",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-auditor-i-recife-pe/recife-pe/1492077/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO AUDITOR I RECIFE (PE) em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 14.541,
+     "e7_end_s": 15.651,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL - ONCOLOGIA",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-ambulatorial-oncologia/recife-pe/1492073/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO AMBULATORIAL - ONCOLOGIA em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 14.546,
+     "e7_end_s": 15.815,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL - HAPCLINICA ARIANO SUASSUNA",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-ambulatorial-hapclinica-ariano-suassuna/recife-pe/1492071/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO AMBULATORIAL - HAPCLINICA ARIANO SUASSUNA em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 14.556,
+     "e7_end_s": 15.785,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO(A) OBSTETRA | RECIFE (PE)",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-obstetra-recife-pe/recife-pe/1470133/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO(A) OBSTETRA | RECIFE (PE) em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 14.643,
+     "e7_end_s": 15.877,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO(A)",
+     "company": "Empresa Confidencial",
+     "location": "Belo Jardim, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a/belo-jardim-pe/1459601/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO(A) em Belo Jardim.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Belo Jardim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 14.772,
+     "e7_end_s": 16.098,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro Nefrologista",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-nefrologista/recife-pe/1457878/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro Nefrologista em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 15.021,
+     "e7_end_s": 16.174,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO(A) | CADASTRO RESERVA | RECIFE",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-cadastro-reserva-recife/recife-pe/1450373/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO(A) | CADASTRO RESERVA | RECIFE em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 15.522,
+     "e7_end_s": 16.599,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro Administrativo JR",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-administrativo-jr/recife-pe/1429178/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro Administrativo JR em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 15.559,
+     "e7_end_s": 16.614,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO (A) - JABOATÃO DOS GUARARAPES/PE",
+     "company": "Empresa Confidencial",
+     "location": "Jaboatão dos Guararapes, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-jaboatao-dos-guararapes-pe/jaboatao-dos-guararapes-pe/1422555/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO (A) - JABOATÃO DOS GUARARAPES/PE em Jaboatão dos Guararapes.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Jaboatão dos Guararapes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 15.651,
+     "e7_end_s": 16.741,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL | PE",
+     "company": "Empresa Confidencial",
+     "location": "Jaboatão dos Guararapes, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-ambulatorial-pe/jaboatao-dos-guararapes-pe/1394635/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO AMBULATORIAL | PE em Jaboatão dos Guararapes.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Jaboatão dos Guararapes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 15.785,
+     "e7_end_s": 17.015,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO AMBULATORIAL - RECIFE (PE) - PACIENTES CRONICOS",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-ambulatorial-recife-pe-pacientes-cronicos/recife-pe/1343676/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO AMBULATORIAL - RECIFE (PE) - PACIENTES CRONICOS em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 15.815,
+     "e7_end_s": 17.06,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) CME | Esperança - Olinda",
+     "company": "Empresa Confidencial",
+     "location": "Olinda, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-cme-esperanca-olinda/olinda-pe/1340354/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) CME | Esperança - Olinda em Olinda.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Olinda",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 15.877,
+     "e7_end_s": 17.084,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO (PRAZO DETERMINADO - INCLUSIVO PARA PESSOA COM DEFICIÊNCIA) - CASSI PE",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-prazo-determinado-inclusivo-para-pessoa-com-deficiencia-cassi-pe/recife-pe/1334079/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO (PRAZO DETERMINADO - INCLUSIVO PARA PESSOA COM DEFICIÊNCIA) - CASSI PE em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 16.099,
+     "e7_end_s": 17.234,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO (A) - JABOATÃO DOS GUARARAPES",
+     "company": "Empresa Confidencial",
+     "location": "Jaboatão dos Guararapes, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-jaboatao-dos-guararapes/jaboatao-dos-guararapes-pe/1316659/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO (A) - JABOATÃO DOS GUARARAPES em Jaboatão dos Guararapes.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Jaboatão dos Guararapes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 16.175,
+     "e7_end_s": 17.37,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO TRABALHO",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-trabalho/recife-pe/1254151/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO TRABALHO em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 16.599,
+     "e7_end_s": 17.599,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro | UNI Adulto | Esperança - Olinda",
+     "company": "Empresa Confidencial",
+     "location": "Olinda, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-uni-adulto-esperanca-olinda/olinda-pe/1241074/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro | UNI Adulto | Esperança - Olinda em Olinda.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Olinda",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 16.614,
+     "e7_end_s": 17.587,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro (a) - Atendimento domiciliar - Recife, PE",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-atendimento-domiciliar-recife-pe/recife-pe/1188215/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro (a) - Atendimento domiciliar - Recife, PE em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 16.741,
+     "e7_end_s": 17.754,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro UNI Pediátrica | Esperança - Olinda",
+     "company": "Empresa Confidencial",
+     "location": "Olinda, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-uni-pediatrica-esperanca-olinda/olinda-pe/1180774/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro UNI Pediátrica | Esperança - Olinda em Olinda.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Olinda",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 17.015,
+     "e7_end_s": 18.147,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro (a)",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a/recife-pe/1171324/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro (a) em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 17.061,
+     "e7_end_s": 18.139,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro(a) Emergência Pediátrica | Esperança - Olinda",
+     "company": "Empresa Confidencial",
+     "location": "Olinda, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-emergencia-pediatrica-esperanca-olinda/olinda-pe/1154371/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro(a) Emergência Pediátrica | Esperança - Olinda em Olinda.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Olinda",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 17.084,
+     "e7_end_s": 18.159,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro UTI Pediátrica | Recife - PE",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-uti-pediatrica-recife-pe/recife-pe/1081684/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Enfermeiro UTI Pediátrica | Recife - PE em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 17.234,
+     "e7_end_s": 18.427,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO(A) PETROLINA (CADASTRO RESERVA)",
+     "company": "Empresa Confidencial",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-a-petrolina-cadastro-reserva/petrolina-pe/436454/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO(A) PETROLINA (CADASTRO RESERVA) em Petrolina.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 17.37,
+     "e7_end_s": 18.551,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ENFERMEIRO DO TRABALHO - atuação RNEST PE",
+     "company": "Empresa Confidencial",
+     "location": "Ipojuca, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/enfermeiro-do-trabalho-atuacao-rnest-pe/ipojuca-pe/1110598/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ENFERMEIRO DO TRABALHO - atuação RNEST PE em Ipojuca.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Ipojuca",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 17.588,
+     "e7_end_s": 18.618,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "7 Vagas de Enfermeiro",
+     "company": "Unividas",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/8111169",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 17.599,
+     "e7_end_s": 18.629,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Hospital No Recife",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/13731246",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.94,
+     "e7_start_s": 17.754,
+     "e7_end_s": 18.703,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Hospital Especial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/13705116",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 18.14,
+     "e7_end_s": 19.07,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "@Projetomaisempregos",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/13665608",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 18.147,
+     "e7_end_s": 19.079,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Emagecentro",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/13634976",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 18.159,
+     "e7_end_s": 20.282,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Fundação Manoel Da Silva Almeida - Fmsa / Hospital Maria Lucinda",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/13511585",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 18.427,
+     "e7_end_s": 19.378,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Cooperativa De Saúde Ocupacional",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/13396004",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 18.551,
+     "e7_end_s": 19.525,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "One Coop Saúde",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/13393830",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 18.618,
+     "e7_end_s": 19.615,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Onecoop Saúde",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/13387685",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 18.629,
+     "e7_end_s": 19.644,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Confiare Saúde",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/13380597",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 18.704,
+     "e7_end_s": 19.707,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Confiaresaude",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/13380596",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.93,
+     "e7_start_s": 19.07,
+     "e7_end_s": 20.171,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Unicoop",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/13175335",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 19.079,
+     "e7_end_s": 20.169,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Hospital Santo Amaro",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/12988068",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 19.378,
+     "e7_end_s": 20.479,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Virtude",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/12428664",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.9,
+     "e7_start_s": 19.525,
+     "e7_end_s": 20.572,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Cooperativa De Saúde",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/12322707",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.92,
+     "e7_start_s": 19.615,
+     "e7_end_s": 20.575,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Cooperativa Santé",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/12280376",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Amcoop",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/12276797",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Senac",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/12271430",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Grupo Acolher",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/12171054",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Rede Siha Saúde",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/12162841",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-recife-pe/enfermeiro/12129661",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "5 Vagas de Enfermeiro",
+     "company": "Casa E Saúde Home Care",
+     "location": "São Paulo, SP, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-sao-paulo-sp/enfermeiro/13799516",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Autônomo",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "2 Vagas de Enfermeiro",
+     "company": "Clínica Médica Dr. Thiago Collares",
+     "location": "Balneário Camboriú, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-balneario-camboriu-sc/enfermeiro/13738158",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Balneário Camboriú",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Anjos Do Lar",
+     "location": "Balneário Camboriú, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-balneario-camboriu-sc/enfermeiro/13188476",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Balneário Camboriú",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "Casa Da Praia Residência Assistida Ltda",
+     "location": "Rio de Janeiro, RJ, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-rio-de-janeiro-rj/enfermeiro/12864317",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "RJ",
+     "city": "Rio de Janeiro",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ENFERMEIRO ASSISTENCIAL EM BLOCO CIRÚRGICO",
+     "company": "Empresa confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-recife-pe/enfermeiro/5492297",
+     "source": "bne.com.br",
+     "snippet": "Atuar como enfermeiro assistencial no setor de bloco cirúrgico.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro",
+     "company": "REDE D'OR",
+     "location": "Recife, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-saude-em-recife-pe/enfermeiro/5116860",
+     "source": "bne.com.br",
+     "snippet": "Enfermeiro para atuar em recife. Necessário pós graduação completa, coren ativo e regular, experiência em hospitais acreditados e início imediato. As áreas de atuação são: Cme, uti",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro Hospitalar",
+     "company": "Hapvida NotreDame Intermédica",
+     "location": "Recife, PE, BR",
+     "url": "https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-recife-pe-fqx467wggpfolcoxvaaa/",
+     "source": "agenciasertao.com",
+     "snippet": "Descrição da vaga A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora! Estamos na busca de profissionais para compor a nossa equipe! Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar! Faça seu cadastro e envie seu…",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro Hospitalar - Pronto Socorro Adulto",
+     "company": "Página de Carreira",
+     "location": "Recife, PE, BR",
+     "url": "https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-pronto-socorro-adulto-recife-pe-recife-pe-kbikgljw4ys6vzjlfgrq/",
+     "source": "agenciasertao.com",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo! Responsab…",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Enfermeiro Hospitalar - Clinica Medica",
+     "company": "Página de Carreira",
+     "location": "Recife, PE, BR",
+     "url": "https://agenciasertao.com/empregos/vaga/enfermeiro-hospitalar-clinica-medica-recife-pe-recife-pe-pw5dejsjmu3wvz4gtduq/",
+     "source": "agenciasertao.com",
+     "snippet": "A hora de fazer parte de um time comprometido, acolhedor e que leva saúde para milhões de pessoas, é agora!Estamos na busca de profissionais para compor a nossa equipe!Se você é comprometido(a) e apaixonado(a) por novos desafios, aqui é o seu lugar!Faça seu cadastro e envie seu currículo!Responsabi…",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 19,
+    "pos_filtro": 5,
+    "sondados": 5,
+    "em_espera": 0,
+    "aceitos": 5,
+    "aceitos_com_vagas": 5,
+    "vagas_e3a": 51,
+    "vagas_e6": 150,
+    "vagas_coletadas": 201,
+    "vagas_unicas": 115,
+    "classificadas": 100,
+    "relevantes": 76,
+    "borderline": 23,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 76,
+    "relevantes_incompativeis": 0,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 15,
+    "duplicadas_titulo_cidade": 33,
+    "rebaixadas_patamar": 22,
+    "relevantes_fonte_nova": 50,
+    "duplicados": 49,
+    "ignorados_politica": 5,
+    "ignorados_ranking": 5,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 7,
+    "consultas_degradadas": 4,
+    "fontes_aprendidas": {
+     "usadas": 1,
+     "chaves": [
+      "melhoresempregos.com"
+     ],
+     "com_vagas": 1,
+     "relevantes": 33,
+     "compativeis": 33
+    },
+    "fontes_gravadas": [
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 10.253,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000582,
+     "compativeis_fim_trabalho": 76,
+     "fim_trabalho_s": 20.576,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 4,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      76,
+      0,
+      2,
+      0,
+      0
+     ],
+     "total": 78,
+     "usd": 8.2e-05,
+     "duracao_s": 1.0,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 42466,
+    "usd": 0.001784,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 3.3,
+    "primeira_fonte_aceita_s": 7.285,
+    "primeira_vaga_relevante_s": 8.539,
+    "fim_s": 10.253,
+    "fase2_fim_s": 21.577
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 6,
+     "E3b": 5,
+     "E5": 10,
+     "E6": 14
+    },
+    "total": 35
+   },
+   "alucinacao": {
+    "employers_plano": 2,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 2,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1911,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

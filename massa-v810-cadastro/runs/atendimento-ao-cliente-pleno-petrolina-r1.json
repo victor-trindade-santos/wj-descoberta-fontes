@@ -1,0 +1,6400 @@
+{
+ "gerado_em": "2026-12-17T10:03:26",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": false,
+  "sem_prioridade_area": true,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 74178,
+  "usd": 0.003115,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "atendimento-ao-cliente-pleno-petrolina#rodada 1",
+   "nicho": "atendimento-ao-cliente-pleno-petrolina",
+   "run": "rodada 1",
+   "titulo": "atendimento-ao-cliente-pleno-petrolina",
+   "profile": {
+    "area": "Atendimento ao Cliente",
+    "nivel": "PLENO",
+    "modo": "PRESENCIAL",
+    "local": "Petrolina, PE",
+    "uf": "PE",
+    "cidade": "Petrolina",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "customer retention",
+     "client service"
+    ],
+    "web_queries": [
+     "vagas atendimento ao cliente em Petrolina PE",
+     "empresas com vagas para atendimento presencial em Petrolina PE",
+     "portal de carreiras atendimento cliente Pernambuco"
+    ],
+    "employers": [
+     {
+      "name": "Grupo Algar",
+      "domain_hint": "algar.com.br"
+     },
+     {
+      "name": "CIEE - Centro de Integração Empresa-Escola",
+      "domain_hint": "ciee.org.br"
+     },
+     {
+      "name": "Sicoob Central PE",
+      "domain_hint": "sicoob.com.br"
+     },
+     {
+      "name": "Magazine Luiza",
+      "domain_hint": "magazineluiza.com.br"
+     },
+     {
+      "name": "NET Serviços",
+      "domain_hint": "netservicos.com.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "vendas",
+     "marketing",
+     "operacoes"
+    ],
+    "source_types": [
+     "portais locais",
+     "sites corporativos",
+     "agencias de emprego"
+    ],
+    "terms_pt": [
+     "assistente atendimento",
+     "atendente experiencia cliente",
+     "atendente SAC",
+     "atendente callcenter",
+     "cliente suporte",
+     "cliente relacionamento",
+     "atendente suporte",
+     "atendente fidelizacao",
+     "cliente qualidade",
+     "cliente experiencia"
+    ],
+    "terms_pt_prioritarios": [
+     "assistente atendimento",
+     "atendente experiencia cliente",
+     "atendente SAC",
+     "atendente callcenter"
+    ],
+    "terms_pt_reserva": [
+     "cliente suporte",
+     "cliente relacionamento",
+     "atendente suporte",
+     "atendente fidelizacao",
+     "cliente qualidade",
+     "cliente experiencia"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "assistente atendimento",
+     "atendente experiencia cliente"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 9,
+    "gupy_por_termo": {
+     "atendimento ao": {
+      "vagas": 6,
+      "relevantes": 2
+     },
+     "atendente": {
+      "vagas": 24,
+      "relevantes": 1
+     },
+     "cliente": {
+      "vagas": 5,
+      "relevantes": 0
+     }
+    },
+    "gupy_cabecas": [
+     "atendente",
+     "cliente"
+    ],
+    "gupy_podadas": 0,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.059,
+     "end_s": 0.099,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 5 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "atendimento ao cliente p1",
+     "lane": 0,
+     "start_s": 0.057,
+     "end_s": 1.149,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "atendimento ao cliente",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "atendimento ao p1",
+     "lane": 0,
+     "start_s": 1.149,
+     "end_s": 2.169,
+     "ok": true,
+     "detail": "6 vagas (6 novas), total na API 6",
+     "filtros": {
+      "jobName": "atendimento ao",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 6,
+     "vagas": [
+      {
+       "t": "Assistente de Atendimento Part-time - PERNAMBUCO",
+       "e": "Selfit Academias",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "AGENTE ATENDIMENTO l AEROPORTO PETROLINA/PE l (EXCLUSIVA PARA PESSOAS COM DEFIC…",
+       "e": "Unidas",
+       "l": "Petrolina, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Assistente de Atendimento I - Life Center/PE",
+       "e": "Selfit Academias",
+       "l": "Caruaru, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Assistente de Atendimento - Exclusivo para PCD - Piedade III",
+       "e": "Selfit Academias",
+       "l": "Jaboatão dos Guararapes, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Consultor (a) de Atendimento e Vendas - Caruaru e Região",
+       "e": "Espaçolaser",
+       "l": "Caruaru, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Enfermeiro (a) - Atendimento domiciliar - Recife, PE",
+       "e": "Nossas vagas",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "AGENTE ATENDIMENTO l AEROPORTO PETROLINA/PE l (EX…",
+     "lane": 1,
+     "start_s": 2.171,
+     "end_s": 3.605,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Enfermeiro (a) - Atendimento domiciliar - Recife,…",
+     "lane": 5,
+     "start_s": 2.172,
+     "end_s": 3.643,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Atendimento Part-time - PERNAMBUCO",
+     "lane": 0,
+     "start_s": 2.17,
+     "end_s": 3.667,
+     "ok": true,
+     "detail": "fit 0.54"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Atendimento I - Life Center/PE",
+     "lane": 2,
+     "start_s": 2.171,
+     "end_s": 3.694,
+     "ok": true,
+     "detail": "fit 0.45"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Atendimento - Exclusivo para PCD - …",
+     "lane": 3,
+     "start_s": 2.171,
+     "end_s": 3.709,
+     "ok": true,
+     "detail": "fit 0.54"
+    },
+    {
+     "stage": "E7",
+     "item": "Consultor (a) de Atendimento e Vendas - Caruaru e…",
+     "lane": 4,
+     "start_s": 2.171,
+     "end_s": 3.732,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E3a",
+     "item": "assistente atendimento p1",
+     "lane": 0,
+     "start_s": 2.17,
+     "end_s": 3.853,
+     "ok": true,
+     "detail": "3 vagas (0 novas), total na API 3",
+     "filtros": {
+      "jobName": "assistente atendimento",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 3,
+     "vagas": [
+      {
+       "t": "Assistente de Atendimento Part-time - PERNAMBUCO",
+       "e": "Selfit Academias",
+       "l": "Recife, Pernambuco",
+       "nova": false
+      },
+      {
+       "t": "Assistente de Atendimento I - Life Center/PE",
+       "e": "Selfit Academias",
+       "l": "Caruaru, Pernambuco",
+       "nova": false
+      },
+      {
+       "t": "Assistente de Atendimento - Exclusivo para PCD - Piedade III",
+       "e": "Selfit Academias",
+       "l": "Jaboatão dos Guararapes, Pernambuco",
+       "nova": false
+      }
+     ]
+    },
+    {
+     "stage": "E3a",
+     "item": "atendente experiencia cliente p1",
+     "lane": 0,
+     "start_s": 3.854,
+     "end_s": 4.899,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "atendente experiencia cliente",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "atendente experiencia p1",
+     "lane": 0,
+     "start_s": 4.899,
+     "end_s": 5.93,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "atendente experiencia",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3a",
+     "item": "atendente p1",
+     "lane": 0,
+     "start_s": 5.93,
+     "end_s": 6.888,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 100",
+     "filtros": {
+      "jobName": "atendente",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 100,
+     "vagas": [
+      {
+       "t": "Atendente de Loja",
+       "e": "Brisanet",
+       "l": "Surubim, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Atendente de Loja 590271 MIN TELES JÚNIOR PE",
+       "e": "GPA",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Atendente - Petz Shopping Independência",
+       "e": "Petz",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( CASA CAIADA - OLINDA/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( CASA CAIADA - OLINDA/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Olinda, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE ( TORRE - RECIFE/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Atendente de Gelateria - Recife /PE",
+       "e": "San Paolo Gelato e Café",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( SOLEDADE - RECIFE/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( CENTRO - PETROLINA/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Petrolina, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( CENTRO - PETROLINA/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Petrolina, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( CENTRO - PETROLINA/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Petrolina, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( SOLEDADE - RECIFE/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3a",
+     "item": "atendente p2",
+     "lane": 0,
+     "start_s": 6.888,
+     "end_s": 7.922,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 100",
+     "filtros": {
+      "jobName": "atendente",
+      "offset": 12,
+      "state": "Pernambuco"
+     },
+     "total_api": 100,
+     "vagas": [
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( SOLEDADE - RECIFE/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( SANTO AMARO - RECIFE/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( SANTO AMARO - RECIFE/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( GRAÇAS - RECIFE/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE PART TIME ( SANTO AMARO - RECIFE/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( TORRE - RECIFE/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( PIEDADE - JABOATAO DOS GUARARAPES/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Jaboatão dos Guararapes, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( PIEDADE - JABOATAO DOS GUARARAPES/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Jaboatão dos Guararapes, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( PIEDADE - JABOATAO DOS GUARARAPES/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Jaboatão dos Guararapes, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( SOLEDADE - RECIFE/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "ATENDENTE DE RESTAURANTE II ( CENTRO - PAULISTA/PE)",
+       "e": "McDonald's Restaurante - Arcos Dorados",
+       "l": "Paulista, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Atendente CAC",
+       "e": "Foco Aluguel de Carros",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( CASA CAIAD…",
+     "lane": 1,
+     "start_s": 7.928,
+     "end_s": 9.09,
+     "ok": true,
+     "detail": "fit 0.19"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE DE RESTAURANTE ( TORRE - RECIFE/PE)",
+     "lane": 2,
+     "start_s": 7.928,
+     "end_s": 9.093,
+     "ok": true,
+     "detail": "fit 0.45"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente - Petz Shopping Independência",
+     "lane": 3,
+     "start_s": 7.928,
+     "end_s": 9.12,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE DE RESTAURANTE II ( CENTRO - PETROLINA/…",
+     "lane": 7,
+     "start_s": 7.929,
+     "end_s": 9.122,
+     "ok": true,
+     "detail": "fit 0.55"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja 590271 MIN TELES JÚNIOR PE",
+     "lane": 4,
+     "start_s": 7.928,
+     "end_s": 9.173,
+     "ok": true,
+     "detail": "fit 0.46"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Gelateria - Recife /PE",
+     "lane": 5,
+     "start_s": 7.928,
+     "end_s": 9.189,
+     "ok": true,
+     "detail": "fit 0.42"
+    },
+    {
+     "stage": "E7",
+     "item": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( SOLEDADE -…",
+     "lane": 6,
+     "start_s": 7.928,
+     "end_s": 9.216,
+     "ok": true,
+     "detail": "fit 0.24"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja",
+     "lane": 0,
+     "start_s": 7.927,
+     "end_s": 9.33,
+     "ok": true,
+     "detail": "fit 0.45"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE DE RESTAURANTE II ( SANTO AMARO - RECIF…",
+     "lane": 2,
+     "start_s": 9.093,
+     "end_s": 10.386,
+     "ok": true,
+     "detail": "fit 0.46"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE DE RESTAURANTE II ( SOLEDADE - RECIFE/P…",
+     "lane": 1,
+     "start_s": 9.09,
+     "end_s": 10.422,
+     "ok": true,
+     "detail": "fit 0.47"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE DE RESTAURANTE II ( GRAÇAS - RECIFE/PE)",
+     "lane": 3,
+     "start_s": 9.12,
+     "end_s": 10.463,
+     "ok": true,
+     "detail": "fit 0.47"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE DE RESTAURANTE PART TIME ( SANTO AMARO …",
+     "lane": 7,
+     "start_s": 9.122,
+     "end_s": 10.466,
+     "ok": true,
+     "detail": "fit 0.37"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas Atendimento ao Cliente Petrolina",
+     "lane": 0,
+     "start_s": 0.06,
+     "end_s": 10.477,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Atendimento ao Cliente Petrolina",
+     "lane": 1,
+     "start_s": 0.061,
+     "end_s": 10.479,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 10.48,
+     "end_s": 10.493,
+     "ok": true,
+     "detail": "11 dominios brutos, 4 apos politica, 4 a sondar, 12 duplicados, 2 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 10.495,
+     "end_s": 10.504,
+     "ok": true,
+     "detail": "11 dominios brutos, 0 apos politica, 0 a sondar, 21 duplicados"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE DE RESTAURANTE II ( PIEDADE - JABOATAO …",
+     "lane": 5,
+     "start_s": 9.189,
+     "end_s": 10.526,
+     "ok": true,
+     "detail": "fit 0.41"
+    },
+    {
+     "stage": "E7",
+     "item": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( TORRE - RE…",
+     "lane": 4,
+     "start_s": 9.173,
+     "end_s": 10.538,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE DE RESTAURANTE II ( CENTRO - PAULISTA/P…",
+     "lane": 6,
+     "start_s": 9.216,
+     "end_s": 10.548,
+     "ok": true,
+     "detail": "fit 0.47"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente CAC",
+     "lane": 0,
+     "start_s": 9.33,
+     "end_s": 10.575,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E3a",
+     "item": "cliente p1",
+     "lane": 0,
+     "start_s": 10.508,
+     "end_s": 11.923,
+     "ok": true,
+     "detail": "5 vagas (5 novas), total na API 5",
+     "filtros": {
+      "jobName": "cliente",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 5,
+     "vagas": [
+      {
+       "t": "Auxiliar Administrativo - Relacionamento com Cliente",
+       "e": "OR",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Especialista de Clientes (708501)",
+       "e": "GPA",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "TECNICO DE SERVICOS AO CLIENTE B2C",
+       "e": "Giga+",
+       "l": "Ipojuca, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Supervisor Serviços Ao Cliente - Recife",
+       "e": "Vem Pra Vivo!",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      },
+      {
+       "t": "Coordenação de Sucesso do Cliente - CAD",
+       "e": "Rede Damas Educacional",
+       "l": "Recife, Pernambuco",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Coordenação de Sucesso do Cliente - CAD",
+     "lane": 2,
+     "start_s": 11.927,
+     "end_s": 14.067,
+     "ok": true,
+     "detail": "fit 0.41"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar Administrativo - Relacionamento com Clie…",
+     "lane": 0,
+     "start_s": 11.924,
+     "end_s": 14.146,
+     "ok": true,
+     "detail": "fit 0.66"
+    },
+    {
+     "stage": "E7",
+     "item": "Supervisor Serviços Ao Cliente - Recife",
+     "lane": 3,
+     "start_s": 11.927,
+     "end_s": 14.239,
+     "ok": true,
+     "detail": "fit 0.39"
+    },
+    {
+     "stage": "E7",
+     "item": "Especialista de Clientes (708501)",
+     "lane": 1,
+     "start_s": 11.926,
+     "end_s": 14.242,
+     "ok": true,
+     "detail": "fit 0.61"
+    },
+    {
+     "stage": "E7",
+     "item": "TECNICO DE SERVICOS AO CLIENTE B2C",
+     "lane": 4,
+     "start_s": 11.927,
+     "end_s": 14.561,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 10.506,
+     "end_s": 14.564,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E3a",
+     "item": "atendente sac p1",
+     "lane": 0,
+     "start_s": 11.924,
+     "end_s": 14.594,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "atendente sac",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 2,
+     "start_s": 10.506,
+     "end_s": 14.758,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 10.504,
+     "end_s": 16.369,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E3a",
+     "item": "atendente callcenter p1",
+     "lane": 0,
+     "start_s": 14.595,
+     "end_s": 16.575,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "atendente callcenter",
+      "offset": 0,
+      "state": "Pernambuco"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 10.509,
+     "end_s": 19.362,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 19.363,
+     "end_s": 19.364,
+     "ok": true,
+     "detail": "OK: 12 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 1,
+     "start_s": 14.759,
+     "end_s": 19.574,
+     "ok": true,
+     "detail": "OK: 40 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Televendas",
+     "lane": 1,
+     "start_s": 19.366,
+     "end_s": 20.652,
+     "ok": true,
+     "detail": "fit 0.36"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas atendimento ao cliente em Petrolina PE",
+     "lane": 0,
+     "start_s": 10.514,
+     "end_s": 20.656,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E7",
+     "item": "Recepcionista de Hotel",
+     "lane": 2,
+     "start_s": 19.366,
+     "end_s": 20.659,
+     "ok": true,
+     "detail": "fit 0.38"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE BACKUP",
+     "lane": 3,
+     "start_s": 19.366,
+     "end_s": 20.685,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Líder de Cafeteria",
+     "lane": 4,
+     "start_s": 19.366,
+     "end_s": 20.692,
+     "ok": true,
+     "detail": "fit 0.46"
+    },
+    {
+     "stage": "E7",
+     "item": "VENDEDOR(A) IMPACTAR BUSINESS",
+     "lane": 5,
+     "start_s": 19.366,
+     "end_s": 20.708,
+     "ok": true,
+     "detail": "fit 0.15"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Atendimento ao Cliente",
+     "lane": 0,
+     "start_s": 19.365,
+     "end_s": 20.718,
+     "ok": true,
+     "detail": "fit 0.22"
+    },
+    {
+     "stage": "E7",
+     "item": "Vendedor | Samsonite | Petrolina - PE",
+     "lane": 7,
+     "start_s": 19.367,
+     "end_s": 20.721,
+     "ok": true,
+     "detail": "fit 0.16"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Cafeteria",
+     "lane": 6,
+     "start_s": 19.366,
+     "end_s": 20.73,
+     "ok": true,
+     "detail": "fit 0.64"
+    },
+    {
+     "stage": "E3b",
+     "item": "portal de carreiras atendimento cliente Pernambuco",
+     "lane": 2,
+     "start_s": 10.52,
+     "end_s": 20.783,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "empresas com vagas para atendimento presencial em Petrolina PE",
+     "lane": 1,
+     "start_s": 10.516,
+     "end_s": 20.785,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 20.786,
+     "end_s": 20.815,
+     "ok": true,
+     "detail": "25 dominios brutos, 1 apos politica, 1 a sondar, 14 duplicados"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 0,
+     "start_s": 14.565,
+     "end_s": 21.394,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja",
+     "lane": 1,
+     "start_s": 20.652,
+     "end_s": 22.094,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente - Petz Shopping Independência",
+     "lane": 2,
+     "start_s": 20.659,
+     "end_s": 22.1,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja 589009 Domingos Ferreira PE",
+     "lane": 4,
+     "start_s": 20.692,
+     "end_s": 22.152,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente - Petz Agamenon",
+     "lane": 5,
+     "start_s": 20.708,
+     "end_s": 22.197,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Gelateria - Recife /PE",
+     "lane": 3,
+     "start_s": 20.685,
+     "end_s": 22.562,
+     "ok": true,
+     "detail": "fit 0.35"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE | PETROLINA / PE",
+     "lane": 7,
+     "start_s": 20.722,
+     "end_s": 22.603,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE DE LOCACAO - RECIFE AERO",
+     "lane": 6,
+     "start_s": 20.73,
+     "end_s": 22.659,
+     "ok": true,
+     "detail": "fit 0.41"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE | RECIFE/PE",
+     "lane": 0,
+     "start_s": 20.718,
+     "end_s": 22.672,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 2,
+     "start_s": 16.37,
+     "end_s": 23.452,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja 588521 Conselh Aguiar Recife (5…",
+     "lane": 1,
+     "start_s": 22.094,
+     "end_s": 23.852,
+     "ok": true,
+     "detail": "fit 0.49"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente CAC",
+     "lane": 2,
+     "start_s": 22.1,
+     "end_s": 23.864,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja (REC)",
+     "lane": 4,
+     "start_s": 22.152,
+     "end_s": 23.918,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja",
+     "lane": 5,
+     "start_s": 22.197,
+     "end_s": 24.083,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja",
+     "lane": 3,
+     "start_s": 22.562,
+     "end_s": 24.905,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja I 585878",
+     "lane": 0,
+     "start_s": 22.672,
+     "end_s": 24.983,
+     "ok": true,
+     "detail": "fit 0.47"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE LOCACAO PV",
+     "lane": 6,
+     "start_s": 22.659,
+     "end_s": 25.005,
+     "ok": true,
+     "detail": "fit 0.53"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja",
+     "lane": 7,
+     "start_s": 22.603,
+     "end_s": 25.014,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E7",
+     "item": "[RMR] ATENDENTE I",
+     "lane": 2,
+     "start_s": 23.864,
+     "end_s": 25.4,
+     "ok": true,
+     "detail": "fit 0.40"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja (508804)",
+     "lane": 1,
+     "start_s": 23.852,
+     "end_s": 25.463,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Loja",
+     "lane": 4,
+     "start_s": 23.918,
+     "end_s": 25.485,
+     "ok": true,
+     "detail": "fit 0.61"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Boa Vista II",
+     "lane": 5,
+     "start_s": 24.083,
+     "end_s": 25.606,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Vitória De Santo Antão",
+     "lane": 7,
+     "start_s": 25.014,
+     "end_s": 26.614,
+     "ok": true,
+     "detail": "fit 0.19"
+    },
+    {
+     "stage": "E7",
+     "item": "ATENDENTE DE LOJA | SHOPPING PLAZA CASA FORTE",
+     "lane": 3,
+     "start_s": 24.905,
+     "end_s": 26.63,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente - Petz Boa Viagem",
+     "lane": 0,
+     "start_s": 24.985,
+     "end_s": 26.728,
+     "ok": true,
+     "detail": "fit 0.57"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente Central de Reservas",
+     "lane": 6,
+     "start_s": 25.005,
+     "end_s": 26.739,
+     "ok": true,
+     "detail": "fit 0.66"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Serra Talhada",
+     "lane": 2,
+     "start_s": 25.4,
+     "end_s": 26.783,
+     "ok": true,
+     "detail": "fit 0.24"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - São Lourenço Da Mata",
+     "lane": 1,
+     "start_s": 25.463,
+     "end_s": 26.817,
+     "ok": true,
+     "detail": "fit 0.21"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Santa Rita",
+     "lane": 4,
+     "start_s": 25.485,
+     "end_s": 26.888,
+     "ok": true,
+     "detail": "fit 0.28"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Santa Cruz Do Capibaribe",
+     "lane": 5,
+     "start_s": 25.607,
+     "end_s": 26.919,
+     "ok": true,
+     "detail": "fit 0.23"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Salgueiro",
+     "lane": 7,
+     "start_s": 26.614,
+     "end_s": 27.928,
+     "ok": true,
+     "detail": "fit 0.25"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Recife",
+     "lane": 3,
+     "start_s": 26.63,
+     "end_s": 27.981,
+     "ok": true,
+     "detail": "fit 0.22"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Palmares",
+     "lane": 2,
+     "start_s": 26.783,
+     "end_s": 28.07,
+     "ok": true,
+     "detail": "fit 0.29"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Olinda",
+     "lane": 1,
+     "start_s": 26.817,
+     "end_s": 28.127,
+     "ok": true,
+     "detail": "fit 0.34"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Petrolina",
+     "lane": 0,
+     "start_s": 26.728,
+     "end_s": 28.134,
+     "ok": true,
+     "detail": "fit 0.24"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Paulista",
+     "lane": 6,
+     "start_s": 26.74,
+     "end_s": 28.14,
+     "ok": true,
+     "detail": "fit 0.37"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Jaboatão Dos Guararapes",
+     "lane": 5,
+     "start_s": 26.919,
+     "end_s": 28.173,
+     "ok": true,
+     "detail": "fit 0.29"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Limoeiro",
+     "lane": 4,
+     "start_s": 26.889,
+     "end_s": 28.197,
+     "ok": true,
+     "detail": "fit 0.20"
+    },
+    {
+     "stage": "E5",
+     "item": "portaldoservidor.ms.gov.br",
+     "lane": 0,
+     "start_s": 20.823,
+     "end_s": 28.549,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (5 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Ipojuca",
+     "lane": 7,
+     "start_s": 27.928,
+     "end_s": 29.104,
+     "ok": true,
+     "detail": "fit 0.22"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Igarassú",
+     "lane": 3,
+     "start_s": 27.981,
+     "end_s": 29.208,
+     "ok": true,
+     "detail": "fit 0.12"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente de Farmácia - Gravatá",
+     "lane": 2,
+     "start_s": 28.071,
+     "end_s": 29.224,
+     "ok": true,
+     "detail": "fit 0.21"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 5,
+     "start_s": 28.173,
+     "end_s": 29.328,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 1,
+     "start_s": 28.127,
+     "end_s": 29.377,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 6,
+     "start_s": 28.14,
+     "end_s": 29.39,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 4,
+     "start_s": 28.197,
+     "end_s": 29.405,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 0,
+     "start_s": 28.134,
+     "end_s": 29.421,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 7,
+     "start_s": 29.104,
+     "end_s": 30.419,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 2,
+     "start_s": 29.224,
+     "end_s": 30.493,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 3,
+     "start_s": 29.208,
+     "end_s": 30.527,
+     "ok": true,
+     "detail": "fit 0.62"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 5,
+     "start_s": 29.328,
+     "end_s": 30.556,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 4,
+     "start_s": 29.406,
+     "end_s": 30.646,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 6,
+     "start_s": 29.39,
+     "end_s": 30.654,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 0,
+     "start_s": 29.421,
+     "end_s": 30.662,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 1,
+     "start_s": 29.377,
+     "end_s": 30.674,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 7,
+     "start_s": 30.419,
+     "end_s": 31.634,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 2,
+     "start_s": 30.493,
+     "end_s": 31.703,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 5,
+     "start_s": 30.556,
+     "end_s": 31.765,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 3,
+     "start_s": 30.527,
+     "end_s": 31.795,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 1,
+     "start_s": 30.674,
+     "end_s": 31.801,
+     "ok": true,
+     "detail": "fit 0.64"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 6,
+     "start_s": 30.654,
+     "end_s": 31.854,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 0,
+     "start_s": 30.662,
+     "end_s": 31.905,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 4,
+     "start_s": 30.647,
+     "end_s": 31.925,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 7,
+     "start_s": 31.634,
+     "end_s": 32.669,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 2,
+     "start_s": 31.704,
+     "end_s": 32.707,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 5,
+     "start_s": 31.765,
+     "end_s": 32.774,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 3,
+     "start_s": 31.795,
+     "end_s": 32.826,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Atendente",
+     "lane": 1,
+     "start_s": 31.801,
+     "end_s": 32.852,
+     "ok": true,
+     "detail": "fit 0.65"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.057,
+     "ms": 1092,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=atendimento+ao+cliente&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: atendimento ao cliente p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 1.149,
+     "ms": 1019,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=atendimento+ao&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 15464,
+     "como": "consulta ao portal Gupy: atendimento ao p1",
+     "achou": {
+      "vagas": 6,
+      "amostra": [
+       "Assistente de Atendimento Part-time - PERNAMBUCO",
+       "AGENTE ATENDIMENTO l AEROPORTO PETROLINA/PE l (EXCLUSIVA PARA PESSOAS…",
+       "Assistente de Atendimento I - Life Center/PE",
+       "Assistente de Atendimento - Exclusivo para PCD - Piedade III"
+      ]
+     }
+    },
+    {
+     "t": 2.17,
+     "ms": 1683,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=assistente+atendimento&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 6982,
+     "como": "consulta ao portal Gupy: assistente atendimento p1",
+     "achou": {
+      "vagas": 3,
+      "amostra": [
+       "Assistente de Atendimento Part-time - PERNAMBUCO",
+       "Assistente de Atendimento I - Life Center/PE",
+       "Assistente de Atendimento - Exclusivo para PCD - Piedade III"
+      ]
+     }
+    },
+    {
+     "t": 3.854,
+     "ms": 1045,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=atendente+experiencia+cliente&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: atendente experiencia cliente p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 4.899,
+     "ms": 1031,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=atendente+experiencia&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: atendente experiencia p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 5.93,
+     "ms": 955,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=atendente&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 35360,
+     "como": "consulta ao portal Gupy: atendente p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Atendente de Loja",
+       "Atendente de Loja 590271 MIN TELES JÚNIOR PE",
+       "Atendente - Petz Shopping Independência",
+       "APRENDIZ DE ATENDENTE DE RESTAURANTE ( CASA CAIADA - OLINDA/PE)"
+      ]
+     }
+    },
+    {
+     "t": 6.931,
+     "ms": 987,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=atendente&limit=12&offset=12&state=Pernambuco",
+     "status": 200,
+     "bytes": 36722,
+     "como": "consulta ao portal Gupy: atendente p2",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "ATENDENTE DE RESTAURANTE II ( SOLEDADE - RECIFE/PE)",
+       "ATENDENTE DE RESTAURANTE II ( SANTO AMARO - RECIFE/PE)",
+       "ATENDENTE DE RESTAURANTE II ( SANTO AMARO - RECIFE/PE)",
+       "ATENDENTE DE RESTAURANTE II ( GRAÇAS - RECIFE/PE)"
+      ]
+     }
+    },
+    {
+     "t": 0.06,
+     "ms": 10417,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+Atendimento+ao+Cliente+Petrolina&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7699
+    },
+    {
+     "t": 0.061,
+     "ms": 10417,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Atendimento+ao+Cliente+Petrolina&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7985
+    },
+    {
+     "t": 10.509,
+     "ms": 1019,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 10.507,
+     "ms": 1027,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 10.505,
+     "ms": 1039,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 10.506,
+     "ms": 1062,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 10.508,
+     "ms": 1409,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=cliente&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 17157,
+     "como": "consulta ao portal Gupy: cliente p1",
+     "achou": {
+      "vagas": 5,
+      "amostra": [
+       "Auxiliar Administrativo - Relacionamento com Cliente",
+       "Especialista de Clientes (708501)",
+       "TECNICO DE SERVICOS AO CLIENTE B2C",
+       "Supervisor Serviços Ao Cliente - Recife"
+      ]
+     }
+    },
+    {
+     "t": 11.568,
+     "ms": 1860,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente",
+     "status": 200,
+     "bytes": 354370,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Atendente em Petrolina | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 17,
+      "links": 51,
+      "amostra": [
+       "Atendente",
+       "Atendente",
+       "Atendente",
+       "Atendente"
+      ]
+     }
+    },
+    {
+     "t": 11.534,
+     "ms": 2859,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-atendente-em-pe/",
+     "status": 200,
+     "bytes": 67817,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE ATENDENTE EM Pernambuco / PE",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 55,
+      "links": 161,
+      "amostra": [
+       "Atendente de Loja",
+       "Atendente - Petz Shopping Independência",
+       "Atendente de Gelateria - Recife /PE",
+       "Atendente de Loja 589009 Domingos Ferreira PE"
+      ]
+     }
+    },
+    {
+     "t": 11.924,
+     "ms": 2670,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=atendente+sac&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: atendente sac p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.544,
+     "ms": 3953,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-atendente-em-petrolina-pe",
+     "status": 200,
+     "bytes": 495226,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Atendente em Petrolina / PE",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 247,
+      "amostra": [
+       "Atendente",
+       "Atendente",
+       "Atendente",
+       "Atendente"
+      ]
+     }
+    },
+    {
+     "t": 14.566,
+     "ms": 1818,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente?Pagina=2",
+     "status": 200,
+     "bytes": 353794,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Atendente",
+       "Atendente",
+       "Atendente",
+       "Atendente"
+      ]
+     }
+    },
+    {
+     "t": 14.595,
+     "ms": 1981,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=atendente+callcenter&limit=12&offset=0&state=Pernambuco",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: atendente callcenter p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 14.763,
+     "ms": 2640,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-atendente-em-pe/2/",
+     "status": 200,
+     "bytes": 69097,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Atendente de Farmácia - Boa Vista II",
+       "ATENDENTE DE LOJA | SHOPPING PLAZA CASA FORTE",
+       "Atendente - Petz Boa Viagem",
+       "Atendente Central de Reservas"
+      ]
+     }
+    },
+    {
+     "t": 16.511,
+     "ms": 1126,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente?Pagina=3",
+     "status": 200,
+     "bytes": 359033,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Atendente",
+       "Atendente",
+       "Atendente",
+       "Atendente"
+      ]
+     }
+    },
+    {
+     "t": 16.379,
+     "ms": 1692,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-atendente-em-petrolina-pe?Page=2",
+     "status": 200,
+     "bytes": 497080,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Atendente",
+       "Atendente",
+       "Atendente",
+       "Atendente"
+      ]
+     }
+    },
+    {
+     "t": 17.492,
+     "ms": 995,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-atendente-em-pe/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 11.529,
+     "ms": 7475,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/atendente/petrolina-pe",
+     "status": 200,
+     "bytes": 180481,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de atendente em Petrolina - PE | Sólides Vagas",
+      "jsonld_vagas": 12,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "Recepcionista de Hotel",
+       "Televendas",
+       "VENDEDOR(A) IMPACTAR BUSINESS",
+       "Líder de Cafeteria"
+      ]
+     }
+    },
+    {
+     "t": 18.492,
+     "ms": 1078,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-atendente-em-pe/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 18.203,
+     "ms": 1638,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-atendente-em-petrolina-pe?Page=3",
+     "status": 200,
+     "bytes": 496390,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Atendente",
+       "Atendente",
+       "Atendente",
+       "Atendente"
+      ]
+     }
+    },
+    {
+     "t": 10.514,
+     "ms": 10142,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+atendimento+ao+cliente+em+Petrolina+PE&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7690
+    },
+    {
+     "t": 10.52,
+     "ms": 10262,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=portal+de+carreiras+atendimento+cliente+Pernambuco&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6420
+    },
+    {
+     "t": 10.516,
+     "ms": 10269,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=empresas+com+vagas+para+atendimento+presencial+em+Petrolina+PE&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7212
+    },
+    {
+     "t": 20.835,
+     "ms": 200,
+     "etapa": "E5",
+     "fonte": "portaldoservidor.ms.gov.br",
+     "url": "http://www.portaldoservidor.ms.gov.br/robots.txt",
+     "status": 302,
+     "bytes": 0,
+     "para": "https://www.portaldoservidor.ms.gov.br/robots.txt"
+    },
+    {
+     "t": 17.762,
+     "ms": 3324,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/atendente-comercial",
+     "status": 200,
+     "bytes": 407792,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Atendente Comercial",
+       "15 Vagas de Atendente",
+       "2 Vagas de Atendente de Balcão",
+       "Atendente de Balcão"
+      ]
+     }
+    },
+    {
+     "t": 20.064,
+     "ms": 2826,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-atendente-em-petrolina-pe?Page=10",
+     "status": 200,
+     "bytes": 496962,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Atendente",
+       "Atendente",
+       "Atendente",
+       "Atendente"
+      ]
+     }
+    },
+    {
+     "t": 21.238,
+     "ms": 1991,
+     "etapa": "E5",
+     "fonte": "portaldoservidor.ms.gov.br",
+     "url": "https://www.portaldoservidor.ms.gov.br/robots.txt",
+     "status": 404,
+     "bytes": 0
+    },
+    {
+     "t": 23.64,
+     "ms": 92,
+     "etapa": "E5",
+     "fonte": "portaldoservidor.ms.gov.br",
+     "url": "http://www.portaldoservidor.ms.gov.br/entrar/login",
+     "status": 302,
+     "bytes": 0,
+     "para": "https://www.portaldoservidor.ms.gov.br/entrar/login"
+    },
+    {
+     "t": 23.229,
+     "ms": 1956,
+     "etapa": "E5",
+     "fonte": "portaldoservidor.ms.gov.br",
+     "url": "https://www.portaldoservidor.ms.gov.br/",
+     "status": 302,
+     "bytes": 0,
+     "para": "https://www.portaldoservidor.ms.gov.br/Entrar/Login"
+    },
+    {
+     "t": 25.185,
+     "ms": 1929,
+     "etapa": "E5",
+     "fonte": "portaldoservidor.ms.gov.br",
+     "url": "https://www.portaldoservidor.ms.gov.br/Entrar/Login",
+     "status": 200,
+     "bytes": 45684,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Portal do Servidor - Produção",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 5,
+      "amostra": []
+     }
+    },
+    {
+     "t": 24.03,
+     "ms": 3088,
+     "etapa": "E5",
+     "fonte": "portaldoservidor.ms.gov.br",
+     "url": "https://www.portaldoservidor.ms.gov.br/entrar/login",
+     "status": 200,
+     "bytes": 45684,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Portal do Servidor - Produção",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 5,
+      "amostra": []
+     }
+    },
+    {
+     "t": 27.409,
+     "ms": 1140,
+     "etapa": "E5",
+     "fonte": "portaldoservidor.ms.gov.br",
+     "url": "https://www.portaldoservidor.ms.gov.br/sitemap.xml",
+     "status": 404,
+     "bytes": 0
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-atendente-em-petrolina-pe",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-atendente-em-pe/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/atendente/petrolina-pe"
+   },
+   "consultas": [
+    {
+     "query": "vagas Atendimento ao Cliente Petrolina",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-goiania",
+       "title": "Vagas de emprego para goiania | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/go/goiania",
+       "title": "Vagas de emprego em Goiania, GO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+       "title": "+ de 4.000 vagas de Vagas em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+       "title": "2.750 vagas de emprego em Goiânia, GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+       "title": "Vagas de Emprego em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+       "title": "Vagas em Goiânia - GO | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%c3%a2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%C3%A2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Atendimento ao Cliente Petrolina",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-call-center-trabalhe-conosco/Petrolina%2C-PE",
+       "title": "Vagas de emprego Call center trabalhe conosco Petrolina, PE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-atendimento-ao-cliente-l-petrolina,-pe-vagas.html",
+       "title": "Vagas: atendimento ao cliente - Petrolina, PE - Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jooble.org/vagas-de-emprego-atendimento/Petrolina%2c-PE",
+       "title": "Vagas de emprego Atendimento Petrolina, PE - Jooble",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-emprego-atendimento+a+clientes-em-petrolina,-pe.aspx",
+       "title": "Vagas de Emprego de atendimento a clientes em Petrolina - PE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-atendimento-a-o-cliente-em-petrolina-em-petrolina-em-petrolina",
+       "title": "Vagas de emprego para atendimento a o cliente em petrolina em petrolina ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-trabalhe-conosco-l-petrolina,-pe-vagas.html",
+       "title": "Vagas de Trabalhe Conosco em Petrolina, PE | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-profissional-atendimento-ao-cliente-em-petrolina,-pe.aspx",
+       "title": "Vagas de Emprego de Profissional de Atendimento ao Cliente em Petrolina ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-atendimento-ao-cliente-em-petrolina-em-petrolina-em-petrolina-em-petrolina-em-petrolina-em-petrolina-em-petrolina",
+       "title": "14 vagas de emprego para atendimento ao cliente em petrolina em ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.jobsora.com/empregos-atendente-de-cliente-petrolina-pe",
+       "title": "Vagas de emprego Atendente de Cliente Petrolina, PE",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/petrolina-profissional-de-atendimento-ao-cliente-vagas-SRCH_IL.0,9_IC2427214_KO10,48.htm",
+       "title": "40 vagas de profissional de atendimento ao cliente – Petrolina, PE ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "vagas atendimento ao cliente em Petrolina PE",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-goiania",
+       "title": "Vagas de emprego para goiania | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/go/goiania",
+       "title": "Vagas de emprego em Goiania, GO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+       "title": "+ de 4.000 vagas de Vagas em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+       "title": "2.750 vagas de emprego em Goiânia, GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+       "title": "Vagas de Emprego em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+       "title": "Vagas em Goiânia - GO | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%c3%a2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%C3%A2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "empresas com vagas para atendimento presencial em Petrolina PE",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://pesquisaempresas.com.br/listas-de-empresas/SP/ribeirao-pires",
+       "title": "Lista de Empresas em Ribeirão Pires (SP)",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.econodata.com.br/maiores-empresas/sp-ribeirao-pires",
+       "title": "50 Maiores Empresas em Ribeirão Pires, SP em 2026 - Econodata",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.econodata.com.br/empresas/sp-ribeirao-pires",
+       "title": "Lista de Empresas em Ribeirão Pires, SP em 2026 - Econodata",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cnpj.biz/empresas/ribeirao-pires-sp/maiores",
+       "title": "Top 20 maiores empresas de Ribeirão Pires/SP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cnpj.biz/empresas/ribeirao-pires-sp",
+       "title": "Lista de empresas em Ribeirão Pires, SP - CNPJ Biz",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br",
+       "title": "Empresas & Negócios",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cnpja.com/municipality/3543303",
+       "title": "Lista de Empresas em Ribeirão Pires, SP | CNPJá",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://empresassaopaulo.com.br/ribeirao-pires",
+       "title": "Empresas em Ribeirao Pires/SP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://maiscnpj.com.br/empresas/sp/ribeirao-pires/bairro/colonia",
+       "title": "Empresas no bairro Colonia, Ribeirão Pires - SP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://listaempresas.com.br/buscar-empresas/sp-ribeirao-pires",
+       "title": "Ribeirão Pires, SP (São Paulo) - Lista Empresas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "portal de carreiras atendimento cliente Pernambuco",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 9,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.nfe.fazenda.gov.br/portal/principal.aspx",
+       "title": "Portal da Nota Fiscal Eletrônica",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://aluno.sereduc.com/",
+       "title": "Portal Acadêmico",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.azure.com/",
+       "title": "Microsoft Azure",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.nfse.gov.br/EmissorNacional/Dashboard",
+       "title": "NFS-e | Portal Contribuinte",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.aquivocepode.com.br/",
+       "title": "Portal Acadêmico - Aqui Você Pode",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "http://www.portaldoservidor.ms.gov.br/entrar/login",
+       "title": "Portal do Servidor - Produção",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.portaldasfinancas.gov.pt/at/html/index.html",
+       "title": "Portal das Finanças",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br",
+       "title": "Empresas & Negócios",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://admin.cloud.microsoft/Adminportal/Home?source=applauncher",
+       "title": "Sign in to your account - Microsoft",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://outlook.office.com/mail/inbox/id/portal.office.com",
+       "title": "Outlook",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-atendente-em-petrolina-pe",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 80,
+      "vagas": 50,
+      "start_s": 16.37,
+      "end_s": 23.452
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-atendente-em-petrolina-pe",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-atendente-em-petrolina-pe",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.504,
+     "e5_end_s": 16.369,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 14.565,
+      "end_s": 21.394
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.506,
+     "e5_end_s": 14.564,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-atendente-em-pe/",
+     "queries": [
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas atendimento ao cliente em Petrolina PE"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 14.759,
+      "end_s": 19.574
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-atendente-em-pe/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-atendente-em-pe/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.506,
+     "e5_end_s": 14.758,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/atendente/petrolina-pe",
+     "queries": [
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas atendimento ao cliente em Petrolina PE"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 12,
+      "vagas": 12,
+      "start_s": 19.363,
+      "end_s": 19.364
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/atendente/petrolina-pe",
+     "detalhe": "12 JobPosting em https://vagas.solides.com.br/vagas/atendente/petrolina-pe",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.509,
+     "e5_end_s": 19.362,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-em-goiania",
+     "queries": [
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "vagas atendimento ao cliente em Petrolina PE",
+      "vagas atendimento ao cliente em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/go/goiania",
+     "queries": [
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas atendimento ao cliente em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/",
+     "queries": [
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "vagas atendimento ao cliente em Petrolina PE",
+      "vagas atendimento ao cliente em Petrolina PE",
+      "vagas atendimento ao cliente em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+     "queries": [
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas atendimento ao cliente em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+     "queries": [
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "vagas atendimento ao cliente em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+     "queries": [
+      "vagas Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "vagas Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "vagas atendimento ao cliente em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jooble.org",
+     "host": "br.jooble.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jooble.org/vagas-de-emprego-call-center-trabalhe-conosco/Petrolina%2C-PE",
+     "queries": [
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 306,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "br.jobsora.com",
+     "host": "br.jobsora.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.jobsora.com/empregos-atendente-de-cliente-petrolina-pe",
+     "queries": [
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 231,
+      "vence": "2027-01-10T09:08:17",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/petrolina-profissional-de-atendimento-ao-cliente-vagas-SRCH_IL.0,9_IC2427214_KO10,48.htm",
+     "queries": [
+      "trabalhe conosco Atendimento ao Cliente Petrolina",
+      "trabalhe conosco Atendimento ao Cliente Petrolina"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "pesquisaempresas.com.br",
+     "host": "pesquisaempresas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pesquisaempresas.com.br/listas-de-empresas/SP/ribeirao-pires",
+     "queries": [
+      "empresas com vagas para atendimento presencial em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 25,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "econodata.com.br",
+     "host": "econodata.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.econodata.com.br/maiores-empresas/sp-ribeirao-pires",
+     "queries": [
+      "empresas com vagas para atendimento presencial em Petrolina PE",
+      "empresas com vagas para atendimento presencial em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 37,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "cnpj.biz",
+     "host": "cnpj.biz",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cnpj.biz/empresas/ribeirao-pires-sp/maiores",
+     "queries": [
+      "empresas com vagas para atendimento presencial em Petrolina PE",
+      "empresas com vagas para atendimento presencial em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 9,
+      "vence": "2027-01-10T01:23:58"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/empresas-e-negocios/pt-br",
+     "queries": [
+      "empresas com vagas para atendimento presencial em Petrolina PE",
+      "portal de carreiras atendimento cliente Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "cnpja.com",
+     "host": "cnpja.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cnpja.com/municipality/3543303",
+     "queries": [
+      "empresas com vagas para atendimento presencial em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 8,
+      "vence": "2027-01-10T01:23:58"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "empresassaopaulo.com.br",
+     "host": "empresassaopaulo.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://empresassaopaulo.com.br/ribeirao-pires",
+     "queries": [
+      "empresas com vagas para atendimento presencial em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "maiscnpj.com.br",
+     "host": "maiscnpj.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://maiscnpj.com.br/empresas/sp/ribeirao-pires/bairro/colonia",
+     "queries": [
+      "empresas com vagas para atendimento presencial em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 5,
+      "vence": "2027-01-10T07:50:59"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "listaempresas.com.br",
+     "host": "listaempresas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://listaempresas.com.br/buscar-empresas/sp-ribeirao-pires",
+     "queries": [
+      "empresas com vagas para atendimento presencial em Petrolina PE"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "nfe.fazenda.gov.br",
+     "host": "nfe.fazenda.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.nfe.fazenda.gov.br/portal/principal.aspx",
+     "queries": [
+      "portal de carreiras atendimento cliente Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 3,
+      "vence": "2027-01-10T01:05:44"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "aluno.sereduc.com",
+     "host": "aluno.sereduc.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://aluno.sereduc.com/",
+     "queries": [
+      "portal de carreiras atendimento cliente Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.azure.com",
+     "host": "portal.azure.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.azure.com/",
+     "queries": [
+      "portal de carreiras atendimento cliente Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 3,
+      "vence": "2027-01-10T01:05:44"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "nfse.gov.br",
+     "host": "nfse.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.nfse.gov.br/EmissorNacional/Dashboard",
+     "queries": [
+      "portal de carreiras atendimento cliente Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 3,
+      "vence": "2027-01-10T01:05:44"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.aquivocepode.com.br",
+     "host": "portal.aquivocepode.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.aquivocepode.com.br/",
+     "queries": [
+      "portal de carreiras atendimento cliente Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portaldoservidor.ms.gov.br",
+     "host": "portaldoservidor.ms.gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "http://www.portaldoservidor.ms.gov.br/entrar/login",
+     "queries": [
+      "portal de carreiras atendimento cliente Pernambuco"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "http://www.portaldoservidor.ms.gov.br/entrar/login",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 5,
+     "e5_start_s": 20.823,
+     "e5_end_s": 28.549,
+     "fonte_valida": false
+    },
+    {
+     "key": "portaldasfinancas.gov.pt",
+     "host": "portaldasfinancas.gov.pt",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.portaldasfinancas.gov.pt/at/html/index.html",
+     "queries": [
+      "portal de carreiras atendimento cliente Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 4,
+      "vence": "2027-01-10T01:05:44"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "admin.cloud.microsoft",
+     "host": "admin.cloud.microsoft",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://admin.cloud.microsoft/Adminportal/Home?source=applauncher",
+     "queries": [
+      "portal de carreiras atendimento cliente Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "outlook.office.com",
+     "host": "outlook.office.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://outlook.office.com/mail/inbox/id/portal.office.com",
+     "queries": [
+      "portal de carreiras atendimento cliente Pernambuco"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Assistente de Atendimento Part-time - PERNAMBUCO",
+     "company": "Selfit Academias",
+     "location": "Recife, Pernambuco",
+     "url": "https://vemserselfit.gupy.io/job/eyJqb2JJZCI6MTI5ODQ5NTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Mais do que uma academia, a Selfit deseja estar conectada à jornada de vida das pessoas. Acreditamos no poder transformador que os exercícios têm, muito além da estética: somos promotores de qualidade de vida, bem-estar e saúde.Em 2012, partindo de uma forte visão empreendedora, nossos fundadores c…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 0,
+     "term": "atendimento ao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.54,
+     "e7_start_s": 2.17,
+     "e7_end_s": 3.667,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.2,
+     "fit_area_adjacente": 0.37,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AGENTE ATENDIMENTO l AEROPORTO PETROLINA/PE l (EXCLUSIVA PARA PESSOAS COM DEFICIÊNCIA)",
+     "company": "Unidas",
+     "location": "Petrolina, Pernambuco",
+     "url": "https://unidas.gupy.io/job/eyJqb2JJZCI6MTI5MDg1NTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A Unidas, integrante do grupo Brookfield, é uma das maiores empresas do setor de mobilidade no Brasil.Conta com cerca de 100 mil ativos entre veículos leves, caminhões, máquinas e equipamentos pesados, e oferece uma plataforma completa de soluções de gestão e locação de veículos, operações e manute…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Petrolina",
+     "new_source": false,
+     "rank": 1,
+     "term": "atendimento ao",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 2.171,
+     "e7_end_s": 3.605,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Assistente de Atendimento I - Life Center/PE",
+     "company": "Selfit Academias",
+     "location": "Caruaru, Pernambuco",
+     "url": "https://vemserselfit.gupy.io/job/eyJqb2JJZCI6MTI0NjA2NjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Mais do que uma academia, a Selfit deseja estar conectada à jornada de vida das pessoas. Acreditamos no poder transformador que os exercícios têm, muito além da estética: somos promotores de qualidade de vida, bem-estar e saúde. Em 2012, partindo de uma forte visão empreendedora, nossos fundadores …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Caruaru",
+     "new_source": false,
+     "rank": 2,
+     "term": "atendimento ao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.45,
+     "e7_start_s": 2.171,
+     "e7_end_s": 3.694,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.49,
+     "fit_nivel_acima": 0.27,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Assistente de Atendimento - Exclusivo para PCD - Piedade III",
+     "company": "Selfit Academias",
+     "location": "Jaboatão dos Guararapes, Pernambuco",
+     "url": "https://vemserselfit.gupy.io/job/eyJqb2JJZCI6MTEyMDA2ODksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Mais do que uma academia, a Selfit deseja estar conectada à jornada de vida das pessoas. Acreditamos no poder transformador que os exercícios têm, muito além da estética: somos promotores de qualidade de vida, bem-estar e saúde.Em 2012, partindo de uma forte visão empreendedora, nossos fundadores c…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Jaboatão dos Guararapes",
+     "new_source": false,
+     "rank": 3,
+     "term": "atendimento ao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.54,
+     "e7_start_s": 2.171,
+     "e7_end_s": 3.709,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.17,
+     "fit_area_adjacente": 0.56,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Consultor (a) de Atendimento e Vendas - Caruaru e Região",
+     "company": "Espaçolaser",
+     "location": "Caruaru, Pernambuco",
+     "url": "https://espacolaser.gupy.io/job/eyJqb2JJZCI6MTExNjEwNjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Irá atuar como Consultor (a) de Unidade garantindo um atendimento de excelência, realizando captação de novos clientes e trazendo fluxo presencial para a unidade.Responsabilidades e atribuições· Recepcionar clientes, esclarecer dúvidas e orientar sobre o preparo para os procedimentos;· Realizar ate…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Caruaru",
+     "new_source": false,
+     "rank": 4,
+     "term": "atendimento ao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 2.171,
+     "e7_end_s": 3.732,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Enfermeiro (a) - Atendimento domiciliar - Recife, PE",
+     "company": "Nossas vagas",
+     "location": "Recife, Pernambuco",
+     "url": "https://vitalwork.gupy.io/job/eyJqb2JJZCI6NTc0MDc1Mywic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Pelo sonho de transformarmos vidas, geramos valor em saúde para as empresas, colaboradores e dependentes.Com responsabilidade, integridade, foco no cliente, inovação, qualidade, resultados e promovendo a diversidade & inclusão, até 2027, seremos referência em saúde baseada em valor e teremos modelo…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 5,
+     "term": "atendimento ao",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.02,
+     "e7_start_s": 2.172,
+     "e7_end_s": 3.643,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Loja",
+     "company": "Brisanet",
+     "location": "Surubim, Pernambuco",
+     "url": "https://brisanet.gupy.io/job/eyJqb2JJZCI6MTI5NjAwODgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos à procura de um(a) Atendente de Loja para efetuar vendas de produtos e serviços do Grupo Brisanet de acordo com as necessidades dos clientes e da empresa. Alémde rentabilizar uma base de clientes e reter clientes em processos de cancelamento.Se você é um profissional atencioso, que encanta …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Surubim",
+     "new_source": false,
+     "rank": 0,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.45,
+     "e7_start_s": 7.927,
+     "e7_end_s": 9.33,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.31,
+     "fit_area_adjacente": 0.65,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente de Loja 590271 MIN TELES JÚNIOR PE",
+     "company": "GPA",
+     "location": "Recife, Pernambuco",
+     "url": "https://gpa.gupy.io/job/eyJqb2JJZCI6MTMwMzUxMzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "No GPA, todos(as) são bem-vindos(as).Fazemos questão de respeitar e conviver bem com pessoas diferentes, o que garante uma excelente troca de experiências.Seus conhecimentos e habilidades vão contribuir para essa operação gigantesca, e cumprir com o nosso propósito: Alimentar Sonhos e Vidas! Respon…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 1,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.46,
+     "e7_start_s": 7.928,
+     "e7_end_s": 9.173,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.15,
+     "fit_area_adjacente": 0.35,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente - Petz Shopping Independência",
+     "company": "Petz",
+     "location": "Recife, Pernambuco",
+     "url": "https://petz.gupy.io/job/eyJqb2JJZCI6MTMwMzI1MzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Aqui na Petz, acreditamos que a pluralidade é a base para um ambiente mais criativo, humano e inovador. Valorizamos as diferenças porque sabemos que elas constroem conexões mais ricas, ideias mais ousadas e resultados mais transformadores.Somos o maior ecossistema pet do Brasil, e isso só é possíve…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 2,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 7.928,
+     "e7_end_s": 9.12,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.33,
+     "fit_area_adjacente": 0.55,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( CASA CAIADA - OLINDA/PE)",
+     "company": "McDonald's Restaurante - Arcos Dorados",
+     "location": "Olinda, Pernambuco",
+     "url": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwMjk2NzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "#A gente vai amar muito se você... 😍🍟 Faz questão de tornar as coisas mais fáceis para as pessoas e adora gerar sorrisos 🍟 Ama contato pessoal e sempre busca oportunidades para interação 🗨🍟 Entende que as necessidades das pessoas são mais importantes do que qualquer tarefa🍟 É comprometido com o bom…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Olinda",
+     "new_source": false,
+     "rank": 3,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.19,
+     "e7_start_s": 7.928,
+     "e7_end_s": 9.09,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ATENDENTE DE RESTAURANTE ( TORRE - RECIFE/PE)",
+     "company": "McDonald's Restaurante - Arcos Dorados",
+     "location": "Recife, Pernambuco",
+     "url": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwMjIwNTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "#A gente vai amar muito se você... 😍🍟 Faz questão de tornar as coisas mais fáceis para as pessoas e adora gerar sorrisos 🍟 Ama contato pessoal e sempre busca oportunidades para interação 🗨🍟 Entende que as necessidades das pessoas são mais importantes do que qualquer tarefa🍟 É comprometido com o bom…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 5,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.45,
+     "e7_start_s": 7.928,
+     "e7_end_s": 9.093,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Gelateria - Recife /PE",
+     "company": "San Paolo Gelato e Café",
+     "location": "Recife, Pernambuco",
+     "url": "https://sanpaologelato.gupy.io/job/eyJqb2JJZCI6MTMwMTYwNTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Já imaginou trabalhar em uma marca 100% brasileira, feita por gente que acredita no sabor das ideias e no poder das conexões?A San Paolo nasceu em Fortaleza e voou longe. Hoje, somos mais de 600 bigodinhos em +70 lojas próprias, de Norte a Sul do Brasil, espalhando afeto e inovação por onde passamo…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 6,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.42,
+     "e7_start_s": 7.928,
+     "e7_end_s": 9.189,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( SOLEDADE - RECIFE/PE)",
+     "company": "McDonald's Restaurante - Arcos Dorados",
+     "location": "Recife, Pernambuco",
+     "url": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwMTMzOTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "#A gente vai amar muito se você... 😍🍟 Faz questão de tornar as coisas mais fáceis para as pessoas e adora gerar sorrisos 🍟 Ama contato pessoal e sempre busca oportunidades para interação 🗨🍟 Entende que as necessidades das pessoas são mais importantes do que qualquer tarefa🍟 É comprometido com o bom…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 7,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.24,
+     "e7_start_s": 7.928,
+     "e7_end_s": 9.216,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ATENDENTE DE RESTAURANTE II ( CENTRO - PETROLINA/PE)",
+     "company": "McDonald's Restaurante - Arcos Dorados",
+     "location": "Petrolina, Pernambuco",
+     "url": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwMTMzMTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "#A gente vai amar muito se você... 😍🍟Responsabilidades e atribuiçõesComo será o seu dia a dia (spoiler: gerar muitos sorrisos faz parte do pacote)!A gente contará com você para as atividades operacionais do restaurante: preparar e montar os pedidos; atendimento ao cliente e, também, garantir que am…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Petrolina",
+     "new_source": false,
+     "rank": 8,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.55,
+     "e7_start_s": 7.929,
+     "e7_end_s": 9.122,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.18,
+     "fit_area_adjacente": 0.61,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "ATENDENTE DE RESTAURANTE II ( SOLEDADE - RECIFE/PE)",
+     "company": "McDonald's Restaurante - Arcos Dorados",
+     "location": "Recife, Pernambuco",
+     "url": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwMTIwMDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "#A gente vai amar muito se você... 😍🍟Responsabilidades e atribuiçõesComo será o seu dia a dia (spoiler: gerar muitos sorrisos faz parte do pacote)!A gente contará com você para as atividades operacionais do restaurante: preparar e montar os pedidos; atendimento ao cliente e, também, garantir que am…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 11,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.47,
+     "e7_start_s": 9.09,
+     "e7_end_s": 10.422,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.16,
+     "fit_area_adjacente": 0.39,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ATENDENTE DE RESTAURANTE II ( SANTO AMARO - RECIFE/PE)",
+     "company": "McDonald's Restaurante - Arcos Dorados",
+     "location": "Recife, Pernambuco",
+     "url": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwMTA4MTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "#A gente vai amar muito se você... 😍🍟Responsabilidades e atribuiçõesComo será o seu dia a dia (spoiler: gerar muitos sorrisos faz parte do pacote)!A gente contará com você para as atividades operacionais do restaurante: preparar e montar os pedidos; atendimento ao cliente e, também, garantir que am…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 13,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.46,
+     "e7_start_s": 9.093,
+     "e7_end_s": 10.386,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.43,
+     "fit_nivel_acima": 0.17,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ATENDENTE DE RESTAURANTE II ( GRAÇAS - RECIFE/PE)",
+     "company": "McDonald's Restaurante - Arcos Dorados",
+     "location": "Recife, Pernambuco",
+     "url": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwMDM4MzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "#A gente vai amar muito se você... 😍🍟Responsabilidades e atribuiçõesComo será o seu dia a dia (spoiler: gerar muitos sorrisos faz parte do pacote)!A gente contará com você para as atividades operacionais do restaurante: preparar e montar os pedidos; atendimento ao cliente e, também, garantir que am…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 15,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.47,
+     "e7_start_s": 9.12,
+     "e7_end_s": 10.463,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.17,
+     "fit_area_adjacente": 0.42,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ATENDENTE DE RESTAURANTE PART TIME ( SANTO AMARO - RECIFE/PE)",
+     "company": "McDonald's Restaurante - Arcos Dorados",
+     "location": "Recife, Pernambuco",
+     "url": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwMDAxOTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Prazer, somos a Arcos Dorados, maior franquia independente do McDonald’s no mundo. Vamos nos conhecer?A gente tem certeza que o McDonald’s você já conhece. Não é à toa. Somos uma das marcas mais amadas do planeta! Agora, você sabia que quem está por trás dessa operação aqui no Brasil é a Arcos Dora…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 16,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.37,
+     "e7_start_s": 9.122,
+     "e7_end_s": 10.466,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( TORRE - RECIFE/PE)",
+     "company": "McDonald's Restaurante - Arcos Dorados",
+     "location": "Recife, Pernambuco",
+     "url": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTI5OTk4MjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "#A gente vai amar muito se você... 😍🍟 Faz questão de tornar as coisas mais fáceis para as pessoas e adora gerar sorrisos 🍟 Ama contato pessoal e sempre busca oportunidades para interação 🗨🍟 Entende que as necessidades das pessoas são mais importantes do que qualquer tarefa🍟 É comprometido com o bom…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 17,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 9.173,
+     "e7_end_s": 10.538,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ATENDENTE DE RESTAURANTE II ( PIEDADE - JABOATAO DOS GUARARAPES/PE)",
+     "company": "McDonald's Restaurante - Arcos Dorados",
+     "location": "Jaboatão dos Guararapes, Pernambuco",
+     "url": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTI5OTg4MjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "#A gente vai amar muito se você... 😍🍟Responsabilidades e atribuiçõesComo será o seu dia a dia (spoiler: gerar muitos sorrisos faz parte do pacote)!A gente contará com você para as atividades operacionais do restaurante: preparar e montar os pedidos; atendimento ao cliente e, também, garantir que am…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Jaboatão dos Guararapes",
+     "new_source": false,
+     "rank": 18,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.41,
+     "e7_start_s": 9.189,
+     "e7_end_s": 10.526,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ATENDENTE DE RESTAURANTE II ( CENTRO - PAULISTA/PE)",
+     "company": "McDonald's Restaurante - Arcos Dorados",
+     "location": "Paulista, Pernambuco",
+     "url": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTI5OTE2NTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "#A gente vai amar muito se você... 😍🍟Responsabilidades e atribuiçõesComo será o seu dia a dia (spoiler: gerar muitos sorrisos faz parte do pacote)!A gente contará com você para as atividades operacionais do restaurante: preparar e montar os pedidos; atendimento ao cliente e, também, garantir que am…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Paulista",
+     "new_source": false,
+     "rank": 22,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.47,
+     "e7_start_s": 9.216,
+     "e7_end_s": 10.548,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.16,
+     "fit_area_adjacente": 0.42,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente CAC",
+     "company": "Foco Aluguel de Carros",
+     "location": "Recife, Pernambuco",
+     "url": "https://aluguefoco.gupy.io/job/eyJqb2JJZCI6MTI5NDgwNzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Sobre a Foco:Há 22 anos, a Foco nasceu de um sonho empreendedor: tornar a locação de carros mais acessível, prática e acolhedora. Começamos com dois veículos e uma vontade enorme de facilitar a vida de quem viaja, com liberdade, conforto e preço justo. A primeira loja surgiu em Recife, e hoje, com …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 23,
+     "term": "atendente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 9.33,
+     "e7_end_s": 10.575,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar Administrativo - Relacionamento com Cliente",
+     "company": "OR",
+     "location": "Recife, Pernambuco",
+     "url": "https://or.gupy.io/job/eyJqb2JJZCI6MTMwNDA4NjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos à procura de um(a) profissional para atuar como Auxiliar Administrativo para integrar a nossa equipe na área de Relacionamento com o Cliente.Buscamos pessoas com visão de futuro, apaixonadas por fazer a diferença e impactar positivamente seus parceiros e equipes. Se você está pronto(a) para…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 0,
+     "term": "cliente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.66,
+     "e7_start_s": 11.924,
+     "e7_end_s": 14.146,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.6,
+     "fit_nivel_acima": 0.31,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Especialista de Clientes (708501)",
+     "company": "GPA",
+     "location": "Recife, Pernambuco",
+     "url": "https://gpa.gupy.io/job/eyJqb2JJZCI6MTMwMzE0NTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "No GPA, todos(as) são bem-vindos(as).Fazemos questão de respeitar e conviver bem com pessoas diferentes, o que garante uma excelente troca de experiências.Seus conhecimentos e habilidades vão contribuir para essa operação gigantesca, e cumprir com o nosso propósito: Alimentar Sonhos e Vidas! Respon…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 1,
+     "term": "cliente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.61,
+     "e7_start_s": 11.926,
+     "e7_end_s": 14.242,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.62,
+     "fit_nivel_acima": 0.61,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "TECNICO DE SERVICOS AO CLIENTE B2C",
+     "company": "Giga+",
+     "location": "Ipojuca, Pernambuco",
+     "url": "https://allohafibra.gupy.io/job/eyJqb2JJZCI6MTI5Mzg0MzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos a GIGA+, uma das principais empresas do setor de telecomunicações do Brasil, especializada em oferecer conexão de fibra óptica de alta qualidade para milhares de clientes em todo o país.Com uma ampla infraestrutura de rede e uma forte presença nacional, seguimos crescendo e conectando pessoas…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Ipojuca",
+     "new_source": false,
+     "rank": 2,
+     "term": "cliente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 11.927,
+     "e7_end_s": 14.561,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.73,
+     "fit_nivel_acima": 0.39,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Supervisor Serviços Ao Cliente - Recife",
+     "company": "Vem Pra Vivo!",
+     "location": "Recife, Pernambuco",
+     "url": "https://areastecnicasvivo.gupy.io/job/eyJqb2JJZCI6MTI5NDA0ODgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Vice-Presidência: VP SERVIÇO AO CLIENTE Diretoria: SERVIÇO AO CLIENTE NE Local de Trabalho: RECIFE-PE Missão : Entregar melhor experiencia aos Clientes, dentro dos SLA e Qualidade. Responsabilidades e atribuiçõesSupervisionar equipes de campo e as atividades de Manutenção e Instalação, garantindo a…",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 3,
+     "term": "cliente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.39,
+     "e7_start_s": 11.927,
+     "e7_end_s": 14.239,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Coordenação de Sucesso do Cliente - CAD",
+     "company": "Rede Damas Educacional",
+     "location": "Recife, Pernambuco",
+     "url": "https://rededamas.gupy.io/job/eyJqb2JJZCI6MTI3ODkwMjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Em consonância com o carisma institucional, herdado pela fundadora da Rede Damas, Me. Agathe Verhelle, o profissional irá desenvolver atividades junto ao time de Comunicação e Marketing, onde através de ações conjuntas e participativas, contribuirá para uma sociedade ética e fraterna. Buscamos uma …",
+     "remote": false,
+     "uf": "Pernambuco",
+     "city": "Recife",
+     "new_source": false,
+     "rank": 4,
+     "term": "cliente",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.41,
+     "e7_start_s": 11.927,
+     "e7_end_s": 14.067,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio em Atendimento ao Cliente",
+     "company": "Logos Teleatendimento e Cobranças LTDA",
+     "location": "Petrolina, PE, BR",
+     "url": "https://logos.vagas.solides.com.br/vaga/qzC6lKtMV8",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Responsabilidades e atribuições Realizar atendimento presencial aos clientes. Receber e atender clientes de forma cortês e amigável. Emitir solicitações de serviços. Fornecer informações precisas sobre produtos, serviços e políticas da empresa. Resolver problemas e reclamações dos clien…",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.22,
+     "e7_start_s": 19.365,
+     "e7_end_s": 20.718,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Cafeteria",
+     "company": "InvestiRH",
+     "location": "Petrolina, PE, BR",
+     "url": "https://investirh.vagas.solides.com.br/vaga/c6ALUJkIY2",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Ensino médio completo; Vivência com atendimento ao cliente; Conhecimento em operação de caixa / PDV; Noções básicas de manipulação de alimentos; Experiência com cafeteria será um diferencial; Disponibilidade para trabalhar em escala de horário shopping.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.64,
+     "e7_start_s": 19.366,
+     "e7_end_s": 20.73,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.65,
+     "fit_nivel_acima": 0.22,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "ATENDENTE BACKUP",
+     "company": "Logos Teleatendimento e Cobranças LTDA",
+     "location": "Petrolina, PE, BR",
+     "url": "https://logos.vagas.solides.com.br/vaga/oqHdMe4Kru",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estamos em busca de atendentes para fazer parte da nossa equipe. Se você é comunicativo(a), proativo(a) e gosta de lidar com pessoas, tem empatia para lidar com diferentes situações essa vaga é para você! O Atendente é responsável por prestar atendimento ao cliente, fornecendo informaçõ…",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 19.366,
+     "e7_end_s": 20.685,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Recepcionista de Hotel",
+     "company": "FLAT PUERTO DEL RIO",
+     "location": "Petrolina, PE, BR",
+     "url": "https://nobilesuitesdelriopnz.vagas.solides.com.br/vaga/959333",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Junior",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.38,
+     "e7_start_s": 19.366,
+     "e7_end_s": 20.659,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Televendas",
+     "company": "InvestiRH",
+     "location": "Petrolina, PE, BR",
+     "url": "https://investirh.vagas.solides.com.br/vaga/ckNqZCp7jX",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Ensino médio completo; Vivência em vendas; Perfil comunicativo, fluente e dominante; Disponibilidade de horário",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.36,
+     "e7_start_s": 19.366,
+     "e7_end_s": 20.652,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "VENDEDOR(A) IMPACTAR BUSINESS",
+     "company": "WORK MED SERVICOS MEDICO HOSPITALAR LTDA",
+     "location": "Petrolina, PE, BR",
+     "url": "https://saudemaster.vagas.solides.com.br/vaga/944692",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.15,
+     "e7_start_s": 19.366,
+     "e7_end_s": 20.708,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Líder de Cafeteria",
+     "company": "InvestiRH",
+     "location": "Petrolina, PE, BR",
+     "url": "https://investirh.vagas.solides.com.br/vaga/yl1YB2CCwu",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Ensino médio ou superior em andamento; Vivência com liderança de equipe em serviços de cafeteria; Prática com fechamento de caixa, escalas de trabalho, etc; Técnica de atendimento ao cliente; Disponibilidade para trabalhar em horário de shopping.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.46,
+     "e7_start_s": 19.366,
+     "e7_end_s": 20.692,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.62,
+     "fit_nivel_acima": 0.18,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Vendedor | Samsonite | Petrolina - PE",
+     "company": "RISOFLORA PERFUMARIA E COSMETICOS LTDA",
+     "location": "Petrolina, PE, BR",
+     "url": "https://grupodinasimao.vagas.solides.com.br/vaga/923821",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.16,
+     "e7_start_s": 19.367,
+     "e7_end_s": 20.722,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "BANCO DE TALENTOS - RECEPCIONISTA DE LOJA(FISCAL) - PETROLINA/PE",
+     "company": "COMERCIAL DRUGSTORE LTDA",
+     "location": "Petrolina, PE, BR",
+     "url": "https://farmaciapermanente.vagas.solides.com.br/vaga/915173",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Responsável por recepcionar, orientar os clientes e controlar os veículos do estacionamento, zelando pelo patrimônio e observando comportamentos e movimentação de pessoas para prevenir perdas, roubos e outras anormalidades. REQUISITOS: Escolaridade: ensino médio completo; Disponibilidad…",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": false,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Recepcionista",
+     "company": "InvestiRH",
+     "location": "Petrolina, PE, BR",
+     "url": "https://investirh.vagas.solides.com.br/vaga/okLYC9P5MP",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Ensino médio completo; Vivência em atendimento ao cliente; Digitação Organização de documentos Digitalização Conferência de documentos",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AUXILIAR DE EXAMES",
+     "company": "HUMANA S HOME CARE LTDA",
+     "location": "Petrolina, PE, BR",
+     "url": "https://humanashomecare.vagas.solides.com.br/vaga/908998",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "VENDEDOR INTERNO",
+     "company": "G R DE ALMEIDA LTDA",
+     "location": "Petrolina, PE, BR",
+     "url": "https://gra.vagas.solides.com.br/vaga/579151",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Desempenha uma série de funções, sua principal responsabilidade é fornecer assistência e suporte aos clientes ou usuários. Um atendente deve cumprimentar os clientes, fornece informações sobre produtos, auxilia na localização de itens desejados e processa transações de compra. Eles tamb…",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "nao_classificada": "teto",
+     "trocada_por_prioridade": true,
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Loja",
+     "company": "Empresa Confidencial",
+     "location": "Surubim, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-loja/surubim-pe/1519335/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Loja em Surubim.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Surubim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 20.652,
+     "e7_end_s": 22.094,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.25,
+     "fit_area_adjacente": 0.57,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente - Petz Shopping Independência",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-petz-shopping-independencia/recife-pe/1518462/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente - Petz Shopping Independência em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 20.659,
+     "e7_end_s": 22.1,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.21,
+     "fit_area_adjacente": 0.52,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente de Gelateria - Recife /PE",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-gelateria-recife-pe/recife-pe/1516334/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Gelateria - Recife /PE em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.35,
+     "e7_start_s": 20.685,
+     "e7_end_s": 22.562,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Loja 589009 Domingos Ferreira PE",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-loja-589009-domingos-ferreira-pe/recife-pe/1507432/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Loja 589009 Domingos Ferreira PE em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 20.692,
+     "e7_end_s": 22.152,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.2,
+     "fit_area_adjacente": 0.53,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente - Petz Agamenon",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-petz-agamenon/recife-pe/1501436/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente - Petz Agamenon em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 20.708,
+     "e7_end_s": 22.197,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.24,
+     "fit_area_adjacente": 0.52,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "ATENDENTE | RECIFE/PE",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-recife-pe/recife-pe/1500960/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ATENDENTE | RECIFE/PE em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 20.718,
+     "e7_end_s": 22.672,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.29,
+     "fit_area_adjacente": 0.55,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "ATENDENTE | PETROLINA / PE",
+     "company": "Empresa Confidencial",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-petrolina-pe/petrolina-pe/1500957/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ATENDENTE | PETROLINA / PE em Petrolina.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 20.722,
+     "e7_end_s": 22.603,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ATENDENTE DE LOCACAO - RECIFE AERO",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-locacao-recife-aero/recife-pe/1499573/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ATENDENTE DE LOCACAO - RECIFE AERO em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.41,
+     "e7_start_s": 20.73,
+     "e7_end_s": 22.659,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Loja 588521 Conselh Aguiar Recife (508804)",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-loja-588521-conselh-aguiar-recife-508804/recife-pe/1498308/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Loja 588521 Conselh Aguiar Recife (508804) em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.49,
+     "e7_start_s": 22.094,
+     "e7_end_s": 23.852,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.48,
+     "fit_nivel_acima": 0.22,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente CAC",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-cac/recife-pe/1496421/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente CAC em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 22.1,
+     "e7_end_s": 23.864,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente de Loja (REC)",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-loja-rec/recife-pe/1492833/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Loja (REC) em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 22.152,
+     "e7_end_s": 23.918,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.24,
+     "fit_area_adjacente": 0.56,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente de Loja",
+     "company": "Empresa Confidencial",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-loja/petrolina-pe/1484784/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Loja em Petrolina.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 22.197,
+     "e7_end_s": 24.083,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.34,
+     "fit_area_adjacente": 0.62,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente de Loja",
+     "company": "Empresa Confidencial",
+     "location": "Camutanga, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-loja/camutanga-pe/1484077/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Loja em Camutanga.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Camutanga",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 22.562,
+     "e7_end_s": 24.905,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.25,
+     "fit_area_adjacente": 0.57,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente de Loja",
+     "company": "Empresa Confidencial",
+     "location": "Taquaritinga do Norte, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-loja/taquaritinga-do-norte-pe/1484076/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Loja em Taquaritinga do Norte.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Taquaritinga do Norte",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 22.603,
+     "e7_end_s": 25.014,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.58,
+     "fit_nivel_acima": 0.29,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "ATENDENTE LOCACAO PV",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-locacao-pv/recife-pe/1481255/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ATENDENTE LOCACAO PV em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.53,
+     "e7_start_s": 22.659,
+     "e7_end_s": 25.005,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.31,
+     "fit_area_adjacente": 0.58,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente de Loja I 585878",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-loja-i-585878/recife-pe/1473434/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Loja I 585878 em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.47,
+     "e7_start_s": 22.672,
+     "e7_end_s": 24.983,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.16,
+     "fit_area_adjacente": 0.43,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Loja (508804)",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-loja-508804/recife-pe/1473413/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Loja (508804) em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 23.852,
+     "e7_end_s": 25.463,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.25,
+     "fit_area_adjacente": 0.52,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "[RMR] ATENDENTE I",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/rmr-atendente-i/recife-pe/1471100/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para [RMR] ATENDENTE I em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.4,
+     "e7_start_s": 23.864,
+     "e7_end_s": 25.4,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Loja",
+     "company": "Empresa Confidencial",
+     "location": "Caruaru, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-loja/caruaru-pe/1465508/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Loja em Caruaru.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Caruaru",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.61,
+     "e7_start_s": 23.918,
+     "e7_end_s": 25.485,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.28,
+     "fit_area_adjacente": 0.58,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente de Farmácia - Boa Vista II",
+     "company": "Empresa Confidencial",
+     "location": "Caruaru, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-boa-vista-ii/caruaru-pe/1465360/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Boa Vista II em Caruaru.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Caruaru",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 24.083,
+     "e7_end_s": 25.606,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ATENDENTE DE LOJA | SHOPPING PLAZA CASA FORTE",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-loja-shopping-plaza-casa-forte/recife-pe/1461984/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ATENDENTE DE LOJA | SHOPPING PLAZA CASA FORTE em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 24.905,
+     "e7_end_s": 26.63,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.25,
+     "fit_area_adjacente": 0.55,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente - Petz Boa Viagem",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-petz-boa-viagem/recife-pe/1460810/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente - Petz Boa Viagem em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.57,
+     "e7_start_s": 24.985,
+     "e7_end_s": 26.728,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.22,
+     "fit_area_adjacente": 0.5,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente Central de Reservas",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-central-de-reservas/recife-pe/1458835/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente Central de Reservas em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.66,
+     "e7_start_s": 25.005,
+     "e7_end_s": 26.739,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.38,
+     "fit_area_adjacente": 0.62,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente de Farmácia - Vitória De Santo Antão",
+     "company": "Empresa Confidencial",
+     "location": "Vitória de Santo Antão, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-vitoria-de-santo-antao/vitoria-de-santo-antao-pe/1455741/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Vitória De Santo Antão em Vitória de Santo Antão.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Vitória de Santo Antão",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.19,
+     "e7_start_s": 25.014,
+     "e7_end_s": 26.614,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Serra Talhada",
+     "company": "Empresa Confidencial",
+     "location": "Serra Talhada, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-serra-talhada/serra-talhada-pe/1455670/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Serra Talhada em Serra Talhada.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Serra Talhada",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.24,
+     "e7_start_s": 25.4,
+     "e7_end_s": 26.783,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - São Lourenço Da Mata",
+     "company": "Empresa Confidencial",
+     "location": "São Lourenço da Mata, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-sao-lourenco-da-mata/sao-lourenco-da-mata-pe/1455642/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - São Lourenço Da Mata em São Lourenço da Mata.",
+     "remote": false,
+     "uf": "PE",
+     "city": "São Lourenço da Mata",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.21,
+     "e7_start_s": 25.463,
+     "e7_end_s": 26.817,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Santa Rita",
+     "company": "Empresa Confidencial",
+     "location": "Serra Talhada, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-santa-rita/serra-talhada-pe/1455607/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Santa Rita em Serra Talhada.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Serra Talhada",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.28,
+     "e7_start_s": 25.485,
+     "e7_end_s": 26.889,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Santa Cruz Do Capibaribe",
+     "company": "Empresa Confidencial",
+     "location": "Santa Cruz do Capibaribe, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-santa-cruz-do-capibaribe/santa-cruz-do-capibaribe-pe/1455596/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Santa Cruz Do Capibaribe em Santa Cruz do Capibaribe.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Santa Cruz do Capibaribe",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.23,
+     "e7_start_s": 25.607,
+     "e7_end_s": 26.919,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Salgueiro",
+     "company": "Empresa Confidencial",
+     "location": "Salgueiro, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-salgueiro/salgueiro-pe/1455589/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Salgueiro em Salgueiro.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Salgueiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.25,
+     "e7_start_s": 26.614,
+     "e7_end_s": 27.928,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Recife",
+     "company": "Empresa Confidencial",
+     "location": "Recife, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-recife/recife-pe/1455563/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Recife em Recife.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Recife",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.22,
+     "e7_start_s": 26.63,
+     "e7_end_s": 27.981,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Petrolina",
+     "company": "Empresa Confidencial",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-petrolina/petrolina-pe/1455514/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Petrolina em Petrolina.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.24,
+     "e7_start_s": 26.728,
+     "e7_end_s": 28.134,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Paulista",
+     "company": "Empresa Confidencial",
+     "location": "Paulista, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-paulista/paulista-pe/1455505/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Paulista em Paulista.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Paulista",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.37,
+     "e7_start_s": 26.74,
+     "e7_end_s": 28.14,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Palmares",
+     "company": "Empresa Confidencial",
+     "location": "Palmares, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-palmares/palmares-pe/1455481/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Palmares em Palmares.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Palmares",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.29,
+     "e7_start_s": 26.783,
+     "e7_end_s": 28.07,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Olinda",
+     "company": "Empresa Confidencial",
+     "location": "Olinda, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-olinda/olinda-pe/1455473/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Olinda em Olinda.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Olinda",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.34,
+     "e7_start_s": 26.817,
+     "e7_end_s": 28.127,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Limoeiro",
+     "company": "Empresa Confidencial",
+     "location": "Limoeiro, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-limoeiro/limoeiro-pe/1455402/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Limoeiro em Limoeiro.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Limoeiro",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.2,
+     "e7_start_s": 26.889,
+     "e7_end_s": 28.197,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Jaboatão Dos Guararapes",
+     "company": "Empresa Confidencial",
+     "location": "Jaboatão dos Guararapes, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-jaboatao-dos-guararapes/jaboatao-dos-guararapes-pe/1455359/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Jaboatão Dos Guararapes em Jaboatão dos Guararapes.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Jaboatão dos Guararapes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.29,
+     "e7_start_s": 26.919,
+     "e7_end_s": 28.173,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Ipojuca",
+     "company": "Empresa Confidencial",
+     "location": "Ipojuca, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-ipojuca/ipojuca-pe/1455321/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Ipojuca em Ipojuca.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Ipojuca",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.22,
+     "e7_start_s": 27.928,
+     "e7_end_s": 29.104,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Igarassú",
+     "company": "Empresa Confidencial",
+     "location": "Igarassu, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-igarassu/igarassu-pe/1455308/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Igarassú em Igarassu.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Igarassu",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.12,
+     "e7_start_s": 27.981,
+     "e7_end_s": 29.208,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Farmácia - Gravatá",
+     "company": "Empresa Confidencial",
+     "location": "Gravatá, PE, BR",
+     "url": "https://www.melhoresempregos.com/vaga/atendente-de-farmacia-gravata/gravata-pe/1455278/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Atendente de Farmácia - Gravatá em Gravatá.",
+     "remote": false,
+     "uf": "PE",
+     "city": "Gravatá",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.21,
+     "e7_start_s": 28.071,
+     "e7_end_s": 29.224,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente",
+     "company": "Investirh",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13817359",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 28.127,
+     "e7_end_s": 29.377,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Gelôh Açaí E Sorvetes",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13803008",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 28.134,
+     "e7_end_s": 29.421,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Saboreie Doces & Salgados",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13742435",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 28.14,
+     "e7_end_s": 29.39,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.57,
+     "fit_nivel_acima": 0.43,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente",
+     "company": "Radiola",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13723641",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 28.173,
+     "e7_end_s": 29.328,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Empresa Confidencial",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13713411",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.73,
+     "e7_start_s": 28.197,
+     "e7_end_s": 29.405,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Serve Bem Supermercado",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13661905",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 29.104,
+     "e7_end_s": 30.419,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Admin",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13627022",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.62,
+     "e7_start_s": 29.208,
+     "e7_end_s": 30.527,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.49,
+     "fit_area_adjacente": 0.6,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente",
+     "company": "Conectarh",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13570065",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.73,
+     "e7_start_s": 29.224,
+     "e7_end_s": 30.493,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Investir Rh",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13459287",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 29.328,
+     "e7_end_s": 30.556,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.61,
+     "fit_nivel_acima": 0.53,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente",
+     "company": "Bolo Mania",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13347768",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 29.377,
+     "e7_end_s": 30.674,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Conveniência Pedra Linda",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13347697",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 29.39,
+     "e7_end_s": 30.654,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.51,
+     "fit_area_adjacente": 0.57,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente",
+     "company": "Dr. Farol",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13347687",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.73,
+     "e7_start_s": 29.406,
+     "e7_end_s": 30.646,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Dulce Café",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13299014",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 29.421,
+     "e7_end_s": 30.662,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Thais Alves Institute",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13298994",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 30.419,
+     "e7_end_s": 31.634,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.48,
+     "fit_area_adjacente": 0.59,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente",
+     "company": "Tortteria Suíça",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13159457",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 30.493,
+     "e7_end_s": 31.703,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Mercadinho Chagas",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13159433",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 30.527,
+     "e7_end_s": 31.795,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Pastelândia",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/13133565",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 30.556,
+     "e7_end_s": 31.765,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Nin Soft",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/12940640",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 30.647,
+     "e7_end_s": 31.925,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Gercino Coelho",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/12785833",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.73,
+     "e7_start_s": 30.654,
+     "e7_end_s": 31.854,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Gollog",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/12679487",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 30.662,
+     "e7_end_s": 31.905,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Bodega Dos Paes",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/12590003",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.64,
+     "e7_start_s": 30.674,
+     "e7_end_s": 31.801,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.49,
+     "fit_area_adjacente": 0.54,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente",
+     "company": "Mercadinho Econômico",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/12443466",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 31.634,
+     "e7_end_s": 32.669,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Papelarte",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/12315436",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 31.704,
+     "e7_end_s": 32.707,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Mundo Do Real Variedades",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/12241095",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 31.765,
+     "e7_end_s": 32.774,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente",
+     "company": "Farmácia Canaã",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-petrolina-pe/atendente/12241070",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 31.795,
+     "e7_end_s": 32.826,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Atendente Comercial",
+     "company": "Napule Gelato Artesanal",
+     "location": "Cuiabá, MT, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-cuiaba-mt/atendente-comercial/12318630",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MT",
+     "city": "Cuiabá",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "15 Vagas de Atendente",
+     "company": "Jerei Resto",
+     "location": "Fortaleza, CE, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-fortaleza-ce/atendente/13780609",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "CE",
+     "city": "Fortaleza",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "2 Vagas de Atendente de Balcão",
+     "company": "Fabrica Di Chocolate",
+     "location": "Curitiba, PR, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-curitiba-pr/atendente-de-balcao/13792195",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "PR",
+     "city": "Curitiba",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente de Balcão",
+     "company": "Cl Recrutamento E Seleção",
+     "location": "Contagem, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-contagem-mg/atendente-de-balcao/13786733",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Contagem",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente",
+     "company": "Serafas",
+     "location": "Cuiabá, MT, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-cuiaba-mt/atendente/13775207",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MT",
+     "city": "Cuiabá",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "incompativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente",
+     "company": "Mestre Das Coxinha Ba",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-petrolina-pe/atendente/6161997",
+     "source": "bne.com.br",
+     "snippet": "Funções Atendimento ao Cliente Fritar salgados Preparar sucos Organização e limpeza Controle de estoque. </u",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.65,
+     "e7_start_s": 31.801,
+     "e7_end_s": 32.852,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.25,
+     "fit_area_adjacente": 0.55,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Atendente",
+     "company": "Magrella Bolos",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-petrolina-pe/atendente/5305896",
+     "source": "bne.com.br",
+     "snippet": "Temos vaga para atendente! Pré-requisitos: Com experiência ser que seja proativa que goste de vendas e de pessoas salário + comissão + ajuda de custo (média salarial 2 mil rea",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente",
+     "company": "Frigocarne Petrolina",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-petrolina-pe/atendente/5305906",
+     "source": "bne.com.br",
+     "snippet": "Atendente vendedor para frigocarne petrolina. Requisitos: Boa comunicação escuta ativa e persuasão resiliência, negociação ser proativa gostar de desafios ter perfil para trabalha",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Atendente",
+     "company": "Açaí Grau",
+     "location": "Petrolina, PE, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-comercio-em-petrolina-pe/atendente/5224052",
+     "source": "bne.com.br",
+     "snippet": "Estamos em busca de 4 atendentes de loja para integrar nossa equipe e proporcionar a melhor experiência aos nossos clientes! Se você é ágil e gosta de trabalhar com o público, essa",
+     "remote": false,
+     "uf": "PE",
+     "city": "Petrolina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "nao_classificada": "teto",
+     "classificada": false,
+     "modo_local": "compativel",
+     "fit_class": null,
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 28,
+    "pos_filtro": 5,
+    "sondados": 5,
+    "em_espera": 0,
+    "aceitos": 4,
+    "aceitos_com_vagas": 4,
+    "vagas_e3a": 35,
+    "vagas_e6": 152,
+    "vagas_coletadas": 187,
+    "vagas_unicas": 112,
+    "classificadas": 100,
+    "relevantes": 25,
+    "borderline": 30,
+    "banco_talentos": 1,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 25,
+    "relevantes_incompativeis": 0,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 12,
+    "duplicadas_titulo_cidade": 0,
+    "rebaixadas_patamar": 0,
+    "relevantes_fonte_nova": 22,
+    "duplicados": 43,
+    "ignorados_politica": 6,
+    "ignorados_ranking": 12,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 7,
+    "consultas_degradadas": 4,
+    "fontes_aprendidas": {
+     "usadas": 0,
+     "chaves": [],
+     "com_vagas": 0,
+     "relevantes": 0,
+     "compativeis": 0
+    },
+    "fontes_gravadas": [
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 29.421,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.001333,
+     "compativeis_fim_trabalho": 25,
+     "fim_trabalho_s": 32.852,
+     "trocas_teto": 4,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 80,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      25,
+      0,
+      1,
+      0,
+      30
+     ],
+     "total": 56,
+     "usd": 0.00146,
+     "duracao_s": 12.08,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 74178,
+    "usd": 0.003115,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 10.504,
+    "primeira_fonte_aceita_s": 14.564,
+    "primeira_vaga_relevante_s": 3.605,
+    "fim_s": 29.421,
+    "fase2_fim_s": 44.951
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 10,
+     "E3b": 5,
+     "E5": 15,
+     "E6": 9
+    },
+    "total": 39
+   },
+   "alucinacao": {
+    "employers_plano": 5,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 5,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1523.5,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

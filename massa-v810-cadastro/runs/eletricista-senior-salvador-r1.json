@@ -1,0 +1,5343 @@
+{
+ "gerado_em": "2026-12-17T09:52:11",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": false,
+  "sem_prioridade_area": true,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 46328,
+  "usd": 0.001946,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "eletricista-senior-salvador#rodada 1",
+   "nicho": "eletricista-senior-salvador",
+   "run": "rodada 1",
+   "titulo": "eletricista-senior-salvador",
+   "profile": {
+    "area": "Eletricista",
+    "nivel": "SENIOR",
+    "modo": "PRESENCIAL",
+    "local": "Salvador, BA",
+    "uf": "BA",
+    "cidade": "Salvador",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "electrician industrial",
+     "electrician maintenance"
+    ],
+    "web_queries": [
+     "vagas eletricista especialista Salvador BA",
+     "empresas que contratam eletricistas em Salvador Bahia",
+     "portais de emprego eletricista nível senior Bahia"
+    ],
+    "employers": [
+     {
+      "name": "Petrobras",
+      "domain_hint": "petrobras.com.br"
+     },
+     {
+      "name": "Eletrobras",
+      "domain_hint": "eletrobras.com.br"
+     },
+     {
+      "name": "Odebrecht",
+      "domain_hint": "odebrecht.com"
+     },
+     {
+      "name": "Weg",
+      "domain_hint": "weg.net"
+     },
+     {
+      "name": "Siemens Brasil",
+      "domain_hint": "new.siemens.com/br/pt.html"
+     },
+     {
+      "name": "Energisa",
+      "domain_hint": "energisa.com.br"
+     }
+    ],
+    "familias_adjacentes": [
+     "Mecânico",
+     "Técnico em Automação",
+     "Técnico em Manutenção",
+     "Técnico Eletrônico"
+    ],
+    "source_types": [
+     "sites corporativos",
+     "portais de emprego especializados",
+     "associações profissionais"
+    ],
+    "terms_pt": [
+     "eletricista",
+     "eletricista industrial",
+     "eletricista automação",
+     "eletricista manutenção",
+     "eletricista obras",
+     "eletricista elétrica",
+     "eletricista residencial",
+     "eletricista predial",
+     "eletricista de instrumentação",
+     "eletricista de rede"
+    ],
+    "terms_pt_prioritarios": [
+     "eletricista",
+     "eletricista industrial",
+     "eletricista automação",
+     "eletricista manutenção"
+    ],
+    "terms_pt_reserva": [
+     "eletricista obras",
+     "eletricista elétrica",
+     "eletricista residencial",
+     "eletricista predial",
+     "eletricista de instrumentação",
+     "eletricista de rede"
+    ],
+    "terms_cache": [],
+    "terms_curados": [
+     "eletricista"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 1,
+    "gupy_por_termo": {
+     "eletricista": {
+      "vagas": 20,
+      "relevantes": 11
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 3,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.063,
+     "end_s": 0.095,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 1 curados), 6 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "eletricista p1",
+     "lane": 0,
+     "start_s": 0.059,
+     "end_s": 1.115,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 20",
+     "filtros": {
+      "jobName": "eletricista",
+      "offset": 0,
+      "state": "Bahia"
+     },
+     "total_api": 20,
+     "vagas": [
+      {
+       "t": "Eletricista | Afya Faculdade De Ciências Médicas Itabuna",
+       "e": "Afya",
+       "l": "Itabuna, Bahia",
+       "nova": true
+      },
+      {
+       "t": "BATTRE | Eletricista",
+       "e": "Regional Nordeste | Grupo Solví",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista | Hospital Aliança",
+       "e": "Rede D'Or",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista Veicular | Salvador",
+       "e": "Somos todos Guanabara",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "ELETRICISTA [PARA PESSOA COM OU SEM DEFICIENCIA]",
+       "e": "Fundação José Silveira",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista Automotivo – Linha Leve e Pesada",
+       "e": "LG SOLUCOES HUMANAS",
+       "l": "Eunápolis, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista | Hospital São Rafael",
+       "e": "Rede D'Or",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "ELETRICISTA II (Automotivo Diesel)",
+       "e": "Rodobens",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Auxiliar de Eletricista",
+       "e": "Santa Colomba",
+       "l": "Cocos, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista I | Simões Filho | BA",
+       "e": "Tecnogera Geradores",
+       "l": "Simões Filho, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista de Manutenção - Divisão 11",
+       "e": "BYD Brasil",
+       "l": "Camaçari, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista",
+       "e": "ALLOS",
+       "l": "Salvador, Bahia",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E3a",
+     "item": "eletricista p2",
+     "lane": 0,
+     "start_s": 1.115,
+     "end_s": 2.089,
+     "ok": true,
+     "detail": "8 vagas (8 novas), total na API 20",
+     "filtros": {
+      "jobName": "eletricista",
+      "offset": 12,
+      "state": "Bahia"
+     },
+     "total_api": 20,
+     "vagas": [
+      {
+       "t": "Eletricista de Manutenção - Unidade Uruguai",
+       "e": "Atento Brasil",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista | Regional BA",
+       "e": "Rede D'Or",
+       "l": "Lauro de Freitas, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista Automotivo I",
+       "e": "Santa Colomba",
+       "l": "Cocos, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista de Veículos Pesados (VCA) | Novo Horizonte",
+       "e": "Viação Novo Horizonte",
+       "l": "Vitória da Conquista, Bahia",
+       "nova": true
+      },
+      {
+       "t": "ELETRICISTA DE AUTOS",
+       "e": "CS Brasil",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista | Lauro de Freitas | Aeroporto",
+       "e": "Rede D'Or",
+       "l": "Lauro de Freitas, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Eletricista I | Salvador",
+       "e": "Wilson Sons",
+       "l": "Salvador, Bahia",
+       "nova": true
+      },
+      {
+       "t": "Banco de Talentos ELETRICISTA DE LINHA VIVA TRANSMISSÃO I - BA",
+       "e": "Energisa",
+       "l": "Bahia",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Hospital Aliança",
+     "lane": 2,
+     "start_s": 2.095,
+     "end_s": 3.416,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Hospital São Rafael",
+     "lane": 3,
+     "start_s": 2.095,
+     "end_s": 3.417,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "BATTRE | Eletricista",
+     "lane": 0,
+     "start_s": 2.094,
+     "end_s": 3.44,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Automotivo – Linha Leve e Pesada",
+     "lane": 4,
+     "start_s": 2.095,
+     "end_s": 3.475,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA [PARA PESSOA COM OU SEM DEFICIENCIA]",
+     "lane": 5,
+     "start_s": 2.095,
+     "end_s": 3.484,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA II (Automotivo Diesel)",
+     "lane": 7,
+     "start_s": 2.096,
+     "end_s": 3.487,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Afya Faculdade De Ciências Médicas …",
+     "lane": 1,
+     "start_s": 2.094,
+     "end_s": 3.496,
+     "ok": true,
+     "detail": "fit 0.57"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Veicular | Salvador",
+     "lane": 6,
+     "start_s": 2.095,
+     "end_s": 3.513,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista I | Simões Filho | BA",
+     "lane": 3,
+     "start_s": 3.418,
+     "end_s": 4.732,
+     "ok": true,
+     "detail": "fit 0.34"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Eletricista",
+     "lane": 2,
+     "start_s": 3.416,
+     "end_s": 4.763,
+     "ok": true,
+     "detail": "fit 0.12"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 4,
+     "start_s": 3.475,
+     "end_s": 4.78,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção - Divisão 11",
+     "lane": 0,
+     "start_s": 3.44,
+     "end_s": 4.783,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Automotivo I",
+     "lane": 1,
+     "start_s": 3.496,
+     "end_s": 4.875,
+     "ok": true,
+     "detail": "fit 0.45"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção - Unidade Uruguai",
+     "lane": 5,
+     "start_s": 3.484,
+     "end_s": 4.88,
+     "ok": true,
+     "detail": "fit 0.80"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Veículos Pesados (VCA) | Novo Hori…",
+     "lane": 6,
+     "start_s": 3.513,
+     "end_s": 4.914,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Regional BA",
+     "lane": 7,
+     "start_s": 3.487,
+     "end_s": 4.922,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Lauro de Freitas | Aeroporto",
+     "lane": 2,
+     "start_s": 4.763,
+     "end_s": 5.679,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista I | Salvador",
+     "lane": 4,
+     "start_s": 4.78,
+     "end_s": 5.683,
+     "ok": true,
+     "detail": "fit 0.22"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA DE AUTOS",
+     "lane": 3,
+     "start_s": 4.732,
+     "end_s": 5.715,
+     "ok": true,
+     "detail": "fit 0.65"
+    },
+    {
+     "stage": "E7",
+     "item": "Banco de Talentos ELETRICISTA DE LINHA VIVA TRANS…",
+     "lane": 0,
+     "start_s": 4.783,
+     "end_s": 5.832,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Eletricista Salvador",
+     "lane": 1,
+     "start_s": 0.065,
+     "end_s": 10.161,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas sênior Eletricista Salvador",
+     "lane": 0,
+     "start_s": 0.064,
+     "end_s": 10.179,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 10.18,
+     "end_s": 10.195,
+     "ok": true,
+     "detail": "16 dominios brutos, 4 apos politica, 4 a sondar, 11 duplicados"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 10.195,
+     "end_s": 10.198,
+     "ok": true,
+     "detail": "16 dominios brutos, 0 apos politica, 0 a sondar, 21 duplicados"
+    },
+    {
+     "stage": "E5",
+     "item": "melhoresempregos.com",
+     "lane": 2,
+     "start_s": 10.206,
+     "end_s": 12.55,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 10.2,
+     "end_s": 13.284,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 0,
+     "start_s": 10.199,
+     "end_s": 14.079,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 10.207,
+     "end_s": 14.322,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 3,
+     "start_s": 14.323,
+     "end_s": 14.323,
+     "ok": true,
+     "detail": "OK: 3 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "BANCO DE TALENTOS - Construção Civil",
+     "lane": 0,
+     "start_s": 14.324,
+     "end_s": 15.435,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA",
+     "lane": 1,
+     "start_s": 14.324,
+     "end_s": 15.437,
+     "ok": true,
+     "detail": "fit 0.27"
+    },
+    {
+     "stage": "E7",
+     "item": "Engenheiro Eletricista Sênior",
+     "lane": 2,
+     "start_s": 14.324,
+     "end_s": 15.453,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E6",
+     "item": "melhoresempregos.com",
+     "lane": 0,
+     "start_s": 12.551,
+     "end_s": 16.369,
+     "ok": true,
+     "detail": "OK: 40 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA DE MANUTENCAO INDUSTRIAL II",
+     "lane": 0,
+     "start_s": 16.373,
+     "end_s": 17.718,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção de LT I - Piatã/BA",
+     "lane": 2,
+     "start_s": 16.374,
+     "end_s": 17.725,
+     "ok": true,
+     "detail": "fit 0.36"
+    },
+    {
+     "stage": "E6",
+     "item": "trabalhabrasil.com.br",
+     "lane": 1,
+     "start_s": 13.285,
+     "end_s": 17.788,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Predial Nível III",
+     "lane": 3,
+     "start_s": 16.374,
+     "end_s": 17.795,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção - Divisão 11",
+     "lane": 4,
+     "start_s": 16.374,
+     "end_s": 17.798,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA DE MANUTENÇÃO",
+     "lane": 5,
+     "start_s": 16.374,
+     "end_s": 17.832,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção - Unidade Uruguai",
+     "lane": 6,
+     "start_s": 16.374,
+     "end_s": 17.846,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção de LT I - Feira de Sant…",
+     "lane": 7,
+     "start_s": 16.374,
+     "end_s": 17.854,
+     "ok": true,
+     "detail": "fit 0.45"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA MANUTENCAO INDUSTRIAL I",
+     "lane": 1,
+     "start_s": 16.373,
+     "end_s": 17.866,
+     "ok": true,
+     "detail": "fit 0.42"
+    },
+    {
+     "stage": "E7",
+     "item": "Pessoa Eletricista Industrial I",
+     "lane": 0,
+     "start_s": 17.718,
+     "end_s": 18.938,
+     "ok": true,
+     "detail": "fit 0.18"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção I - Candeias/BA",
+     "lane": 2,
+     "start_s": 17.725,
+     "end_s": 18.961,
+     "ok": true,
+     "detail": "fit 0.15"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção de LT I - Feira de Sant…",
+     "lane": 3,
+     "start_s": 17.795,
+     "end_s": 19.066,
+     "ok": true,
+     "detail": "fit 0.51"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Industrial II",
+     "lane": 4,
+     "start_s": 17.798,
+     "end_s": 19.186,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Agrícola - Fazenda Paladino",
+     "lane": 7,
+     "start_s": 17.854,
+     "end_s": 19.217,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista | Afya Faculdade De Ciências Médicas …",
+     "lane": 5,
+     "start_s": 17.832,
+     "end_s": 19.237,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "BATTRE | Eletricista",
+     "lane": 6,
+     "start_s": 17.846,
+     "end_s": 19.291,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Veicular | Salvador",
+     "lane": 1,
+     "start_s": 17.866,
+     "end_s": 19.315,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E3b",
+     "item": "portais de emprego eletricista nível senior Bahia",
+     "lane": 2,
+     "start_s": 10.215,
+     "end_s": 20.27,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "empresas que contratam eletricistas em Salvador Bahia",
+     "lane": 1,
+     "start_s": 10.214,
+     "end_s": 20.282,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas eletricista especialista Salvador BA",
+     "lane": 0,
+     "start_s": 10.209,
+     "end_s": 20.291,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 20.292,
+     "end_s": 20.303,
+     "ok": true,
+     "detail": "24 dominios brutos, 1 apos politica, 1 a sondar, 16 duplicados"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 2,
+     "start_s": 18.961,
+     "end_s": 20.312,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA [PARA PESSOA COM OU SEM DEFICIENCIA]",
+     "lane": 0,
+     "start_s": 18.938,
+     "end_s": 20.351,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Linha de Transmissão II - Medeiros Ne…",
+     "lane": 3,
+     "start_s": 19.066,
+     "end_s": 20.416,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "bb72 ELETRICISTA",
+     "lane": 4,
+     "start_s": 19.187,
+     "end_s": 20.535,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Eletricista",
+     "lane": 7,
+     "start_s": 19.217,
+     "end_s": 20.633,
+     "ok": true,
+     "detail": "fit 0.11"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA II (Automotivo Diesel)",
+     "lane": 5,
+     "start_s": 19.237,
+     "end_s": 20.644,
+     "ok": true,
+     "detail": "fit 0.72"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista PL - Fazenda Palmares - BA",
+     "lane": 1,
+     "start_s": 19.315,
+     "end_s": 20.672,
+     "ok": true,
+     "detail": "fit 0.12"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista I | Simões Filho | BA",
+     "lane": 6,
+     "start_s": 19.291,
+     "end_s": 20.77,
+     "ok": true,
+     "detail": "fit 0.11"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 2,
+     "start_s": 20.312,
+     "end_s": 21.602,
+     "ok": true,
+     "detail": "fit 0.65"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista I",
+     "lane": 3,
+     "start_s": 20.416,
+     "end_s": 21.647,
+     "ok": true,
+     "detail": "fit 0.11"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA I",
+     "lane": 0,
+     "start_s": 20.351,
+     "end_s": 21.727,
+     "ok": true,
+     "detail": "fit 0.16"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA FERISTA - PAULO AFONSO",
+     "lane": 4,
+     "start_s": 20.535,
+     "end_s": 21.849,
+     "ok": true,
+     "detail": "fit 0.52"
+    },
+    {
+     "stage": "E7",
+     "item": "Sotero Ambiental | Eletricista Autos",
+     "lane": 5,
+     "start_s": 20.644,
+     "end_s": 22.104,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Automotivo I",
+     "lane": 7,
+     "start_s": 20.633,
+     "end_s": 22.119,
+     "ok": true,
+     "detail": "fit 0.27"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Veículos Pesados (VCA) | Novo Hori…",
+     "lane": 1,
+     "start_s": 20.672,
+     "end_s": 22.154,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista Agrícola - Fazenda Parceiro",
+     "lane": 6,
+     "start_s": 20.77,
+     "end_s": 22.25,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 2,
+     "start_s": 21.602,
+     "end_s": 22.841,
+     "ok": true,
+     "detail": "fit 0.73"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA | CAMAÇARI-BA",
+     "lane": 3,
+     "start_s": 21.647,
+     "end_s": 22.899,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Manutenção",
+     "lane": 0,
+     "start_s": 21.727,
+     "end_s": 22.992,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E6",
+     "item": "bne.com.br",
+     "lane": 2,
+     "start_s": 14.079,
+     "end_s": 23.077,
+     "ok": true,
+     "detail": "OK: 50 vagas. 3 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 4,
+     "start_s": 21.849,
+     "end_s": 23.116,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 5,
+     "start_s": 22.104,
+     "end_s": 23.617,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 1,
+     "start_s": 22.154,
+     "end_s": 23.701,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 7,
+     "start_s": 22.12,
+     "end_s": 23.716,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 6,
+     "start_s": 22.25,
+     "end_s": 23.826,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 2,
+     "start_s": 22.841,
+     "end_s": 24.866,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 3,
+     "start_s": 22.899,
+     "end_s": 24.869,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 0,
+     "start_s": 22.992,
+     "end_s": 24.947,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 4,
+     "start_s": 23.116,
+     "end_s": 24.985,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 1,
+     "start_s": 23.701,
+     "end_s": 25.246,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 6,
+     "start_s": 23.826,
+     "end_s": 25.252,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 7,
+     "start_s": 23.716,
+     "end_s": 25.279,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 5,
+     "start_s": 23.617,
+     "end_s": 25.314,
+     "ok": true,
+     "detail": "fit 0.81"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 2,
+     "start_s": 24.866,
+     "end_s": 26.487,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 4,
+     "start_s": 24.985,
+     "end_s": 26.491,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 0,
+     "start_s": 24.947,
+     "end_s": 26.503,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 3,
+     "start_s": 24.869,
+     "end_s": 26.576,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Instalações",
+     "lane": 1,
+     "start_s": 25.246,
+     "end_s": 27.555,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 6,
+     "start_s": 25.252,
+     "end_s": 27.629,
+     "ok": true,
+     "detail": "fit 0.82"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 7,
+     "start_s": 25.279,
+     "end_s": 27.648,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de Rede",
+     "lane": 5,
+     "start_s": 25.314,
+     "end_s": 27.678,
+     "ok": true,
+     "detail": "fit 0.71"
+    },
+    {
+     "stage": "E5",
+     "item": "redeportaisbrasil.com.br",
+     "lane": 0,
+     "start_s": 20.303,
+     "end_s": 28.003,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (4 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "ELETRICISTA",
+     "lane": 2,
+     "start_s": 26.487,
+     "end_s": 28.029,
+     "ok": true,
+     "detail": "fit 0.78"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista",
+     "lane": 4,
+     "start_s": 26.491,
+     "end_s": 28.029,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista de instalações",
+     "lane": 0,
+     "start_s": 26.503,
+     "end_s": 28.065,
+     "ok": true,
+     "detail": "fit 0.83"
+    },
+    {
+     "stage": "E7",
+     "item": "Eletricista técnico",
+     "lane": 3,
+     "start_s": 26.577,
+     "end_s": 28.313,
+     "ok": true,
+     "detail": "fit 0.69 (limitado: patamar tecnico, era 0.75)"
+    },
+    {
+     "stage": "E7",
+     "item": "6 Vagas de Eletricista",
+     "lane": 2,
+     "start_s": 28.029,
+     "end_s": 29.378,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "10 Vagas de Eletricista de Instalações",
+     "lane": 5,
+     "start_s": 27.678,
+     "end_s": 29.749,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "2 Vagas de Eletricista de Manutenção",
+     "lane": 1,
+     "start_s": 27.555,
+     "end_s": 29.774,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "8 Vagas de Eletricista Técnico",
+     "lane": 7,
+     "start_s": 27.658,
+     "end_s": 29.791,
+     "ok": true,
+     "detail": "fit 0.51"
+    },
+    {
+     "stage": "E7",
+     "item": "5 Vagas de Eletricista",
+     "lane": 6,
+     "start_s": 27.629,
+     "end_s": 29.796,
+     "ok": true,
+     "detail": "fit 0.66"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.059,
+     "ms": 1052,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=eletricista&limit=12&offset=0&state=Bahia",
+     "status": 200,
+     "bytes": 36605,
+     "como": "consulta ao portal Gupy: eletricista p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Eletricista | Afya Faculdade De Ciências Médicas Itabuna",
+       "BATTRE | Eletricista ",
+       "Eletricista | Hospital Aliança",
+       "Eletricista Veicular | Salvador "
+      ]
+     }
+    },
+    {
+     "t": 1.115,
+     "ms": 972,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=eletricista&limit=12&offset=12&state=Bahia",
+     "status": 200,
+     "bytes": 29980,
+     "como": "consulta ao portal Gupy: eletricista p2",
+     "achou": {
+      "vagas": 8,
+      "amostra": [
+       "Eletricista de Manutenção - Unidade Uruguai",
+       "Eletricista | Regional BA",
+       "Eletricista Automotivo I",
+       "Eletricista de Veículos Pesados (VCA) | Novo Horizonte "
+      ]
+     }
+    },
+    {
+     "t": 0.065,
+     "ms": 10095,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Eletricista+Salvador&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6726
+    },
+    {
+     "t": 0.064,
+     "ms": 10115,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+s%C3%AAnior+Eletricista+Salvador&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7684
+    },
+    {
+     "t": 10.207,
+     "ms": 960,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 10.207,
+     "ms": 976,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/robots.txt",
+     "status": 200,
+     "bytes": 80
+    },
+    {
+     "t": 10.199,
+     "ms": 998,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 10.202,
+     "ms": 1042,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 969
+    },
+    {
+     "t": 11.183,
+     "ms": 1220,
+     "etapa": "E5",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-eletricista-em-ba/",
+     "status": 200,
+     "bytes": 68359,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "VAGAS DE EMPREGO DE ELETRICISTA EM Bahia / BA",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 60,
+      "links": 161,
+      "amostra": [
+       "Eletricista | Afya Faculdade De Ciências Médicas Itabuna",
+       "BATTRE | Eletricista",
+       "Eletricista Agrícola - Fazenda Paladino",
+       "Eletricista Veicular | Salvador"
+      ]
+     }
+    },
+    {
+     "t": 11.244,
+     "ms": 1319,
+     "etapa": "E5",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista",
+     "status": 200,
+     "bytes": 362245,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de Emprego de Eletricista em Salvador | Trabalha Brasil",
+      "jsonld_vagas": 15,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 22,
+      "links": 56,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 11.198,
+     "ms": 2093,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-salvador-ba",
+     "status": 200,
+     "bytes": 494372,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de emprego para Eletricista em Salvador / BA",
+      "jsonld_vagas": 20,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 159,
+      "links": 246,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 11.168,
+     "ms": 2924,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/eletricista/salvador-ba",
+     "status": 200,
+     "bytes": 119609,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de eletricista em Salvador - BA | Sólides Vagas",
+      "jsonld_vagas": 3,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "ELETRICISTA",
+       "Engenheiro Eletricista Sênior",
+       "BANCO DE TALENTOS - Construção Civil"
+      ]
+     }
+    },
+    {
+     "t": 12.553,
+     "ms": 1541,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-eletricista-em-ba/2/",
+     "status": 200,
+     "bytes": 68911,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Eletricista Veicular | Salvador",
+       "Eletricista I",
+       "ELETRICISTA FERISTA - PAULO AFONSO",
+       "Eletricista Automotivo I"
+      ]
+     }
+    },
+    {
+     "t": 13.286,
+     "ms": 1302,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista?Pagina=2",
+     "status": 200,
+     "bytes": 358977,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 14.376,
+     "ms": 1222,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-eletricista-em-ba/quem-somos/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 14.788,
+     "ms": 1217,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista?Pagina=3",
+     "status": 200,
+     "bytes": 366368,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 15.598,
+     "ms": 770,
+     "etapa": "E6",
+     "fonte": "melhoresempregos.com",
+     "url": "https://www.melhoresempregos.com/vagas-de-eletricista-em-ba/cadastrar/",
+     "status": 404,
+     "bytes": 1836
+    },
+    {
+     "t": 16.12,
+     "ms": 1516,
+     "etapa": "E6",
+     "fonte": "trabalhabrasil.com.br",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego/eletricista-de-manutencao",
+     "status": 200,
+     "bytes": 398410,
+     "como": "coleta: pagina de vaga",
+     "achou": {
+      "vagas": 15,
+      "amostra": [
+       "5 Vagas de Eletricista",
+       "8 Vagas de Eletricista Técnico",
+       "10 Vagas de Eletricista de Instalações",
+       "6 Vagas de Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 14.089,
+     "ms": 4095,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-salvador-ba?Page=2",
+     "status": 200,
+     "bytes": 498439,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 10.215,
+     "ms": 10055,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=portais+de+emprego+eletricista+n%C3%ADvel+senior+Bahia&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7102
+    },
+    {
+     "t": 10.214,
+     "ms": 10068,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=empresas+que+contratam+eletricistas+em+Salvador+Bahia&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8525
+    },
+    {
+     "t": 10.209,
+     "ms": 10081,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+eletricista+especialista+Salvador+BA&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 8900
+    },
+    {
+     "t": 18.457,
+     "ms": 2169,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-salvador-ba?Page=3",
+     "status": 200,
+     "bytes": 497549,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "Eletricista"
+      ]
+     }
+    },
+    {
+     "t": 20.307,
+     "ms": 1428,
+     "etapa": "E5",
+     "fonte": "redeportaisbrasil.com.br",
+     "url": "https://redeportaisbrasil.com.br/robots.txt",
+     "status": 200,
+     "bytes": 125
+    },
+    {
+     "t": 20.912,
+     "ms": 1898,
+     "etapa": "E6",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-salvador-ba?Page=10",
+     "status": 200,
+     "bytes": 498554,
+     "como": "coleta: pagina seguinte da lista",
+     "achou": {
+      "vagas": 20,
+      "amostra": [
+       "Eletricista",
+       "Eletricista",
+       "Eletricista",
+       "ELETRICISTA"
+      ]
+     }
+    },
+    {
+     "t": 21.735,
+     "ms": 1900,
+     "etapa": "E5",
+     "fonte": "redeportaisbrasil.com.br",
+     "url": "https://redeportaisbrasil.com.br/",
+     "status": 200,
+     "bytes": 258164,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Rede Portai Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 98,
+      "amostra": []
+     }
+    },
+    {
+     "t": 22.136,
+     "ms": 1962,
+     "etapa": "E5",
+     "fonte": "redeportaisbrasil.com.br",
+     "url": "https://redeportaisbrasil.com.br/",
+     "status": 200,
+     "bytes": 258164,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Rede Portai Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 98,
+      "amostra": []
+     }
+    },
+    {
+     "t": 25.045,
+     "ms": 2166,
+     "etapa": "E5",
+     "fonte": "redeportaisbrasil.com.br",
+     "url": "https://redeportaisbrasil.com.br/feed/",
+     "status": 200,
+     "bytes": 76281,
+     "como": "feed RSS anunciado na pagina",
+     "achou": {
+      "itens_no_feed": 10,
+      "itens_de_vaga": 0,
+      "amostra": [
+       "Exposição internacional chega pela primeira vez a Santa Catarina",
+       "SEHA lança Guia Prático para facilitar o acesso à programação do Nata…",
+       "Mabu Thermas Grand Resort conquista Jacaré de Ouro no Prêmio Caio 2026",
+       "Áreas verdes ganham peso na escolha da moradia"
+      ]
+     }
+    },
+    {
+     "t": 25.447,
+     "ms": 2536,
+     "etapa": "E5",
+     "fonte": "redeportaisbrasil.com.br",
+     "url": "https://redeportaisbrasil.com.br/wp-sitemap.xml",
+     "status": 200,
+     "bytes": 681
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "bne.com.br": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-salvador-ba",
+    "trabalhabrasil.com.br": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista",
+    "melhoresempregos.com": "https://www.melhoresempregos.com/vagas-de-eletricista-em-ba/",
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/eletricista/salvador-ba"
+   },
+   "consultas": [
+    {
+     "query": "vagas sênior Eletricista Salvador",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-goiania",
+       "title": "Vagas de emprego para goiania | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/go/goiania",
+       "title": "Vagas de emprego em Goiania, GO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+       "title": "+ de 4.000 vagas de Vagas em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+       "title": "2.750 vagas de emprego em Goiânia, GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+       "title": "Vagas de Emprego em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+       "title": "Vagas em Goiânia - GO | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%c3%a2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%C3%A2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Eletricista Salvador",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://rolmyjuncontabilidade.com.br/imposto-de-renda/plr-2026-tabela-irrf-exclusiva/",
+       "title": "PLR 2026: Tabela IRRF Exclusiva + Como Calcular [Guia Completo]",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://valorfinal.com.br/guia/plr-participacao-lucros",
+       "title": "PLR 2026: Tributação Exclusiva, Isenção e Regras",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.contabeis.com.br/noticias/72949/receita-federal-divulga-nova-tabela-de-tributacao-para-plr/",
+       "title": "Receita Federal divulga nova tabela de tributação para PLR",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.precisaofinanceira.com.br/calculadoras-trabalhistas/calculadora-plr",
+       "title": "Calculadora de PLR 2026 | IRRF sobre Participação nos Lucros",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+       "title": "Tributação de 2026 — Receita Federal",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://calculadorasbr.com.br/guias/plr-imposto-de-renda",
+       "title": "PLR e imposto de renda: tabela 2026, cálculo e exemplos",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.precisaofinanceira.com.br/tabelas/irrf-plr",
+       "title": "Tabela IRRF sobre PLR 2026 (Participação nos Lucros) | Precisão …",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://calculacentro.com/blog/plr-imposto-renda-participacao-lucros-2026",
+       "title": "PLR e IR 2026 | CalculaCentro",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://meucalculodotrabalhador.com.br/calculadora-plr/",
+       "title": "Calculadora de PLR 2026: Imposto de Renda e valor líquido | Meu …",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://valorfinal.com.br/calculadora-plr",
+       "title": "Calculadora de PLR 2026: IRRF, Isenção e Líquido | ValorFinal",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "vagas eletricista especialista Salvador BA",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 11,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-em-goiania",
+       "title": "Vagas de emprego para goiania | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.vagas.com.br/login-candidatos",
+       "title": "Acesso à Vagas.com para candidatos.",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/go/goiania",
+       "title": "Vagas de emprego em Goiania, GO | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/",
+       "title": "Busca grátis de vagas de emprego | Indeed",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+       "title": "+ de 4.000 vagas de Vagas em: Goiânia, Goiás, Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+       "title": "2.750 vagas de emprego em Goiânia, GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.melhoresempregos.com/vagas-em-goiania-go/",
+       "title": "Vagas de Emprego em GOIANIA - GO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://vagas.solides.com.br/vagas/todas/goiania-go",
+       "title": "Vagas em Goiânia - GO | Sólides Vagas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+       "title": "Vagas de Emprego | Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%C3%A2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/l-goi%c3%a2nia,-go-vagas.html?vjk=6caffcb799be85e6",
+       "title": "Vagas em Goiânia, GO | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "empresas que contratam eletricistas em Salvador Bahia",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 10,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://pesquisaempresas.com.br/listas-de-empresas/SP/ribeirao-pires",
+       "title": "Lista de Empresas em Ribeirão Pires (SP)",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.econodata.com.br/maiores-empresas/sp-ribeirao-pires",
+       "title": "50 Maiores Empresas em Ribeirão Pires, SP em 2026 - Econodata",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.econodata.com.br/empresas/sp-ribeirao-pires",
+       "title": "Lista de Empresas em Ribeirão Pires, SP em 2026 - Econodata",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cnpj.biz/empresas/ribeirao-pires-sp/maiores",
+       "title": "Top 20 maiores empresas de Ribeirão Pires/SP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cnpj.biz/empresas/ribeirao-pires-sp",
+       "title": "Lista de empresas em Ribeirão Pires, SP - CNPJ Biz",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br",
+       "title": "Empresas & Negócios",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://cnpja.com/municipality/3543303",
+       "title": "Lista de Empresas em Ribeirão Pires, SP | CNPJá",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://empresassaopaulo.com.br/ribeirao-pires",
+       "title": "Empresas em Ribeirao Pires/SP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://maiscnpj.com.br/empresas/sp/ribeirao-pires/bairro/colonia",
+       "title": "Empresas no bairro Colonia, Ribeirão Pires - SP",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://listaempresas.com.br/buscar-empresas/sp-ribeirao-pires",
+       "title": "Ribeirão Pires, SP (São Paulo) - Lista Empresas",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "portais de emprego eletricista nível senior Bahia",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 9,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://portais.uri.br/",
+       "title": "PORTAIS | URI",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://pt.m.wikipedia.org/wiki/Portal_(internet)",
+       "title": "Portal (internet) – Wikipédia, a enciclopédia livre",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/receitafederal/pt-br/portais",
+       "title": "Portais Relacionados — Receita Federal",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.gov.br/pt-br/",
+       "title": "GOV.BR",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.furb.br/pt/servicos/portais",
+       "title": "PORTAIS | FURB",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://redeportaisbrasil.com.br/",
+       "title": "Rede Portai Brasil",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.liferay.com/pt/blog/current-experiences/exemplos-de-portais-excelentes",
+       "title": "16 Exemplos Excelentes de Portais - Liferay",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.fimca.com.br/",
+       "title": "Portais Educacionais",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://esic.br/portais/",
+       "title": "Portais - ESIC Internacional",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://portal.uel.br/portais/",
+       "title": "Portais - Universidade Estadual de Londrina",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-salvador-ba",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 80,
+      "vagas": 50,
+      "start_s": 14.079,
+      "end_s": 23.077
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-salvador-ba",
+     "detalhe": "20 JobPosting em https://www.bne.com.br/vagas-de-emprego-para-eletricista-em-salvador-ba",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.199,
+     "e5_end_s": 14.079,
+     "fonte_valida": true
+    },
+    {
+     "key": "trabalhabrasil.com.br",
+     "host": "trabalhabrasil.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 60,
+      "vagas": 50,
+      "start_s": 13.285,
+      "end_s": 17.788
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista",
+     "detalhe": "15 JobPosting em https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.2,
+     "e5_end_s": 13.284,
+     "fonte_valida": true
+    },
+    {
+     "key": "melhoresempregos.com",
+     "host": "melhoresempregos.com",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.melhoresempregos.com/vagas-de-eletricista-em-ba/",
+     "queries": [
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas eletricista especialista Salvador BA"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "3 paginas de vaga lidas",
+      "total_na_fonte": 40,
+      "vagas": 40,
+      "start_s": 12.551,
+      "end_s": 16.369
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.melhoresempregos.com/vagas-de-eletricista-em-ba/",
+     "detalhe": "20 JobPosting em https://www.melhoresempregos.com/vagas-de-eletricista-em-ba/",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.206,
+     "e5_end_s": 12.55,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada",
+      "fonte aprendida",
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/eletricista/salvador-ba",
+     "queries": [
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas eletricista especialista Salvador BA"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 3,
+      "vagas": 3,
+      "start_s": 14.323,
+      "end_s": 14.323
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/eletricista/salvador-ba",
+     "detalhe": "3 JobPosting em https://vagas.solides.com.br/vagas/eletricista/salvador-ba",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.207,
+     "e5_end_s": 14.322,
+     "fonte_valida": true
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-em-goiania",
+     "queries": [
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas eletricista especialista Salvador BA",
+      "vagas eletricista especialista Salvador BA"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/go/goiania",
+     "queries": [
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas eletricista especialista Salvador BA"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/",
+     "queries": [
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas eletricista especialista Salvador BA",
+      "vagas eletricista especialista Salvador BA",
+      "vagas eletricista especialista Salvador BA"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/vagas-em-goi%C3%A2nia-go",
+     "queries": [
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas eletricista especialista Salvador BA"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "empregos.com.br",
+     "host": "empregos.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.empregos.com.br/vagas/oportunidades-em-goiania-go",
+     "queries": [
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas eletricista especialista Salvador BA"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/empregos.aspx?im=1",
+     "queries": [
+      "vagas sênior Eletricista Salvador",
+      "vagas sênior Eletricista Salvador",
+      "vagas eletricista especialista Salvador BA"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "rolmyjuncontabilidade.com.br",
+     "host": "rolmyjuncontabilidade.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://rolmyjuncontabilidade.com.br/imposto-de-renda/plr-2026-tabela-irrf-exclusiva/",
+     "queries": [
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "valorfinal.com.br",
+     "host": "valorfinal.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://valorfinal.com.br/guia/plr-participacao-lucros",
+     "queries": [
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "contabeis.com.br",
+     "host": "contabeis.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.contabeis.com.br/noticias/72949/receita-federal-divulga-nova-tabela-de-tributacao-para-plr/",
+     "queries": [
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "precisaofinanceira.com.br",
+     "host": "precisaofinanceira.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.precisaofinanceira.com.br/calculadoras-trabalhistas/calculadora-plr",
+     "queries": [
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "gov.br",
+     "host": "gov.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+     "queries": [
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador",
+      "empresas que contratam eletricistas em Salvador Bahia",
+      "portais de emprego eletricista nível senior Bahia",
+      "portais de emprego eletricista nível senior Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 14,
+      "vence": "2027-01-10T08:49:09"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "calculadorasbr.com.br",
+     "host": "calculadorasbr.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://calculadorasbr.com.br/guias/plr-imposto-de-renda",
+     "queries": [
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "calculacentro.com",
+     "host": "calculacentro.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://calculacentro.com/blog/plr-imposto-renda-participacao-lucros-2026",
+     "queries": [
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "meucalculodotrabalhador.com.br",
+     "host": "meucalculodotrabalhador.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://meucalculodotrabalhador.com.br/calculadora-plr/",
+     "queries": [
+      "trabalhe conosco Eletricista Salvador",
+      "trabalhe conosco Eletricista Salvador"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "pesquisaempresas.com.br",
+     "host": "pesquisaempresas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pesquisaempresas.com.br/listas-de-empresas/SP/ribeirao-pires",
+     "queries": [
+      "empresas que contratam eletricistas em Salvador Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 25,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "econodata.com.br",
+     "host": "econodata.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.econodata.com.br/maiores-empresas/sp-ribeirao-pires",
+     "queries": [
+      "empresas que contratam eletricistas em Salvador Bahia",
+      "empresas que contratam eletricistas em Salvador Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 37,
+      "vence": "2027-01-10T09:08:17"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "cnpj.biz",
+     "host": "cnpj.biz",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cnpj.biz/empresas/ribeirao-pires-sp/maiores",
+     "queries": [
+      "empresas que contratam eletricistas em Salvador Bahia",
+      "empresas que contratam eletricistas em Salvador Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 9,
+      "vence": "2027-01-10T01:23:58"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "cnpja.com",
+     "host": "cnpja.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cnpja.com/municipality/3543303",
+     "queries": [
+      "empresas que contratam eletricistas em Salvador Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 8,
+      "vence": "2027-01-10T01:23:58"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "empresassaopaulo.com.br",
+     "host": "empresassaopaulo.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://empresassaopaulo.com.br/ribeirao-pires",
+     "queries": [
+      "empresas que contratam eletricistas em Salvador Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "maiscnpj.com.br",
+     "host": "maiscnpj.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://maiscnpj.com.br/empresas/sp/ribeirao-pires/bairro/colonia",
+     "queries": [
+      "empresas que contratam eletricistas em Salvador Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 5,
+      "vence": "2027-01-10T07:50:59"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "listaempresas.com.br",
+     "host": "listaempresas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://listaempresas.com.br/buscar-empresas/sp-ribeirao-pires",
+     "queries": [
+      "empresas que contratam eletricistas em Salvador Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portais.uri.br",
+     "host": "portais.uri.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portais.uri.br/",
+     "queries": [
+      "portais de emprego eletricista nível senior Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "pt.m.wikipedia.org",
+     "host": "pt.m.wikipedia.org",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://pt.m.wikipedia.org/wiki/Portal_(internet)",
+     "queries": [
+      "portais de emprego eletricista nível senior Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: wikipedia",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "furb.br",
+     "host": "furb.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.furb.br/pt/servicos/portais",
+     "queries": [
+      "portais de emprego eletricista nível senior Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "redeportaisbrasil.com.br",
+     "host": "redeportaisbrasil.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://redeportaisbrasil.com.br/",
+     "queries": [
+      "portais de emprego eletricista nível senior Bahia"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://redeportaisbrasil.com.br/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 4,
+     "e5_start_s": 20.303,
+     "e5_end_s": 28.003,
+     "fonte_valida": false
+    },
+    {
+     "key": "liferay.com",
+     "host": "liferay.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.liferay.com/pt/blog/current-experiences/exemplos-de-portais-excelentes",
+     "queries": [
+      "portais de emprego eletricista nível senior Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.fimca.com.br",
+     "host": "portal.fimca.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.fimca.com.br/",
+     "queries": [
+      "portais de emprego eletricista nível senior Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "esic.br",
+     "host": "esic.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://esic.br/portais/",
+     "queries": [
+      "portais de emprego eletricista nível senior Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "portal.uel.br",
+     "host": "portal.uel.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://portal.uel.br/portais/",
+     "queries": [
+      "portais de emprego eletricista nível senior Bahia"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Eletricista | Afya Faculdade De Ciências Médicas Itabuna",
+     "company": "Afya",
+     "location": "Itabuna, Bahia",
+     "url": "https://afya.gupy.io/job/eyJqb2JJZCI6MTMwMDAxMjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Somos aliados do médico durante toda a sua jornada e buscamos por pessoas que se identifiquem com nosso propósito, valores e cultura para se juntarem ao nosso time. Vamos juntos transformar a saúde com quem tem a medicina como vocação! Esta é uma vaga aberta na frente de Graduação, mais especificam…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Itabuna",
+     "new_source": false,
+     "rank": 0,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.57,
+     "e7_start_s": 2.094,
+     "e7_end_s": 3.496,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.48,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "BATTRE | Eletricista",
+     "company": "Regional Nordeste | Grupo Solví",
+     "location": "Salvador, Bahia",
+     "url": "https://solvinordeste.gupy.io/job/eyJqb2JJZCI6MTI5OTUyMDEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Atuando nas áreas de tratamento, destinação e valorização de resíduos, contribuímos com o saneamento e com a saúde pública das cidades. Somamos mais de 70 UVS – Unidades de Valorização Sustentável, no Brasil, Peru e Argentina, e cada uma delas, junto com a sua contribuição ambiental, nos permitirá …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 1,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 2.094,
+     "e7_end_s": 3.44,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista | Hospital Aliança",
+     "company": "Rede D'Or",
+     "location": "Salvador, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI5ODgxNzQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 2,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 2.095,
+     "e7_end_s": 3.416,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Veicular | Salvador",
+     "company": "Somos todos Guanabara",
+     "location": "Salvador, Bahia",
+     "url": "https://guanabara.gupy.io/job/eyJqb2JJZCI6MTI5NDc4MTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A cultura Guanabara é o combustível que nos move e nos direciona a sermos focados em segurança, qualidade, curiosos, que pensam fora da caixa e acima de tudo pautados em relações de respeito e confiança.Valorizamos ideias, vivências, opiniões e histórias distintas por acreditar que as diferenças co…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 3,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 2.095,
+     "e7_end_s": 3.513,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA [PARA PESSOA COM OU SEM DEFICIENCIA]",
+     "company": "Fundação José Silveira",
+     "location": "Salvador, Bahia",
+     "url": "https://fundacaojosesilveira.gupy.io/job/eyJqb2JJZCI6MTI4ODc2NTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Há 87 anos, a Fundação José Silveira mantém o olhar voltado para o futuro, reinventando suas práticas em um mundo imprevisível, sem perder de vista suas raízes sólidas naquilo que é a origem do propósito: cuidar da saúde e melhorar a qualidade de vida das pessoas.Com isso, buscamos pessoas conectad…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 4,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 2.095,
+     "e7_end_s": 3.484,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Automotivo – Linha Leve e Pesada",
+     "company": "LG SOLUCOES HUMANAS",
+     "location": "Eunápolis, Bahia",
+     "url": "https://vaga-ja.com/vagas/lg-solucoes-humanas/eletricista-automotivo-linha-leve-e-pesada",
+     "source": "gupy-portal",
+     "snippet": "Salário: a partir de R$ 2.865,00 Sobre a oportunidade A LG SOLUÇÕES HUMANAS está conduzindo processo seletivo para uma empresa do segmento de transporte escolar. A pessoa contratada atuará na manutenção elétrica preventiva e corretiva de uma frota composta por ônibus, micro-ônibus e veículos de pas…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Eunápolis",
+     "new_source": false,
+     "rank": 5,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 2.095,
+     "e7_end_s": 3.475,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista | Hospital São Rafael",
+     "company": "Rede D'Or",
+     "location": "Salvador, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI5MDAxNDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 6,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 2.095,
+     "e7_end_s": 3.418,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA II (Automotivo Diesel)",
+     "company": "Rodobens",
+     "location": "Salvador, Bahia",
+     "url": "https://rodobenscarreiras.gupy.io/job/eyJqb2JJZCI6MTI4OTIwOTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Sobre a Rodobens:Com mais de 70 anos no mercado, a Rodobens é um dos maiores grupos financeiros do Brasil e tem ajudado milhares de pessoas a tirarem seus planos do papel e realizarem seus sonhos, independentemente do tamanho deles.Contando com serviços de: consórcio, empréstimo, concessionárias pr…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 7,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 2.096,
+     "e7_end_s": 3.487,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.76,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Auxiliar de Eletricista",
+     "company": "Santa Colomba",
+     "location": "Cocos, Bahia",
+     "url": "https://santacolomba.gupy.io/job/eyJqb2JJZCI6MTI4MDcyNTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos em busca de um Auxiliar de Eletricista para integrar nossa equipe de Manutenção Elétrica!Nesta posição, você terá um papel importante no suporte às atividades de manutenção elétrica, atuando em conjunto com a equipe de eletricistas e contribuindo para a organização, segurança e eficiência d…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Cocos",
+     "new_source": false,
+     "rank": 8,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.12,
+     "e7_start_s": 3.416,
+     "e7_end_s": 4.763,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.15,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista I | Simões Filho | BA",
+     "company": "Tecnogera Geradores",
+     "location": "Simões Filho, Bahia",
+     "url": "https://tecnogera.gupy.io/job/eyJqb2JJZCI6MTE2MzA0NzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Responsável por realizar o transporte seguro de geradores a diesel, operando veículos carregados até o local de destino. Além da condução, será encarregado pela instalação, operação e manutenção básica dos geradores no local de trabalho, garantindo seu funcionamento adequado e seguro. Responsabilid…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Simões Filho",
+     "new_source": false,
+     "rank": 9,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.34,
+     "e7_start_s": 3.418,
+     "e7_end_s": 4.732,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.34,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista de Manutenção - Divisão 11",
+     "company": "BYD Brasil",
+     "location": "Camaçari, Bahia",
+     "url": "https://bydbrasil.gupy.io/job/eyJqb2JJZCI6MTI4MzU1ODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Vaga para o time da Divisão 11 – Fabrica de Soldagem.Buscamos pessoas que assim como a gente, sejam inovadoras, práticas, objetivas, tenham paixão pelo que fazem e visem a excelência. Então, você se encaixa neste perfil? Responsabilidades e atribuiçõesRealizar manutenções elétricas preventivas e co…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Camaçari",
+     "new_source": false,
+     "rank": 10,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 3.44,
+     "e7_end_s": 4.783,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "ALLOS",
+     "location": "Salvador, Bahia",
+     "url": "https://carreirasallos.gupy.io/job/eyJqb2JJZCI6MTI4MzI2NjAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "ALLOS é uma marca com uma forte herança. São cerca de 50 anos de experiência, transformando o mercado no Brasil. Somos referência em excelência e inovação, com a qualidade e confiança que faz parte da nossa história.A nova marca surgiu pronta para o futuro, a partir da fusão entre a Aliansce Sonae …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 11,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 3.475,
+     "e7_end_s": 4.78,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Manutenção - Unidade Uruguai",
+     "company": "Atento Brasil",
+     "location": "Salvador, Bahia",
+     "url": "https://atentocorporate.gupy.io/job/eyJqb2JJZCI6MTI3NzUwNjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Temos a melhor vaga pra você! 🤩Estamos em busca de um Eletricista de Manutenção para integrar nossa equipe. O profissional será responsável por executar a manutenção preventiva e corretiva de instalações elétricas, buscando garantir o bom funcionamento de todos os sistemas elétricos da empresa. O c…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 12,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.8,
+     "e7_start_s": 3.484,
+     "e7_end_s": 4.88,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista | Regional BA",
+     "company": "Rede D'Or",
+     "location": "Lauro de Freitas, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTI3NjE4MDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na área/posição de…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Lauro de Freitas",
+     "new_source": false,
+     "rank": 13,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 3.487,
+     "e7_end_s": 4.922,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.76,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista Automotivo I",
+     "company": "Santa Colomba",
+     "location": "Cocos, Bahia",
+     "url": "https://santacolomba.gupy.io/job/eyJqb2JJZCI6MTI2NDU3NzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Realizar manutenções elétricas e eletrônicas, preventivas e corretivas, em painéis de máquinas, caminhões, maquinários agrícolas, equipamentos rodoviários e em outros instrumentos específicos, avaliando o desgaste das peças e realizando trocas necessárias, visando prolongar a vida útil de máquinas …",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Cocos",
+     "new_source": false,
+     "rank": 14,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.45,
+     "e7_start_s": 3.496,
+     "e7_end_s": 4.875,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.39,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista de Veículos Pesados (VCA) | Novo Horizonte",
+     "company": "Viação Novo Horizonte",
+     "location": "Vitória da Conquista, Bahia",
+     "url": "https://novohorizonte.gupy.io/job/eyJqb2JJZCI6MTI2NDAwMDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos buscando um eletricista profissional para se juntar à nossa equipe. Aqui, valorizamos a colaboração, a integridade e o compromisso com a excelência. Nossa empresa é conhecida por sua cultura inclusiva, que incentiva o desenvolvimento pessoal e profissional. A equipe é dedicada, diversificad…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Vitória da Conquista",
+     "new_source": false,
+     "rank": 15,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 3.513,
+     "e7_end_s": 4.914,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA DE AUTOS",
+     "company": "CS Brasil",
+     "location": "Salvador, Bahia",
+     "url": "https://csbrasil.gupy.io/job/eyJqb2JJZCI6MTI0Mjg3NTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Oi, somos a CS BRASIL! Somos mais de 3 mil colaboradores altamente comprometidos, por isso investimos no desenvolvimento de nossa gente através de programas contínuos de treinamento, valorizando as competências individuais e os valores organizacionais.Nossa jornada é movida pela responsabilidade co…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 16,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.65,
+     "e7_start_s": 4.732,
+     "e7_end_s": 5.715,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.81,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista | Lauro de Freitas | Aeroporto",
+     "company": "Rede D'Or",
+     "location": "Lauro de Freitas, Bahia",
+     "url": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTE4NTE4NTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Se você quer trabalhar com propósito e fazer a diferença na vida das pessoas, seu lugar pode ser aqui.Somos uma rede que acredita no cuidado humanizado, na força do trabalho em equipe e no desenvolvimento contínuo de seus profissionais.Estamos em busca de profissionais para atuar na posição de Elet…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Lauro de Freitas",
+     "new_source": false,
+     "rank": 17,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 4.763,
+     "e7_end_s": 5.679,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista I | Salvador",
+     "company": "Wilson Sons",
+     "location": "Salvador, Bahia",
+     "url": "https://wilsonsons.gupy.io/job/eyJqb2JJZCI6MTE1MTcwMzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Juntos transformamos realidades.Somos a Wilson Sons, há mais de 188 anos conectamos o Brasil ao mundo através de operações portuárias e marítimas. Muito além da logística, somos movidos por pessoas que aceitam o desafio de movimentar e transformar o país todos os dias.Executar as atividades de manu…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "Salvador",
+     "new_source": false,
+     "rank": 18,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.22,
+     "e7_start_s": 4.78,
+     "e7_end_s": 5.683,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.28,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Banco de Talentos ELETRICISTA DE LINHA VIVA TRANSMISSÃO I - BA",
+     "company": "Energisa",
+     "location": "Bahia",
+     "url": "https://grupoenergisa.gupy.io/job/eyJqb2JJZCI6NzY4NDQ0OCwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==",
+     "source": "gupy-portal",
+     "snippet": "Somos o Grupo Energisa! Com mais de cem anos de história, a Energisa é o maior grupo privado com controle 100% nacional do setor elétrico brasileiro. Nosso portfólio diversificado abrange distribuidoras, concessões de transmissão, geração de grande porte renovável, uma marca inovadora de soluções e…",
+     "remote": false,
+     "uf": "Bahia",
+     "city": "",
+     "new_source": false,
+     "rank": 19,
+     "term": "eletricista",
+     "local_ok": true,
+     "city_match": null,
+     "tipo": "banco_de_talentos",
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 4.783,
+     "e7_end_s": 5.832,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ELETRICISTA",
+     "company": "CMP DE FARIAS LTDA",
+     "location": "Salvador, BA, BR",
+     "url": "https://cmpdefarias.vagas.solides.com.br/vaga/862616",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Pleno",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.27,
+     "e7_start_s": 14.324,
+     "e7_end_s": 15.438,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.22,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Engenheiro Eletricista Sênior",
+     "company": "AP CONSULTORIA E PROJETOS LTDA",
+     "location": "Salvador, BA, BR",
+     "url": "https://approjetos.vagas.solides.com.br/vaga/857560",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Sênior",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 14.324,
+     "e7_end_s": 15.453,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "BANCO DE TALENTOS - Construção Civil",
+     "company": "SIC GESTÃO RH",
+     "location": "Salvador, BA, BR",
+     "url": "https://sicgestaorh.vagas.solides.com.br/vaga/392848",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Especialista, Junior, Pleno, Sênior, Principal, Estagiário; Você é um(a) profissional com experiência ou formação nos ramos da Construção Civil? Seja engenheiro(a), técnico(a), comprador(a), almoxarifado, comercial, administrativo, pintor(a), eletricista, pedreiro(a) entre outros... den…",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "tipo": "banco_de_talentos",
+     "titulo_area": false,
+     "fit": 0.86,
+     "e7_start_s": 14.324,
+     "e7_end_s": 15.435,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "banco_de_talentos",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ELETRICISTA MANUTENCAO INDUSTRIAL I",
+     "company": "Empresa Confidencial",
+     "location": "Luís Eduardo Magalhães, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-manutencao-industrial-i/luis-eduardo-magalhaes-ba/1383346/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA MANUTENCAO INDUSTRIAL I em Luís Eduardo Magalhães.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Luís Eduardo Magalhães",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.42,
+     "e7_start_s": 16.373,
+     "e7_end_s": 17.866,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.46,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ELETRICISTA DE MANUTENCAO INDUSTRIAL II",
+     "company": "Empresa Confidencial",
+     "location": "Candeias, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-manutencao-industrial-ii/candeias-ba/1369062/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA DE MANUTENCAO INDUSTRIAL II em Candeias.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Candeias",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 16.373,
+     "e7_end_s": 17.718,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Manutenção de LT I - Piatã/BA",
+     "company": "Empresa Confidencial",
+     "location": "Piatã, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-manutencao-de-lt-i-piata-ba/piata-ba/1484339/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista de Manutenção de LT I - Piatã/BA em Piatã.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Piatã",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.36,
+     "e7_start_s": 16.374,
+     "e7_end_s": 17.725,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.48,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista Predial Nível III",
+     "company": "Empresa Confidencial",
+     "location": "Cocos, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-predial-nivel-iii/cocos-ba/1474165/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Predial Nível III em Cocos.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Cocos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 16.374,
+     "e7_end_s": 17.795,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Manutenção - Divisão 11",
+     "company": "Empresa Confidencial",
+     "location": "Camaçari, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-manutencao-divisao-11/camacari-ba/1461929/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista de Manutenção - Divisão 11 em Camaçari.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Camaçari",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 16.374,
+     "e7_end_s": 17.798,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Manutenção - Unidade Uruguai",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-manutencao-unidade-uruguai/salvador-ba/1435208/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista de Manutenção - Unidade Uruguai em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 16.374,
+     "e7_end_s": 17.846,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA DE MANUTENÇÃO",
+     "company": "Empresa Confidencial",
+     "location": "Camaçari, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-manutencao/camacari-ba/1410598/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA DE MANUTENÇÃO em Camaçari.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Camaçari",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 16.374,
+     "e7_end_s": 17.832,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Manutenção de LT I - Feira de Santana/BA (SERVICE)",
+     "company": "Empresa Confidencial",
+     "location": "Feira de Santana, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-manutencao-de-lt-i-feira-de-santana-ba-service/feira-de-santana-ba/1406409/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista de Manutenção de LT I - Feira de Santana/BA (SERVICE) em Feira de Santana.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Feira de Santana",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.45,
+     "e7_start_s": 16.374,
+     "e7_end_s": 17.854,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.52,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Pessoa Eletricista Industrial I",
+     "company": "Empresa Confidencial",
+     "location": "Itagibá, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/pessoa-eletricista-industrial-i/itagiba-ba/1405131/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Pessoa Eletricista Industrial I em Itagibá.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Itagibá",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.18,
+     "e7_start_s": 17.718,
+     "e7_end_s": 18.938,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.24,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista de Manutenção I - Candeias/BA",
+     "company": "Empresa Confidencial",
+     "location": "Candeias, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-manutencao-i-candeias-ba/candeias-ba/1386652/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista de Manutenção I - Candeias/BA em Candeias.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Candeias",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.15,
+     "e7_start_s": 17.725,
+     "e7_end_s": 18.961,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.19,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista de Manutenção de LT I - Feira de Santana/BA- SERVICE",
+     "company": "Empresa Confidencial",
+     "location": "Feira de Santana, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-manutencao-de-lt-i-feira-de-santana-ba-service/feira-de-santana-ba/1382861/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista de Manutenção de LT I - Feira de Santana/BA- SERVICE em Feira de Santana.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Feira de Santana",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.51,
+     "e7_start_s": 17.795,
+     "e7_end_s": 19.066,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.51,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista Industrial II",
+     "company": "Empresa Confidencial",
+     "location": "Candeias, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-industrial-ii/candeias-ba/1357323/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Industrial II em Candeias.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Candeias",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 17.798,
+     "e7_end_s": 19.186,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.71,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista | Afya Faculdade De Ciências Médicas Itabuna",
+     "company": "Empresa Confidencial",
+     "location": "Itabuna, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-afya-faculdade-de-ciencias-medicas-itabuna/itabuna-ba/1511261/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista | Afya Faculdade De Ciências Médicas Itabuna em Itabuna.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Itabuna",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 17.832,
+     "e7_end_s": 19.237,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.66,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "BATTRE | Eletricista",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/battre-eletricista/salvador-ba/1506020/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para BATTRE | Eletricista em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 17.846,
+     "e7_end_s": 19.291,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Agrícola - Fazenda Paladino",
+     "company": "Empresa Confidencial",
+     "location": "São Desidério, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-agricola-fazenda-paladino/sao-desiderio-ba/1500135/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Agrícola - Fazenda Paladino em São Desidério.",
+     "remote": false,
+     "uf": "BA",
+     "city": "São Desidério",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 17.854,
+     "e7_end_s": 19.217,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.67,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista Veicular | Salvador",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-veicular-salvador/salvador-ba/1491913/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Veicular | Salvador em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 17.866,
+     "e7_end_s": 19.315,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.83,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "ELETRICISTA [PARA PESSOA COM OU SEM DEFICIENCIA]",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-para-pessoa-com-ou-sem-deficiencia/salvador-ba/1491535/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA [PARA PESSOA COM OU SEM DEFICIENCIA] em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 18.938,
+     "e7_end_s": 20.351,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista/salvador-ba/1490506/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 18.961,
+     "e7_end_s": 20.312,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Linha de Transmissão II - Medeiros Neto/BA",
+     "company": "Empresa Confidencial",
+     "location": "Medeiros Neto, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-linha-de-transmissao-ii-medeiros-neto-ba/medeiros-neto-ba/1480485/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Linha de Transmissão II - Medeiros Neto/BA em Medeiros Neto.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Medeiros Neto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 19.066,
+     "e7_end_s": 20.416,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.62,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "bb72 ELETRICISTA",
+     "company": "Empresa Confidencial",
+     "location": "Eunápolis, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/bb72-eletricista/eunapolis-ba/1479173/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para bb72 ELETRICISTA em Eunápolis.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Eunápolis",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 19.187,
+     "e7_end_s": 20.535,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Auxiliar de Eletricista",
+     "company": "Empresa Confidencial",
+     "location": "Cocos, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/auxiliar-de-eletricista/cocos-ba/1474164/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Auxiliar de Eletricista em Cocos.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Cocos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.11,
+     "e7_start_s": 19.217,
+     "e7_end_s": 20.633,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.12,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ELETRICISTA II (Automotivo Diesel)",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-ii-automotivo-diesel/salvador-ba/1471111/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA II (Automotivo Diesel) em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.72,
+     "e7_start_s": 19.237,
+     "e7_end_s": 20.644,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista I | Simões Filho | BA",
+     "company": "Empresa Confidencial",
+     "location": "Simões Filho, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-i-simoes-filho-ba/simoes-filho-ba/1465111/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista I | Simões Filho | BA em Simões Filho.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Simões Filho",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.11,
+     "e7_start_s": 19.291,
+     "e7_end_s": 20.77,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.15,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista PL - Fazenda Palmares - BA",
+     "company": "Empresa Confidencial",
+     "location": "Barreiras, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-pl-fazenda-palmares-ba/barreiras-ba/1442417/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista PL - Fazenda Palmares - BA em Barreiras.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Barreiras",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.12,
+     "e7_start_s": 19.315,
+     "e7_end_s": 20.672,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.41,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista",
+     "company": "Empresa Confidencial",
+     "location": "Itagibá, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista/itagiba-ba/1439443/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista em Itagibá.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Itagibá",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.65,
+     "e7_start_s": 20.312,
+     "e7_end_s": 21.602,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.7,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "ELETRICISTA I",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-i/salvador-ba/1432371/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA I em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.16,
+     "e7_start_s": 20.351,
+     "e7_end_s": 21.727,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.23,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista I",
+     "company": "Empresa Confidencial",
+     "location": "Jacobina, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-i/jacobina-ba/1415535/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista I em Jacobina.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Jacobina",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.11,
+     "e7_start_s": 20.416,
+     "e7_end_s": 21.647,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.14,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "ELETRICISTA FERISTA - PAULO AFONSO",
+     "company": "Empresa Confidencial",
+     "location": "Paulo Afonso, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-ferista-paulo-afonso/paulo-afonso-ba/1413723/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA FERISTA - PAULO AFONSO em Paulo Afonso.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Paulo Afonso",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.52,
+     "e7_start_s": 20.535,
+     "e7_end_s": 21.849,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.61,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista Automotivo I",
+     "company": "Empresa Confidencial",
+     "location": "Cocos, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-automotivo-i/cocos-ba/1413569/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Automotivo I em Cocos.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Cocos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.27,
+     "e7_start_s": 20.633,
+     "e7_end_s": 22.12,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.24,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Sotero Ambiental | Eletricista Autos",
+     "company": "Empresa Confidencial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/sotero-ambiental-eletricista-autos/salvador-ba/1400771/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Sotero Ambiental | Eletricista Autos em Salvador.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 20.644,
+     "e7_end_s": 22.104,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Veículos Pesados (VCA) | Novo Horizonte",
+     "company": "Empresa Confidencial",
+     "location": "Vitória da Conquista, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-de-veiculos-pesados-vca-novo-horizonte/vitoria-da-conquista-ba/1380541/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista de Veículos Pesados (VCA) | Novo Horizonte em Vitória da Conquista.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Vitória da Conquista",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 20.672,
+     "e7_end_s": 22.154,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista Agrícola - Fazenda Parceiro",
+     "company": "Empresa Confidencial",
+     "location": "Formosa do Rio Preto, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-agricola-fazenda-parceiro/formosa-do-rio-preto-ba/1358213/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista Agrícola - Fazenda Parceiro em Formosa do Rio Preto.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Formosa do Rio Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 20.77,
+     "e7_end_s": 22.25,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.68,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Empresa Confidencial",
+     "location": "Camaçari, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista/camacari-ba/1348317/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para Eletricista em Camaçari.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Camaçari",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.73,
+     "e7_start_s": 21.602,
+     "e7_end_s": 22.841,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA | CAMAÇARI-BA",
+     "company": "Empresa Confidencial",
+     "location": "Camaçari, BA, BR",
+     "url": "https://www.melhoresempregos.com/vaga/eletricista-camacari-ba/camacari-ba/1339733/",
+     "source": "melhoresempregos.com",
+     "snippet": "Vaga para ELETRICISTA | CAMAÇARI-BA em Camaçari.",
+     "remote": false,
+     "uf": "BA",
+     "city": "Camaçari",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 21.647,
+     "e7_end_s": 22.899,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Manutenção",
+     "company": "Enpro Estruturas Metálicas",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista-de-manutencao/11203165",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 21.727,
+     "e7_end_s": 22.992,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Mpm Engenharia",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/9470961",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 21.849,
+     "e7_end_s": 23.116,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Grande Sertão Transmissora De Energia S.A.",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/13747564",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 22.104,
+     "e7_end_s": 23.617,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Agro Zanter",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/13562192",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 22.12,
+     "e7_end_s": 23.716,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Battre",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/13418982",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 22.154,
+     "e7_end_s": 23.701,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Grupo Gps",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/13413702",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 22.25,
+     "e7_end_s": 23.826,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Apae",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/12711445",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 22.841,
+     "e7_end_s": 24.866,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Hospital Cot",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/12476410",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 22.899,
+     "e7_end_s": 24.869,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Internacional Travessias",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/12403425",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 22.992,
+     "e7_end_s": 24.947,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Bat Tre",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/12144357",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 23.116,
+     "e7_end_s": 24.985,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Autag",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/12119251",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.81,
+     "e7_start_s": 23.617,
+     "e7_end_s": 25.314,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Tenda",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/12085421",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 23.701,
+     "e7_end_s": 25.246,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Indústria Perfil",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/11861422",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 23.716,
+     "e7_end_s": 25.279,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Grupo Solução&Cia",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/11764387",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 23.826,
+     "e7_end_s": 25.252,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Singularoficial",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/11762990",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 24.866,
+     "e7_end_s": 26.487,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Soluçõescia",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/11629219",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 24.869,
+     "e7_end_s": 26.577,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Viação Catedral",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/11514193",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 24.947,
+     "e7_end_s": 26.503,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Gscia",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/11457087",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 24.985,
+     "e7_end_s": 26.491,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de Instalações",
+     "company": "Calazans Engenharia",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista-de-instalacoes/11436750",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 25.246,
+     "e7_end_s": 27.555,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Villa Global Education",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/11244343",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.82,
+     "e7_start_s": 25.252,
+     "e7_end_s": 27.629,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "Gautag",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-salvador-ba/eletricista/11172035",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 25.279,
+     "e7_end_s": 27.648,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "2 Vagas de Eletricista de Manutenção",
+     "company": "Krafte Engenharia",
+     "location": "Florianópolis, SC, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-florianopolis-sc/eletricista-de-manutencao/13707722",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "SC",
+     "city": "Florianópolis",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 27.555,
+     "e7_end_s": 29.774,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "relevante",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "5 Vagas de Eletricista",
+     "company": "Jmw",
+     "location": "Ouro Branco, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-ouro-branco-mg/eletricista/13327105",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Ouro Branco",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.66,
+     "e7_start_s": 27.629,
+     "e7_end_s": 29.796,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "8 Vagas de Eletricista Técnico",
+     "company": "Jmw Montagens Eletricas Industrial Ltda",
+     "location": "Ouro Branco, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-ouro-branco-mg/eletricista-tecnico/7743339",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Ouro Branco",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.51,
+     "e7_start_s": 27.658,
+     "e7_end_s": 29.791,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "10 Vagas de Eletricista de Instalações",
+     "company": "Jmw Montagens Eletricas Industrial Ltda",
+     "location": "Belo Horizonte, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-belo-horizonte-mg/eletricista-de-instalacoes/6639367",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Presencial; Efetivo/CLT",
+     "remote": false,
+     "uf": "MG",
+     "city": "Belo Horizonte",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 27.678,
+     "e7_end_s": 29.749,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": 3,
+     "passo_rotulo": "outra localizacao"
+    },
+    {
+     "title": "6 Vagas de Eletricista",
+     "company": "Jmw Montagens Eletricas Industrial Ltda",
+     "location": "Contagem, MG, BR",
+     "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-contagem-mg/eletricista/6132879",
+     "source": "trabalhabrasil.com.br",
+     "snippet": "Home-Office; Efetivo/CLT",
+     "remote": true,
+     "uf": "MG",
+     "city": "Contagem",
+     "new_source": true,
+     "local_ok": false,
+     "city_match": null,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 28.029,
+     "e7_end_s": 29.378,
+     "classificada": true,
+     "modo_local": "incompativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Eletricista de Rede",
+     "company": "CONEL",
+     "location": "Barreiras, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-barreiras-ba/eletricista/5129088",
+     "source": "bne.com.br",
+     "snippet": "Empresa localizada na cidade de Barreiras/BA do ramo Manutenção, contrata Eletricista. Requisitos: Nr10 básico 40hs; nr35 16hs; nr10sep 40hs; rd 240hs obs: Cursos de formação ou a reciclagem dentro da validade",
+     "remote": false,
+     "uf": "BA",
+     "city": "Barreiras",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.71,
+     "e7_start_s": 25.314,
+     "e7_end_s": 27.678,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ELETRICISTA",
+     "company": "RALPH MANUTENÇÃO PREDIAL",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-salvador-ba/eletricista/4628637",
+     "source": "bne.com.br",
+     "snippet": "Serviços de manutenção relacionados as instalações elétricas de edifícios comerciais e residenciais, tais como: Trocas e instalações de tomada, interruptor, resistência de chuveiro",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.78,
+     "e7_start_s": 26.487,
+     "e7_end_s": 28.029,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista",
+     "company": "AUTAC",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-salvador-ba/eletricista/4624098",
+     "source": "bne.com.br",
+     "snippet": "Vaga para salvador, bahia. Profissional de campo, com amplo conhecimento em sistemas elétricos, experiência com quadros de comandos, conhecimento em leitura e interpretação de diag",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 26.491,
+     "e7_end_s": 28.029,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista de instalações",
+     "company": "Riel Engenharia",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-salvador-ba/eletricista-de-instalacoes/5313653",
+     "source": "bne.com.br",
+     "snippet": "Sobre a empresa: A riel engenharia e comércio ltda, é uma empresa que fornece soluções em infraestrutura de alta confiabilidade para seus clientes. A riel pauta sua conduta, em t",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.83,
+     "e7_start_s": 26.503,
+     "e7_end_s": 28.065,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Eletricista técnico",
+     "company": "Sm Engenharia Especializada",
+     "location": "Salvador, BA, BR",
+     "url": "https://www.bne.com.br/vaga-de-emprego-na-area-manutencao-em-salvador-ba/eletricista-tecnico/4832416",
+     "source": "bne.com.br",
+     "snippet": "Eletricista com experiência em manutenção preventiva. Esse profissional realizará como eletricista a manutenção preventiva em equipamentos como transformadores, barramentos, quad",
+     "remote": false,
+     "uf": "BA",
+     "city": "Salvador",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "fit_antes_patamar": 0.75,
+     "e7_start_s": 26.577,
+     "e7_end_s": 28.313,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 31,
+    "pos_filtro": 5,
+    "sondados": 5,
+    "em_espera": 0,
+    "aceitos": 4,
+    "aceitos_com_vagas": 4,
+    "vagas_e3a": 20,
+    "vagas_e6": 143,
+    "vagas_coletadas": 163,
+    "vagas_unicas": 88,
+    "classificadas": 88,
+    "relevantes": 52,
+    "borderline": 18,
+    "banco_talentos": 2,
+    "banco_talentos_relevantes": 2,
+    "relevantes_local_ok": 51,
+    "relevantes_incompativeis": 1,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 7,
+    "rebaixadas_patamar": 1,
+    "relevantes_fonte_nova": 41,
+    "duplicados": 44,
+    "ignorados_politica": 6,
+    "ignorados_ranking": 6,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 16,
+    "consultas_degradadas": 5,
+    "fontes_aprendidas": {
+     "usadas": 4,
+     "chaves": [
+      "bne.com.br",
+      "trabalhabrasil.com.br",
+      "melhoresempregos.com",
+      "vagas.solides.com.br"
+     ],
+     "com_vagas": 4,
+     "relevantes": 41,
+     "compativeis": 40
+    },
+    "fontes_gravadas": [
+     "bne.com.br",
+     "melhoresempregos.com",
+     "trabalhabrasil.com.br",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 4.914,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000272,
+     "compativeis_fim_trabalho": 51,
+     "fim_trabalho_s": 29.796,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 29,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      51,
+      0,
+      0,
+      3,
+      13
+     ],
+     "total": 67,
+     "usd": 0.000514,
+     "duracao_s": 5.6,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 46328,
+    "usd": 0.001946,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 10.198,
+    "primeira_fonte_aceita_s": 12.55,
+    "primeira_vaga_relevante_s": 3.416,
+    "fim_s": 4.914,
+    "fase2_fim_s": 35.413
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 2,
+     "E3b": 5,
+     "E5": 13,
+     "E6": 9
+    },
+    "total": 29
+   },
+   "alucinacao": {
+    "employers_plano": 6,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 6,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1373.5,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}

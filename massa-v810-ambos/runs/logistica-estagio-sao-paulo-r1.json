@@ -1,0 +1,5302 @@
+{
+ "gerado_em": "2026-12-17T15:48:54",
+ "user_agent": "WatchJobsDiscoveryProbe/0.1",
+ "estimativas": {
+  "E0": [
+   0.01,
+   0.03,
+   0.05
+  ],
+  "E1": [
+   1,
+   2,
+   3
+  ],
+  "E2": [
+   2,
+   3,
+   5
+  ],
+  "E3a": [
+   1,
+   3,
+   10
+  ],
+  "E3b": [
+   1,
+   1.5,
+   3
+  ],
+  "E4": [
+   0.1,
+   0.3,
+   1
+  ],
+  "E5": [
+   4,
+   10,
+   15
+  ],
+  "E6": [
+   5,
+   12,
+   20
+  ],
+  "E7": [
+   2,
+   6,
+   12
+  ],
+  "E8": [
+   0.2,
+   0.5,
+   1
+  ],
+  "E9": [
+   0.05,
+   0.1,
+   0.3
+  ]
+ },
+ "busca": "searxng",
+ "simulado": false,
+ "ranking": {
+  "sem_ranking": false,
+  "com_prioridade_area": true,
+  "sem_prioridade_area": false,
+  "ranking_sha": "dd9ead5fadbe3df71a1311a0f537df896cd55e6b",
+  "semente_filtro_titulo": "estrito"
+ },
+ "jev": {
+  "modelo": "jev-1.14.0",
+  "tokens_in": 67700,
+  "usd": 0.002843,
+  "teto_usd": 0.05
+ },
+ "runs": [
+  {
+   "id": "logistica-estagio-sao-paulo#rodada 1",
+   "nicho": "logistica-estagio-sao-paulo",
+   "run": "rodada 1",
+   "titulo": "logistica-estagio-sao-paulo",
+   "profile": {
+    "area": "Logística",
+    "nivel": "ESTAGIO",
+    "modo": "PRESENCIAL_OU_HIBRIDO",
+    "local": "São Paulo, SP",
+    "uf": "SP",
+    "cidade": "São Paulo",
+    "pais": "Brasil",
+    "pais_codigo": "BR"
+   },
+   "plan": {
+    "terms_en": [
+     "logistics internship",
+     "inventory internship"
+    ],
+    "web_queries": [
+     "site:vagas.com.br estagio logistic",
+     "site:ceviu.com.br estagio transporte",
+     "site:trabalheconosco.com estagio cadeia logistica"
+    ],
+    "employers": [
+     {
+      "name": "Natura",
+      "domain_hint": "natura.com"
+     },
+     {
+      "name": "Ambev",
+      "domain_hint": "ambev.com.br"
+     },
+     {
+      "name": "Magalu",
+      "domain_hint": "magazineluiza.com.br"
+     },
+     {
+      "name": "DHL",
+      "domain_hint": "dhl.com"
+     },
+     {
+      "name": "Bunge Brasil",
+      "domain_hint": "bunge.com"
+     }
+    ],
+    "familias_adjacentes": [
+     "compras",
+     "suprimentos"
+    ],
+    "source_types": [
+     "portais setor logistica",
+     "sites carreiras empresas logisticos",
+     "programas estagio logistica"
+    ],
+    "terms_pt": [
+     "logistica",
+     "coordenador operacoes logisticas",
+     "estagio estoque",
+     "estagio transporte",
+     "estagio almoxarifado",
+     "estagio logistica",
+     "estagio expedição",
+     "estagio cadeia",
+     "estagio distribuição",
+     "estagio armazém"
+    ],
+    "terms_pt_prioritarios": [
+     "logistica",
+     "coordenador operacoes logisticas",
+     "estagio estoque",
+     "estagio transporte"
+    ],
+    "terms_pt_reserva": [
+     "estagio almoxarifado",
+     "estagio logistica",
+     "estagio expedição",
+     "estagio cadeia",
+     "estagio distribuição",
+     "estagio armazém"
+    ],
+    "terms_cache": [
+     "estagio estoque",
+     "estagio transporte"
+    ],
+    "terms_curados": [
+     "logistica",
+     "coordenador operacoes logisticas"
+    ]
+   },
+   "plano_uso": {
+    "reserva_usada": false,
+    "teto_e3a": null,
+    "gupy_consultas": 5,
+    "gupy_por_termo": {
+     "logistica": {
+      "vagas": 12,
+      "relevantes": 11
+     },
+     "estagio estoque": {
+      "vagas": 1,
+      "relevantes": 1
+     },
+     "estagio transporte": {
+      "vagas": 1,
+      "relevantes": 1
+     }
+    },
+    "gupy_cabecas": [],
+    "gupy_podadas": 0,
+    "cache": true,
+    "sinonimos": {
+     "banco": 10,
+     "gerou_termos": false,
+     "novos": 0,
+     "agente_chamado": false
+    }
+   },
+   "eventos": [
+    {
+     "stage": "E0",
+     "item": "lookup ficha (miss)",
+     "lane": 0,
+     "start_s": 0.0,
+     "end_s": 0.0,
+     "ok": true,
+     "detail": "nicho desconhecido: sem ficha"
+    },
+    {
+     "stage": "E2",
+     "item": "banco de sinonimos (agente nao chamado)",
+     "lane": 0,
+     "start_s": 0.068,
+     "end_s": 0.103,
+     "ok": true,
+     "detail": "sem chamada ao agente, US$ 0; 10 termos (4 prioritarios, 2 curados), 5 empregadores, 3 consultas; banco de sinonimos: 10 conhecidos, completo"
+    },
+    {
+     "stage": "E3a",
+     "item": "logistica [estagio] p1",
+     "lane": 0,
+     "start_s": 0.066,
+     "end_s": 1.532,
+     "ok": true,
+     "detail": "12 vagas (12 novas), total na API 12",
+     "filtros": {
+      "jobName": "logistica",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "São Paulo"
+     },
+     "total_api": 12,
+     "vagas": [
+      {
+       "t": "Estagio em Logística de Viagens e Frota Veicular",
+       "e": "CSN - Companhia Siderúrgica Nacional",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍSTICA, RELAÇÕES INTERNACIONAIS…",
+       "e": "Via de Acesso",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estagiário - Custos e Projetos | Diretoria Logística",
+       "e": "Programa Super Talentos",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estagiário - Shipping Container | Diretoria Logistica",
+       "e": "Programa Super Talentos",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍSTICA, RELAÇÕES INTERNACIONAIS…",
+       "e": "Via de Acesso",
+       "l": "Santos, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em Logística - São Carlos/SP",
+       "e": "Baterias Moura",
+       "l": "São Carlos, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em Logística",
+       "e": "Ambar Tech",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Programa de Estágio Ambev 2027 (Logística e Financeiro) | CSC Jaguariúna",
+       "e": "Ambev",
+       "l": "Jaguariúna, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "Estágio em Administração | Compras e Logística",
+       "e": "ELETRONET S.A",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "CAIO BARRA BONITA - Programa de Estágio 2027 / Áreas LOGÍSTICA, MÉTODOS E PROCE…",
+       "e": "Grupo Caio",
+       "l": "Barra Bonita, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "GRUPO CAIO (BOTUCATU) - Programa de Estágio 2027 / Áreas LOGÍSTICA, PATRIMONIAL…",
+       "e": "Grupo Caio",
+       "l": "Botucatu, São Paulo",
+       "nova": true
+      },
+      {
+       "t": "ESTAGIARIO NIVEL SUPERIOR - LOGISTICA INTERNACIONAL",
+       "e": "CSN - Companhia Siderúrgica Nacional",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍ…",
+     "lane": 0,
+     "start_s": 1.534,
+     "end_s": 3.102,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍ…",
+     "lane": 2,
+     "start_s": 1.535,
+     "end_s": 3.107,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Logística - São Carlos/SP",
+     "lane": 3,
+     "start_s": 1.535,
+     "end_s": 3.125,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagio em Logística de Viagens e Frota Veicular",
+     "lane": 1,
+     "start_s": 1.534,
+     "end_s": 3.138,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Logística",
+     "lane": 4,
+     "start_s": 1.535,
+     "end_s": 3.29,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E3a",
+     "item": "coordenador operacoes logisticas [estagio] p1",
+     "lane": 0,
+     "start_s": 1.534,
+     "end_s": 3.296,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "coordenador operacoes logisticas",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "São Paulo"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E7",
+     "item": "Programa de Estágio Ambev 2027 (Logística e Finan…",
+     "lane": 5,
+     "start_s": 1.535,
+     "end_s": 3.34,
+     "ok": true,
+     "detail": "fit 0.84"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário - Custos e Projetos | Diretoria Logíst…",
+     "lane": 6,
+     "start_s": 1.535,
+     "end_s": 3.352,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário - Shipping Container | Diretoria Logis…",
+     "lane": 7,
+     "start_s": 1.535,
+     "end_s": 3.408,
+     "ok": true,
+     "detail": "fit 0.69"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Administração | Compras e Logística",
+     "lane": 0,
+     "start_s": 3.102,
+     "end_s": 4.138,
+     "ok": true,
+     "detail": "fit 0.86"
+    },
+    {
+     "stage": "E7",
+     "item": "CAIO BARRA BONITA - Programa de Estágio 2027 / Ár…",
+     "lane": 2,
+     "start_s": 3.107,
+     "end_s": 4.152,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "GRUPO CAIO (BOTUCATU) - Programa de Estágio 2027 …",
+     "lane": 3,
+     "start_s": 3.125,
+     "end_s": 4.155,
+     "ok": true,
+     "detail": "fit 0.91"
+    },
+    {
+     "stage": "E7",
+     "item": "ESTAGIARIO NIVEL SUPERIOR - LOGISTICA INTERNACION…",
+     "lane": 1,
+     "start_s": 3.138,
+     "end_s": 4.179,
+     "ok": true,
+     "detail": "fit 0.96"
+    },
+    {
+     "stage": "E3a",
+     "item": "coordenador operacoes [estagio] p1",
+     "lane": 0,
+     "start_s": 3.296,
+     "end_s": 4.436,
+     "ok": true,
+     "detail": "0 vagas (0 novas), total na API 0",
+     "filtros": {
+      "jobName": "coordenador operacoes",
+      "offset": 0,
+      "type": "vacancy_type_internship",
+      "state": "São Paulo"
+     },
+     "total_api": 0,
+     "vagas": []
+    },
+    {
+     "stage": "E3b",
+     "item": "vagas estágio Logística São Paulo",
+     "lane": 0,
+     "start_s": 0.069,
+     "end_s": 10.484,
+     "ok": true,
+     "detail": "13 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "trabalhe conosco Logística São Paulo",
+     "lane": 1,
+     "start_s": 0.07,
+     "end_s": 10.485,
+     "ok": true,
+     "detail": "11 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web basica, antes do plano)",
+     "lane": 0,
+     "start_s": 10.486,
+     "end_s": 10.498,
+     "ok": true,
+     "detail": "14 dominios brutos, 6 apos politica, 6 a sondar, 10 duplicados, 1 da lista evitar do ranking na fila (ocupam o teto sem sondar)"
+    },
+    {
+     "stage": "E1",
+     "item": "corpus atual + avisos: nao medido aqui",
+     "lane": 0,
+     "start_s": null,
+     "end_s": null,
+     "ok": null,
+     "detail": "nao medido, estimado 1-3 s",
+     "medido": false,
+     "est": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (plano + busca basica)",
+     "lane": 0,
+     "start_s": 10.498,
+     "end_s": 10.501,
+     "ok": true,
+     "detail": "14 dominios brutos, 0 apos politica, 0 a sondar, 24 duplicados"
+    },
+    {
+     "stage": "E5",
+     "item": "ambev.gupy.io",
+     "lane": 1,
+     "start_s": 10.502,
+     "end_s": 11.793,
+     "ok": true,
+     "detail": "ACEITO ATS_API (0 pag.)"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio estoque p1",
+     "lane": 0,
+     "start_s": 10.504,
+     "end_s": 11.84,
+     "ok": true,
+     "detail": "1 vagas (1 novas), total na API 1",
+     "filtros": {
+      "jobName": "estagio estoque",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "Estágio Estoque - Nov26",
+       "e": "Pavoni Tratorpeças",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E5",
+     "item": "ativalog.com.br",
+     "lane": 5,
+     "start_s": 10.504,
+     "end_s": 13.352,
+     "ok": true,
+     "detail": "ACEITO ATS_API (1 pag.)"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:ceviu.com.br estagio transporte",
+     "lane": 1,
+     "start_s": 10.517,
+     "end_s": 13.356,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:vagas.com.br estagio logistic",
+     "lane": 0,
+     "start_s": 10.515,
+     "end_s": 13.357,
+     "ok": true,
+     "detail": "10 resultados (searxng)"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Estoque - Nov26",
+     "lane": 0,
+     "start_s": 11.841,
+     "end_s": 13.362,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E3b",
+     "item": "site:trabalheconosco.com estagio cadeia logistica",
+     "lane": 2,
+     "start_s": 10.519,
+     "end_s": 13.382,
+     "ok": true,
+     "detail": "1 resultados (searxng)"
+    },
+    {
+     "stage": "E4",
+     "item": "filtro e dedup (busca web)",
+     "lane": 0,
+     "start_s": 13.384,
+     "end_s": 13.39,
+     "ok": true,
+     "detail": "6 dominios brutos, 1 apos politica, 1 a sondar, 16 duplicados"
+    },
+    {
+     "stage": "E3a",
+     "item": "estagio transporte p1",
+     "lane": 0,
+     "start_s": 11.841,
+     "end_s": 13.553,
+     "ok": true,
+     "detail": "1 vagas (1 novas), total na API 1",
+     "filtros": {
+      "jobName": "estagio transporte",
+      "offset": 0,
+      "state": "São Paulo"
+     },
+     "total_api": 1,
+     "vagas": [
+      {
+       "t": "Estágio em Supply Chain (Transportes) - Vaga Afirmativa p/pessoas pretas, parda…",
+       "e": "BAT Brasil",
+       "l": "São Paulo, São Paulo",
+       "nova": true
+      }
+     ]
+    },
+    {
+     "stage": "E6",
+     "item": "ambev.gupy.io",
+     "lane": 0,
+     "start_s": 11.793,
+     "end_s": 13.794,
+     "ok": true,
+     "detail": "OK: 50 vagas. 221 vagas de outro local descartadas"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.shopee.com.br",
+     "lane": 3,
+     "start_s": 10.503,
+     "end_s": 15.117,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (3 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "vagas.solides.com.br",
+     "lane": 0,
+     "start_s": 10.501,
+     "end_s": 15.642,
+     "ok": true,
+     "detail": "ACEITO JSON_LD (1 pag.)"
+    },
+    {
+     "stage": "E6",
+     "item": "vagas.solides.com.br",
+     "lane": 0,
+     "start_s": 15.643,
+     "end_s": 15.644,
+     "ok": true,
+     "detail": "OK: 12 vagas. 0 paginas de vaga lidas"
+    },
+    {
+     "stage": "E7",
+     "item": "Logística - Conferente de Armazém (São Paulo - Ca…",
+     "lane": 1,
+     "start_s": 13.807,
+     "end_s": 15.838,
+     "ok": true,
+     "detail": "fit 0.70"
+    },
+    {
+     "stage": "E7",
+     "item": "Logística - Conferente de Armazém (Geo SP - São P…",
+     "lane": 2,
+     "start_s": 13.807,
+     "end_s": 15.842,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Supply Chain (Transportes) - Vaga Afir…",
+     "lane": 0,
+     "start_s": 13.554,
+     "end_s": 15.858,
+     "ok": true,
+     "detail": "fit 0.88"
+    },
+    {
+     "stage": "E7",
+     "item": "Ajudante de Distribuição (Transportadora Piracica…",
+     "lane": 3,
+     "start_s": 13.807,
+     "end_s": 15.863,
+     "ok": true,
+     "detail": "fit 0.64"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Analista De Distribuição / Rota (Barueri/…",
+     "lane": 6,
+     "start_s": 13.808,
+     "end_s": 15.91,
+     "ok": true,
+     "detail": "fit 0.44"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Analista De Distribuição / Rota (CDD Baru…",
+     "lane": 7,
+     "start_s": 13.808,
+     "end_s": 16.139,
+     "ok": true,
+     "detail": "fit 0.43"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista Júnior de Logística | Planejamento de Ce…",
+     "lane": 4,
+     "start_s": 13.807,
+     "end_s": 16.156,
+     "ok": true,
+     "detail": "fit 0.35"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Logística - Ajudante de Armazém (TP Pirac…",
+     "lane": 5,
+     "start_s": 13.807,
+     "end_s": 16.214,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém - (Campinas/ SP)",
+     "lane": 3,
+     "start_s": 15.864,
+     "end_s": 17.982,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém (Cubatão/ SP)",
+     "lane": 6,
+     "start_s": 15.91,
+     "end_s": 17.989,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Aprendiz (CDD CAMPINAS) - Áreas de Gente …",
+     "lane": 1,
+     "start_s": 15.838,
+     "end_s": 18.006,
+     "ok": true,
+     "detail": "fit 0.42"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém - (Araçatuba/SP)",
+     "lane": 2,
+     "start_s": 15.843,
+     "end_s": 18.009,
+     "ok": true,
+     "detail": "fit 0.68"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém (Embu/ SP)",
+     "lane": 5,
+     "start_s": 16.214,
+     "end_s": 18.276,
+     "ok": true,
+     "detail": "fit 0.65"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém - (Barueri/SP)",
+     "lane": 0,
+     "start_s": 15.858,
+     "end_s": 18.282,
+     "ok": true,
+     "detail": "fit 0.74"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém - (Diadema/SP)",
+     "lane": 4,
+     "start_s": 16.156,
+     "end_s": 18.311,
+     "ok": true,
+     "detail": "fit 0.75"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém - Diadema, Barueri,…",
+     "lane": 7,
+     "start_s": 16.139,
+     "end_s": 18.32,
+     "ok": true,
+     "detail": "fit 0.27"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém - Jaú/ SP",
+     "lane": 6,
+     "start_s": 17.989,
+     "end_s": 19.455,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém II (CDD MOGI MIRIM)",
+     "lane": 3,
+     "start_s": 17.983,
+     "end_s": 19.506,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém | (Mauá/SP)",
+     "lane": 1,
+     "start_s": 18.006,
+     "end_s": 19.792,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém (Mogi Mirim/ SP)",
+     "lane": 2,
+     "start_s": 18.009,
+     "end_s": 19.91,
+     "ok": true,
+     "detail": "fit 0.59"
+    },
+    {
+     "stage": "E6",
+     "item": "ativalog.com.br",
+     "lane": 1,
+     "start_s": 13.357,
+     "end_s": 20.825,
+     "ok": true,
+     "detail": "OK: 11 vagas. 9 vagas de outro local descartadas"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Logística Júnior | Ambev BSC Jaguariú…",
+     "lane": 6,
+     "start_s": 19.456,
+     "end_s": 21.012,
+     "ok": true,
+     "detail": "fit 0.40"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Supervisor/Supervisora de Armazém (Salto/…",
+     "lane": 7,
+     "start_s": 18.32,
+     "end_s": 21.031,
+     "ok": true,
+     "detail": "fit 0.24"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém (Ribeirão Preto)",
+     "lane": 5,
+     "start_s": 18.276,
+     "end_s": 21.073,
+     "ok": true,
+     "detail": "fit 0.61"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém - Turno B (Embu das…",
+     "lane": 4,
+     "start_s": 18.311,
+     "end_s": 21.084,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Conferente de Armazém (Salto)",
+     "lane": 0,
+     "start_s": 18.282,
+     "end_s": 21.135,
+     "ok": true,
+     "detail": "fit 0.52"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista de Operações Financeiras | Ambev BSC Jag…",
+     "lane": 3,
+     "start_s": 19.506,
+     "end_s": 22.255,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "Aprendiz de Logística (CDD Osasco/SP)",
+     "lane": 2,
+     "start_s": 19.91,
+     "end_s": 22.318,
+     "ok": true,
+     "detail": "fit 0.87"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista Jr de Logística | Nexway | Ambev | CDD R…",
+     "lane": 1,
+     "start_s": 19.793,
+     "end_s": 22.358,
+     "ok": true,
+     "detail": "fit 0.35"
+    },
+    {
+     "stage": "E7",
+     "item": "Conferente de Armazém (SUPPLY)",
+     "lane": 6,
+     "start_s": 21.012,
+     "end_s": 22.72,
+     "ok": true,
+     "detail": "fit 0.79"
+    },
+    {
+     "stage": "E5",
+     "item": "bne.com.br",
+     "lane": 2,
+     "start_s": 10.502,
+     "end_s": 23.068,
+     "ok": false,
+     "detail": "REJEITADO timeout (8 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "Supervisor/Supervisora de Armazém CDL Osasco - Tu…",
+     "lane": 4,
+     "start_s": 21.086,
+     "end_s": 23.29,
+     "ok": true,
+     "detail": "fit 0.45"
+    },
+    {
+     "stage": "E7",
+     "item": "Conferente de Armazém (SUPPLY) (CÓPIA)",
+     "lane": 7,
+     "start_s": 21.031,
+     "end_s": 23.3,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "Logística - Motorista de Caminhão (Ribeirão Preto…",
+     "lane": 5,
+     "start_s": 21.073,
+     "end_s": 23.374,
+     "ok": true,
+     "detail": "fit 0.52"
+    },
+    {
+     "stage": "E7",
+     "item": "Técnico de Logística | Roteirização | Last Mile |…",
+     "lane": 0,
+     "start_s": 21.135,
+     "end_s": 23.412,
+     "ok": true,
+     "detail": "fit 0.67"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagio de Logística",
+     "lane": 2,
+     "start_s": 22.319,
+     "end_s": 23.826,
+     "ok": true,
+     "detail": "fit 0.98"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagio Administrativo de Logistica",
+     "lane": 1,
+     "start_s": 22.358,
+     "end_s": 23.851,
+     "ok": true,
+     "detail": "fit 0.97"
+    },
+    {
+     "stage": "E7",
+     "item": "[Vaga Afirmativa PCD] Conferente de Armazém - Tur…",
+     "lane": 3,
+     "start_s": 22.255,
+     "end_s": 23.854,
+     "ok": true,
+     "detail": "fit 0.63"
+    },
+    {
+     "stage": "E7",
+     "item": "[ VAGA ABERTA ] - Estágio em Produto & Inovação p…",
+     "lane": 6,
+     "start_s": 22.72,
+     "end_s": 24.226,
+     "ok": true,
+     "detail": "fit 0.77"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário de Operações",
+     "lane": 7,
+     "start_s": 23.3,
+     "end_s": 24.57,
+     "ok": true,
+     "detail": "fit 0.85"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário - Operacional (Departamento Aéreo)",
+     "lane": 5,
+     "start_s": 23.374,
+     "end_s": 24.588,
+     "ok": true,
+     "detail": "fit 0.76"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário Operacional",
+     "lane": 0,
+     "start_s": 23.412,
+     "end_s": 24.597,
+     "ok": true,
+     "detail": "fit 0.58"
+    },
+    {
+     "stage": "E7",
+     "item": "Trainee de Operações - Tecnologia",
+     "lane": 4,
+     "start_s": 23.29,
+     "end_s": 24.601,
+     "ok": true,
+     "detail": "fit 0.19"
+    },
+    {
+     "stage": "E5",
+     "item": "ceviu.com.br",
+     "lane": 1,
+     "start_s": 13.392,
+     "end_s": 24.692,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (5 pag.)"
+    },
+    {
+     "stage": "E5",
+     "item": "superestagios.com.br",
+     "lane": 4,
+     "start_s": 10.503,
+     "end_s": 24.828,
+     "ok": false,
+     "detail": "REJEITADO sem_vagas_legiveis_por_maquina (8 pag.)"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV | Estagiário(a) Técnico - Filial Jundiaí",
+     "lane": 1,
+     "start_s": 23.851,
+     "end_s": 25.007,
+     "ok": true,
+     "detail": "fit 0.41"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Analista de Nível de Serviço (CDD Piracic…",
+     "lane": 3,
+     "start_s": 23.854,
+     "end_s": 25.013,
+     "ok": true,
+     "detail": "fit 0.21"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV | Aprendiz de Nível de Serviço (CDD Diadema…",
+     "lane": 2,
+     "start_s": 23.827,
+     "end_s": 25.022,
+     "ok": true,
+     "detail": "fit 0.37"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I APRENDIZ - APR (APURAÇÃO DE RESULTADOS) -…",
+     "lane": 6,
+     "start_s": 24.227,
+     "end_s": 25.348,
+     "ok": true,
+     "detail": "fit 0.04"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Aprendiz de PPM (AS/São Paulo)",
+     "lane": 0,
+     "start_s": 24.597,
+     "end_s": 25.753,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Aprendiz de Gente (CDD ARAÇATUBA)",
+     "lane": 7,
+     "start_s": 24.57,
+     "end_s": 25.766,
+     "ok": true,
+     "detail": "fit 0.05"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Aprendiz de Nível de Serviço (Carapicuíba…",
+     "lane": 5,
+     "start_s": 24.588,
+     "end_s": 25.773,
+     "ok": true,
+     "detail": "fit 0.38"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Aprendiz Financeiro (CDD Piracicaba)",
+     "lane": 4,
+     "start_s": 24.601,
+     "end_s": 25.782,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Aprendiz Financeiro (MOOCA)",
+     "lane": 1,
+     "start_s": 25.007,
+     "end_s": 26.201,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Aprendiz Nivel de Serviço (Embu das Artes…",
+     "lane": 2,
+     "start_s": 25.022,
+     "end_s": 26.203,
+     "ok": true,
+     "detail": "fit 0.07"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Aprendiz Gente (CDD Mogi Mirim)",
+     "lane": 3,
+     "start_s": 25.013,
+     "end_s": 26.231,
+     "ok": true,
+     "detail": "fit 0.17"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Motorista (TP Piracicaba)",
+     "lane": 6,
+     "start_s": 25.348,
+     "end_s": 26.565,
+     "ok": true,
+     "detail": "fit 0.31"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Promotor de Vendas (São Paulo/SP)",
+     "lane": 5,
+     "start_s": 25.774,
+     "end_s": 27.288,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Representante de Contas (CDD Bauru/SP)",
+     "lane": 4,
+     "start_s": 25.782,
+     "end_s": 27.296,
+     "ok": true,
+     "detail": "fit 0.02"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio de compras",
+     "lane": 3,
+     "start_s": 26.231,
+     "end_s": 27.318,
+     "ok": true,
+     "detail": "fit 0.32"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em Comércio Exterior [Banco de Talentos 2…",
+     "lane": 1,
+     "start_s": 26.201,
+     "end_s": 27.325,
+     "ok": true,
+     "detail": "fit 0.26"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio Técnico de Produtos | Fábrica Digital",
+     "lane": 2,
+     "start_s": 26.203,
+     "end_s": 27.331,
+     "ok": true,
+     "detail": "fit 0.10"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Promotor de Vendas (AS/São José dos Campo…",
+     "lane": 0,
+     "start_s": 25.753,
+     "end_s": 27.34,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "AMBEV I Promotor de Vendas (Ribeirão/SP)",
+     "lane": 7,
+     "start_s": 25.766,
+     "end_s": 27.394,
+     "ok": true,
+     "detail": "fit 0.03"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio em eventos B2B",
+     "lane": 6,
+     "start_s": 26.565,
+     "end_s": 27.484,
+     "ok": true,
+     "detail": "fit 0.07"
+    },
+    {
+     "stage": "E7",
+     "item": "Analista Fiscal",
+     "lane": 1,
+     "start_s": 27.325,
+     "end_s": 28.398,
+     "ok": true,
+     "detail": "fit 0.08"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio de Compras",
+     "lane": 3,
+     "start_s": 27.318,
+     "end_s": 28.414,
+     "ok": true,
+     "detail": "fit 0.41"
+    },
+    {
+     "stage": "E7",
+     "item": "Auxiliar de Monitoramento",
+     "lane": 0,
+     "start_s": 27.34,
+     "end_s": 28.415,
+     "ok": true,
+     "detail": "fit 0.52"
+    },
+    {
+     "stage": "E7",
+     "item": "Estágio de Qualidade",
+     "lane": 4,
+     "start_s": 27.296,
+     "end_s": 28.424,
+     "ok": true,
+     "detail": "fit 0.10"
+    },
+    {
+     "stage": "E7",
+     "item": "Manobrista Carreta",
+     "lane": 2,
+     "start_s": 27.331,
+     "end_s": 28.428,
+     "ok": true,
+     "detail": "fit 0.27"
+    },
+    {
+     "stage": "E7",
+     "item": "Estagiário São Paulo",
+     "lane": 5,
+     "start_s": 27.288,
+     "end_s": 28.478,
+     "ok": true,
+     "detail": "fit 0.89"
+    },
+    {
+     "stage": "E7",
+     "item": "Motorista Carreteiro",
+     "lane": 7,
+     "start_s": 27.394,
+     "end_s": 28.495,
+     "ok": true,
+     "detail": "fit 0.32"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Frota",
+     "lane": 6,
+     "start_s": 27.484,
+     "end_s": 28.612,
+     "ok": true,
+     "detail": "fit 0.51"
+    },
+    {
+     "stage": "E7",
+     "item": "Conferente",
+     "lane": 0,
+     "start_s": 28.415,
+     "end_s": 29.291,
+     "ok": true,
+     "detail": "fit 0.30"
+    },
+    {
+     "stage": "E7",
+     "item": "Ajudante Geral",
+     "lane": 3,
+     "start_s": 28.414,
+     "end_s": 29.312,
+     "ok": true,
+     "detail": "fit 0.43"
+    },
+    {
+     "stage": "E7",
+     "item": "Assistente de Agendamento",
+     "lane": 1,
+     "start_s": 28.399,
+     "end_s": 29.32,
+     "ok": true,
+     "detail": "fit 0.53"
+    },
+    {
+     "stage": "E7",
+     "item": "Ajudante Geral",
+     "lane": 4,
+     "start_s": 28.424,
+     "end_s": 29.371,
+     "ok": true,
+     "detail": "fit 0.30"
+    }
+   ],
+   "rastro": [
+    {
+     "t": 0.066,
+     "ms": 1463,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=logistica&limit=12&offset=0&type=vacancy_type_internship&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 33838,
+     "como": "consulta ao portal Gupy: logistica [estagio] p1",
+     "achou": {
+      "vagas": 12,
+      "amostra": [
+       "Estagio em Logística de Viagens e Frota Veicular",
+       "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍSTICA, RELAÇÕES INTE…",
+       "Estagiário - Custos e Projetos | Diretoria Logística",
+       "Estagiário -  Shipping Container | Diretoria Logistica"
+      ]
+     }
+    },
+    {
+     "t": 1.534,
+     "ms": 1762,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=coordenador+operacoes+logisticas&limit=12&offset=0&type=vacancy_type_internship&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: coordenador operacoes logisticas [estagio] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 3.296,
+     "ms": 1140,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=coordenador+operacoes&limit=12&offset=0&type=vacancy_type_internship&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 58,
+     "como": "consulta ao portal Gupy: coordenador operacoes [estagio] p1",
+     "achou": {
+      "vagas": 0,
+      "amostra": []
+     }
+    },
+    {
+     "t": 0.069,
+     "ms": 10414,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=vagas+est%C3%A1gio+Log%C3%ADstica+S%C3%A3o+Paulo&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 9836
+    },
+    {
+     "t": 0.071,
+     "ms": 10414,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=trabalhe+conosco+Log%C3%ADstica+S%C3%A3o+Paulo&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 7659
+    },
+    {
+     "t": 10.505,
+     "ms": 950,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/robots.txt",
+     "status": 200,
+     "bytes": 2006
+    },
+    {
+     "t": 10.508,
+     "ms": 977,
+     "etapa": "E5",
+     "fonte": "vagas.shopee.com.br",
+     "url": "https://vagas.shopee.com.br/robots.txt",
+     "status": 404,
+     "bytes": 13495
+    },
+    {
+     "t": 10.502,
+     "ms": 990,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/robots.txt",
+     "status": 200,
+     "bytes": 244
+    },
+    {
+     "t": 10.513,
+     "ms": 982,
+     "etapa": "E5",
+     "fonte": "ativalog.com.br",
+     "url": "https://ativalog.com.br/robots.txt",
+     "status": 200,
+     "bytes": 485
+    },
+    {
+     "t": 10.502,
+     "ms": 1000,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://bne.com.br/robots.txt",
+     "status": 301,
+     "bytes": 166,
+     "para": "https://www.bne.com.br/robots.txt"
+    },
+    {
+     "t": 10.503,
+     "ms": 1290,
+     "etapa": "E5",
+     "fonte": "ambev.gupy.io",
+     "url": "https://ambev.gupy.io/robots.txt",
+     "status": 200,
+     "bytes": 110
+    },
+    {
+     "t": 10.505,
+     "ms": 1335,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+estoque&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 2947,
+     "como": "consulta ao portal Gupy: estagio estoque p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Estágio Estoque - Nov26"
+      ]
+     }
+    },
+    {
+     "t": 11.486,
+     "ms": 1010,
+     "etapa": "E5",
+     "fonte": "vagas.shopee.com.br",
+     "url": "https://vagas.shopee.com.br/",
+     "status": 200,
+     "bytes": 70309,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Trabalhe na logística da Shopee",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 3,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.456,
+     "ms": 1237,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/sao-paulo/logistica",
+     "status": 200,
+     "bytes": 93677,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Estágio em Logística em São Paulo – SP | Super Estágios",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 29,
+      "links": 150,
+      "amostra": [
+       "educacao-fisica",
+       "gestao-comercial",
+       "gestao-empresarial"
+      ]
+     }
+    },
+    {
+     "t": 11.495,
+     "ms": 1203,
+     "etapa": "E5",
+     "fonte": "ativalog.com.br",
+     "url": "https://ativalog.com.br/trabalhe-conosco/",
+     "status": 200,
+     "bytes": 160091,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Trabalhe conosco | Ativa Logística",
+      "jsonld_vagas": 0,
+      "ats": "pandape",
+      "feeds": 2,
+      "links_de_vaga": 0,
+      "links": 71,
+      "amostra": []
+     }
+    },
+    {
+     "t": 11.502,
+     "ms": 1220,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/robots.txt",
+     "status": 200,
+     "bytes": 634
+    },
+    {
+     "t": 11.887,
+     "ms": 1202,
+     "etapa": "E5",
+     "fonte": "vagas.shopee.com.br",
+     "url": "https://vagas.shopee.com.br/",
+     "status": 200,
+     "bytes": 70309,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Trabalhe na logística da Shopee",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 3,
+      "amostra": []
+     }
+    },
+    {
+     "t": 10.517,
+     "ms": 2838,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Aceviu.com.br+estagio+transporte&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 9668
+    },
+    {
+     "t": 10.515,
+     "ms": 2841,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Avagas.com.br+estagio+logistic&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 6765
+    },
+    {
+     "t": 10.519,
+     "ms": 2862,
+     "etapa": "E3b",
+     "fonte": "localhost:8888",
+     "url": "http://localhost:8888/search?q=site%3Atrabalheconosco.com+estagio+cadeia+logistica&format=json&language=pt-BR&categories=general",
+     "status": 200,
+     "bytes": 678
+    },
+    {
+     "t": 11.841,
+     "ms": 1712,
+     "etapa": "E3a",
+     "fonte": "portal.gupy.io",
+     "url": "https://portal.gupy.io/api/job-search/jobs?jobName=estagio+transporte&limit=12&offset=0&state=S%C3%A3o+Paulo",
+     "status": 200,
+     "bytes": 2605,
+     "como": "consulta ao portal Gupy: estagio transporte p1",
+     "achou": {
+      "vagas": 1,
+      "amostra": [
+       "Estágio em Supply Chain (Transportes) - Vaga Afirmativa p/pessoas pre…"
+      ]
+     }
+    },
+    {
+     "t": 12.723,
+     "ms": 899,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://bne.com.br/",
+     "status": 301,
+     "bytes": 166,
+     "para": "https://www.bne.com.br/"
+    },
+    {
+     "t": 11.793,
+     "ms": 1882,
+     "etapa": "E6",
+     "fonte": "ambev.gupy.io",
+     "url": "https://ambev.gupy.io/",
+     "status": 200,
+     "bytes": 452988,
+     "como": "coleta: pagina de vagas da empresa na Gupy",
+     "achou": {
+      "vagas": 366,
+      "amostra": [
+       "Ajudante de Distribuição (Transportadora Piracicaba/SP)",
+       "Ambev | Analista de Gente & Gestão I Foco em Gestão de Dados - Filial…",
+       "Ambev | Analista de Serviços Gerais I (Filial Camçari)",
+       "Ambev | Aprendiz 2027 - Cervejaria Juatuba/MG"
+      ]
+     }
+    },
+    {
+     "t": 13.022,
+     "ms": 1487,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/sitemap.xml",
+     "status": 200,
+     "bytes": 255175
+    },
+    {
+     "t": 11.492,
+     "ms": 3348,
+     "etapa": "E5",
+     "fonte": "vagas.solides.com.br",
+     "url": "https://vagas.solides.com.br/vagas/estagio-logistica/sao-paulo-sp",
+     "status": 200,
+     "bytes": 215052,
+     "como": "URL de lista montada (termo da area + lugar do perfil)",
+     "achou": {
+      "titulo": "Vagas de estagio logistica em São Paulo - SP | Sólides Vagas",
+      "jsonld_vagas": 12,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 27,
+      "links": 70,
+      "amostra": [
+       "Estagio de Logística",
+       "Estagio Administrativo de Logistica",
+       "Estágio em Comércio Exterior [Banco de Talentos 2027]",
+       "Estágio Técnico de Produtos | Fábrica Digital"
+      ]
+     }
+    },
+    {
+     "t": 13.48,
+     "ms": 1595,
+     "etapa": "E5",
+     "fonte": "vagas.shopee.com.br",
+     "url": "https://vagas.shopee.com.br/sitemap.xml",
+     "status": 404,
+     "bytes": 13495
+    },
+    {
+     "t": 13.393,
+     "ms": 2323,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/robots.txt",
+     "status": 200,
+     "bytes": 6176
+    },
+    {
+     "t": 13.623,
+     "ms": 2192,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/",
+     "status": 200,
+     "bytes": 139970,
+     "como": "home do site",
+     "achou": {
+      "titulo": "Vagas de emprego e Oportunidades de trabalho em todo o Brasil",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 140,
+      "links": 211,
+      "amostra": [
+       "vagas-de-emprego",
+       "vagas-de-emprego-em-curitiba-pr",
+       "vagas-de-emprego-em-belo-horizonte-mg"
+      ]
+     }
+    },
+    {
+     "t": 13.823,
+     "ms": 2052,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/sao-paulo/gestao-comercial",
+     "status": 200,
+     "bytes": 100689,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Estágio em Gestão Comercial em São Paulo – SP | Super Estágios",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 45,
+      "links": 161,
+      "amostra": [
+       "educacao-fisica",
+       "gestao-empresarial",
+       "ciencias-economicas"
+      ]
+     }
+    },
+    {
+     "t": 13.432,
+     "ms": 2473,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/sao-paulo/educacao-fisica",
+     "status": 200,
+     "bytes": 99226,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Estágio em Educação Física em São Paulo – SP | Super Estágios",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 35,
+      "links": 151,
+      "amostra": [
+       "gestao-comercial",
+       "gestao-empresarial",
+       "ciencias-economicas"
+      ]
+     }
+    },
+    {
+     "t": 14.226,
+     "ms": 1741,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/index/vagasEstagio.php",
+     "status": 200,
+     "bytes": 49639,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Vagas de Estágio Abertas | Super Estágios – Candidate-se Já",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 14,
+      "links": 82,
+      "amostra": [
+       "sao-paulo",
+       "rio-de-janeiro",
+       "belo-horizonte"
+      ]
+     }
+    },
+    {
+     "t": 13.357,
+     "ms": 2666,
+     "etapa": "E6",
+     "fonte": "ativalogistica.pandape.infojobs.com.br",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/robots.txt",
+     "status": 200,
+     "bytes": 141
+    },
+    {
+     "t": 16.124,
+     "ms": 1942,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/",
+     "status": 200,
+     "bytes": 322282,
+     "como": "home do site",
+     "achou": {
+      "titulo": "CEVIU | Notícias de Tecnologia, Vagas de TI e Concursos",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 95,
+      "amostra": []
+     }
+    },
+    {
+     "t": 15.718,
+     "ms": 2654,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/newsletter/ceviu-web-dev/fish-audio-s3-pro-e-transcribe-2-pro-ja-estao-disponiveis-de-graca-no-ai-gateway",
+     "status": 200,
+     "bytes": 169104,
+     "como": "URL do resultado da busca",
+     "achou": {
+      "titulo": "Fish Audio S3 Pro e Transcribe 2 Pro chegam ao AI Gateway",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 35,
+      "amostra": []
+     }
+    },
+    {
+     "t": 16.023,
+     "ms": 2935,
+     "etapa": "E6",
+     "fonte": "ativalogistica.pandape.infojobs.com.br",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/",
+     "status": 200,
+     "bytes": 106636
+    },
+    {
+     "t": 17.374,
+     "ms": 1845,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/",
+     "status": 200,
+     "bytes": 191953,
+     "como": "vaga de amostra do sitemap",
+     "achou": {
+      "jsonld_vagas": 0,
+      "urls_de_vaga_no_sitemap": 1329
+     }
+    },
+    {
+     "t": 18.044,
+     "ms": 1753,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas/sitemapListaVagasCidades.xml",
+     "status": 200,
+     "bytes": 236
+    },
+    {
+     "t": 19.245,
+     "ms": 1574,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/cia/pagina-de-carreiras",
+     "status": 200,
+     "bytes": 46377,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Crie um site Trabalhe Conosco para sua empresa | BNE para sua empresa",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 43,
+      "amostra": []
+     }
+    },
+    {
+     "t": 19.206,
+     "ms": 1632,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/",
+     "status": 200,
+     "bytes": 191953,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Vagas de Estágio por Cidade e por Curso | Super Estágios",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 85,
+      "links": 293,
+      "amostra": [
+       "duque-de-caxias",
+       "sao-paulo",
+       "vila-velha"
+      ]
+     }
+    },
+    {
+     "t": 18.878,
+     "ms": 2894,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego-em-curitiba-pr",
+     "status": 200,
+     "bytes": 65536,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Vagas de emprego em Curitiba / PR",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 1,
+      "links": 15,
+      "amostra": [
+       "vagas-de-emprego"
+      ]
+     }
+    },
+    {
+     "t": 18.451,
+     "ms": 3646,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas-de-emprego",
+     "status": 200,
+     "bytes": 65536,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Veja vagas de emprego novas cadastradas todos os dias!",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 15,
+      "amostra": []
+     }
+    },
+    {
+     "t": 20.22,
+     "ms": 2135,
+     "etapa": "E5",
+     "fonte": "bne.com.br",
+     "url": "https://www.bne.com.br/vagas/sitemapListaVagasCidades1.xml",
+     "status": null,
+     "bytes": 0,
+     "erro": "timeout"
+    },
+    {
+     "t": 20.398,
+     "ms": 2023,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/sitemap.xml",
+     "status": 200,
+     "bytes": 1504514
+    },
+    {
+     "t": 19.613,
+     "ms": 3463,
+     "etapa": "E5",
+     "fonte": "superestagios.com.br",
+     "url": "https://www.superestagios.com.br/vagas/sao-paulo/gestao-empresarial",
+     "status": 200,
+     "bytes": 65536,
+     "como": "link de vaga individual (amostra)",
+     "achou": {
+      "titulo": "Estágio em Gestão Empresarial em São Paulo – SP | Super Estágios",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 35,
+      "links": 141,
+      "amostra": [
+       "educacao-fisica",
+       "gestao-comercial",
+       "ciencias-economicas"
+      ]
+     }
+    },
+    {
+     "t": 21.2,
+     "ms": 2151,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/concursos",
+     "status": 200,
+     "bytes": 98767,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Concursos públicos abertos no Brasil | CEVIU",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 0,
+      "links": 43,
+      "amostra": []
+     }
+    },
+    {
+     "t": 20.813,
+     "ms": 2567,
+     "etapa": "E5",
+     "fonte": "ceviu.com.br",
+     "url": "https://ceviu.com.br/vagas",
+     "status": 200,
+     "bytes": 142271,
+     "como": "link de carreiras/vagas",
+     "achou": {
+      "titulo": "Vagas de TI e tecnologia no Brasil | CEVIU",
+      "jsonld_vagas": 0,
+      "ats": null,
+      "feeds": 0,
+      "links_de_vaga": 12,
+      "links": 31,
+      "amostra": [
+       "analista-devops-foco-bi-home-office-13496",
+       "especialista-em-cyber-security-hibrido-bh-13494",
+       "consultor-a-de-dados-data-lake-governanca-de-dados-13493"
+      ]
+     }
+    }
+   ],
+   "fora_do_ar": {},
+   "alertas_formato": [],
+   "listas_montadas": {
+    "vagas.solides.com.br": "https://vagas.solides.com.br/vagas/estagio-logistica/sao-paulo-sp"
+   },
+   "consultas": [
+    {
+     "query": "vagas estágio Logística São Paulo",
+     "status": "OK",
+     "n_resultados": 13,
+     "detalhe": "13 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/s%C3%A3o-paulo-est%C3%A1gio-log%C3%ADstica-vagas-SRCH_IL.0,9_IC2479061_KO10,27.htm",
+       "title": "108 vagas de estágio logística – São Paulo, SP | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/est%C3%A1gio-log%C3%ADstica-vagas-s%C3%A3o-paulo",
+       "title": "Vagas de Estágio Logística em São Paulo, São Paulo, Brasil (4,000 ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-est%c3%a1gio-log%c3%adstica-l-s%c3%a3o-paulo,-sp-vagas.html?vjk=6e8c146d1cb96aca",
+       "title": "Vagas de Estágio Logística em São Paulo, SP | Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-est%C3%A1gio-log%C3%ADstica-l-s%C3%A3o-paulo,-sp-vagas.html?vjk=6e8c146d1cb96aca",
+       "title": "Vagas de Estágio Logística em São Paulo, SP | Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-estagiario-logistica-em-sao-paulo,-sp.aspx",
+       "title": "Vagas de Emprego de Estagiário de Logística em São Paulo - SP - Infojobs",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/estagio-em-logistica/sao-paulo-sp/",
+       "title": "Vagas de emprego de Estagio em logistica em São Paulo, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.nube.com.br/vagas-de-estagio/logistica",
+       "title": "Vagas de estágio em logística - nube.com.br",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-estagio-logistica-em-sao-paulo",
+       "title": "Vagas de emprego para estagio logistica em São Paulo | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.superestagios.com.br/vagas/sao-paulo/logistica",
+       "title": "Estágio em Logística em São Paulo – SP | Super Estágios",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-estagio-em-log%c3%adstica-l-s%c3%a3o-paulo,-sp-vagas.html?vjk=a506446006887bf6",
+       "title": "Vagas: estagio em logística - São Paulo, SP - Indeed",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-estagio-em-log%C3%ADstica-l-s%C3%A3o-paulo,-sp-vagas.html?vjk=a506446006887bf6",
+       "title": "Vagas: estagio em logística - São Paulo, SP - Indeed",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-emprego-estagio+em+log%c3%adstica-em-sao-paulo.aspx",
+       "title": "Vagas de Emprego de estagio em logística em São Paulo",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.infojobs.com.br/vagas-de-emprego-estagio+em+log%C3%ADstica-em-sao-paulo.aspx",
+       "title": "Vagas de Emprego de estagio em logística em São Paulo",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "trabalhe conosco Logística São Paulo",
+     "status": "OK",
+     "n_resultados": 11,
+     "detalhe": "11 resultados",
+     "tentativas": 1,
+     "irrelevantes": 4,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://vagas.shopee.com.br/",
+       "title": "Trabalhe na logística da Shopee",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.catho.com.br/vagas/logistica/sao-paulo-sp/",
+       "title": "Vagas de emprego de Logistica em São Paulo, SP | Catho",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.indeed.com/q-logistica-trabalhe-conosco-l-s%c3%a3o-paulo,-sp-vagas.html?vjk=3aa4538293f4c507",
+       "title": "Vagas: logistica trabalhe conosco - São Paulo, SP",
+       "engines": [
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.mslogistica.com/trabalhe",
+       "title": "TRABALHE CONOSCO",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://br.indeed.com/q-logistica-trabalhe-conosco-l-s%C3%A3o-paulo,-sp-vagas.html?vjk=3aa4538293f4c507",
+       "title": "Vagas: logistica trabalhe conosco - São Paulo, SP",
+       "engines": [
+        "yahoo"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://careers.dhl.com/amer/pt/home",
+       "title": "VAGAS NA DHL - oportunidades de carreira na DHL Group",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://www.glassdoor.com.br/Vaga/s%C3%A3o-paulo-sp-log%C3%ADstica-vagas-SRCH_IL.0,12_IC2479061_KO13,22.htm",
+       "title": "4.311 vagas de logística – São Paulo, SP | Glassdoor",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://br.linkedin.com/jobs/log%C3%ADstica-vagas-s%C3%A3o-paulo",
+       "title": "Vagas de Logística em São Paulo, São Paulo, Brasil (5,000+ vagas ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://tuflogistica.com.br/trabalhe-conosco/",
+       "title": "Trabalhe Conosco – TUF",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ativalog.com.br/trabalhe-conosco/",
+       "title": "Trabalhe conosco | Ativa Logística",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://jsl.com.br/trabalhe-conosco/",
+       "title": "Trabalhe Conosco - JSL",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    },
+    {
+     "query": "site:vagas.com.br estagio logistic",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 0,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://www.vagas.com.br/vagas-de-estagio-em-logistica",
+       "title": "Vagas de emprego para estagio em logistica | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-estagiario-em-logistica",
+       "title": "Vagas de emprego para estagiario em logistica | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://trabalheconosco.vagas.com.br/programaestagio2024grupoprumo",
+       "title": "Vagas de estágio - Trabalhe conosco - Prumo Logística",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://api.vagas.com.br/vagas/v2676094/estagio-superior-em-transporte-logistica",
+       "title": "Vaga Estágio Superior em Transporte/ Logística - CSN CIMENTOS 2676094 ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://api.vagas.com.br/vagas/v2615040/estagio-logistica-sao-paulo",
+       "title": "Vaga Estágio Logística - São Paulo - BR Talent 2615040 | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://cf-www.vagas.com.br/vagas/v2637289/estagio-logistica",
+       "title": "Vaga Estágio Logística - Guarulhos - LEGRAND BRASIL LTDA 2637289 ...",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-logistica-estagio",
+       "title": "Vagas de emprego para logistica estagio | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-estagio-logistica-em-sao-paulo",
+       "title": "10 vagas de emprego para estagio logistica",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-logistica",
+       "title": "Vagas de emprego para logistica | Vagas.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://www.vagas.com.br/vagas-de-estagi%C3%A1rio-na-%C3%A1rea-de-log%C3%ADstica",
+       "title": "25 vagas de emprego para estagiário na área de logística",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "site:ceviu.com.br estagio transporte",
+     "status": "OK",
+     "n_resultados": 10,
+     "detalhe": "10 resultados",
+     "tentativas": 1,
+     "irrelevantes": 8,
+     "degradada": true,
+     "resultados": [
+      {
+       "url": "https://ceviu.com.br/",
+       "title": "CEVIU | Notícias de Tecnologia, Vagas de TI e Concursos",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/editions/ceviu-gestao-de-produtos-2026-12-11",
+       "title": "CEVIU News - CEVIU Gestão de Produtos - 11 de dezembro de 2026",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-marketing/como-marcas-estao-usando-a-embalagem-para-inovar-no-mercado",
+       "title": "Embalagens Inovadoras: Como o Design Funcional Vira",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-gestao-de-produtos/entender-o-contexto-real-antes-de-aplicar-metodos-de-produto",
+       "title": "Antes de aplicar métodos de produto, times precisam",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-mobilidade-eletrica/proper-voltage-lanca-gabinete-ups-de-ion-sodio-para-data-centers-de-ia",
+       "title": "Proper Voltage lança gabinete UPS de íon-sódio para data",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-dados/frontierharness-eval-revela-grande-variacao-de-custo-em-agent-harnesses-de-ia-para-codificacao",
+       "title": "Estudo Revela Disparidade de Custos em Agent Harnesses",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-ia/nvidia-kumo-relational-supera-machine-learning-supervisionado-em-dados-relacionais-sem-precisar-de-treinamento",
+       "title": "NVIDIA Kumo Relational prevê direto no banco de dados",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-gestao-de-produtos/por-que-a-precificacao-e-o-empacotamento-da-ia-sao-tao-complicados",
+       "title": "A Complexidade da Precificação em Produtos de IA: Desafios",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-web-dev/fish-audio-s3-pro-e-transcribe-2-pro-ja-estao-disponiveis-de-graca-no-ai-gateway",
+       "title": "Fish Audio S3 Pro e Transcribe 2 Pro chegam ao AI Gateway",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      },
+      {
+       "url": "https://ceviu.com.br/newsletter/ceviu-ia/por-que-a-stripe-comprou-a-openrouter-o-segredo-esta-nos-dados-de-transacao-entre-redes",
+       "title": "Stripe Adquire OpenRouter para Fortalecer Segurança de IA",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": true
+      }
+     ]
+    },
+    {
+     "query": "site:trabalheconosco.com estagio cadeia logistica",
+     "status": "OK",
+     "n_resultados": 1,
+     "detalhe": "1 resultados",
+     "tentativas": 1,
+     "irrelevantes": 1,
+     "degradada": false,
+     "resultados": [
+      {
+       "url": "https://trabalheconosco.com/cadastre-se",
+       "title": "trabalheconosco.com",
+       "engines": [
+        "yahoo",
+        "bing"
+       ],
+       "relevante": false
+      }
+     ]
+    }
+   ],
+   "candidatos": [
+    {
+     "key": "vagas.solides.com.br",
+     "host": "vagas.solides.com.br",
+     "origem": [
+      "lista montada"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.solides.com.br/vagas/estagio-logistica/sao-paulo-sp",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "JSON_LD",
+     "ats": null,
+     "slug": null,
+     "e6": {
+      "status": "OK",
+      "detalhe": "0 paginas de vaga lidas",
+      "total_na_fonte": 12,
+      "vagas": 12,
+      "start_s": 15.643,
+      "end_s": 15.644
+     },
+     "guess_gupy": false,
+     "entrada_montada": true,
+     "posicao": 1,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.solides.com.br/vagas/estagio-logistica/sao-paulo-sp",
+     "detalhe": "12 JobPosting em https://vagas.solides.com.br/vagas/estagio-logistica/sao-paulo-sp",
+     "promissora": true,
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.501,
+     "e5_end_s": 15.642,
+     "fonte_valida": true
+    },
+    {
+     "key": "bne.com.br",
+     "host": "bne.com.br",
+     "origem": [
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": null,
+     "queries": [],
+     "status": "REJEITADO",
+     "motivo": "timeout",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 2,
+     "prazo_e5": 10.0,
+     "url_inicial": null,
+     "detalhe": "prazo de 10.0 s apos 4 pag.",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 8,
+     "e5_start_s": 10.502,
+     "e5_end_s": 23.068,
+     "fonte_valida": false
+    },
+    {
+     "key": "ambev.gupy.io",
+     "host": "ambev.gupy.io",
+     "origem": [
+      "fonte aprendida"
+     ],
+     "nome": null,
+     "result_url": "https://ambev.gupy.io/",
+     "queries": [],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "ATS_API",
+     "ats": "gupy",
+     "slug": "ambev",
+     "e6": {
+      "status": "OK",
+      "detalhe": "221 vagas de outro local descartadas",
+      "total_na_fonte": 366,
+      "vagas": 50,
+      "start_s": 11.793,
+      "end_s": 13.794,
+      "descartadas_local": 221
+     },
+     "guess_gupy": false,
+     "entrada_aprendida": true,
+     "posicao": 3,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://ambev.gupy.io/",
+     "detalhe": "ATS gupy slug ambev (pela URL de entrada aprendida)",
+     "paginas_lidas": 0,
+     "requisicoes_e5": 0,
+     "e5_start_s": 10.502,
+     "e5_end_s": 11.793,
+     "fonte_valida": true
+    },
+    {
+     "key": "glassdoor.com.br",
+     "host": "glassdoor.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.glassdoor.com.br/Vaga/s%C3%A3o-paulo-est%C3%A1gio-log%C3%ADstica-vagas-SRCH_IL.0,9_IC2479061_KO10,27.htm",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.linkedin.com",
+     "host": "br.linkedin.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.linkedin.com/jobs/est%C3%A1gio-log%C3%ADstica-vagas-s%C3%A3o-paulo",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "br.indeed.com",
+     "host": "br.indeed.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://br.indeed.com/q-est%c3%a1gio-log%c3%adstica-l-s%c3%a3o-paulo,-sp-vagas.html?vjk=6e8c146d1cb96aca",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "infojobs.com.br",
+     "host": "infojobs.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.infojobs.com.br/vagas-de-estagiario-logistica-em-sao-paulo,-sp.aspx",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "catho.com.br",
+     "host": "catho.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.catho.com.br/vagas/estagio-em-logistica/sao-paulo-sp/",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "nube.com.br",
+     "host": "nube.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.nube.com.br/vagas-de-estagio/logistica",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 8,
+      "vence": "2027-01-10T08:47:20",
+      "na_fila": true,
+      "ocupou_teto": true
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.com.br",
+     "host": "vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.vagas.com.br/vagas-de-estagio-logistica-em-sao-paulo",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo",
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "superestagios.com.br",
+     "host": "superestagios.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.superestagios.com.br/vagas/sao-paulo/logistica",
+     "queries": [
+      "vagas estágio Logística São Paulo",
+      "vagas estágio Logística São Paulo"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 4,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://www.superestagios.com.br/vagas/sao-paulo/logistica",
+     "detalhe": "6 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "promissora": true,
+     "paginas_lidas": 6,
+     "requisicoes_e5": 8,
+     "e5_start_s": 10.503,
+     "e5_end_s": 24.828,
+     "fonte_valida": false
+    },
+    {
+     "key": "vagas.shopee.com.br",
+     "host": "vagas.shopee.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://vagas.shopee.com.br/",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 5,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://vagas.shopee.com.br/",
+     "detalhe": "2 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "paginas_lidas": 2,
+     "requisicoes_e5": 3,
+     "e5_start_s": 10.503,
+     "e5_end_s": 15.117,
+     "fonte_valida": false
+    },
+    {
+     "key": "mslogistica.com",
+     "host": "mslogistica.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://www.mslogistica.com/trabalhe",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "careers.dhl.com",
+     "host": "careers.dhl.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://careers.dhl.com/amer/pt/home",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "tuflogistica.com.br",
+     "host": "tuflogistica.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://tuflogistica.com.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ativalog.com.br",
+     "host": "ativalog.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ativalog.com.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "ACEITO",
+     "motivo": null,
+     "estrategia": "ATS_API",
+     "ats": "pandape",
+     "slug": "ativalogistica",
+     "e6": {
+      "status": "OK",
+      "detalhe": "9 vagas de outro local descartadas",
+      "total_na_fonte": 20,
+      "vagas": 11,
+      "start_s": 13.357,
+      "end_s": 20.825,
+      "descartadas_local": 9
+     },
+     "guess_gupy": false,
+     "posicao": 6,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://ativalog.com.br/trabalhe-conosco/",
+     "detalhe": "ATS pandape slug ativalogistica",
+     "paginas_lidas": 1,
+     "requisicoes_e5": 1,
+     "e5_start_s": 10.504,
+     "e5_end_s": 13.352,
+     "fonte_valida": true
+    },
+    {
+     "key": "jsl.com.br",
+     "host": "jsl.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://jsl.com.br/trabalhe-conosco/",
+     "queries": [
+      "trabalhe conosco Logística São Paulo",
+      "trabalhe conosco Logística São Paulo"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ranking_evitar",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "ranking": {
+      "sondagens": 7,
+      "vence": "2027-01-10T08:48:26"
+     },
+     "fonte_valida": false
+    },
+    {
+     "key": "trabalheconosco.vagas.com.br",
+     "host": "trabalheconosco.vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://trabalheconosco.vagas.com.br/programaestagio2024grupoprumo",
+     "queries": [
+      "site:vagas.com.br estagio logistic"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "api.vagas.com.br",
+     "host": "api.vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://api.vagas.com.br/vagas/v2676094/estagio-superior-em-transporte-logistica",
+     "queries": [
+      "site:vagas.com.br estagio logistic",
+      "site:vagas.com.br estagio logistic"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "cf-www.vagas.com.br",
+     "host": "cf-www.vagas.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://cf-www.vagas.com.br/vagas/v2637289/estagio-logistica",
+     "queries": [
+      "site:vagas.com.br estagio logistic"
+     ],
+     "status": "IGNORADO",
+     "motivo": "ignorado por politica: generalista bloqueado/restrito",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    },
+    {
+     "key": "ceviu.com.br",
+     "host": "ceviu.com.br",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://ceviu.com.br/newsletter/ceviu-web-dev/fish-audio-s3-pro-e-transcribe-2-pro-ja-estao-disponiveis-de-graca-no-ai-gateway",
+     "queries": [
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte",
+      "site:ceviu.com.br estagio transporte"
+     ],
+     "status": "REJEITADO",
+     "motivo": "sem_vagas_legiveis_por_maquina",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "posicao": 7,
+     "prazo_e5": 10.0,
+     "url_inicial": "https://ceviu.com.br/newsletter/ceviu-web-dev/fish-audio-s3-pro-e-transcribe-2-pro-ja-estao-disponiveis-de-graca-no-ai-gateway",
+     "detalhe": "4 pag. lidas, sem ATS/JSON-LD/sitemap/feed",
+     "promissora": true,
+     "paginas_lidas": 4,
+     "requisicoes_e5": 5,
+     "e5_start_s": 13.392,
+     "e5_end_s": 24.692,
+     "fonte_valida": false
+    },
+    {
+     "key": "trabalheconosco.com",
+     "host": "trabalheconosco.com",
+     "origem": [
+      "busca web"
+     ],
+     "nome": null,
+     "result_url": "https://trabalheconosco.com/cadastre-se",
+     "queries": [
+      "site:trabalheconosco.com estagio cadeia logistica"
+     ],
+     "status": "IGNORADO",
+     "motivo": "resultado da busca sem a cidade/UF nem palavra da area no titulo/URL (busca degradada)",
+     "estrategia": null,
+     "ats": null,
+     "slug": null,
+     "e6": null,
+     "guess_gupy": false,
+     "fonte_valida": false
+    }
+   ],
+   "vagas": [
+    {
+     "title": "Estagio em Logística de Viagens e Frota Veicular",
+     "company": "CSN - Companhia Siderúrgica Nacional",
+     "location": "São Paulo, São Paulo",
+     "url": "https://csn.gupy.io/job/eyJqb2JJZCI6MTMwNDI3MDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "JUNTE-SE À CSN!A Companhia Siderúrgica Nacional busca atrair e desenvolver profissionais que se identifiquem com a sua cultura, valorizando sempre a diversidade. Venha você também fazer parte da história do maior complexo siderúrgico da América Latina, um grupo que tem como essência “fazer bem, faz…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 0,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 1.534,
+     "e7_end_s": 3.138,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍSTICA, RELAÇÕES INTERNACIONAIS - MSC",
+     "company": "Via de Acesso",
+     "location": "São Paulo, São Paulo",
+     "url": "https://viadeacesso.gupy.io/job/eyJqb2JJZCI6MTMwNDA3MjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Assessoramos a MSC Mediterranean Shipping do Brasil, empresa com origem ítalo-suíça, fundada em 1970, e que hoje atua em mais de 150 países. A MSC Brasil conta atualmente com mais de 1000 colaboradores em 18 escritórios distribuídos no país. Localizados estrategicamente, tem o intuito de efetuar op…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 1,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 1.534,
+     "e7_end_s": 3.102,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagiário - Custos e Projetos | Diretoria Logística",
+     "company": "Programa Super Talentos",
+     "location": "São Paulo, São Paulo",
+     "url": "https://supertalentoseldorado.gupy.io/job/eyJqb2JJZCI6MTMwMzc4NDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "ANALISTA RESPONSÁVEL: Camila Magalhães dos SantosÁREA: Custos e Projetos LogísticosTemos um mundo de possibilidades à espera do seu talento!Venha aqui conferir com a gente!Somos a mais moderna e sustentável empresa de celulose do mundo. Investimentos no Brasil para fazer a diferença no mundo. Produ…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 2,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 1.535,
+     "e7_end_s": 3.352,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagiário - Shipping Container | Diretoria Logistica",
+     "company": "Programa Super Talentos",
+     "location": "São Paulo, São Paulo",
+     "url": "https://supertalentoseldorado.gupy.io/job/eyJqb2JJZCI6MTMwMzc2OTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "ANALISTA RESPONSÁVEL: Camila Magalhães dos SantosÁREA: Shipping ContainerTemos um mundo de possibilidades à espera do seu talento!Venha aqui conferir com a gente!Somos a mais moderna e sustentável empresa de celulose do mundo. Investimentos no Brasil para fazer a diferença no mundo. Produzimos celu…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 3,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.69,
+     "e7_start_s": 1.535,
+     "e7_end_s": 3.408,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.59,
+     "fit_area_adjacente": 0.67,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Estágio em ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, LOGÍSTICA, RELAÇÕES INTERNACIONAIS - MSC SANTOS",
+     "company": "Via de Acesso",
+     "location": "Santos, São Paulo",
+     "url": "https://viadeacesso.gupy.io/job/eyJqb2JJZCI6MTMwMDQ3MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Assessoramos a MSC Mediterranean Shipping do Brasil, empresa com origem ítalo-suíça, fundada em 1970, e que hoje atua em mais de 150 países. A MSC Brasil conta atualmente com mais de 1000 colaboradores em 18 escritórios distribuídos no país. Localizados estrategicamente, tem o intuito de efetuar op…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Santos",
+     "new_source": false,
+     "rank": 4,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 1.535,
+     "e7_end_s": 3.107,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Logística - São Carlos/SP",
+     "company": "Baterias Moura",
+     "location": "São Carlos, São Paulo",
+     "url": "https://redemoura.gupy.io/job/eyJqb2JJZCI6MTI5NjYxMTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Há mais de 65 anos a Moura contribuí com novas ideias e tecnologias para termos as melhores soluções em energia e mover o futuro.Aqui, respeitamos e incentivamos a diversidade, acreditando nas pessoas e em sua capacidade de realização e desenvolvimento.Se você se identifica com um clima inovador qu…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Carlos",
+     "new_source": false,
+     "rank": 5,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 1.535,
+     "e7_end_s": 3.125,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Logística",
+     "company": "Ambar Tech",
+     "location": "São Paulo, São Paulo",
+     "url": "https://ambartech.gupy.io/job/eyJqb2JJZCI6MTI5NjYyNDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "🚀 Programa de Estágio AmbarJá imaginou estagiar em uma empresa que respira inovação e está construindo o futuro da construção civil?A sua chance é agora! O Programa de Estágio da Ambar está com inscrições abertas e te convida para uma jornada incrível na maior Construtech da América Latina, onde vo…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 6,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 1.535,
+     "e7_end_s": 3.29,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Programa de Estágio Ambev 2027 (Logística e Financeiro) | CSC Jaguariúna",
+     "company": "Ambev",
+     "location": "Jaguariúna, São Paulo",
+     "url": "https://ambev.gupy.io/job/eyJqb2JJZCI6MTI5NTY0MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "O Programa de Estágio Ambev é para quem tem Sede de Crescer. Garra pra Fazer. Desde o primeiro dia, você assume desafios reais, aprende com quem faz acontecer e participa de projetos que geram impacto para o negócio. Aqui, o desenvolvimento acontece na prática, em uma cultura que incentiva protagon…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Jaguariúna",
+     "new_source": false,
+     "rank": 7,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.84,
+     "e7_start_s": 1.535,
+     "e7_end_s": 3.34,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Administração | Compras e Logística",
+     "company": "ELETRONET S.A",
+     "location": "São Paulo, São Paulo",
+     "url": "https://eletronet.gupy.io/job/eyJqb2JJZCI6MTI4Nzg3NjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Você conhece a Eletronet?Somos uma empresa de telecomunicações que conecta o Brasil com uma das maiores redes de fibra óptica do país, com tecnologia, agilidade e muita qualidade!Aqui no Time Eletronet, valorizamos pessoas que se envolvem, aprendem e fazem acontecer. Se você busca um ambiente dinâm…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 8,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.86,
+     "e7_start_s": 3.102,
+     "e7_end_s": 4.138,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "CAIO BARRA BONITA - Programa de Estágio 2027 / Áreas LOGÍSTICA, MÉTODOS E PROCESSOS, PCM",
+     "company": "Grupo Caio",
+     "location": "Barra Bonita, São Paulo",
+     "url": "https://grupocaio.gupy.io/job/eyJqb2JJZCI6MTI3Nzc0NjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "CAIO - BARRA BONITAColaboradores da Caio, podem usufruir de inúmeros benefícios. São eles:BENEFÍCIOS INTERNOS:Refeitório, Atendimento médico/ambulatorial, farmácia na empresa, atendimento psicológico, serviço social, estrutura de lazer (sala de jogos, salas de TV masculina e feminina, espaço exclus…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Barra Bonita",
+     "new_source": false,
+     "rank": 9,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 3.107,
+     "e7_end_s": 4.152,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "GRUPO CAIO (BOTUCATU) - Programa de Estágio 2027 / Áreas LOGÍSTICA, PATRIMONIAL, RH, SEGURANÇA DO TRABALHO, ENDOMARKETING",
+     "company": "Grupo Caio",
+     "location": "Botucatu, São Paulo",
+     "url": "https://grupocaio.gupy.io/job/eyJqb2JJZCI6MTI3NzQyODAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "GRUPO CAIO - BOTUCATUColaboradores da Caio, podem usufruir de inúmeros benefícios. São eles:BENEFÍCIOS INTERNOS:Refeitório, Atendimento médico/ambulatorial, farmácia na empresa, atendimento psicológico, serviço social, estrutura de lazer (sala de jogos, salas de TV masculina e feminina, espaço excl…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Botucatu",
+     "new_source": false,
+     "rank": 10,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.91,
+     "e7_start_s": 3.125,
+     "e7_end_s": 4.155,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "ESTAGIARIO NIVEL SUPERIOR - LOGISTICA INTERNACIONAL",
+     "company": "CSN - Companhia Siderúrgica Nacional",
+     "location": "São Paulo, São Paulo",
+     "url": "https://csn.gupy.io/job/eyJqb2JJZCI6MTIyODMwNDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "JUNTE-SE À CSN!A Companhia Siderúrgica Nacional busca atrair e desenvolver profissionais que se identifiquem com a sua cultura, valorizando sempre a diversidade. Venha você também fazer parte da história do maior complexo siderúrgico da América Latina, um grupo que tem como essência “fazer bem, faz…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 11,
+     "term": "logistica",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.96,
+     "e7_start_s": 3.138,
+     "e7_end_s": 4.179,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio Estoque - Nov26",
+     "company": "Pavoni Tratorpeças",
+     "location": "São Paulo, São Paulo",
+     "url": "https://pavoni.gupy.io/job/eyJqb2JJZCI6MTI5MDM4NjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "Estamos à procura de um(a) Estagiário(a) de Estoque para fazer parte da nossa equipe e desenvolver seus conhecimentos na área de logística e gestão de materiais no mercado de tratores e peças.Nesta vaga, você terá a oportunidade de aprender na prática sobre as rotinas de estoque, organização e arma…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 0,
+     "term": "estagio estoque",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.89,
+     "e7_start_s": 11.841,
+     "e7_end_s": 13.362,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Supply Chain (Transportes) - Vaga Afirmativa p/pessoas pretas, pardas e/ou indígenas",
+     "company": "BAT Brasil",
+     "location": "São Paulo, São Paulo",
+     "url": "https://bat.gupy.io/job/eyJqb2JJZCI6MTI3NzYyNTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+     "source": "gupy-portal",
+     "snippet": "A BAT é um grupo global em plena transformação. Com uma trajetória consolidada pela liderança no mercado de tabaco, o grupo amplia sua atuação para outras frentes de negócio, guiado pelo propósito de construir Um Amanhã Melhor (A Better Tomorrow).Responsabilidades e atribuiçõesApoiar as rotinas e p…",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": false,
+     "rank": 0,
+     "term": "estagio transporte",
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.88,
+     "e7_start_s": 13.554,
+     "e7_end_s": 15.858,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "AMBEV I Logística - Ajudante de Armazém (TP Piracicaba)",
+     "company": "ambev",
+     "location": "Piracicaba, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12915442",
+     "source": "ambev.gupy.io",
+     "snippet": "Logística",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Piracicaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 13.807,
+     "e7_end_s": 16.214,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Analista Júnior de Logística | Planejamento de Centro de Distribuição",
+     "company": "ambev",
+     "location": "Jaguariúna, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/13028302",
+     "source": "ambev.gupy.io",
+     "snippet": "CSC",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Jaguariúna",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.35,
+     "e7_start_s": 13.807,
+     "e7_end_s": 16.156,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.29,
+     "fit_nivel_acima": 0.92,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Logística - Conferente de Armazém (Geo SP - São Paulo)",
+     "company": "ambev",
+     "location": "Paulínia, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/10945087",
+     "source": "ambev.gupy.io",
+     "snippet": "Logística",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Paulínia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 13.807,
+     "e7_end_s": 15.843,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Logística - Conferente de Armazém (São Paulo - Capital)",
+     "company": "ambev",
+     "location": "São Paulo, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/4621323",
+     "source": "ambev.gupy.io",
+     "snippet": "Logística",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.7,
+     "e7_start_s": 13.807,
+     "e7_end_s": 15.838,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Ajudante de Distribuição (Transportadora Piracicaba/SP)",
+     "company": "ambev",
+     "location": "Piracicaba, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12703998",
+     "source": "ambev.gupy.io",
+     "snippet": "RPO LATAM - DCC PIRACICABA DISTRIB II",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Piracicaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.64,
+     "e7_start_s": 13.807,
+     "e7_end_s": 15.863,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.84,
+     "fit_area_adjacente": 0.27,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Analista De Distribuição / Rota (Barueri/ SP)",
+     "company": "ambev",
+     "location": "Carapicuíba, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12974416",
+     "source": "ambev.gupy.io",
+     "snippet": "Logística",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Carapicuíba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.44,
+     "e7_start_s": 13.808,
+     "e7_end_s": 15.91,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.86,
+     "fit_area_adjacente": 0.3,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Analista De Distribuição / Rota (CDD Barueri/ SP)",
+     "company": "ambev",
+     "location": "Carapicuíba, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12338504",
+     "source": "ambev.gupy.io",
+     "snippet": "Logística",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Carapicuíba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.43,
+     "e7_start_s": 13.808,
+     "e7_end_s": 16.139,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.32,
+     "fit_nivel_acima": 0.87,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Aprendiz (CDD CAMPINAS) - Áreas de Gente (RH), Logística, Segurança e Dados",
+     "company": "ambev",
+     "location": "Paulínia, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12730434",
+     "source": "ambev.gupy.io",
+     "snippet": "Aprendiz Vendas",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Paulínia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.42,
+     "e7_start_s": 15.838,
+     "e7_end_s": 18.006,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.42,
+     "fit_nivel_acima": 0.59,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém - (Araçatuba/SP)",
+     "company": "ambev",
+     "location": "Araçatuba, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12971054",
+     "source": "ambev.gupy.io",
+     "snippet": "PLANT RJ LOGISTICA WAREHOUSE ROUTE/AS A",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Araçatuba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.68,
+     "e7_start_s": 15.843,
+     "e7_end_s": 18.009,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.81,
+     "fit_area_adjacente": 0.59,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém - (Barueri/SP)",
+     "company": "ambev",
+     "location": "Carapicuíba, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12971058",
+     "source": "ambev.gupy.io",
+     "snippet": "PLANT RJ LOGISTICA WAREHOUSE ROUTE/AS A",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Carapicuíba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.74,
+     "e7_start_s": 15.858,
+     "e7_end_s": 18.282,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém - (Campinas/ SP)",
+     "company": "ambev",
+     "location": "Paulínia, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12970923",
+     "source": "ambev.gupy.io",
+     "snippet": "PLANT RJ LOGISTICA WAREHOUSE ROUTE/AS A",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Paulínia",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 15.864,
+     "e7_end_s": 17.982,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém (Cubatão/ SP)",
+     "company": "ambev",
+     "location": "Guarujá, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12971162",
+     "source": "ambev.gupy.io",
+     "snippet": "COMERCIAL ROTA",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Guarujá",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 15.91,
+     "e7_end_s": 17.989,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.8,
+     "fit_area_adjacente": 0.35,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém - Diadema, Barueri, Praia Grande, Embu e Caieiras",
+     "company": "ambev",
+     "location": "Caieiras, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12877857",
+     "source": "ambev.gupy.io",
+     "snippet": "Administração de Vendas",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Caieiras",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.27,
+     "e7_start_s": 16.139,
+     "e7_end_s": 18.32,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.6,
+     "fit_area_adjacente": 0.18,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém - (Diadema/SP)",
+     "company": "ambev",
+     "location": "Diadema, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12970920",
+     "source": "ambev.gupy.io",
+     "snippet": "PLANT RJ LOGISTICA WAREHOUSE ROUTE/AS A",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Diadema",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.75,
+     "e7_start_s": 16.156,
+     "e7_end_s": 18.311,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém (Embu/ SP)",
+     "company": "ambev",
+     "location": "Embu das Artes, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12971109",
+     "source": "ambev.gupy.io",
+     "snippet": "COMERCIAL ROTA",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Embu das Artes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.65,
+     "e7_start_s": 16.214,
+     "e7_end_s": 18.276,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.36,
+     "fit_nivel_acima": 0.88,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém II (CDD MOGI MIRIM)",
+     "company": "ambev",
+     "location": "Mogi Mirim, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12983664",
+     "source": "ambev.gupy.io",
+     "snippet": "Logística",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Mogi Mirim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 17.983,
+     "e7_end_s": 19.506,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.85,
+     "fit_area_adjacente": 0.35,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém - Jaú/ SP",
+     "company": "ambev",
+     "location": "Jaú, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12971207",
+     "source": "ambev.gupy.io",
+     "snippet": "SALES R. SUL - DCC PARANAGUÁ - LOGISTICS",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Jaú",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 17.989,
+     "e7_end_s": 19.455,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.85,
+     "fit_area_adjacente": 0.49,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém | (Mauá/SP)",
+     "company": "ambev",
+     "location": "Mauá, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12747653",
+     "source": "ambev.gupy.io",
+     "snippet": "Logística",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Mauá",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 18.006,
+     "e7_end_s": 19.793,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.89,
+     "fit_area_adjacente": 0.48,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém (Mogi Mirim/ SP)",
+     "company": "ambev",
+     "location": "Mogi Mirim, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12971168",
+     "source": "ambev.gupy.io",
+     "snippet": "COMERCIAL ROTA",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Mogi Mirim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.59,
+     "e7_start_s": 18.009,
+     "e7_end_s": 19.91,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.34,
+     "fit_nivel_acima": 0.81,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém (Ribeirão Preto)",
+     "company": "ambev",
+     "location": "Ribeirão Preto, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12971091",
+     "source": "ambev.gupy.io",
+     "snippet": "COMERCIAL ROTA",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.61,
+     "e7_start_s": 18.276,
+     "e7_end_s": 21.073,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.83,
+     "fit_area_adjacente": 0.36,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém (Salto)",
+     "company": "ambev",
+     "location": "Jundiaí, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12971187",
+     "source": "ambev.gupy.io",
+     "snippet": "COMERCIAL ROTA",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Jundiaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.52,
+     "e7_start_s": 18.282,
+     "e7_end_s": 21.135,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.8,
+     "fit_area_adjacente": 0.36,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Conferente de Armazém - Turno B (Embu das Artes)",
+     "company": "ambev",
+     "location": "Embu das Artes, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12935031",
+     "source": "ambev.gupy.io",
+     "snippet": "SALES R. SP - COM EMBU - ADM",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Embu das Artes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 18.311,
+     "e7_end_s": 21.086,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.88,
+     "fit_area_adjacente": 0.39,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV I Supervisor/Supervisora de Armazém (Salto/ SP)",
+     "company": "ambev",
+     "location": "Salto, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12887779",
+     "source": "ambev.gupy.io",
+     "snippet": "Logistics Operations",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Salto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.24,
+     "e7_start_s": 18.32,
+     "e7_end_s": 21.031,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista de Logística Júnior | Ambev BSC Jaguariúna (Banco de Talentos)",
+     "company": "ambev",
+     "location": "Jaguariúna, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12043438",
+     "source": "ambev.gupy.io",
+     "snippet": "CSC",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Jaguariúna",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.4,
+     "e7_start_s": 19.456,
+     "e7_end_s": 21.012,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.95,
+     "fit_area_adjacente": 0.35,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Analista de Operações Financeiras | Ambev BSC Jaguariúna",
+     "company": "ambev",
+     "location": "Jaguariúna, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12848208",
+     "source": "ambev.gupy.io",
+     "snippet": "CSC",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Jaguariúna",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.03,
+     "e7_start_s": 19.506,
+     "e7_end_s": 22.255,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Analista Jr de Logística | Nexway | Ambev | CDD Ribeirão Preto",
+     "company": "ambev",
+     "location": "Ribeirão Preto, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12618950",
+     "source": "ambev.gupy.io",
+     "snippet": "SALES SP - LOGISTICS RIBEIRÃO",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.35,
+     "e7_start_s": 19.793,
+     "e7_end_s": 22.358,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.27,
+     "fit_nivel_acima": 0.93,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Aprendiz de Logística (CDD Osasco/SP)",
+     "company": "ambev",
+     "location": "São Paulo, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/11592184",
+     "source": "ambev.gupy.io",
+     "snippet": "Logística",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.87,
+     "e7_start_s": 19.91,
+     "e7_end_s": 22.318,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Conferente de Armazém (SUPPLY)",
+     "company": "ambev",
+     "location": "Guarulhos, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/13034171",
+     "source": "ambev.gupy.io",
+     "snippet": "Logística",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Guarulhos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.79,
+     "e7_start_s": 21.012,
+     "e7_end_s": 22.72,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Conferente de Armazém (SUPPLY) (CÓPIA)",
+     "company": "ambev",
+     "location": "Guarulhos, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/13034265",
+     "source": "ambev.gupy.io",
+     "snippet": "Logística",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Guarulhos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 21.031,
+     "e7_end_s": 23.3,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.65,
+     "fit_nivel_acima": 0.88,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Logística - Motorista de Caminhão (Ribeirão Preto - SP) | GRUPO IMEDIATO",
+     "company": "ambev",
+     "location": "Ribeirão Preto, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/4539661",
+     "source": "ambev.gupy.io",
+     "snippet": "SALES SP - LOGISTICS RIBEIRÃO",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.52,
+     "e7_start_s": 21.073,
+     "e7_end_s": 23.374,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.33,
+     "fit_nivel_acima": 0.6,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Supervisor/Supervisora de Armazém CDL Osasco - Turno A",
+     "company": "ambev",
+     "location": "Osasco, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12964039",
+     "source": "ambev.gupy.io",
+     "snippet": "SALES R. SP - CDL SÃO PAULO",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Osasco",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.45,
+     "e7_start_s": 21.086,
+     "e7_end_s": 23.29,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.56,
+     "fit_area_adjacente": 0.3,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Técnico de Logística | Roteirização | Last Mile | BSC Ambev Jaguariúna",
+     "company": "ambev",
+     "location": "Jaguariúna, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12766425",
+     "source": "ambev.gupy.io",
+     "snippet": "BSC SAZ ROTEIRIZAÇÃO I",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Jaguariúna",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.67,
+     "e7_start_s": 21.135,
+     "e7_end_s": 23.412,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.57,
+     "fit_nivel_acima": 0.86,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "[Vaga Afirmativa PCD] Conferente de Armazém - Turno B (CDD OSASCO/SP)",
+     "company": "ambev",
+     "location": "Osasco, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12970836",
+     "source": "ambev.gupy.io",
+     "snippet": "SALES R. SP - LOGISTICS",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Osasco",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": true,
+     "fit": 0.63,
+     "e7_start_s": 22.255,
+     "e7_end_s": 23.854,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.45,
+     "fit_nivel_acima": 0.88,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV | Aprendiz de Nível de Serviço (CDD Diadema/SP)",
+     "company": "ambev",
+     "location": "Diadema, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12422448",
+     "source": "ambev.gupy.io",
+     "snippet": "SALES R. SP - DCC DIADEMA",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Diadema",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.37,
+     "e7_start_s": 23.827,
+     "e7_end_s": 25.022,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.22,
+     "fit_nivel_acima": 0.62,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "AMBEV | Estagiário(a) Técnico - Filial Jundiaí",
+     "company": "ambev",
+     "location": "Jundiaí, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/11003516",
+     "source": "ambev.gupy.io",
+     "snippet": "PACKAGING",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Jundiaí",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.41,
+     "e7_start_s": 23.851,
+     "e7_end_s": 25.007,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.36,
+     "fit_nivel_acima": 0.23,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Analista de Nível de Serviço (CDD Piracicaba)",
+     "company": "ambev",
+     "location": "Piracicaba, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12688749",
+     "source": "ambev.gupy.io",
+     "snippet": "SALES R. SP - DCC PIRACICABA - SALES",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Piracicaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.21,
+     "e7_start_s": 23.854,
+     "e7_end_s": 25.013,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I APRENDIZ - APR (APURAÇÃO DE RESULTADOS) - MOOCA",
+     "company": "ambev",
+     "location": "São Paulo, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12857788",
+     "source": "ambev.gupy.io",
+     "snippet": "Financeiro",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.04,
+     "e7_start_s": 24.227,
+     "e7_end_s": 25.348,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Aprendiz de Gente (CDD ARAÇATUBA)",
+     "company": "ambev",
+     "location": "Araçatuba, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12794492",
+     "source": "ambev.gupy.io",
+     "snippet": "SALES R. SP - DCC ARAÇATUBA - PEOPLE",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Araçatuba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.05,
+     "e7_start_s": 24.57,
+     "e7_end_s": 25.766,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Aprendiz de Nível de Serviço (Carapicuíba - SP)",
+     "company": "ambev",
+     "location": "Embu das Artes, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12787563",
+     "source": "ambev.gupy.io",
+     "snippet": "SALES R. SP - DDC BARUERI - SERVICE LEVE",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Embu das Artes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.38,
+     "e7_start_s": 24.588,
+     "e7_end_s": 25.774,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.46,
+     "fit_area_adjacente": 0.21,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Aprendiz de PPM (AS/São Paulo)",
+     "company": "ambev",
+     "location": "São Paulo, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12760165",
+     "source": "ambev.gupy.io",
+     "snippet": "Aprendiz Vendas",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.03,
+     "e7_start_s": 24.597,
+     "e7_end_s": 25.753,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Aprendiz Financeiro (CDD Piracicaba)",
+     "company": "ambev",
+     "location": "Piracicaba, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12625767",
+     "source": "ambev.gupy.io",
+     "snippet": "Financeiro",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Piracicaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 24.601,
+     "e7_end_s": 25.782,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Aprendiz Financeiro (MOOCA)",
+     "company": "ambev",
+     "location": "São Paulo, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12747704",
+     "source": "ambev.gupy.io",
+     "snippet": "Financeiro",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 25.007,
+     "e7_end_s": 26.201,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Aprendiz Gente (CDD Mogi Mirim)",
+     "company": "ambev",
+     "location": "Mogi Mirim, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12920716",
+     "source": "ambev.gupy.io",
+     "snippet": "Gente e Gestão",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Mogi Mirim",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.17,
+     "e7_start_s": 25.013,
+     "e7_end_s": 26.231,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Aprendiz Nivel de Serviço (Embu das Artes - SP)",
+     "company": "ambev",
+     "location": "Embu das Artes, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12787586",
+     "source": "ambev.gupy.io",
+     "snippet": "SALES R. SP - COMERCIAL EMBU",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Embu das Artes",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.07,
+     "e7_start_s": 25.022,
+     "e7_end_s": 26.203,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Motorista (TP Piracicaba)",
+     "company": "ambev",
+     "location": "Piracicaba, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12915513",
+     "source": "ambev.gupy.io",
+     "snippet": "RPO LATAM - DCC PIRACICABA DISTRIB II",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Piracicaba",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.31,
+     "e7_start_s": 25.348,
+     "e7_end_s": 26.565,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.45,
+     "fit_area_adjacente": 0.06,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Promotor de Vendas (AS/São José dos Campos)",
+     "company": "ambev",
+     "location": "São José dos Campos, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12966894",
+     "source": "ambev.gupy.io",
+     "snippet": "Sales",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São José dos Campos",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.03,
+     "e7_start_s": 25.753,
+     "e7_end_s": 27.34,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Promotor de Vendas (Ribeirão/SP)",
+     "company": "ambev",
+     "location": "Ribeirão Preto, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12844151",
+     "source": "ambev.gupy.io",
+     "snippet": "Sales",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.03,
+     "e7_start_s": 25.766,
+     "e7_end_s": 27.394,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Promotor de Vendas (São Paulo/SP)",
+     "company": "ambev",
+     "location": "São Paulo, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12686834",
+     "source": "ambev.gupy.io",
+     "snippet": "Sales",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.03,
+     "e7_start_s": 25.774,
+     "e7_end_s": 27.288,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "AMBEV I Representante de Contas (CDD Bauru/SP)",
+     "company": "ambev",
+     "location": "Bauru, São Paulo",
+     "url": "https://ambev.gupy.io/jobs/12879887",
+     "source": "ambev.gupy.io",
+     "snippet": "Vendas",
+     "remote": false,
+     "uf": "São Paulo",
+     "city": "Bauru",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.02,
+     "e7_start_s": 25.782,
+     "e7_end_s": 27.296,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estagio de Logística",
+     "company": "EBRAM PRODUTOS LABORATORIAIS LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://ebram.vagas.solides.com.br/vaga/968403",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário; Realização de rotinas do departamento de expedição atuando de forma administrativa na logistica, Impressão de pedidos de venda e notas fiscais; Atendimento às transportadoras; fazer a baixa no estoque dos produtos acabados faturados etc.. Cursando Logística Desejável Excel e…",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.98,
+     "e7_start_s": 22.319,
+     "e7_end_s": 23.826,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagio Administrativo de Logistica",
+     "company": "EBRAM PRODUTOS LABORATORIAIS LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://ebram.vagas.solides.com.br/vaga/960206",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário; Atribuições da Vaga: Rotinas operacionais e administrativa de logística sendo estes: Recebimento, separação, conferência, armazenamento, organização e movimentação de mercadorias e materiais, conferência de documentos fiscais e de embarque, controle e baixa de estoque, reali…",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.97,
+     "e7_start_s": 22.358,
+     "e7_end_s": 23.851,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "[ VAGA ABERTA ] - Estágio em Produto & Inovação para Logística",
+     "company": "LANDAPP TECHNOLOGY LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://landapp.vagas.solides.com.br/vaga/879553",
+     "source": "vagas.solides.com.br",
+     "snippet": "hibrido; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.77,
+     "e7_start_s": 22.72,
+     "e7_end_s": 24.227,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estágio em Comércio Exterior [Banco de Talentos 2027]",
+     "company": "ABOISSA REPRESENTACOES LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://aboissa.vagas.solides.com.br/vaga/957755",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.26,
+     "e7_start_s": 26.201,
+     "e7_end_s": 27.325,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.27,
+     "fit_area_adjacente": 0.25,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio Técnico de Produtos | Fábrica Digital",
+     "company": "NTI BRASIL SOLUÇÕES DIGITAIS LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://ntibrasil.vagas.solides.com.br/vaga/953747",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.1,
+     "e7_start_s": 26.203,
+     "e7_end_s": 27.331,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio de compras",
+     "company": "Empresa confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://vagas.solides.com.br/vaga/950283",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.32,
+     "e7_start_s": 26.231,
+     "e7_end_s": 27.318,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.96,
+     "fit_nivel_acima": 0.17,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Estágio em eventos B2B",
+     "company": "CAMARA DE COM E IND BRASIL ALEMANHA SAO PAULO",
+     "location": "São Paulo, SP, BR",
+     "url": "https://ahkbrasil.vagas.solides.com.br/vaga/935063",
+     "source": "vagas.solides.com.br",
+     "snippet": "hibrido; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.07,
+     "e7_start_s": 26.565,
+     "e7_end_s": 27.484,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Trainee de Operações - Tecnologia",
+     "company": "INFORMATICA MAIS TECNOLOGIA LIMITADA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://server-on.vagas.solides.com.br/vaga/868850",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Junior, Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.19,
+     "e7_start_s": 23.29,
+     "e7_end_s": 24.601,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estagiário de Operações",
+     "company": "Empresa confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://vagas.solides.com.br/vaga/864865",
+     "source": "vagas.solides.com.br",
+     "snippet": "hibrido; -> Utilização do sistema (abertura de processo, cadastro de itens, lançamento de dados para formação de NF de entrada, remessa); -> Organização e elaboração dos dossiês de cada processo (pasta física); Conferência de documentos; Cotação de fretes; Confecção de relatórios e apresentações; -…",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.85,
+     "e7_start_s": 23.3,
+     "e7_end_s": 24.57,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagiário São Paulo",
+     "company": "ILS CARGO TRANSPORTES INTERNACIONAIS LTDA.",
+     "location": "São Paulo, SP, BR",
+     "url": "https://ilscargo.vagas.solides.com.br/vaga/936849",
+     "source": "vagas.solides.com.br",
+     "snippet": "hibrido; Estagiário; A ILS Cargo é uma empresa especializada em Logística Internacional com mais de 26 anos de histórias de sucesso em seu segmento. Sempre em busca de novos talentos para compor nossa equipe de especialistas, estamos com oportunidades de estágio. Se você é estudante das áreas de Co…",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.89,
+     "e7_start_s": 27.288,
+     "e7_end_s": 28.478,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagiário - Operacional (Departamento Aéreo)",
+     "company": "HAND LINE TRANSPORTES INTERNACIONAIS LTDA",
+     "location": "São Paulo, SP, BR",
+     "url": "https://handline.vagas.solides.com.br/vaga/806952",
+     "source": "vagas.solides.com.br",
+     "snippet": "presencial; Estagiário",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.76,
+     "e7_start_s": 23.374,
+     "e7_end_s": 24.588,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "relevante",
+     "passo": 0,
+     "passo_rotulo": "filtro original"
+    },
+    {
+     "title": "Estagiário Operacional",
+     "company": "Empresa confidencial",
+     "location": "São Paulo, SP, BR",
+     "url": "https://vagas.solides.com.br/vaga/523176",
+     "source": "vagas.solides.com.br",
+     "snippet": "hibrido; Estagiário; Oportunidade de estágio.",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": true,
+     "fit": 0.58,
+     "e7_start_s": 23.412,
+     "e7_end_s": 24.597,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.56,
+     "fit_nivel_acima": 0.64,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Estágio de Qualidade",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969910",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.1,
+     "e7_start_s": 27.296,
+     "e7_end_s": 28.424,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Estágio de Compras",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969892",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.41,
+     "e7_start_s": 27.318,
+     "e7_end_s": 28.414,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.95,
+     "fit_nivel_acima": 0.15,
+     "passo": 4,
+     "passo_rotulo": "area adjacente"
+    },
+    {
+     "title": "Analista Fiscal",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/4034818",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT | R$ 6.000,00 - R$ 6.290,00",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.08,
+     "e7_start_s": 27.325,
+     "e7_end_s": 28.399,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Manobrista Carreta",
+     "company": "ativalogistica",
+     "location": "Barueri - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/4028769",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 2 Posições | Efetivo – CLT | R$ 3.700,00 - R$ 3.746,00",
+     "remote": false,
+     "uf": "SP",
+     "city": "Barueri",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.27,
+     "e7_start_s": 27.331,
+     "e7_end_s": 28.428,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.45,
+     "fit_area_adjacente": 0.06,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Auxiliar de Monitoramento",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969861",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.52,
+     "e7_start_s": 27.34,
+     "e7_end_s": 28.415,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.28,
+     "fit_nivel_acima": 0.64,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Motorista Carreteiro",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969924",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.32,
+     "e7_start_s": 27.394,
+     "e7_end_s": 28.495,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.43,
+     "fit_area_adjacente": 0.05,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Assistente de Frota",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969849",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.51,
+     "e7_start_s": 27.484,
+     "e7_end_s": 28.612,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_area_adjacente": 0.36,
+     "fit_nivel_acima": 0.77,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Assistente de Agendamento",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969840",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.53,
+     "e7_start_s": 28.399,
+     "e7_end_s": 29.32,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "borderline",
+     "fit_nivel_acima": 0.69,
+     "fit_area_adjacente": 0.3,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Ajudante Geral",
+     "company": "ativalogistica",
+     "location": "São Paulo - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3969780",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 1 Posição | Efetivo – CLT",
+     "remote": false,
+     "uf": "SP",
+     "city": "São Paulo",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": true,
+     "titulo_area": false,
+     "fit": 0.43,
+     "e7_start_s": 28.414,
+     "e7_end_s": 29.312,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.56,
+     "fit_area_adjacente": 0.2,
+     "passo": null,
+     "passo_rotulo": null
+    },
+    {
+     "title": "Conferente",
+     "company": "ativalogistica",
+     "location": "Ribeirão Preto - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3867110",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Parcial tardes | 10 Posições | Efetivo – CLT | R$ 2.000,00 - R$ 2.350,00",
+     "remote": false,
+     "uf": "SP",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.3,
+     "e7_start_s": 28.415,
+     "e7_end_s": 29.291,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_area_adjacente": 0.35,
+     "fit_nivel_acima": 0.85,
+     "passo": 2,
+     "passo_rotulo": "senioridade acima"
+    },
+    {
+     "title": "Ajudante Geral",
+     "company": "ativalogistica",
+     "location": "Ribeirão Preto - SP",
+     "url": "https://ativalogistica.pandape.infojobs.com.br/Detail/3867079",
+     "source": "ativalog.com.br",
+     "snippet": "Presencial | Período Integral | 3 Posições | Efetivo – CLT | R$ 1.700,00 - R$ 1.875,00",
+     "remote": false,
+     "uf": "SP",
+     "city": "Ribeirão Preto",
+     "new_source": true,
+     "local_ok": true,
+     "city_match": false,
+     "titulo_area": false,
+     "fit": 0.3,
+     "e7_start_s": 28.424,
+     "e7_end_s": 29.371,
+     "classificada": true,
+     "modo_local": "compativel",
+     "fit_class": "descartada",
+     "fit_nivel_acima": 0.56,
+     "fit_area_adjacente": 0.11,
+     "passo": null,
+     "passo_rotulo": null
+    }
+   ],
+   "funil": {
+    "consultas": 5,
+    "consultas_ok": 5,
+    "dominios_brutos": 19,
+    "pos_filtro": 7,
+    "sondados": 7,
+    "em_espera": 0,
+    "aceitos": 3,
+    "aceitos_com_vagas": 3,
+    "vagas_e3a": 14,
+    "vagas_e6": 73,
+    "vagas_coletadas": 87,
+    "vagas_unicas": 86,
+    "classificadas": 86,
+    "relevantes": 27,
+    "borderline": 20,
+    "banco_talentos": 0,
+    "banco_talentos_relevantes": 0,
+    "relevantes_local_ok": 27,
+    "relevantes_incompativeis": 0,
+    "relevantes_local_desconhecido": 0,
+    "pre_filtradas": 0,
+    "nao_classificadas_teto": 0,
+    "duplicadas_titulo_cidade": 0,
+    "rebaixadas_patamar": 0,
+    "relevantes_fonte_nova": 14,
+    "duplicados": 44,
+    "ignorados_politica": 9,
+    "ignorados_ranking": 2,
+    "sementes_ranking": 0,
+    "sementes_ranking_entregaram": 0,
+    "ranking_vencidas": 0,
+    "sementes_vagas_teto": 0,
+    "cadastro": {
+     "injetadas": [],
+     "aceitas": 0,
+     "vagas": 0,
+     "classificadas": 0,
+     "classificadas_local_nao_ok": 0,
+     "compativeis": 0
+    },
+    "irrelevantes": 4,
+    "consultas_degradadas": 1,
+    "fontes_aprendidas": {
+     "usadas": 2,
+     "chaves": [
+      "bne.com.br",
+      "ambev.gupy.io"
+     ],
+     "com_vagas": 1,
+     "relevantes": 8,
+     "compativeis": 8
+    },
+    "fontes_gravadas": [
+     "ambev.gupy.io",
+     "vagas.solides.com.br"
+    ],
+    "fase1": {
+     "fim_s": 4.155,
+     "fechou_por": "meta",
+     "relevantes": 10,
+     "relevantes_compativeis": 10,
+     "usd": 0.000213,
+     "compativeis_fim_trabalho": 27,
+     "fim_trabalho_s": 29.372,
+     "trocas_teto": 0,
+     "jev_fila": true
+    },
+    "fase2": {
+     "executada": false,
+     "meta": 10,
+     "parou_por": "meta_ja_atingida"
+    },
+    "flex": {
+     "consultas": 80,
+     "parou_por": "concluida",
+     "executada": true,
+     "por_passo": [
+      27,
+      0,
+      27,
+      0,
+      3
+     ],
+     "total": 57,
+     "usd": 0.001403,
+     "duracao_s": 11.05,
+     "passos": [
+      "filtro original",
+      "modo de trabalho diferente",
+      "senioridade acima",
+      "outra localizacao",
+      "area adjacente"
+     ],
+     "cortes": [
+      0.7,
+      0.65,
+      0.6,
+      0.55,
+      0.5
+     ]
+    }
+   },
+   "custo": {
+    "tokens_in": 67700,
+    "usd": 0.002843,
+    "e2_estimado_usd": 0.0005,
+    "e2_usd": 0.0
+   },
+   "planner": {
+    "modo": "banco_sinonimos",
+    "modelo": "gpt-4.1-mini",
+    "e2_medido": true,
+    "usd": 0.0,
+    "erro": null
+   },
+   "busca": "searxng",
+   "marcos": {
+    "primeiro_candidato_s": 10.501,
+    "primeira_fonte_aceita_s": 11.793,
+    "primeira_vaga_relevante_s": 3.102,
+    "fim_s": 4.155,
+    "fase2_fim_s": 40.435
+   },
+   "requisicoes": {
+    "por_etapa": {
+     "E3a": 5,
+     "E3b": 5,
+     "E5": 33,
+     "E6": 3
+    },
+    "total": 46
+   },
+   "alucinacao": {
+    "employers_plano": 5,
+    "sondados": 0,
+    "invalidos": [],
+    "removidos_do_banco": []
+   },
+   "empresas_plano": "desligadas",
+   "n_employers_plano": 5,
+   "prazo_e5": {
+    "base_s": 10.0,
+    "max_s": 15.0,
+    "k": 5,
+    "latencia_mediana_ms": 1726.5,
+    "esperas": "desligadas"
+   }
+  }
+ ]
+}
